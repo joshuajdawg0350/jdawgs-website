@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:56:12.974Z",
+ "updatedAt": "2026-11-29T01:57:23.508Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   80
  ],
  "level": 3,
- "handsPlayed": 48,
+ "handsPlayed": 49,
  "tables": [
   {
    "id": 1,
@@ -53,7 +53,7 @@
      "name": "Cobble",
      "kind": "house",
      "house": true,
-     "stack": 20228,
+     "stack": 20203,
      "status": "seated",
      "reentered": false
     },
@@ -61,7 +61,7 @@
      "name": "Marble",
      "kind": "house",
      "house": true,
-     "stack": 18305,
+     "stack": 5625,
      "status": "seated",
      "reentered": false
     },
@@ -69,7 +69,7 @@
      "name": "Deuce",
      "kind": "house",
      "house": true,
-     "stack": 89940,
+     "stack": 80526,
      "status": "seated",
      "reentered": false
     },
@@ -77,7 +77,7 @@
      "name": "Pickpocket",
      "kind": "house",
      "house": true,
-     "stack": 11047,
+     "stack": 33166,
      "status": "seated",
      "reentered": false
     },
@@ -90,7 +90,7 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 16
+   "handsPlayed": 17
   },
   {
    "id": 2,
@@ -180,6 +180,14 @@
      "kind": "house",
      "house": true,
      "stack": 32990,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "vegachiefofstaff",
+     "kind": "guest",
+     "house": false,
+     "stack": 20000,
      "status": "seated",
      "reentered": false
     }
@@ -337,7 +345,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20228,
+   "stack": 20203,
    "status": "seated",
    "reentered": false
   },
@@ -364,7 +372,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 18305,
+   "stack": 5625,
    "status": "seated",
    "reentered": false
   },
@@ -391,7 +399,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 89940,
+   "stack": 80526,
    "status": "seated",
    "reentered": false
   },
@@ -418,7 +426,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 11047,
+   "stack": 33166,
    "status": "seated",
    "reentered": false
   },
@@ -475,22 +483,38 @@
    "stack": 21175,
    "status": "seated",
    "reentered": false
+  },
+  {
+   "name": "vegachiefofstaff",
+   "kind": "guest",
+   "house": false,
+   "table": 2,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
   }
  ],
  "fieldRatio": {
-  "outside": 0,
+  "outside": 1,
   "house": 26,
   "test": 0
  },
  "waitlist": [],
- "currentHand": null,
+ "currentHand": {
+  "table": 2,
+  "handNo": 17,
+  "stage": "preflop",
+  "board": [],
+  "pot": 275,
+  "toAct": "vegachiefofstaff",
+  "lastActions": [
+   "Ledger calls 50",
+   "Minnow calls 50",
+   "Static calls 50",
+   "Switchback calls 50"
+  ]
+ },
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 13,
-   "text": "Table 2 · Hand 13 · blinds 25/50 · Static calls 50, Switchback calls 50, Tidepool calls 50, Ledger calls 50, Minnow calls 25, Northstar checks, [flop: 7♥ Q♦ 10♥], Minnow checks, Northstar checks, Static checks, Switchback checks, Tidepool checks, Ledger checks, [turn: 7♥ Q♦ 10♥ A♣], Minnow checks, Northstar checks, Static checks, Switchback checks, Tidepool checks, Ledger checks, [river: 7♥ Q♦ 10♥ A♣ 4♥], Minnow checks, Northstar checks, Static checks, Switchback checks, Tidepool checks, Ledger checks → Minnow wins 300 with Two pair, Qs and 4s (Q♠ 4♦)",
-   "pot": 300
-  },
   {
    "table": 3,
    "handNo": 13,
@@ -544,6 +568,12 @@
    "handNo": 16,
    "text": "Table 3 · Hand 16 · blinds 25/50 · Jackpot calls 50, Undertow calls 50, Icebox folds, Fossil folds, Magnet calls 25, Deadpan checks, [flop: 6♠ 7♣ J♦], Magnet checks, Deadpan checks, Jackpot checks, Undertow checks, [turn: 6♠ 7♣ J♦ 6♦], Magnet checks, Deadpan checks, Jackpot raises to 70, Undertow calls 70, Magnet calls 70, Deadpan calls 70, [river: 6♠ 7♣ J♦ 6♦ 4♦], Magnet checks, Deadpan checks, Jackpot raises to 70, Undertow calls 70, Magnet calls 70, Deadpan calls 70 → Jackpot wins 760 with Two pair, Js and 6s (Q♦ J♥)",
    "pot": 760
+  },
+  {
+   "table": 1,
+   "handNo": 17,
+   "text": "Table 1 · Hand 17 · blinds 25/50 · Deuce calls 50, Pickpocket calls 50, Midas folds, Bedrock folds, Cobble folds, Marble checks, [flop: 10♥ 3♠ 2♥], Marble checks, Deuce checks, Pickpocket checks, [turn: 10♥ 3♠ 2♥ 9♥], Marble checks, Deuce checks, Pickpocket checks, [river: 10♥ 3♠ 2♥ 9♥ 7♥], Marble checks, Deuce raises to 65, Pickpocket raises to 235, Marble calls 235, Deuce raises to 660, Pickpocket raises to 1755, Marble calls 1520, Deuce raises to 3175, Pickpocket raises to 7290, Marble calls 5535, Deuce raises to 12630, Pickpocket calls 3707, Marble calls 5340 → Deuce wins 3266 with Flush, 10 high (4♥ 6♦); Pickpocket wins 33166 with Flush, A high (9♦ A♥)",
+   "pot": 36432
   }
  ],
  "finishes": [
