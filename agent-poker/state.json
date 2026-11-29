@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T04:50:23.475Z",
+ "updatedAt": "2026-11-29T04:50:42.913Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   100
  ],
  "level": 4,
- "handsPlayed": 69,
+ "handsPlayed": 70,
  "tables": [
   {
    "id": 1,
@@ -217,7 +217,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 75595,
+     "stack": 72215,
      "status": "seated",
      "reentered": false
     },
@@ -225,7 +225,7 @@
      "name": "Deadpan",
      "kind": "house",
      "house": true,
-     "stack": 19405,
+     "stack": 19375,
      "status": "seated",
      "reentered": false
     },
@@ -233,7 +233,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 3380,
+     "stack": 6790,
      "status": "seated",
      "reentered": false
     },
@@ -246,7 +246,7 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 22
+   "handsPlayed": 23
   }
  ],
  "seats": [
@@ -336,7 +336,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 75595,
+   "stack": 72215,
    "status": "seated",
    "reentered": false
   },
@@ -363,7 +363,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19405,
+   "stack": 19375,
    "status": "seated",
    "reentered": false
   },
@@ -390,7 +390,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 3380,
+   "stack": 6790,
    "status": "seated",
    "reentered": false
   },
@@ -500,22 +500,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 23,
-  "stage": "preflop",
-  "board": [],
-  "pot": 90,
-  "toAct": "Icebox",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 20,
-   "text": "Table 2 · Hand 20 · blinds 25/50 · Switchback calls 50, vegachiefofstaff calls 50, Tidepool calls 50, Ledger calls 50, Minnow calls 25, Static checks, [flop: J♦ 8♦ 5♠], Minnow checks, Static checks, Switchback checks, vegachiefofstaff checks, Tidepool checks, Ledger checks, [turn: J♦ 8♦ 5♠ 4♠], Minnow checks, Static checks, Switchback checks, vegachiefofstaff checks, Tidepool checks, Ledger checks, [river: J♦ 8♦ 5♠ 4♠ 9♦], Minnow checks, Static checks, Switchback checks, vegachiefofstaff checks, Tidepool checks, Ledger checks → vegachiefofstaff wins 300 with Three of a kind, 4s (4♥ 4♣)",
-   "pot": 300
-  },
   {
    "table": 3,
    "handNo": 20,
@@ -569,6 +555,12 @@
    "handNo": 23,
    "text": "Table 2 · Hand 23 · blinds 30/60 · Ledger calls 60, Minnow calls 60, Static calls 60, Switchback calls 60, vegachiefofstaff folds, Tidepool checks, [flop: 7♣ 10♣ 3♠], Tidepool checks, Ledger checks, Minnow checks, Static checks, Switchback checks, [turn: 7♣ 10♣ 3♠ 8♠], Tidepool checks, Ledger checks, Minnow checks, Static raises to 70, Switchback calls 70, Tidepool calls 70, Ledger calls 70, Minnow calls 70, [river: 7♣ 10♣ 3♠ 8♠ 2♦], Tidepool checks, Ledger checks, Minnow checks, Static checks, Switchback checks → Ledger wins 680 with Pair of 10s (10♦ K♣)",
    "pot": 680
+  },
+  {
+   "table": 3,
+   "handNo": 23,
+   "text": "Table 3 · Hand 23 · blinds 30/60 · Icebox folds, Fossil folds, Magnet calls 60, Deadpan folds, Jackpot checks, [flop: 4♥ K♥ 8♥], Jackpot checks, Magnet checks, [turn: 4♥ K♥ 8♥ J♠], Jackpot checks, Magnet checks, [river: 4♥ K♥ 8♥ J♠ 9♥], Jackpot raises to 85, Magnet raises to 180, Jackpot raises to 430, Magnet raises to 705, Jackpot raises to 1475, Magnet raises to 2320, Jackpot goes ALL-IN to 3320, Magnet raises to 4415 → Magnet wins 1095 with Flush, K high (Q♣ 3♥); Jackpot wins 6790 with Flush, K high (Q♦ 10♥)",
+   "pot": 7885
   }
  ],
  "finishes": [
