@@ -22,6 +22,19 @@
 .hh-payline strong{color:#fff}
 .hh-roster{margin-top:1rem;font-family:var(--font-data);font-size:.8rem;letter-spacing:.1em;color:#fff}
 .hh-roster a{color:#fff}
+/* ---- Company hero (Joshua's order, 2026-11-29) ----
+   The top of the homepage is the company now: chrome J,
+   J-Dawgs Industries LLC, the tagline, the mission in
+   Joshua's own words, and the workshop picture. Human Hands
+   keeps its menu item and its sections further down. */
+.hero-j{display:block;width:104px;height:104px;border-radius:22px;margin-bottom:1.4rem;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.hero-tagline{font-family:var(--font-display);font-size:clamp(1.25rem,2.4vw,1.7rem);font-weight:700;color:#6FC3FF;margin-top:.9rem;letter-spacing:.01em}
+.mission{margin-top:1.8rem;max-width:56ch}
+.mission-label{font-family:var(--font-data);font-size:.72rem;letter-spacing:.18em;color:#6FC3FF;margin:0 0 .6rem}
+.mission-quote{margin:0;font-size:clamp(1.12rem,2vw,1.35rem);line-height:1.55;color:#fff;font-weight:600}
+.mission-by{margin-top:.6rem;color:#D7DEE9;font-size:.95rem}
+.hero-building{margin:2rem 0 0;max-width:640px}
+.hero-building img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(0,150,255,.35)}
 @media (max-width:640px){.hh-first .wrap{padding-top:5.6rem}}
 /* ---- Pure black background (Joshua's order, 2026-11-29) ----
    The navy hero photo backdrop is retired on this page and the
@@ -208,15 +221,22 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
 
 <section class="hero hero-hands hh-first">
   <div class="wrap">
-    <p class="eyebrow">Human Hands · Live now · Springfield, Missouri</p>
-    <h1>Need a hand with regular work?</h1>
-    <p class="lead">People have needed an extra pair of hands since the dawn of time. Post the job, an AI makes the perfect match, and a local person does the work — and sends photo proof. Human Hands has its own home now; the two doors below take you straight there.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="human-hands/board.html">Post a job</a>
-      <a class="btn btn-ghost" href="human-hands/work.html">Work as a Hand — sign up free</a>
+    <img class="hero-j" src="assets/j-icon-512.png" alt="J-Dawgs Industries LLC — the chrome J" width="512" height="512">
+    <p class="eyebrow">Springfield, Missouri</p>
+    <h1>J-Dawgs Industries LLC</h1>
+    <p class="hero-tagline">Big dreams for a small world.</p>
+    <div class="mission">
+      <p class="mission-label">OUR MISSION</p>
+      <blockquote class="mission-quote">&ldquo;I don&rsquo;t want to get rich. I want people to have all these products to help them. And I obviously want to make money doing it.&rdquo;</blockquote>
+      <p class="mission-by">&mdash; Joshua Dawson, founder</p>
     </div>
-    <p class="hh-payline"><strong>You set the price.</strong> The worker keeps 100% of it, plus 100% of tips. A flat 20% on top is the whole cost — no subscription, no contract, no minimums.</p>
-    <p class="hh-roster">FOUNDING ROSTER: 14 OF 100 WORKERS IN — 86 SEATS OPEN · <a href="human-hands/">HOW HUMAN HANDS WORKS →</a></p>
+    <figure class="hero-building">
+      <img src="assets/jdawgs-building-hero.webp" alt="A small-town Missouri workshop building with the chrome J on its sign" width="1920" height="1280" fetchpriority="high">
+    </figure>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#company">See what we do</a>
+      <a class="btn btn-ghost" href="human-hands/">Human Hands — live now</a>
+    </div>
     <aside class="press-card" aria-label="Latest press release">
       <p class="pc-label">PRESS RELEASE · NOV 24, 2026</p>
       <h2>J-Dawgs Industries LLC's AI Agent Completes First Run on Real Quantum Hardware and Posts Its Receipts — Hits, Misses, and All</h2>
