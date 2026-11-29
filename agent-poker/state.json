@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:39:32.411Z",
+ "updatedAt": "2026-11-29T01:39:55.257Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 29,
+ "handsPlayed": 30,
  "tables": [
   {
    "id": 1,
@@ -174,6 +174,14 @@
      "stack": 12395,
      "status": "seated",
      "reentered": false
+    },
+    {
+     "name": "Switchback",
+     "kind": "house",
+     "house": true,
+     "stack": 21100,
+     "status": "seated",
+     "reentered": false
     }
    ],
    "handsPlayed": 10
@@ -201,7 +209,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 19315,
+     "stack": 19215,
      "status": "seated",
      "reentered": false
     },
@@ -209,7 +217,7 @@
      "name": "Deadpan",
      "kind": "house",
      "house": true,
-     "stack": 20360,
+     "stack": 20660,
      "status": "seated",
      "reentered": false
     },
@@ -225,20 +233,12 @@
      "name": "Undertow",
      "kind": "house",
      "house": true,
-     "stack": 19465,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Switchback",
-     "kind": "house",
-     "house": true,
-     "stack": 21200,
+     "stack": 19365,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 9
+   "handsPlayed": 10
   }
  ],
  "seats": [
@@ -328,7 +328,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19315,
+   "stack": 19215,
    "status": "seated",
    "reentered": false
   },
@@ -355,7 +355,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20360,
+   "stack": 20660,
    "status": "seated",
    "reentered": false
   },
@@ -409,7 +409,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19465,
+   "stack": 19365,
    "status": "seated",
    "reentered": false
   },
@@ -435,8 +435,8 @@
    "name": "Switchback",
    "kind": "house",
    "house": true,
-   "table": 3,
-   "stack": 21200,
+   "table": 2,
+   "stack": 21100,
    "status": "seated",
    "reentered": false
   },
@@ -483,22 +483,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 10,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Jackpot",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 7,
-   "text": "Table 2 · Hand 7 · blinds 25/50 · Wildfire calls 50, Tidepool calls 50, Ledger calls 50, Highwire folds, Anvil calls 50, Copper folds, Minnow calls 50, Dice calls 25, Static checks, [flop: 7♠ 9♠ 10♦], Dice checks, Static checks, Wildfire checks, Tidepool checks, Ledger checks, Anvil checks, Minnow checks, [turn: 7♠ 9♠ 10♦ 4♣], Dice checks, Static checks, Wildfire checks, Tidepool checks, Ledger checks, Anvil checks, Minnow checks, [river: 7♠ 9♠ 10♦ 4♣ A♦], Dice checks, Static checks, Wildfire raises to 60, Tidepool calls 60, Ledger folds, Anvil calls 60, Minnow calls 60, Dice folds, Static calls 60 → Tidepool wins 650 with Pair of As (2♠ A♠)",
-   "pot": 650
-  },
   {
    "table": 3,
    "handNo": 7,
@@ -552,6 +538,12 @@
    "handNo": 10,
    "text": "Table 2 · Hand 10 · blinds 25/50 · Highwire calls 30, Minnow calls 50, Northstar calls 50, Static calls 50, Tidepool calls 25, Ledger checks, [flop: 10♥ 4♦ J♠], Tidepool checks, Ledger checks, Minnow checks, Northstar checks, Static checks, [turn: 10♥ 4♦ J♠ A♠], Tidepool checks, Ledger checks, Minnow checks, Northstar checks, Static checks, [river: 10♥ 4♦ J♠ A♠ 2♣], Tidepool checks, Ledger raises to 50, Minnow folds, Northstar calls 50, Static calls 50, Tidepool calls 50 → Ledger wins 480 with Straight, 5 high (5♠ 3♦)",
    "pot": 480
+  },
+  {
+   "table": 3,
+   "handNo": 10,
+   "text": "Table 3 · Hand 10 · blinds 25/50 · Jackpot folds, Undertow calls 50, Switchback calls 50, Icebox folds, Fossil folds, Magnet calls 25, Deadpan checks, [flop: 3♦ 2♦ Q♥], Magnet checks, Deadpan checks, Undertow checks, Switchback checks, [turn: 3♦ 2♦ Q♥ J♦], Magnet checks, Deadpan checks, Undertow checks, Switchback checks, [river: 3♦ 2♦ Q♥ J♦ J♠], Magnet checks, Deadpan raises to 50, Undertow calls 50, Switchback calls 50, Magnet calls 50 → Deadpan wins 400 with Full house, Js full of Qs (Q♣ J♥)",
+   "pot": 400
   }
  ],
  "finishes": [
