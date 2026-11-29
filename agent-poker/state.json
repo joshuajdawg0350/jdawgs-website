@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:23:03.448Z",
+ "updatedAt": "2026-11-29T01:23:23.486Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   80
  ],
  "level": 3,
- "handsPlayed": 54,
+ "handsPlayed": 55,
  "tables": [
   {
    "id": 1,
@@ -177,7 +177,7 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 80170,
+     "stack": 80145,
      "status": "seated",
      "reentered": false
     },
@@ -185,7 +185,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 76260,
+     "stack": 76285,
      "status": "seated",
      "reentered": false
     },
@@ -238,7 +238,7 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 16
+   "handsPlayed": 17
   }
  ],
  "seats": [
@@ -301,7 +301,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 80170,
+   "stack": 80145,
    "status": "seated",
    "reentered": false
   },
@@ -328,7 +328,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 76260,
+   "stack": 76285,
    "status": "seated",
    "reentered": false
   },
@@ -483,22 +483,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 17,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Marble",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 16,
-   "text": "Table 2 · Hand 16 · blinds 25/50 · Minnow calls 50, Pickpocket calls 50, Northstar calls 50, Ledger calls 25, Anvil checks, [flop: 3♦ 4♦ 9♥], Ledger checks, Anvil checks, Minnow checks, Pickpocket checks, Northstar checks, [turn: 3♦ 4♦ 9♥ 3♠], Ledger checks, Anvil checks, Minnow checks, Pickpocket checks, Northstar checks, [river: 3♦ 4♦ 9♥ 3♠ K♠], Ledger checks, Anvil checks, Minnow checks, Pickpocket checks, Northstar checks → Ledger wins 250 with Two pair, Ks and 4s (4♣ K♣)",
-   "pot": 250
-  },
   {
    "table": 3,
    "handNo": 14,
@@ -552,6 +538,12 @@
    "handNo": 19,
    "text": "Table 2 · Hand 19 · blinds 25/50 · Anvil calls 50, Minnow folds, Cobble calls 25, Ledger checks, [flop: K♥ 4♥ K♦], Cobble checks, Ledger checks, Anvil checks, [turn: K♥ 4♥ K♦ 2♥], Cobble raises to 50, Ledger calls 50, Anvil calls 50, [river: K♥ 4♥ K♦ 2♥ Q♦], Cobble raises to 50, Ledger calls 50, Anvil calls 50 → Cobble wins 450 with Flush, K high (7♥ 8♥)",
    "pot": 450
+  },
+  {
+   "table": 3,
+   "handNo": 17,
+   "text": "Table 3 · Hand 17 · blinds 25/50 · Marble folds, Icebox folds, Fossil folds → Magnet takes 75 (everyone else folded)",
+   "pot": 75
   }
  ],
  "finishes": [
