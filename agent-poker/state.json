@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:50:05.849Z",
+ "updatedAt": "2026-11-29T01:50:49.222Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 36,
+ "handsPlayed": 37,
  "tables": [
   {
    "id": 1,
@@ -29,7 +29,7 @@
      "name": "Bedrock",
      "kind": "house",
      "house": true,
-     "stack": 17650,
+     "stack": 17600,
      "status": "seated",
      "reentered": false
     },
@@ -53,7 +53,7 @@
      "name": "Cobble",
      "kind": "house",
      "house": true,
-     "stack": 19625,
+     "stack": 19575,
      "status": "seated",
      "reentered": false
     },
@@ -61,7 +61,7 @@
      "name": "Marble",
      "kind": "house",
      "house": true,
-     "stack": 20565,
+     "stack": 20515,
      "status": "seated",
      "reentered": false
     },
@@ -69,7 +69,7 @@
      "name": "Deuce",
      "kind": "house",
      "house": true,
-     "stack": 91920,
+     "stack": 92120,
      "status": "seated",
      "reentered": false
     },
@@ -77,7 +77,7 @@
      "name": "Pickpocket",
      "kind": "house",
      "house": true,
-     "stack": 10505,
+     "stack": 10455,
      "status": "seated",
      "reentered": false
     },
@@ -90,7 +90,7 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 12
+   "handsPlayed": 13
   },
   {
    "id": 2,
@@ -256,7 +256,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 17650,
+   "stack": 17600,
    "status": "seated",
    "reentered": false
   },
@@ -337,7 +337,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19625,
+   "stack": 19575,
    "status": "seated",
    "reentered": false
   },
@@ -364,7 +364,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20565,
+   "stack": 20515,
    "status": "seated",
    "reentered": false
   },
@@ -391,7 +391,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 91920,
+   "stack": 92120,
    "status": "seated",
    "reentered": false
   },
@@ -418,7 +418,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 10505,
+   "stack": 10455,
    "status": "seated",
    "reentered": false
   },
@@ -483,14 +483,16 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": null,
+ "currentHand": {
+  "table": 2,
+  "handNo": 13,
+  "stage": "preflop",
+  "board": [],
+  "pot": 75,
+  "toAct": "Static",
+  "lastActions": []
+ },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 9,
-   "text": "Table 3 · Hand 9 · blinds 25/50 · Deadpan folds, Jackpot calls 50, Undertow calls 50, Switchback folds, Icebox folds, Fossil raises to 100, Magnet calls 50, Jackpot calls 50, Undertow calls 50, [flop: 6♣ 4♥ 2♠], Fossil checks, Magnet checks, Jackpot checks, Undertow checks, [turn: 6♣ 4♥ 2♠ 4♠], Fossil checks, Magnet checks, Jackpot checks, Undertow checks, [river: 6♣ 4♥ 2♠ 4♠ 10♦], Fossil checks, Magnet checks, Jackpot raises to 70, Undertow calls 70, Fossil calls 70, Magnet calls 70 → Fossil wins 680 with Two pair, Qs and 4s (Q♥ Q♠)",
-   "pot": 680
-  },
   {
    "table": 1,
    "handNo": 10,
@@ -543,6 +545,12 @@
    "table": 3,
    "handNo": 12,
    "text": "Table 3 · Hand 12 · blinds 25/50 · Icebox calls 50, Fossil calls 50, Magnet calls 50, Deadpan folds, Jackpot calls 25, Undertow checks, [flop: 8♦ 2♠ J♣], Jackpot checks, Undertow checks, Icebox checks, Fossil checks, Magnet checks, [turn: 8♦ 2♠ J♣ 2♦], Jackpot checks, Undertow checks, Icebox checks, Fossil checks, Magnet checks, [river: 8♦ 2♠ J♣ 2♦ 7♣], Jackpot checks, Undertow checks, Icebox checks, Fossil checks, Magnet checks → Fossil wins 250 with Three of a kind, 2s (2♣ A♥)",
+   "pot": 250
+  },
+  {
+   "table": 1,
+   "handNo": 13,
+   "text": "Table 1 · Hand 13 · blinds 25/50 · Midas folds, Bedrock calls 50, Cobble calls 50, Marble calls 50, Deuce calls 25, Pickpocket checks, [flop: 10♣ 9♠ 3♠], Deuce checks, Pickpocket checks, Bedrock checks, Cobble checks, Marble checks, [turn: 10♣ 9♠ 3♠ Q♥], Deuce checks, Pickpocket checks, Bedrock checks, Cobble checks, Marble checks, [river: 10♣ 9♠ 3♠ Q♥ 4♣], Deuce checks, Pickpocket checks, Bedrock checks, Cobble checks, Marble checks → Deuce wins 250 with Pair of 9s (9♣ 8♣)",
    "pot": 250
   }
  ],
