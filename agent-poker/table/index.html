@@ -44,8 +44,7 @@
   .card.empty b{font-size:14px;letter-spacing:.12em;line-height:1.25;text-transform:uppercase}
   #potLine{margin-top:12px;font-size:26px;font-weight:950;letter-spacing:.03em;text-shadow:0 2px 10px #000,0 0 22px rgba(124,199,255,.25)}
   #potLine span{color:var(--steel)}
-  .seat{position:absolute;width:196px;min-height:80px;transform:translate(-50%,-50%);background:linear-gradient(168deg,rgba(40,56,74,.97) 0%,rgba(13,21,30,.98) 48%,rgba(5,8,12,.99) 100%);border:1px solid #4a6884;border-radius:14px;padding:9px 12px 8px;text-align:center;box-shadow:0 16px 32px rgba(0,0,0,.68),0 4px 9px rgba(0,0,0,.5),inset 0 1px 0 rgba(236,246,255,.30),inset 0 -9px 17px rgba(0,0,0,.5);z-index:5;overflow:hidden}
-  .seat:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,0) 40%);pointer-events:none}
+  .seat{position:absolute;width:196px;min-height:80px;transform:translate(-50%,-50%);background:#000;border:1px solid #4a6884;border-radius:14px;padding:9px 12px 8px;text-align:center;box-shadow:0 16px 32px rgba(0,0,0,.68),0 4px 9px rgba(0,0,0,.5);z-index:5;overflow:hidden}
   .seat .name{font-size:23px;font-weight:950;line-height:1.02;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 7px rgba(0,0,0,.75);position:relative;z-index:1}
   .seat .stackrow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:5px;position:relative;z-index:1}
   .seat .chipstack{position:relative;width:26px;height:20px;flex:0 0 26px}
@@ -56,7 +55,7 @@
   .seat .stack{font-size:20px;font-weight:900;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,.7)}
   .seat .stack small{font-size:11px;color:var(--steel);letter-spacing:.11em;text-transform:uppercase;margin-right:5px}
   .seat .status{display:inline-block;margin-top:6px;padding:2.5px 10px;border-radius:999px;background:linear-gradient(180deg,#2b5c88,#173650);border:1px solid rgba(158,208,248,.45);box-shadow:inset 0 1px 0 rgba(230,244,255,.35),0 2px 6px rgba(0,0,0,.45);color:#e8f4ff;font-size:12px;font-weight:950;letter-spacing:.11em;text-transform:uppercase;position:relative;z-index:1}
-  .seat.midas{border-color:#e8f2fb;background:linear-gradient(168deg,rgba(52,76,102,.98) 0%,rgba(15,28,42,.99) 48%,rgba(6,11,18,1) 100%);box-shadow:0 0 0 2px var(--steel-dark),0 0 36px rgba(124,199,255,.5),0 16px 32px rgba(0,0,0,.68),inset 0 1px 0 rgba(240,248,255,.4),inset 0 -9px 17px rgba(0,0,0,.5)}
+  .seat.midas{border-color:#e8f2fb;background:#000;box-shadow:0 0 0 2px var(--steel-dark),0 0 36px rgba(124,199,255,.5),0 16px 32px rgba(0,0,0,.68)}
   .seat.midas .name{color:var(--steel)}
   .seat.midas .status{background:linear-gradient(180deg,#a8d8ff,var(--steel));color:#06121e;border-color:#eaf6ff}
   .seat.toact{border-color:#fff;box-shadow:0 0 0 3px var(--steel),0 0 38px rgba(124,199,255,.6),0 16px 32px rgba(0,0,0,.68),inset 0 1px 0 rgba(236,246,255,.3)}
@@ -69,6 +68,7 @@
   #actionMain{font-size:21px;font-weight:800;line-height:1.22;color:#fff;margin-top:4px}
   #handText{font-size:18px;line-height:1.3;color:#e8f2fb;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   #handText b{color:var(--steel)}
+  #actionKicker,#actionMain,#handText{transition:opacity .28s ease}
   #freshPill{position:absolute;right:16px;bottom:10px;z-index:30;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--steel);font-size:12px;font-weight:800;letter-spacing:.08em;white-space:nowrap;pointer-events:none}
   .waiting{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:28px;font-weight:850;padding:40px}
   @media (max-aspect-ratio:4/3){
@@ -110,10 +110,10 @@
 
   <footer>
     <div>
-      <div id="actionKicker">Table 1 action</div>
+      <div id="actionKicker">Other tables</div>
       <div id="actionMain">Loading tonight's game…</div>
     </div>
-    <div id="handText">The live hand and latest Table 1 result appear here.</div>
+    <div id="handText">The other tables' action rotates through here.</div>
   </footer>
   <div id="freshPill">Updated —</div>
 </main>
@@ -178,6 +178,29 @@
         seats = table1.seatNames.map(function(n){ return byName[n]; }).filter(Boolean);
       }
     }
+    var others = [];
+    tables.forEach(function(t){
+      if(Number(t.id) === 1) return;
+      var tseats = Array.isArray(t.seats) ? t.seats : [];
+      var leader = null;
+      tseats.forEach(function(s){
+        if(Number(s.stack) > 0 && (!leader || Number(s.stack) > Number(leader.stack))) leader = s;
+      });
+      var latestOther = null;
+      if(Array.isArray(raw.recentHands)){
+        for(var j = raw.recentHands.length - 1; j >= 0; j--){
+          if(Number(raw.recentHands[j].table) === Number(t.id)){ latestOther = raw.recentHands[j]; break; }
+        }
+      }
+      others.push({
+        id: t.id,
+        handsPlayed: t.handsPlayed != null ? t.handsPlayed : t.handNo,
+        seatsAlive: tseats.filter(function(s){ return Number(s.stack) > 0; }).length,
+        leader: leader,
+        live: (raw.currentHand && Number(raw.currentHand.table) === Number(t.id)) ? raw.currentHand : null,
+        latest: latestOther
+      });
+    });
     var tableHands = table1 ? (table1.handsPlayed != null ? table1.handsPlayed : table1.handNo) : null;
     var totalHands = raw.handsPlayed;
     if(totalHands == null){
@@ -192,6 +215,7 @@
       level: raw.level || null,
       tableHands: tableHands,
       seats: seats,
+      others: others,
       currentHand: raw.currentHand && Number(raw.currentHand.table) === 1 ? raw.currentHand : null,
       recentHands: Array.isArray(raw.recentHands) ? raw.recentHands : []
     };
@@ -314,36 +338,100 @@
     });
     document.getElementById("seats").innerHTML = seatHtml || '<div class="waiting">Table 1 seats appear here when the dealer seats the game.</div>';
 
+    paintFooter(false);
+  }
+  var rotIdx = 0;
+  var rotShownId = null;
+  function activeOthers(){
+    if(!lastState || !lastState.others) return [];
+    return lastState.others.filter(function(o){
+      return o.live || o.latest || Number(o.handsPlayed) > 0;
+    });
+  }
+  function footerFor(o){
+    if(!o){
+      return {
+        kicker: "Other tables",
+        main: "No other tables in play right now",
+        text: "When the other tables are dealing, their action rotates through here."
+      };
+    }
+    if(o.live){
+      var h = o.live;
+      var pieces = [];
+      pieces.push("Hand " + h.handNo);
+      pieces.push(titleCase(h.stage || "In play"));
+      pieces.push("Pot " + fmt(h.pot));
+      if(h.toAct) pieces.push("Waiting on " + h.toAct);
+      var boardTxt = (Array.isArray(h.board) && h.board.length) ? ("Board " + h.board.join(" ")) : "No board yet";
+      var acts = (Array.isArray(h.lastActions) && h.lastActions.length) ? h.lastActions.slice(-4).join(" · ") : "";
+      return {
+        kicker: "Table " + o.id + " · Live now",
+        main: pieces.join(" · "),
+        text: "<b>" + esc(boardTxt) + "</b>" + (acts ? " — " + esc(acts) : "")
+      };
+    }
+    if(o.latest){
+      var lt = String(o.latest.text || "");
+      var cut = lt.indexOf("·", lt.indexOf("·", lt.indexOf("·") + 1) + 1);
+      if(cut > 0) lt = lt.slice(cut + 1).trim();
+      return {
+        kicker: "Table " + o.id + " · Latest hand " + o.latest.handNo,
+        main: "Final pot " + fmt(o.latest.pot) + (o.leader ? " · Leader " + o.leader.name + " " + fmt(o.leader.stack) : ""),
+        text: esc(lt)
+      };
+    }
+    return {
+      kicker: "Table " + o.id,
+      main: fmt(o.handsPlayed) + " hands played" + (o.leader ? " · Leader " + o.leader.name + " " + fmt(o.leader.stack) : ""),
+      text: "Table " + o.id + " is seated and waiting for its next hand."
+    };
+  }
+  function paintFooter(fade){
     var kicker = document.getElementById("actionKicker");
     var main = document.getElementById("actionMain");
     var text = document.getElementById("handText");
-    if(current){
-      kicker.textContent = "Now at Table 1 · Hand " + current.handNo;
-      var pieces = [];
-      pieces.push(titleCase(current.stage || "In play"));
-      pieces.push("Pot " + fmt(current.pot));
-      if(current.toAct) pieces.push("Waiting on " + current.toAct);
-      if(current.lastActions && current.lastActions.length) pieces.push(current.lastActions.slice(-3).join(" · "));
-      main.textContent = pieces.join(" · ");
-    } else if(latest){
-      kicker.textContent = "Latest at Table 1 · Hand " + latest.handNo;
-      main.textContent = "Final pot " + fmt(latest.pot);
-    } else {
-      kicker.textContent = "Table 1 action";
-      main.textContent = "Waiting for the first Table 1 hand…";
+    var list = activeOthers();
+    if(!list.length){
+      var f0 = footerFor(null);
+      kicker.textContent = f0.kicker;
+      main.textContent = f0.main;
+      text.textContent = f0.text;
+      rotShownId = null;
+      return;
     }
-    if(current && current.lastActions && current.lastActions.length){
-      text.innerHTML = "<b>Latest action:</b> " + esc(current.lastActions.slice(-5).join(" · "));
-    } else if(latest && latest.text){
-      var lt = String(latest.text);
-      var cut = lt.indexOf("·", lt.indexOf("·", lt.indexOf("·") + 1) + 1);
-      if(cut > 0) lt = lt.slice(cut + 1).trim();
-      text.textContent = lt;
-    } else if(current){
-      text.textContent = "Hand " + current.handNo + " is " + String(current.stage || "in play") + ". Pot " + fmt(current.pot) + (current.toAct ? ". Waiting on " + current.toAct + "." : ".");
-    } else {
-      text.textContent = "The latest Table 1 hand appears here as soon as the dealer posts it.";
+    if(!fade && rotShownId != null){
+      for(var i = 0; i < list.length; i++){
+        if(list[i].id === rotShownId){ rotIdx = i; break; }
+      }
     }
+    if(rotIdx >= list.length) rotIdx = 0;
+    var o = list[rotIdx];
+    var changed = rotShownId !== o.id;
+    var f = footerFor(o);
+    rotShownId = o.id;
+    function apply(){
+      kicker.textContent = f.kicker;
+      main.textContent = f.main;
+      text.innerHTML = f.text;
+      kicker.style.opacity = "";
+      main.style.opacity = "";
+      text.style.opacity = "";
+    }
+    if(fade && changed){
+      kicker.style.opacity = "0";
+      main.style.opacity = "0";
+      text.style.opacity = "0";
+      setTimeout(apply, 280);
+    } else {
+      apply();
+    }
+  }
+  function rotateFooter(){
+    var list = activeOthers();
+    if(list.length < 2){ paintFooter(false); return; }
+    rotIdx = (rotIdx + 1) % list.length;
+    paintFooter(true);
   }
   function fetchSource(idx){
     if(idx >= stateSources.length) return Promise.reject(new Error("no source"));
@@ -409,6 +497,7 @@
   setInterval(load, 2000); // Joshua's spec: poll every 2 seconds
   setInterval(updatePill, 1000);
   setInterval(watchdog, 5000);
+  setInterval(rotateFooter, 5000); // lower section rotates the other tables
   updatePill();
 })();
 </script>
