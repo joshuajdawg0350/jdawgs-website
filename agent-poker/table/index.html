@@ -74,6 +74,11 @@
   .seat.out .stack{color:#aeb9c4}
   .seat.out .status{background:#262e36;color:#aeb9c4;border-color:#3a444f;box-shadow:none}
   footer{border:1px solid #46617e;background:linear-gradient(170deg,rgba(33,48,64,.92),rgba(7,10,14,.97));border-radius:11px;padding:10px 16px;display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center;overflow:hidden;box-shadow:inset 0 1px 0 rgba(232,244,255,.18),inset 0 -10px 18px rgba(0,0,0,.45),0 8px 20px rgba(0,0,0,.5)}
+  /* TABLE-1-ONLY MODE (Joshua 2026-11-28, "for now"): the other-tables standings rotation
+     panel is hidden and the stage closes up to two rows. The footer markup and the
+     rotation code stay in place — remove the .noOthers class from #stage to bring it back. */
+  #stage.noOthers{grid-template-rows:58px 1fr}
+  #stage.noOthers footer{display:none}
   #actionKicker{font-size:14px;color:var(--steel);font-weight:950;letter-spacing:.14em;text-transform:uppercase;line-height:1.25}
   #actionMain{font-size:21px;font-weight:800;line-height:1.22;color:#fff;margin-top:4px}
   #handText{font-size:18px;line-height:1.3;color:#e8f2fb;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -100,6 +105,7 @@
   #handText .rchip .cj{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-weight:800;font-size:6.5px;line-height:1;background:linear-gradient(165deg,#ffffff 0%,#c2cfdd 30%,#f4f8fc 52%,#8799ae 75%,#e3ebf3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
   @media (max-aspect-ratio:4/3){
     #stage{width:100vw;height:100vh;grid-template-rows:52px 1fr 96px;padding:12px}
+    #stage.noOthers{grid-template-rows:52px 1fr}
     h1{font-size:27px}.sub{display:none}.stat{min-width:92px}.stat b{font-size:19px}
     #felt{width:86%;height:72%}#felt:before{inset:18px}.card{width:76px;height:108px}.card .corner{width:24px}.card .corner .r{font-size:21px}.card .corner .s{font-size:16px}.card .pip{font-size:46px}.card .pipRank{font-size:68px}.card.back .backJ{font-size:46px}.card.back:before{inset:5px}
     .seat{width:166px}.dbtn{width:25px;height:25px;margin:-12.5px 0 0 -12.5px;font-size:14px}.seat .name{font-size:20px}.seat .stack{font-size:17px}.seat .chipcol{width:26px;flex-basis:26px}.seat .chip{width:26px;height:11px}.seat .chip .cj{font-size:8px}
@@ -108,7 +114,7 @@
 </style>
 </head>
 <body>
-<main id="stage" aria-live="polite">
+<main id="stage" class="noOthers" aria-live="polite">
   <header>
     <div class="brand">
       <div class="jmark" aria-hidden="true">J</div>
