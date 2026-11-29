@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:54:20.325Z",
+ "updatedAt": "2026-11-29T01:54:44.912Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   80
  ],
  "level": 3,
- "handsPlayed": 44,
+ "handsPlayed": 45,
  "tables": [
   {
    "id": 1,
@@ -193,7 +193,7 @@
      "name": "Icebox",
      "kind": "house",
      "house": true,
-     "stack": 1210,
+     "stack": 1090,
      "status": "seated",
      "reentered": false
     },
@@ -201,7 +201,7 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 20490,
+     "stack": 20465,
      "status": "seated",
      "reentered": false
     },
@@ -209,7 +209,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 76335,
+     "stack": 76215,
      "status": "seated",
      "reentered": false
     },
@@ -217,7 +217,7 @@
      "name": "Deadpan",
      "kind": "house",
      "house": true,
-     "stack": 20530,
+     "stack": 20410,
      "status": "seated",
      "reentered": false
     },
@@ -225,7 +225,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 375,
+     "stack": 880,
      "status": "seated",
      "reentered": false
     },
@@ -233,12 +233,12 @@
      "name": "Undertow",
      "kind": "house",
      "house": true,
-     "stack": 575,
+     "stack": 455,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 14
+   "handsPlayed": 15
   }
  ],
  "seats": [
@@ -274,7 +274,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 1210,
+   "stack": 1090,
    "status": "seated",
    "reentered": false
   },
@@ -301,7 +301,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20490,
+   "stack": 20465,
    "status": "seated",
    "reentered": false
   },
@@ -328,7 +328,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 76335,
+   "stack": 76215,
    "status": "seated",
    "reentered": false
   },
@@ -355,7 +355,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20530,
+   "stack": 20410,
    "status": "seated",
    "reentered": false
   },
@@ -382,7 +382,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 375,
+   "stack": 880,
    "status": "seated",
    "reentered": false
   },
@@ -409,7 +409,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 575,
+   "stack": 455,
    "status": "seated",
    "reentered": false
   },
@@ -483,22 +483,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 15,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Deadpan",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 1,
-   "handNo": 12,
-   "text": "Table 1 · Hand 12 · blinds 25/50 · Pickpocket calls 50, Midas folds, Bedrock folds, Cobble folds, Marble folds, Deuce checks, [flop: J♣ 10♦ Q♦], Deuce checks, Pickpocket checks, [turn: J♣ 10♦ Q♦ K♠], Deuce checks, Pickpocket checks, [river: J♣ 10♦ Q♦ K♠ 5♠], Deuce checks, Pickpocket checks → Deuce wins 125 with Pair of Ks (7♥ K♦)",
-   "pot": 125
-  },
   {
    "table": 2,
    "handNo": 12,
@@ -552,6 +538,12 @@
    "handNo": 15,
    "text": "Table 2 · Hand 15 · blinds 25/50 · Tidepool calls 50, Ledger calls 50, Minnow calls 50, Northstar raises to 115, Static calls 90, Switchback calls 65, Tidepool calls 65, Ledger calls 65, Minnow calls 65, [flop: 9♠ 6♠ J♦], Static checks, Switchback checks, Tidepool checks, Ledger checks, Minnow checks, Northstar checks, [turn: 9♠ 6♠ J♦ 5♠], Static raises to 65, Switchback raises to 520, Tidepool folds, Ledger calls 520, Minnow calls 520, Northstar calls 520, Static raises to 1110, Switchback raises to 3440, Ledger calls 2920, Minnow calls 2920, Northstar calls 2920, Static goes ALL-IN to 4130, Switchback goes ALL-IN to 12885, Ledger calls 9445, Minnow calls 9445, Northstar calls 7580, [river: 9♠ 6♠ J♦ 5♠ 3♠], Ledger checks, Minnow checks → Static wins 21340 with Flush, K high (K♠ J♠); Switchback wins 33155 with Straight, 9 high (8♥ 7♦)",
    "pot": 54495
+  },
+  {
+   "table": 3,
+   "handNo": 15,
+   "text": "Table 3 · Hand 15 · blinds 25/50 · Deadpan calls 50, Jackpot calls 50, Undertow calls 50, Icebox calls 50, Fossil folds, Magnet checks, [flop: 5♠ J♥ 7♦], Magnet checks, Deadpan checks, Jackpot checks, Undertow checks, Icebox checks, [turn: 5♠ J♥ 7♦ 9♣], Magnet checks, Deadpan checks, Jackpot checks, Undertow checks, Icebox checks, [river: 5♠ J♥ 7♦ 9♣ 10♦], Magnet checks, Deadpan checks, Jackpot raises to 70, Undertow calls 70, Icebox calls 70, Magnet calls 70, Deadpan calls 70 → Jackpot wins 625 with Straight, J high (4♠ 8♣)",
+   "pot": 625
   }
  ],
  "finishes": [
