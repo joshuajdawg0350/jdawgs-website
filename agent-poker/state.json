@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T04:33:45.673Z",
+ "updatedAt": "2026-11-29T04:34:00.118Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   100
  ],
  "level": 4,
- "handsPlayed": 66,
+ "handsPlayed": 67,
  "tables": [
   {
    "id": 1,
@@ -217,7 +217,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 75825,
+     "stack": 75595,
      "status": "seated",
      "reentered": false
     },
@@ -225,7 +225,7 @@
      "name": "Deadpan",
      "kind": "house",
      "house": true,
-     "stack": 19465,
+     "stack": 19405,
      "status": "seated",
      "reentered": false
     },
@@ -233,7 +233,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 3050,
+     "stack": 3380,
      "status": "seated",
      "reentered": false
     },
@@ -241,12 +241,12 @@
      "name": "Undertow",
      "kind": "house",
      "house": true,
-     "stack": 40,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     }
    ],
-   "handsPlayed": 21
+   "handsPlayed": 22
   }
  ],
  "seats": [
@@ -336,7 +336,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 75825,
+   "stack": 75595,
    "status": "seated",
    "reentered": false
   },
@@ -363,7 +363,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19465,
+   "stack": 19405,
    "status": "seated",
    "reentered": false
   },
@@ -390,7 +390,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 3050,
+   "stack": 3380,
    "status": "seated",
    "reentered": false
   },
@@ -417,8 +417,8 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 40,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -500,22 +500,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 22,
-  "stage": "preflop",
-  "board": [],
-  "pot": 90,
-  "toAct": "Jackpot",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 19,
-   "text": "Table 2 · Hand 19 · blinds 25/50 · Static calls 50, Switchback calls 50, vegachiefofstaff calls 50, Tidepool calls 50, Ledger calls 25, Minnow raises to 100, Static folds, Switchback calls 50, vegachiefofstaff calls 50, Tidepool calls 50, Ledger calls 50, [flop: 7♦ 9♣ 2♠], Ledger checks, Minnow checks, Switchback checks, vegachiefofstaff checks, Tidepool checks, [turn: 7♦ 9♣ 2♠ K♥], Ledger checks, Minnow checks, Switchback checks, vegachiefofstaff checks, Tidepool checks, [river: 7♦ 9♣ 2♠ K♥ 4♣], Ledger checks, Minnow checks, Switchback checks, vegachiefofstaff checks, Tidepool checks → Ledger wins 550 with Two pair, Ks and 9s (9♦ K♠)",
-   "pot": 550
-  },
   {
    "table": 3,
    "handNo": 19,
@@ -569,6 +555,12 @@
    "handNo": 22,
    "text": "Table 2 · Hand 22 · blinds 30/60 · Tidepool calls 60, Ledger calls 60, Minnow calls 60, Static raises to 220, Switchback folds, vegachiefofstaff folds, Tidepool calls 160, Ledger calls 160, Minnow calls 160, [flop: 7♦ 7♥ J♠], Tidepool checks, Ledger checks, Minnow checks, Static checks, [turn: 7♦ 7♥ J♠ 3♠], Tidepool checks, Ledger checks, Minnow checks, Static checks, [river: 7♦ 7♥ J♠ 3♠ 10♣], Tidepool checks, Ledger checks, Minnow checks, Static checks → Static wins 970 with Two pair, As and 7s (A♦ A♠)",
    "pot": 970
+  },
+  {
+   "table": 3,
+   "handNo": 22,
+   "text": "Table 3 · Hand 22 · blinds 30/60 · Jackpot calls 60, Undertow calls 40, Icebox folds, Fossil folds, Magnet calls 30, Deadpan checks, [flop: 4♣ Q♣ 10♥], Magnet checks, Deadpan checks, Jackpot checks, [turn: 4♣ Q♣ 10♥ J♠], Magnet checks, Deadpan checks, Jackpot raises to 85, Magnet calls 85, Deadpan folds, [river: 4♣ Q♣ 10♥ J♠ J♦], Magnet checks, Jackpot raises to 85, Magnet calls 85 → Jackpot wins 560 with Straight, A high (K♥ A♠)",
+   "pot": 560
   }
  ],
  "finishes": [
@@ -642,6 +634,14 @@
    "kind": "house",
    "table": 2,
    "handNo": 15,
+   "provisional": true
+  },
+  {
+   "name": "Undertow",
+   "place": null,
+   "kind": "house",
+   "table": 3,
+   "handNo": 22,
    "provisional": true
   }
  ],
