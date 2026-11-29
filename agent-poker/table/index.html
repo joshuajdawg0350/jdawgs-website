@@ -328,6 +328,97 @@
       y: 50 + Math.sin(angle) * 43
     };
   }
+  // Dealer button: the disc sits NEXT TO the button seat's nameplate, on the
+  // side away from the felt, entirely in the black surround — never on the
+  // table. Placed from measured layout: start just outside the plate along
+  // the ray from the felt center through the seat center, then step outward
+  // until the whole disc clears the felt ellipse (plus its rim ring).
+  function placeDealerButton(buttonName){
+    if(!buttonName) return;
+    var wrap = document.getElementById("tableWrap");
+    var felt = document.getElementById("felt");
+    var seatsBox = document.getElementById("seats");
+    if(!wrap || !felt || !seatsBox) return;
+    var seatEl = null;
+    var seatEls = seatsBox.querySelectorAll(".seat");
+    for(var i = 0; i < seatEls.length; i++){
+      var nm = seatEls[i].querySelector(".name");
+      if(nm && nm.textContent === buttonName){ seatEl = seatEls[i]; break; }
+    }
+    if(!seatEl) return;
+    var disc = document.createElement("div");
+    disc.className = "dbtn";
+    disc.title = "Dealer button";
+    disc.setAttribute("aria-label", "Dealer button");
+    disc.textContent = "D";
+    seatsBox.appendChild(disc);
+    var wr = wrap.getBoundingClientRect();
+    var fr = felt.getBoundingClientRect();
+    var sr = seatEl.getBoundingClientRect();
+    var rad = (disc.offsetWidth || 46) / 2;
+    var cx = fr.left + fr.width / 2, cy = fr.top + fr.height / 2;
+    var rx = fr.width / 2, ry = fr.height / 2;
+    var scx = sr.left + sr.width / 2, scy = sr.top + sr.height / 2;
+    var dx = scx - cx, dy = scy - cy;
+    var len = Math.hypot(dx, dy) || 1;
+    var ux = dx / len, uy = dy / len;
+    function clearOfFelt(px, py){
+      var mx = rx + 3, my = ry + 3;
+      var vc = ((px - cx) * (px - cx)) / (mx * mx) + ((py - cy) * (py - cy)) / (my * my);
+      if(vc < 1) return false;
+      for(var k = 0; k < 24; k++){
+        var a = (Math.PI * 2 * k) / 24;
+        var qx = px + Math.cos(a) * rad, qy = py + Math.sin(a) * rad;
+        var v = ((qx - cx) * (qx - cx)) / (mx * mx) + ((qy - cy) * (qy - cy)) / (my * my);
+        if(v < 1) return false;
+      }
+      return true;
+    }
+    function rectGap(px, py, r){
+      var nx = Math.max(r.left, Math.min(px, r.right));
+      var ny = Math.max(r.top, Math.min(py, r.bottom));
+      return Math.hypot(px - nx, py - ny) - rad;
+    }
+    var plateRects = [];
+    for(var j = 0; j < seatEls.length; j++) plateRects.push(seatEls[j].getBoundingClientRect());
+    var cardRects = [];
+    var cardEls = document.querySelectorAll(".card");
+    for(var c = 0; c < cardEls.length; c++) cardRects.push(cardEls[c].getBoundingClientRect());
+    // Directions to try, in preference order: straight out from the felt,
+    // then swinging sideways — edge seats have no black room straight out
+    // (their plates reach the wrap edge), so the disc takes the black spot
+    // beside the plate instead. First spot that is fully on black, clear of
+    // every plate and card, and still next to its own plate wins.
+    var swings = [0, -22, 22, -45, 45, -68, 68, -90, 90, -112, 112, -135, 135, -158, 158, 180];
+    var placed = null;
+    for(var s2 = 0; s2 < swings.length && !placed; s2++){
+      var ang = swings[s2] * Math.PI / 180;
+      var vx = ux * Math.cos(ang) - uy * Math.sin(ang);
+      var vy = ux * Math.sin(ang) + uy * Math.cos(ang);
+      var ex = vx !== 0 ? (sr.width / 2) / Math.abs(vx) : Infinity;
+      var ey = vy !== 0 ? (sr.height / 2) / Math.abs(vy) : Infinity;
+      var t0 = Math.min(ex, ey) + 4 + rad;
+      for(var t = t0; t < t0 + 110 && !placed; t += 2){
+        var px = scx + vx * t, py = scy + vy * t;
+        if(px < wr.left + rad + 1 || px > wr.right - rad - 1) continue;
+        if(py < wr.top + rad + 1 || py > wr.bottom - rad - 1) continue;
+        if(!clearOfFelt(px, py)) continue;
+        var ok = true;
+        for(var p = 0; p < plateRects.length; p++){ if(rectGap(px, py, plateRects[p]) < 2){ ok = false; break; } }
+        if(!ok) continue;
+        for(var q = 0; q < cardRects.length; q++){ if(rectGap(px, py, cardRects[q]) < 0){ ok = false; break; } }
+        if(!ok) continue;
+        placed = { x: px, y: py };
+      }
+    }
+    if(!placed){
+      var fx = Math.max(wr.left + rad + 1, Math.min(wr.right - rad - 1, scx + ux * ((sr.width / 2) + 4 + rad)));
+      var fy = Math.max(wr.top + rad + 1, Math.min(wr.bottom - rad - 1, scy + uy * ((sr.height / 2) + 4 + rad)));
+      placed = { x: fx, y: fy };
+    }
+    disc.style.left = (placed.x - wr.left) + "px";
+    disc.style.top = (placed.y - wr.top) + "px";
+  }
   function render(raw){
     var state = normalize(raw);
     if(!state) return;
@@ -398,13 +489,9 @@
         '<div class="stackrow">' + stacksHtml(s.stack) +
         '<div class="stack"><small>Chips</small>' + fmt(s.stack) + '</div></div>' +
         '<div class="status">' + esc(displayStatus) + '</div></div>';
-      if(state.buttonName && s.name === state.buttonName){
-        var bx = pos.x + (50 - pos.x) * 0.17;
-        var by = pos.y + (50 - pos.y) * 0.34;
-        seatHtml += '<div class="dbtn" style="left:' + bx + '%;top:' + by + '%" title="Dealer button" aria-label="Dealer button">D</div>';
-      }
     });
     document.getElementById("seats").innerHTML = seatHtml || '<div class="waiting">Table 1 seats appear here when the dealer seats the game.</div>';
+    placeDealerButton(state.buttonName);
 
     paintFooter(false);
   }
