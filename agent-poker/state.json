@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:20:23.347Z",
+ "updatedAt": "2026-11-29T01:20:41.977Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   80
  ],
  "level": 3,
- "handsPlayed": 48,
+ "handsPlayed": 49,
  "tables": [
   {
    "id": 1,
@@ -46,14 +46,6 @@
      "kind": "house",
      "house": true,
      "stack": 20400,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Cobble",
-     "kind": "house",
-     "house": true,
-     "stack": 19660,
      "status": "seated",
      "reentered": false
     }
@@ -158,6 +150,14 @@
      "stack": 0,
      "status": "out",
      "reentered": false
+    },
+    {
+     "name": "Cobble",
+     "kind": "house",
+     "house": true,
+     "stack": 19660,
+     "status": "seated",
+     "reentered": false
     }
    ],
    "handsPlayed": 17
@@ -169,7 +169,7 @@
      "name": "Icebox",
      "kind": "house",
      "house": true,
-     "stack": 2855,
+     "stack": 2930,
      "status": "seated",
      "reentered": false
     },
@@ -185,7 +185,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 76235,
+     "stack": 76185,
      "status": "seated",
      "reentered": false
     },
@@ -233,12 +233,12 @@
      "name": "Marble",
      "kind": "house",
      "house": true,
-     "stack": 23115,
+     "stack": 23090,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 14
+   "handsPlayed": 15
   }
  ],
  "seats": [
@@ -274,7 +274,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 2855,
+   "stack": 2930,
    "status": "seated",
    "reentered": false
   },
@@ -328,7 +328,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 76235,
+   "stack": 76185,
    "status": "seated",
    "reentered": false
   },
@@ -336,7 +336,7 @@
    "name": "Cobble",
    "kind": "house",
    "house": true,
-   "table": 1,
+   "table": 2,
    "stack": 19660,
    "status": "seated",
    "reentered": false
@@ -364,7 +364,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 23115,
+   "stack": 23090,
    "status": "seated",
    "reentered": false
   },
@@ -483,22 +483,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 15,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Fossil",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 14,
-   "text": "Table 2 · Hand 14 · blinds 25/50 · Ledger calls 50, Anvil calls 50, Minnow raises to 100, Tempo calls 10, Pickpocket calls 75, Northstar calls 50, Ledger calls 50, Anvil calls 50, [flop: 3♣ A♣ 7♥], Pickpocket checks, Northstar checks, Ledger checks, Anvil checks, Minnow checks, [turn: 3♣ A♣ 7♥ 8♦], Pickpocket checks, Northstar checks, Ledger checks, Anvil checks, Minnow checks, [river: 3♣ A♣ 7♥ 8♦ 3♦], Pickpocket checks, Northstar checks, Ledger checks, Anvil checks, Minnow raises to 50, Pickpocket calls 50, Northstar calls 50, Ledger calls 50, Anvil calls 50 → Minnow wins 760 with Full house, As full of 3s (A♦ A♥)",
-   "pot": 760
-  },
   {
    "table": 3,
    "handNo": 12,
@@ -552,6 +538,12 @@
    "handNo": 17,
    "text": "Table 2 · Hand 17 · blinds 25/50 · Pickpocket calls 50, Northstar calls 50, Ledger folds, Anvil calls 25, Minnow checks, [flop: K♣ K♥ 5♠], Anvil checks, Minnow checks, Pickpocket checks, Northstar raises to 55, Anvil calls 55, Minnow calls 55, Pickpocket calls 55, [turn: K♣ K♥ 5♠ Q♥], Anvil checks, Minnow checks, Pickpocket checks, Northstar raises to 55, Anvil calls 55, Minnow calls 55, Pickpocket calls 55, [river: K♣ K♥ 5♠ Q♥ 10♦], Anvil raises to 50, Minnow calls 50, Pickpocket calls 50, Northstar raises to 105, Anvil raises to 640, Minnow calls 590, Pickpocket calls 590, Northstar raises to 1230, Anvil raises to 3505, Minnow calls 2865, Pickpocket calls 2865, Northstar raises to 10935, Anvil raises to 24190, Minnow calls 20685, Pickpocket calls 15185, Northstar calls 7310 → Anvil wins 85955 with Straight, A high (A♥ J♣)",
    "pot": 85955
+  },
+  {
+   "table": 3,
+   "handNo": 15,
+   "text": "Table 3 · Hand 15 · blinds 25/50 · Fossil folds, Magnet calls 50, Marble folds, Icebox checks, [flop: 10♥ K♣ 4♣], Icebox checks, Magnet checks, [turn: 10♥ K♣ 4♣ 7♣], Icebox checks, Magnet checks, [river: 10♥ K♣ 4♣ 7♣ A♠], Icebox checks, Magnet checks → Icebox wins 125 with A high (Q♦ 5♦)",
+   "pot": 125
   }
  ],
  "finishes": [
