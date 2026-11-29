@@ -86,8 +86,8 @@
   #feltWords .lwMain{fill:#ffffff;stroke:#2f7fc4;paint-order:stroke;stroke-linejoin:round}
   #feltWords .lwShadow{fill:#d8232a;stroke:#d8232a;paint-order:stroke;stroke-linejoin:round}
   #feltWords .lwSwoosh{fill:none;stroke:#7cc7ff;stroke-linecap:round}
-  #feltWords .lwHead{fill:#7cc7ff;stroke:#0a141f;stroke-width:1.5;stroke-linejoin:round}
-  #feltWords .lwStar{fill:#e8f4ff;stroke:#2f7fc4;stroke-width:1.6;stroke-linejoin:round}
+  #feltWords .lwHead{fill:#7cc7ff;stroke:#0a141f;stroke-width:1.05;stroke-linejoin:round}
+  #feltWords .lwStar{fill:#e8f4ff;stroke:#2f7fc4;stroke-width:1.1;stroke-linejoin:round}
   .dbtn{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffffff 0%,#f3f6f8 42%,#d8dfe6 76%,#aeb9c4 100%);border:2px solid #8d99a5;color:#101318;font-size:25px;font-weight:950;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 8px rgba(18,28,42,.30),inset 0 4px 6px rgba(255,255,255,.95),inset 0 0 0 4px rgba(255,255,255,.30),0 8px 14px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.5);z-index:60;pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.65)}
   .dbtn:after{content:"";position:absolute;left:15%;top:7%;width:58%;height:36%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));transform:rotate(-16deg);pointer-events:none}
   #handText .rplay{display:inline-flex;align-items:flex-end;gap:6px;margin:0 16px 7px 0;font-size:16px;color:#dfe9f2;white-space:nowrap}
@@ -131,8 +131,8 @@
       <path id="arcL" fill="none"></path>
       <path id="arcR" fill="none"></path>
     </defs>
-    <text class="lw lwShadow" transform="translate(5 6)"><textPath href="#arcL" xlink:href="#arcL" startOffset="50%" text-anchor="middle">J-DAWGS</textPath></text>
-    <text class="lw lwShadow" transform="translate(5 6)"><textPath href="#arcR" xlink:href="#arcR" startOffset="50%" text-anchor="middle">HUSTLE CITY</textPath></text>
+    <text class="lw lwShadow" transform="translate(3.5 4.2)"><textPath href="#arcL" xlink:href="#arcL" startOffset="50%" text-anchor="middle">J-DAWGS</textPath></text>
+    <text class="lw lwShadow" transform="translate(3.5 4.2)"><textPath href="#arcR" xlink:href="#arcR" startOffset="50%" text-anchor="middle">HUSTLE CITY</textPath></text>
     <path id="swVisL" class="lwSwoosh"></path>
     <path id="swVisR" class="lwSwoosh"></path>
     <polygon id="swHeadL" class="lwHead"></polygon>
@@ -584,9 +584,9 @@
     var len = Math.sqrt(tx * tx + ty * ty) || 1;
     tx /= len; ty /= len;
     var p = ellPt(cx, cy, rx, ry, a);
-    var tip = [p[0] + tx * 16, p[1] + ty * 16];
-    var b1 = [p[0] - tx * 3 - ty * 8.5, p[1] - ty * 3 + tx * 8.5];
-    var b2 = [p[0] - tx * 3 + ty * 8.5, p[1] - ty * 3 - tx * 8.5];
+    var tip = [p[0] + tx * 11.2, p[1] + ty * 11.2];
+    var b1 = [p[0] - tx * 2.1 - ty * 5.95, p[1] - ty * 2.1 + tx * 5.95];
+    var b2 = [p[0] - tx * 2.1 + ty * 5.95, p[1] - ty * 2.1 - tx * 5.95];
     return tip[0].toFixed(1) + "," + tip[1].toFixed(1) + " " + b1[0].toFixed(1) + "," + b1[1].toFixed(1) + " " + b2[0].toFixed(1) + "," + b2[1].toFixed(1);
   }
   function layoutWords(){
@@ -596,17 +596,17 @@
     var W = felt.clientWidth, H = felt.clientHeight;
     if(W < 60 || H < 60) return;
     var cx = W / 2, cy = H / 2;
-    var F = Math.max(28, Math.min(48, H * 0.12));
+    var F = Math.max(28, Math.min(48, H * 0.12)) * 0.7; // Joshua 2026-11-28: lettering at 70%
     var FH = F * 0.89;
     var inRx = W / 2 - 24, inRy = H / 2 - 24;
     var bRx = inRx * 0.735, bRy = inRy * 0.735;
-    document.getElementById("arcL").setAttribute("d", arcPathD(cx, cy, bRx, bRy, 127, 233));
-    document.getElementById("arcR").setAttribute("d", arcPathD(cx, cy, bRx, bRy, 307, 413));
+    document.getElementById("arcL").setAttribute("d", arcPathD(cx, cy, bRx, bRy, 142.9, 217.1));
+    document.getElementById("arcR").setAttribute("d", arcPathD(cx, cy, bRx, bRy, 322.9, 397.1));
     var sRx = bRx - F * 0.42, sRy = bRy - F * 0.42;
-    document.getElementById("swVisL").setAttribute("d", arcPathD(cx, cy, sRx, sRy, 155, 205));
-    document.getElementById("swVisR").setAttribute("d", arcPathD(cx, cy, sRx, sRy, 335, 385));
-    document.getElementById("swHeadL").setAttribute("points", headPoints(cx, cy, sRx, sRy, 155));
-    document.getElementById("swHeadR").setAttribute("points", headPoints(cx, cy, sRx, sRy, 385));
+    document.getElementById("swVisL").setAttribute("d", arcPathD(cx, cy, sRx, sRy, 162.5, 197.5));
+    document.getElementById("swVisR").setAttribute("d", arcPathD(cx, cy, sRx, sRy, 342.5, 377.5));
+    document.getElementById("swHeadL").setAttribute("points", headPoints(cx, cy, sRx, sRy, 162.5));
+    document.getElementById("swHeadR").setAttribute("points", headPoints(cx, cy, sRx, sRy, 377.5));
     var mains = svg.querySelectorAll(".lwMain");
     var shadows = svg.querySelectorAll(".lwShadow");
     for(var i = 0; i < mains.length; i++){
@@ -621,16 +621,16 @@
       shadows[j].setAttribute("stroke-width", (fws * 0.135).toFixed(1));
       shadows[j].setAttribute("letter-spacing", (fws * 0.03).toFixed(1));
     }
-    var sw = Math.max(3.5, F * 0.1);
+    var sw = Math.max(2.45, F * 0.1);
     document.getElementById("swVisL").setAttribute("stroke-width", sw.toFixed(1));
     document.getElementById("swVisR").setAttribute("stroke-width", sw.toFixed(1));
-    var oRx = bRx + 40, oRy = bRy + 40;
-    var s1 = ellPt(cx, cy, oRx, oRy, 114), s2 = ellPt(cx, cy, oRx, oRy, 238);
-    var s3 = ellPt(cx, cy, oRx, oRy, 66), s4 = ellPt(cx, cy, oRx, oRy, 302);
-    document.getElementById("starL1").setAttribute("points", starPoints(s1[0], s1[1], 13));
-    document.getElementById("starL2").setAttribute("points", starPoints(s2[0], s2[1], 10));
-    document.getElementById("starR1").setAttribute("points", starPoints(s3[0], s3[1], 13));
-    document.getElementById("starR2").setAttribute("points", starPoints(s4[0], s4[1], 10));
+    var oRx = bRx + 28, oRy = bRy + 28;
+    var s1 = ellPt(cx, cy, oRx, oRy, 133.8), s2 = ellPt(cx, cy, oRx, oRy, 220.6);
+    var s3 = ellPt(cx, cy, oRx, oRy, 46.2), s4 = ellPt(cx, cy, oRx, oRy, 319.4);
+    document.getElementById("starL1").setAttribute("points", starPoints(s1[0], s1[1], 9.1));
+    document.getElementById("starL2").setAttribute("points", starPoints(s2[0], s2[1], 7));
+    document.getElementById("starR1").setAttribute("points", starPoints(s3[0], s3[1], 9.1));
+    document.getElementById("starR2").setAttribute("points", starPoints(s4[0], s4[1], 7));
   }
   layoutWords();
   window.addEventListener("resize", layoutWords);
