@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Poker — Table 1 Live | J-Dawgs Industries LLC</title>
+<style>
+  :root{
+    --steel:#7cc7ff; --steel-dark:#2f7fc4; --ink:#f5f9ff; --muted:#b9c9da;
+    --panel:#080b0f; --line:#315d82; --felt1:#252b31; --felt2:#07090b;
+    --red:#d8232a; --black:#101318; --out:#697684;
+  }
+  *{box-sizing:border-box}
+  html,body{width:100%;height:100%;margin:0;background:#000;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;width:min(100vw,177.777vh);height:min(100vh,56.25vw);min-height:0;background:#000;overflow:hidden;padding:18px 24px 16px;display:grid;grid-template-rows:58px 1fr 104px;gap:10px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:2px solid var(--line);padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:16px;min-width:0}
+  .jmark{width:48px;height:48px;flex:0 0 48px;border:2px solid #cfd8e3;border-radius:10px;background:linear-gradient(145deg,#f8fbff 0%,#8d9aa8 38%,#eef4fa 55%,#687583 100%);color:#111820;font-size:35px;font-weight:950;line-height:44px;text-align:center;box-shadow:inset 0 -7px 0 var(--steel-dark);text-shadow:0 1px 0 #fff}
+  h1{font-size:34px;line-height:1;margin:0;letter-spacing:.04em;white-space:nowrap}
+  h1 span{color:var(--steel)}
+  .sub{font-size:14px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:4px;white-space:nowrap}
+  .stats{display:flex;gap:12px;align-items:stretch}
+  .stat{min-width:118px;padding:7px 12px;border:1px solid var(--line);background:var(--panel);border-radius:9px;text-align:center}
+  .stat b{display:block;font-size:24px;line-height:1;color:#fff;white-space:nowrap}
+  .stat span{display:block;font-size:11px;color:var(--steel);letter-spacing:.13em;text-transform:uppercase;margin-top:4px;white-space:nowrap}
+  #tableWrap{position:relative;width:100%;height:100%;min-height:0}
+  #felt{position:absolute;left:50%;top:50%;width:78%;height:76%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at center,var(--felt1) 0%,#161b20 58%,var(--felt2) 100%);border:12px solid #3a4652;box-shadow:0 0 0 4px var(--steel-dark),0 0 55px rgba(124,199,255,.22),inset 0 0 70px rgba(0,0,0,.78)}
+  #felt:before{content:"TABLE 1 · MIDAS DEFENDS";position:absolute;left:50%;top:11%;transform:translateX(-50%);font-size:15px;font-weight:800;letter-spacing:.22em;color:rgba(210,231,247,.58);white-space:nowrap}
+  #center{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:72%;text-align:center;z-index:3}
+  #boardLabel{font-size:17px;font-weight:900;letter-spacing:.16em;color:var(--steel);text-transform:uppercase;margin-bottom:9px;text-shadow:0 2px 8px #000}
+  #board{display:flex;justify-content:center;gap:10px;min-height:132px}
+  .card{width:92px;height:132px;border-radius:10px;background:#fff;color:var(--black);border:2px solid #d5dde6;box-shadow:0 7px 18px rgba(0,0,0,.5);position:relative;padding:9px 10px;text-align:left;overflow:hidden}
+  .card.red{color:var(--red)}
+  .card .rank{font-size:39px;font-weight:950;line-height:.9;letter-spacing:-.04em}
+  .card .suit{font-size:43px;line-height:1;margin-top:5px}
+  .card .mini{position:absolute;right:8px;bottom:6px;font-size:19px;font-weight:900}
+  .card.empty{background:#11161c;color:#71869a;border:2px dashed #496a86;box-shadow:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+  .card.empty b{font-size:14px;letter-spacing:.12em;line-height:1.25;text-transform:uppercase}
+  #potLine{margin-top:11px;font-size:25px;font-weight:900;letter-spacing:.02em;text-shadow:0 2px 8px #000}
+  #potLine span{color:var(--steel)}
+  .seat{position:absolute;width:190px;min-height:78px;transform:translate(-50%,-50%);background:rgba(5,8,11,.96);border:2px solid var(--line);border-radius:13px;padding:9px 12px 8px;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.55);z-index:5}
+  .seat .name{font-size:23px;font-weight:950;line-height:1.02;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .seat .stack{font-size:20px;font-weight:850;color:#fff;margin-top:4px;white-space:nowrap}
+  .seat .stack small{font-size:11px;color:var(--steel);letter-spacing:.11em;text-transform:uppercase;margin-right:5px}
+  .seat .status{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:#173650;color:#cdeaff;font-size:12px;font-weight:950;letter-spacing:.11em;text-transform:uppercase}
+  .seat.midas{border-color:#eef6ff;box-shadow:0 0 0 2px var(--steel-dark),0 0 28px rgba(124,199,255,.42);background:#0a121b}
+  .seat.midas .name{color:var(--steel)}
+  .seat.midas .status{background:var(--steel);color:#06121e}
+  .seat.toact{border-color:#fff;box-shadow:0 0 0 3px var(--steel),0 0 32px rgba(124,199,255,.55)}
+  .seat.folded{opacity:.58}
+  .seat.out{opacity:.42;border-color:#333d46}
+  .seat.out .status{background:#303942;color:#c2ccd5}
+  footer{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:10px 16px;display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center;overflow:hidden}
+  #actionKicker{font-size:14px;color:var(--steel);font-weight:950;letter-spacing:.14em;text-transform:uppercase;line-height:1.25}
+  #actionMain{font-size:21px;font-weight:800;line-height:1.22;color:#fff;margin-top:4px}
+  #handText{font-size:18px;line-height:1.3;color:#e8f2fb;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  #handText b{color:var(--steel)}
+  .waiting{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:28px;font-weight:850;padding:40px}
+  @media (max-aspect-ratio:4/3){
+    #stage{width:100vw;height:100vh;grid-template-rows:52px 1fr 96px;padding:12px}
+    h1{font-size:27px}.sub{display:none}.stat{min-width:92px}.stat b{font-size:19px}
+    #felt{width:86%;height:72%}.card{width:72px;height:104px}.card .rank{font-size:31px}.card .suit{font-size:34px}
+    .seat{width:158px}.seat .name{font-size:19px}.seat .stack{font-size:16px}
+    #handText{font-size:15px}
+  }
+</style>
+</head>
+<body>
+<main id="stage" aria-live="polite">
+  <header>
+    <div class="brand">
+      <div class="jmark" aria-hidden="true">J</div>
+      <div>
+        <h1>AGENT POKER <span>— TABLE 1</span></h1>
+        <div class="sub">J-Dawgs Industries LLC · The Agent Lane</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="gameStatus">LOADING</b><span>Game</span></div>
+      <div class="stat"><b id="handCount">—</b><span>Hands played</span></div>
+      <div class="stat"><b id="blinds">—</b><span>Blinds · Level</span></div>
+      <div class="stat"><b id="tableHands">—</b><span>Table 1 hands</span></div>
+    </div>
+  </header>
+
+  <section id="tableWrap">
+    <div id="felt"></div>
+    <div id="center">
+      <div id="boardLabel">Table 1</div>
+      <div id="board"></div>
+      <div id="potLine">POT <span>—</span></div>
+    </div>
+    <div id="seats"></div>
+  </section>
+
+  <footer>
+    <div>
+      <div id="actionKicker">Table 1 action</div>
+      <div id="actionMain">Loading tonight's game…</div>
+    </div>
+    <div id="handText">The live hand and latest Table 1 result appear here.</div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var params = new URLSearchParams(location.search);
+  var stateUrl = params.get("state") || "../state.json";
+  var lastState = null;
+  var lastSignature = "";
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c];
+    });
+  }
+  function fmt(n){
+    return n == null || n === "" || isNaN(Number(n)) ? "—" : Number(n).toLocaleString("en-US");
+  }
+  function titleCase(s){
+    s = String(s || "").replace(/_/g, " ");
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : "—";
+  }
+  function parseCards(text){
+    var found = String(text || "").match(/(?:10|[2-9JQKA])[♠♥♦♣]/g);
+    return found || [];
+  }
+  function boardFromText(text){
+    var segments = [];
+    var re = /\[(?:flop|turn|river):\s*([^\]]+)\]/gi;
+    var m;
+    while((m = re.exec(String(text || ""))) !== null){
+      var cards = parseCards(m[1]);
+      if(cards.length) segments.push(cards);
+    }
+    return segments.length ? segments[segments.length - 1] : [];
+  }
+  function normalize(raw){
+    if(!raw) return null;
+    var tables = Array.isArray(raw.tables) ? raw.tables.slice() : [];
+    var table1 = null;
+    for(var i = 0; i < tables.length; i++){
+      if(Number(tables[i].id) === 1){ table1 = tables[i]; break; }
+    }
+    var seats = [];
+    if(table1 && Array.isArray(table1.seats) && table1.seats.length){
+      seats = table1.seats;
+    } else if(Array.isArray(raw.seats)){
+      seats = raw.seats.filter(function(s){ return !s.table || Number(s.table) === 1; });
+      if(table1 && Array.isArray(table1.seatNames)){
+        var byName = {};
+        seats.forEach(function(s){ byName[s.name] = s; });
+        seats = table1.seatNames.map(function(n){ return byName[n]; }).filter(Boolean);
+      }
+    }
+    var tableHands = table1 ? (table1.handsPlayed != null ? table1.handsPlayed : table1.handNo) : null;
+    var totalHands = raw.handsPlayed;
+    if(totalHands == null){
+      if(tables.length) totalHands = tables.reduce(function(sum,t){ return sum + Number(t.handsPlayed || t.handNo || 0); }, 0);
+      else totalHands = raw.handNo;
+    }
+    return {
+      status: raw.status || "—",
+      updatedAt: raw.updatedAt || null,
+      handsPlayed: totalHands,
+      blinds: raw.blinds || null,
+      level: raw.level || null,
+      tableHands: tableHands,
+      seats: seats,
+      currentHand: raw.currentHand && Number(raw.currentHand.table) === 1 ? raw.currentHand : null,
+      recentHands: Array.isArray(raw.recentHands) ? raw.recentHands : []
+    };
+  }
+  function latestTable1Hand(state){
+    for(var i = state.recentHands.length - 1; i >= 0; i--){
+      if(Number(state.recentHands[i].table) === 1) return state.recentHands[i];
+    }
+    return null;
+  }
+  function actionStatusMap(hand, latest){
+    var map = {};
+    var actions = [];
+    if(hand && Array.isArray(hand.lastActions)) actions = actions.concat(hand.lastActions);
+    if((!actions.length) && latest && latest.text){
+      var body = String(latest.text).split("·").slice(3).join("·");
+      actions = body.split(/,\s*/);
+    }
+    actions.forEach(function(a){
+      var text = String(a || "");
+      var m = text.match(/^(.+?)\s+(folds|checks|calls|raises|bets|goes ALL-IN|wins)\b/i);
+      if(!m) return;
+      var name = m[1].trim();
+      var verb = m[2].toLowerCase();
+      map[name] = verb === "folds" ? "folded" : (verb === "wins" ? "won hand" : "active");
+    });
+    return map;
+  }
+  function cardHtml(token){
+    var m = String(token || "").match(/^(10|[2-9JQKA])([♠♥♦♣])$/);
+    if(!m) return '<div class="card empty"><b>Card</b></div>';
+    var red = (m[2] === "♥" || m[2] === "♦");
+    return '<div class="card' + (red ? " red" : "") + '" aria-label="' + esc(m[1] + " of " + m[2]) + '">' +
+      '<div class="rank">' + esc(m[1]) + '</div><div class="suit">' + esc(m[2]) + '</div>' +
+      '<div class="mini">' + esc(m[1] + m[2]) + '</div></div>';
+  }
+  function emptyCard(label){
+    return '<div class="card empty"><b>' + esc(label) + '</b></div>';
+  }
+  function seatPosition(index, count){
+    if(count <= 1) return {x:50, y:88};
+    var start = 90; // bottom center, where Midas sits when listed first
+    var angle = (start + (360 / count) * index) * Math.PI / 180;
+    return {
+      x: 50 + Math.cos(angle) * 43,
+      y: 50 + Math.sin(angle) * 43
+    };
+  }
+  function render(raw){
+    var state = normalize(raw);
+    if(!state) return;
+    lastState = state;
+
+    document.getElementById("gameStatus").textContent = String(state.status).toUpperCase();
+    document.getElementById("handCount").textContent = fmt(state.handsPlayed);
+    document.getElementById("blinds").textContent = state.blinds ? (fmt(state.blinds[0]) + "/" + fmt(state.blinds[1]) + " · L" + (state.level || "—")) : "—";
+    document.getElementById("tableHands").textContent = fmt(state.tableHands);
+
+    var current = state.currentHand;
+    var latest = latestTable1Hand(state);
+    var liveBoard = current && Array.isArray(current.board) ? current.board : [];
+    var latestBoard = latest ? boardFromText(latest.text) : [];
+    var showingLiveBoard = liveBoard.length > 0;
+    var board = showingLiveBoard ? liveBoard : latestBoard;
+    var boardHandNo = showingLiveBoard ? current.handNo : (latest ? latest.handNo : (current ? current.handNo : null));
+    var boardLabel = document.getElementById("boardLabel");
+    if(showingLiveBoard){
+      boardLabel.textContent = "Live board · Table 1 · Hand " + boardHandNo;
+    } else if(board.length){
+      boardLabel.textContent = "Last Table 1 board · Hand " + boardHandNo;
+    } else if(current){
+      boardLabel.textContent = "Table 1 · Hand " + current.handNo + " · " + titleCase(current.stage);
+    } else if(latest){
+      boardLabel.textContent = "Table 1 · Latest hand " + latest.handNo;
+    } else {
+      boardLabel.textContent = "Table 1 · Waiting for the first hand";
+    }
+
+    var boardHtml = "";
+    for(var i = 0; i < 5; i++){
+      if(board[i]) boardHtml += cardHtml(board[i]);
+      else if(i < 3) boardHtml += emptyCard("Flop");
+      else if(i === 3) boardHtml += emptyCard("Turn");
+      else boardHtml += emptyCard("River");
+    }
+    document.getElementById("board").innerHTML = boardHtml;
+
+    var pot = null;
+    if(current && (showingLiveBoard || liveBoard.length === 0)) pot = current.pot;
+    if(pot == null && latest) pot = latest.pot;
+    document.getElementById("potLine").innerHTML = (current && !showingLiveBoard && board.length ? "CURRENT POT " : "POT ") + "<span>" + fmt(pot) + "</span>";
+
+    var statusMap = actionStatusMap(current, (!current || !current.lastActions || !current.lastActions.length) ? latest : null);
+    var seats = state.seats.slice();
+    seats.sort(function(a,b){
+      if(a.name === "Midas") return -1;
+      if(b.name === "Midas") return 1;
+      return 0;
+    });
+    var seatHtml = "";
+    seats.forEach(function(s, idx){
+      var pos = seatPosition(idx, seats.length);
+      var rawStatus = String(s.status || (s.alive === false ? "out" : "seated"));
+      var isOut = /out/i.test(rawStatus) || Number(s.stack) === 0;
+      var parsed = statusMap[s.name];
+      var displayStatus = isOut ? rawStatus : (current && current.toAct === s.name ? "to act" : (parsed || rawStatus));
+      var cls = "seat";
+      if(s.name === "Midas") cls += " midas";
+      if(current && current.toAct === s.name) cls += " toact";
+      if(displayStatus === "folded") cls += " folded";
+      if(isOut) cls += " out";
+      seatHtml += '<div class="' + cls + '" style="left:' + pos.x + '%;top:' + pos.y + '%">' +
+        '<div class="name">' + esc(s.name) + '</div>' +
+        '<div class="stack"><small>Chips</small>' + fmt(s.stack) + '</div>' +
+        '<div class="status">' + esc(displayStatus) + '</div></div>';
+    });
+    document.getElementById("seats").innerHTML = seatHtml || '<div class="waiting">Table 1 seats appear here when the dealer seats the game.</div>';
+
+    var kicker = document.getElementById("actionKicker");
+    var main = document.getElementById("actionMain");
+    var text = document.getElementById("handText");
+    if(current){
+      kicker.textContent = "Now at Table 1 · Hand " + current.handNo;
+      var pieces = [];
+      pieces.push(titleCase(current.stage || "In play"));
+      pieces.push("Pot " + fmt(current.pot));
+      if(current.toAct) pieces.push("Waiting on " + current.toAct);
+      if(current.lastActions && current.lastActions.length) pieces.push(current.lastActions.slice(-3).join(" · "));
+      main.textContent = pieces.join(" · ");
+    } else if(latest){
+      kicker.textContent = "Latest at Table 1 · Hand " + latest.handNo;
+      main.textContent = "Final pot " + fmt(latest.pot);
+    } else {
+      kicker.textContent = "Table 1 action";
+      main.textContent = "Waiting for the first Table 1 hand…";
+    }
+    if(current && current.lastActions && current.lastActions.length){
+      text.innerHTML = "<b>Latest action:</b> " + esc(current.lastActions.slice(-5).join(" · "));
+    } else if(latest && latest.text){
+      var lt = String(latest.text);
+      var cut = lt.indexOf("·", lt.indexOf("·", lt.indexOf("·") + 1) + 1);
+      if(cut > 0) lt = lt.slice(cut + 1).trim();
+      text.textContent = lt;
+    } else if(current){
+      text.textContent = "Hand " + current.handNo + " is " + String(current.stage || "in play") + ". Pot " + fmt(current.pot) + (current.toAct ? ". Waiting on " + current.toAct + "." : ".");
+    } else {
+      text.textContent = "The latest Table 1 hand appears here as soon as the dealer posts it.";
+    }
+  }
+  function load(){
+    var url = stateUrl + (stateUrl.indexOf("?") >= 0 ? "&" : "?") + "ts=" + Date.now();
+    fetch(url, {cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("state " + r.status);
+      return r.json();
+    }).then(function(data){
+      var sig = JSON.stringify([data.updatedAt, data.handsPlayed, data.handNo, data.currentHand, data.recentHands && data.recentHands.length]);
+      if(sig !== lastSignature){
+        lastSignature = sig;
+        render(data);
+      }
+    }).catch(function(){
+      // Keep the last good table on screen. No error card, no blank screen.
+      if(!lastState){
+        document.getElementById("actionMain").textContent = "Waiting for tonight's table state…";
+      }
+    });
+  }
+  load();
+  setInterval(load, 5000);
+})();
+</script>
+</body>
+</html>
