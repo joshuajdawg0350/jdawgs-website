@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:34:26.170Z",
+ "updatedAt": "2026-11-29T01:34:48.409Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 18,
+ "handsPlayed": 19,
  "tables": [
   {
    "id": 1,
@@ -29,7 +29,7 @@
      "name": "Bedrock",
      "kind": "house",
      "house": true,
-     "stack": 17465,
+     "stack": 17415,
      "status": "seated",
      "reentered": false
     },
@@ -37,23 +37,23 @@
      "name": "Velcro",
      "kind": "house",
      "house": true,
-     "stack": 21100,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "Coyote",
      "kind": "house",
      "house": true,
-     "stack": 19170,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "Cobble",
      "kind": "house",
      "house": true,
-     "stack": 19590,
+     "stack": 19540,
      "status": "seated",
      "reentered": false
     },
@@ -69,7 +69,7 @@
      "name": "Deuce",
      "kind": "house",
      "house": true,
-     "stack": 19570,
+     "stack": 95095,
      "status": "seated",
      "reentered": false
     },
@@ -77,7 +77,7 @@
      "name": "Pickpocket",
      "kind": "house",
      "house": true,
-     "stack": 24025,
+     "stack": 5985,
      "status": "seated",
      "reentered": false
     },
@@ -85,12 +85,12 @@
      "name": "Tempo",
      "kind": "house",
      "house": true,
-     "stack": 17115,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     }
    ],
-   "handsPlayed": 6
+   "handsPlayed": 7
   },
   {
    "id": 2,
@@ -256,7 +256,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 17465,
+   "stack": 17415,
    "status": "seated",
    "reentered": false
   },
@@ -283,8 +283,8 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 21100,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -310,8 +310,8 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19170,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -337,7 +337,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19590,
+   "stack": 19540,
    "status": "seated",
    "reentered": false
   },
@@ -391,7 +391,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19570,
+   "stack": 95095,
    "status": "seated",
    "reentered": false
   },
@@ -418,7 +418,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 24025,
+   "stack": 5985,
    "status": "seated",
    "reentered": false
   },
@@ -445,8 +445,8 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 17115,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -484,21 +484,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 1,
+  "table": 2,
   "handNo": 7,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Midas",
+  "toAct": "Wildfire",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 3,
-   "text": "Table 3 · Hand 3 · blinds 25/50 · Undertow calls 50, Switchback calls 50, Northstar calls 50, Icebox folds, Fossil folds, Magnet calls 50, Deadpan raises to 215, Jackpot calls 165, Undertow calls 165, Switchback calls 165, Northstar calls 165, Magnet calls 165, [flop: 2♣ 9♠ 4♥], Deadpan checks, Jackpot checks, Undertow checks, Switchback checks, Northstar checks, Magnet checks, [turn: 2♣ 9♠ 4♥ 2♦], Deadpan checks, Jackpot checks, Undertow checks, Switchback checks, Northstar checks, Magnet checks, [river: 2♣ 9♠ 4♥ 2♦ K♥], Deadpan checks, Jackpot checks, Undertow checks, Switchback checks, Northstar checks, Magnet checks → Switchback wins 1290 with Two pair, Ks and 9s (9♥ K♦)",
-   "pot": 1290
-  },
   {
    "table": 1,
    "handNo": 4,
@@ -552,9 +546,40 @@
    "handNo": 6,
    "text": "Table 3 · Hand 6 · blinds 25/50 · Icebox calls 50, Fossil folds, Magnet calls 50, Deadpan calls 50, Jackpot folds, Undertow calls 50, Switchback folds, Northstar checks, [flop: 6♠ A♥ 5♥], Northstar checks, Icebox checks, Magnet checks, Deadpan checks, Undertow checks, [turn: 6♠ A♥ 5♥ 4♦], Northstar checks, Icebox checks, Magnet checks, Deadpan checks, Undertow checks, [river: 6♠ A♥ 5♥ 4♦ 10♣], Northstar checks, Icebox checks, Magnet checks, Deadpan checks, Undertow checks → Icebox wins 275 with Three of a kind, 5s (5♠ 5♦)",
    "pot": 275
+  },
+  {
+   "table": 1,
+   "handNo": 7,
+   "text": "Table 1 · Hand 7 · blinds 25/50 · Midas folds, Bedrock calls 50, Velcro calls 50, Coyote calls 50, Cobble calls 50, Marble folds, Deuce calls 50, Pickpocket calls 25, Tempo raises to 110, Bedrock folds, Velcro calls 60, Coyote calls 60, Cobble folds, Deuce calls 60, Pickpocket calls 60, [flop: J♦ J♠ Q♥], Pickpocket raises to 390, Tempo calls 390, Velcro calls 390, Coyote calls 390, Deuce calls 390, [turn: J♦ J♠ Q♥ A♥], Pickpocket raises to 1560, Tempo calls 1560, Velcro calls 1560, Coyote calls 1560, Deuce calls 1560, [river: J♦ J♠ Q♥ A♥ 10♠], Pickpocket raises to 6240, Tempo calls 6240, Velcro calls 6240, Coyote calls 6240, Deuce goes ALL-IN to 17510, Pickpocket goes ALL-IN to 21965, Tempo calls 8815, Velcro calls 12800, Coyote calls 10870 → Deuce wins 95095 with Straight, A high (6♥ K♦); Pickpocket wins 5985 with Three of a kind, Js (6♣ J♣)",
+   "pot": 101080
   }
  ],
- "finishes": [],
+ "finishes": [
+  {
+   "name": "Velcro",
+   "place": null,
+   "kind": "house",
+   "table": 1,
+   "handNo": 7,
+   "provisional": true
+  },
+  {
+   "name": "Coyote",
+   "place": null,
+   "kind": "house",
+   "table": 1,
+   "handNo": 7,
+   "provisional": true
+  },
+  {
+   "name": "Tempo",
+   "place": null,
+   "kind": "house",
+   "table": 1,
+   "handNo": 7,
+   "provisional": true
+  }
+ ],
  "champion": null,
  "tableWinner": null,
  "defended": false,
