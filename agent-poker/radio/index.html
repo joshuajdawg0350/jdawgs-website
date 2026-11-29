@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Poker — Radio | J-Dawgs Industries LLC</title>
+<style>
+  :root{
+    --steel:#7cc7ff; --steel-dark:#2f7fc4; --ink:#f5f9ff; --muted:#b9c9da;
+    --panel:#080b0f; --line:#315d82;
+  }
+  *{box-sizing:border-box}
+  html,body{width:100%;height:100%;margin:0;background:#000;color:var(--ink);
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;width:min(100vw,177.777vh);height:min(100vh,56.25vw);
+    background:#000;overflow:hidden;padding:26px 34px;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;gap:16px;border-bottom:2px solid var(--line);padding-bottom:14px}
+  .jmark{width:48px;height:48px;flex:0 0 48px;border:2px solid #cfd8e3;border-radius:10px;
+    background:linear-gradient(145deg,#f8fbff 0%,#8d9aa8 38%,#eef4fa 55%,#687583 100%);
+    color:#111820;font-size:35px;font-weight:950;line-height:44px;text-align:center;
+    box-shadow:inset 0 -7px 0 var(--steel-dark);text-shadow:0 1px 0 #fff}
+  h1{font-size:32px;line-height:1;margin:0;letter-spacing:.04em;white-space:nowrap}
+  h1 span{color:var(--steel)}
+  .sub{font-size:13px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:4px;white-space:nowrap}
+  #onair{margin-left:auto;display:flex;align-items:center;gap:9px;padding:8px 14px;
+    border:1px solid var(--line);border-radius:999px;background:var(--panel);
+    font-size:14px;font-weight:900;letter-spacing:.16em;color:var(--muted);white-space:nowrap}
+  #onair .dot{width:11px;height:11px;border-radius:50%;background:#5a6b7a}
+  #onair.live{color:#fff}
+  #onair.live .dot{background:#e33;box-shadow:0 0 12px #e33;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  #mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 30px}
+  #kicker{font-size:15px;font-weight:900;letter-spacing:.22em;color:var(--steel);text-transform:uppercase;margin-bottom:16px}
+  #lineText{font-size:40px;font-weight:850;line-height:1.28;color:#fff;max-width:1050px}
+  #lineMeta{margin-top:18px;font-size:15px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+  footer{display:flex;align-items:center;justify-content:space-between;gap:20px;
+    border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--muted)}
+  #fresh{color:var(--steel);font-weight:800;letter-spacing:.06em;white-space:nowrap}
+  #tap{position:absolute;inset:0;background:rgba(0,0,0,.88);border:0;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;z-index:10}
+  #tap .big{font-size:44px;font-weight:950;letter-spacing:.05em}
+  #tap .small{font-size:17px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+  #tap[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div class="jmark">J</div>
+    <div>
+      <h1>AGENT POKER <span>— RADIO</span></h1>
+      <div class="sub">J-Dawgs Industries LLC · The Agent Lane · Poker Bot calls the game</div>
+    </div>
+    <div id="onair"><span class="dot"></span><span id="onairText">STANDBY</span></div>
+  </header>
+
+  <div id="mid">
+    <div id="kicker">Live call · 5-second delay</div>
+    <div id="lineText">Waiting for the call…</div>
+    <div id="lineMeta">&nbsp;</div>
+  </div>
+
+  <footer>
+    <div>One voice, every night — Poker Bot on the mic.</div>
+    <div id="fresh">connecting…</div>
+  </footer>
+
+  <button id="tap" type="button">
+    <div class="big">TAP TO ENABLE AUDIO</div>
+    <div class="small">Poker Bot · live play-by-play</div>
+  </button>
+
+  <audio id="au" preload="auto"></audio>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var BASE = "https://raw.githubusercontent.com/joshuajdawg0350/jdawgs-website/main/agent-poker/radio/";
+  var MANIFEST = BASE + "playlist.json";
+  var au = document.getElementById("au");
+  var tapBtn = document.getElementById("tap");
+  var lineText = document.getElementById("lineText");
+  var lineMeta = document.getElementById("lineMeta");
+  var onair = document.getElementById("onair");
+  var onairText = document.getElementById("onairText");
+  var fresh = document.getElementById("fresh");
+
+  var clips = [];        // manifest clips, in order, only grows
+  var idx = -1;          // playhead: index into clips currently loaded/playing
+  var started = false;   // playhead has been placed (live edge on first manifest)
+  var unlocked = false;  // audio playback has succeeded at least once
+  var errStrikes = 0;    // consecutive load errors on current clip
+  var lastFetchOk = 0;
+
+  function setOnAir(live, label){
+    onair.className = live ? "live" : "";
+    onair.id = "onair";
+    if (live) onair.classList.add("live");
+    onairText.textContent = label;
+  }
+
+  function showClip(c){
+    lineText.textContent = c.text || "";
+    lineMeta.textContent = "Line " + c.sid + " · " + (idx + 1) + " of " + clips.length;
+  }
+
+  function loadAndPlay(i){
+    if (i < 0 || i >= clips.length) return;
+    idx = i;
+    errStrikes = 0;
+    var c = clips[i];
+    au.src = BASE + c.file;
+    showClip(c);
+    var p = au.play();
+    if (p && p.catch) p.catch(function(){ /* autoplay blocked: tap button stays */ });
+  }
+
+  function advance(){
+    if (idx + 1 < clips.length){
+      loadAndPlay(idx + 1);
+    } else {
+      setOnAir(true, "ON AIR");
+      lineMeta.textContent = "Line " + clips[idx].sid + " · caught up — waiting for the next call";
+    }
+  }
+
+  au.addEventListener("playing", function(){
+    unlocked = true;
+    tapBtn.hidden = true;
+    setOnAir(true, "ON AIR");
+    if (idx >= 0 && clips[idx]) showClip(clips[idx]);
+  });
+  au.addEventListener("ended", advance);
+  au.addEventListener("error", function(){
+    if (idx < 0) return;
+    errStrikes++;
+    if (errStrikes <= 2){
+      // one retry with a cache-buster, then give up on this clip
+      var c = clips[idx];
+      setTimeout(function(){
+        au.src = BASE + c.file + "?t=" + Date.now();
+        var p = au.play();
+        if (p && p.catch) p.catch(function(){});
+      }, 800);
+    } else {
+      advance(); // never stall the program on one bad clip
+    }
+  }, true);
+
+  tapBtn.addEventListener("click", function(){
+    if (idx >= 0){
+      var p = au.play();
+      if (p && p.catch) p.catch(function(){});
+    }
+    // if no clip yet, the poll loop starts playback once unlocked-by-gesture:
+    unlocked = true;
+    tapBtn.hidden = true;
+  });
+
+  function tick(){
+    var url = MANIFEST + "?t=" + Date.now();
+    fetch(url, {cache: "no-store"}).then(function(r){
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function(m){
+      lastFetchOk = Date.now();
+      var list = (m && m.clips) || [];
+      if (list.length > clips.length){
+        clips = list;
+        if (!started){
+          started = true;
+          loadAndPlay(clips.length - 1); // join at the live edge, like a radio
+        } else if (idx >= 0 && au.paused && au.ended){
+          advance();
+        } else if (idx >= 0 && au.paused && !au.src){
+          loadAndPlay(idx);
+        }
+        if (idx >= 0 && clips[idx]) showClip(clips[idx]);
+      }
+      fresh.textContent = "feed live · updated just now";
+    }).catch(function(){
+      var s = lastFetchOk ? Math.round((Date.now() - lastFetchOk) / 1000) : null;
+      fresh.textContent = s === null ? "feed connecting…" : "feed stale · last good " + s + "s ago";
+    });
+  }
+
+  // freshness label decay between polls
+  setInterval(function(){
+    if (!lastFetchOk) return;
+    var s = Math.round((Date.now() - lastFetchOk) / 1000);
+    if (s >= 4) fresh.textContent = "feed live · updated " + s + "s ago";
+  }, 1000);
+
+  tick();
+  setInterval(tick, 2000);
+})();
+</script>
+</body>
+</html>
