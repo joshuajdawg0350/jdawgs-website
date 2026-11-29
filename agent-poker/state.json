@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:13:42.812Z",
+ "updatedAt": "2026-11-29T01:14:04.005Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 33,
+ "handsPlayed": 34,
  "tables": [
   {
    "id": 1,
@@ -54,14 +54,6 @@
      "kind": "house",
      "house": true,
      "stack": 19945,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Marble",
-     "kind": "house",
-     "house": true,
-     "stack": 22540,
      "status": "seated",
      "reentered": false
     }
@@ -185,7 +177,7 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 19925,
+     "stack": 80370,
      "status": "seated",
      "reentered": false
     },
@@ -193,7 +185,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 96400,
+     "stack": 76415,
      "status": "seated",
      "reentered": false
     },
@@ -217,7 +209,7 @@
      "name": "Undertow",
      "kind": "house",
      "house": true,
-     "stack": 19985,
+     "stack": 120,
      "status": "seated",
      "reentered": false
     },
@@ -225,20 +217,28 @@
      "name": "Switchback",
      "kind": "house",
      "house": true,
-     "stack": 1125,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "Deuce",
      "kind": "house",
      "house": true,
-     "stack": 19470,
+     "stack": 0,
+     "status": "out",
+     "reentered": false
+    },
+    {
+     "name": "Marble",
+     "kind": "house",
+     "house": true,
+     "stack": 22540,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 9
+   "handsPlayed": 10
   }
  ],
  "seats": [
@@ -301,7 +301,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19925,
+   "stack": 80370,
    "status": "seated",
    "reentered": false
   },
@@ -328,7 +328,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 96400,
+   "stack": 76415,
    "status": "seated",
    "reentered": false
   },
@@ -363,7 +363,7 @@
    "name": "Marble",
    "kind": "house",
    "house": true,
-   "table": 1,
+   "table": 3,
    "stack": 22540,
    "status": "seated",
    "reentered": false
@@ -391,8 +391,8 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19470,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -409,7 +409,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19985,
+   "stack": 120,
    "status": "seated",
    "reentered": false
   },
@@ -436,8 +436,8 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 1125,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -483,22 +483,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 10,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Deuce",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 9,
-   "text": "Table 2 · Hand 9 · blinds 25/50 · Anvil calls 50, Minnow calls 50, Static calls 50, Tempo calls 50, Pickpocket calls 50, Northstar folds, Ledger checks, [flop: 5♥ 6♦ A♣], Ledger checks, Anvil checks, Minnow checks, Static checks, Tempo checks, Pickpocket checks, [turn: 5♥ 6♦ A♣ A♦], Ledger checks, Anvil raises to 50, Minnow calls 50, Static goes ALL-IN to 115, Tempo calls 115, Pickpocket calls 115, Ledger calls 115, Anvil raises to 180, Minnow calls 130, Tempo calls 65, Pickpocket calls 65, Ledger calls 65, [river: 5♥ 6♦ A♣ A♦ 4♣], Ledger checks, Anvil raises to 50, Minnow calls 50, Tempo calls 50, Pickpocket calls 50, Ledger calls 50 → Anvil wins 1590 with Three of a kind, As (A♥ 10♣)",
-   "pot": 1590
-  },
   {
    "table": 3,
    "handNo": 7,
@@ -552,6 +538,12 @@
    "handNo": 12,
    "text": "Table 2 · Hand 12 · blinds 25/50 · Pickpocket calls 25, Northstar calls 25, Ledger calls 25, Anvil calls 25, Minnow checks, [flop: 9♣ 2♥ 9♥], Minnow checks, Pickpocket raises to 80, Northstar calls 80, Ledger calls 80, Anvil calls 80, Minnow calls 80, [turn: 9♣ 2♥ 9♥ K♥], Minnow checks, Pickpocket raises to 320, Northstar calls 320, Ledger calls 320, Anvil calls 320, Minnow calls 320, [river: 9♣ 2♥ 9♥ K♥ Q♠], Minnow checks, Pickpocket raises to 1280, Northstar calls 1280, Ledger calls 1280, Anvil calls 1280, Minnow calls 1280 → Tempo wins 60 with Flush, K high (7♥ 4♥); Pickpocket wins 8475 with Two pair, 9s and 2s (2♣ 10♣)",
    "pot": 8535
+  },
+  {
+   "table": 3,
+   "handNo": 10,
+   "text": "Table 3 · Hand 10 · blinds 25/50 · Deuce calls 50, Icebox folds, Fossil calls 50, Magnet calls 50, Undertow calls 25, Switchback checks, [flop: Q♠ K♠ J♠], Undertow checks, Switchback checks, Deuce checks, Fossil raises to 50, Magnet calls 50, Undertow calls 50, Switchback calls 50, Deuce calls 50, [turn: Q♠ K♠ J♠ 4♣], Undertow checks, Switchback checks, Deuce checks, Fossil raises to 50, Magnet calls 50, Undertow calls 50, Switchback calls 50, Deuce calls 50, [river: Q♠ K♠ J♠ 4♣ 7♠], Undertow raises to 50, Switchback calls 50, Deuce calls 50, Fossil raises to 590, Magnet calls 590, Undertow raises to 1130, Switchback calls 925, Deuce calls 1080, Fossil raises to 4230, Magnet calls 3640, Undertow raises to 8130, Deuce calls 7000, Fossil goes ALL-IN to 19775, Magnet calls 15545, Undertow goes ALL-IN to 19835, Deuce calls 11190, Magnet calls 60 → Fossil wins 80370 with Flush, K high (10♠ A♦); Undertow wins 120 with Flush, K high (8♠ K♦)",
+   "pot": 80490
   }
  ],
  "finishes": [
@@ -617,6 +609,22 @@
    "kind": "house",
    "table": 3,
    "handNo": 8,
+   "provisional": true
+  },
+  {
+   "name": "Deuce",
+   "place": null,
+   "kind": "house",
+   "table": 3,
+   "handNo": 10,
+   "provisional": true
+  },
+  {
+   "name": "Switchback",
+   "place": null,
+   "kind": "house",
+   "table": 3,
+   "handNo": 10,
    "provisional": true
   }
  ],
