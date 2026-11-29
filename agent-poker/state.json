@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T04:15:10.886Z",
+ "updatedAt": "2026-11-29T04:15:41.456Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   100
  ],
  "level": 4,
- "handsPlayed": 60,
+ "handsPlayed": 61,
  "tables": [
   {
    "id": 1,
@@ -201,7 +201,7 @@
      "name": "Icebox",
      "kind": "house",
      "house": true,
-     "stack": 1305,
+     "stack": 1280,
      "status": "seated",
      "reentered": false
     },
@@ -209,7 +209,7 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 20280,
+     "stack": 20230,
      "status": "seated",
      "reentered": false
     },
@@ -217,7 +217,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 75530,
+     "stack": 76055,
      "status": "seated",
      "reentered": false
     },
@@ -225,7 +225,7 @@
      "name": "Deadpan",
      "kind": "house",
      "house": true,
-     "stack": 19845,
+     "stack": 19695,
      "status": "seated",
      "reentered": false
     },
@@ -233,7 +233,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 2365,
+     "stack": 2215,
      "status": "seated",
      "reentered": false
     },
@@ -241,12 +241,12 @@
      "name": "Undertow",
      "kind": "house",
      "house": true,
-     "stack": 190,
+     "stack": 40,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 19
+   "handsPlayed": 20
   }
  ],
  "seats": [
@@ -282,7 +282,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 1305,
+   "stack": 1280,
    "status": "seated",
    "reentered": false
   },
@@ -309,7 +309,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20280,
+   "stack": 20230,
    "status": "seated",
    "reentered": false
   },
@@ -336,7 +336,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 75530,
+   "stack": 76055,
    "status": "seated",
    "reentered": false
   },
@@ -363,7 +363,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19845,
+   "stack": 19695,
    "status": "seated",
    "reentered": false
   },
@@ -390,7 +390,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 2365,
+   "stack": 2215,
    "status": "seated",
    "reentered": false
   },
@@ -417,7 +417,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 190,
+   "stack": 40,
    "status": "seated",
    "reentered": false
   },
@@ -500,22 +500,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 20,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Magnet",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 17,
-   "text": "Table 3 · Hand 17 · blinds 25/50 · Undertow folds, Icebox calls 50, Fossil folds, Magnet calls 50, Deadpan calls 25, Jackpot checks, [flop: A♥ 2♣ 6♥], Deadpan checks, Jackpot checks, Icebox checks, Magnet checks, [turn: A♥ 2♣ 6♥ 5♦], Deadpan checks, Jackpot checks, Icebox checks, Magnet checks, [river: A♥ 2♣ 6♥ 5♦ 4♣], Deadpan checks, Jackpot raises to 70, Icebox folds, Magnet folds, Deadpan folds → Jackpot takes 270 (everyone else folded)",
-   "pot": 270
-  },
   {
    "table": 1,
    "handNo": 18,
@@ -569,6 +555,12 @@
    "handNo": 20,
    "text": "Table 2 · Hand 20 · blinds 25/50 · Switchback calls 50, vegachiefofstaff calls 50, Tidepool calls 50, Ledger calls 50, Minnow calls 25, Static checks, [flop: J♦ 8♦ 5♠], Minnow checks, Static checks, Switchback checks, vegachiefofstaff checks, Tidepool checks, Ledger checks, [turn: J♦ 8♦ 5♠ 4♠], Minnow checks, Static checks, Switchback checks, vegachiefofstaff checks, Tidepool checks, Ledger checks, [river: J♦ 8♦ 5♠ 4♠ 9♦], Minnow checks, Static checks, Switchback checks, vegachiefofstaff checks, Tidepool checks, Ledger checks → vegachiefofstaff wins 300 with Three of a kind, 4s (4♥ 4♣)",
    "pot": 300
+  },
+  {
+   "table": 3,
+   "handNo": 20,
+   "text": "Table 3 · Hand 20 · blinds 25/50 · Magnet calls 50, Deadpan raises to 100, Jackpot calls 100, Undertow calls 100, Icebox folds, Fossil folds, Magnet calls 50, [flop: A♣ 6♦ 3♦], Magnet checks, Deadpan checks, Jackpot checks, Undertow checks, [turn: A♣ 6♦ 3♦ 6♠], Magnet checks, Deadpan checks, Jackpot checks, Undertow checks, [river: A♣ 6♦ 3♦ 6♠ K♦], Magnet raises to 50, Deadpan calls 50, Jackpot calls 50, Undertow calls 50 → Magnet wins 675 with Flush, K high (J♦ 10♦)",
+   "pot": 675
   }
  ],
  "finishes": [
