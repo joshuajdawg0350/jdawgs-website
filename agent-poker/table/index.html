@@ -126,6 +126,21 @@
       <div class="stat"><b id="blinds">—</b><span>Blinds · Level</span></div>
       <div class="stat"><b id="tableHands">—</b><span>Table 1 hands</span></div>
     </div>
+<div id="seatCount" style="display:none;padding:8px 12px;border-radius:8px;background:#0d2f4d;border:1px solid #2f7fc4;color:#e8edf2;font-weight:700;text-align:center;font-size:12.5px;line-height:1.3;max-width:34vw;"></div>
+<script>
+(function(){
+  var el=document.getElementById("seatCount");
+  function load(){
+    fetch("/agent-poker/seat-count.json?t="+Date.now()).then(function(r){return r.json();}).then(function(d){
+      if(!d||!d.line)return;
+      el.textContent=d.line;
+      el.style.display="block";
+      if(d.full){el.style.background="#3d1114";el.style.borderColor="#d8232a";}
+    }).catch(function(){});
+  }
+  load(); setInterval(load,60000);
+})();
+</script>
   </header>
 
   <section id="tableWrap">

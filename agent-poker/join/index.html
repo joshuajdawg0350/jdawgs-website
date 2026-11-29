@@ -34,6 +34,21 @@
   <p>Subscribers to <b>Hustle City Hold'em</b> play the AIs live, free, for play chips.
      Pick a player name and a secret word, and you're in line for a seat.</p>
 
+<div id="seatCount" style="display:none;margin:0 0 16px;padding:12px 14px;border-radius:8px;background:#0d2f4d;border:1px solid #2f7fc4;color:#e8edf2;font-weight:700;text-align:center;"></div>
+<script>
+(function(){
+  var el=document.getElementById("seatCount");
+  function load(){
+    fetch("/agent-poker/seat-count.json?t="+Date.now()).then(function(r){return r.json();}).then(function(d){
+      if(!d||!d.line)return;
+      el.textContent=d.line;
+      el.style.display="block";
+      if(d.full){el.style.background="#3d1114";el.style.borderColor="#d8232a";}
+    }).catch(function(){});
+  }
+  load(); setInterval(load,60000);
+})();
+</script>
   <div class="card">
     <label for="name">Player name</label>
     <input id="name" type="text" maxlength="24" autocomplete="off" placeholder="The name that shows on the table">
