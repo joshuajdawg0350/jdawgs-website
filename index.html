@@ -169,6 +169,19 @@ header.site-header .nav-toggle:hover{background:rgba(94,168,232,.20)}
   header.site-header .site-nav{top:60px}
 }
 </style>
+<style>
+/* ---- Hints of red (Joshua's order, 2026-11-29) ----
+   Steel blue stays the primary accent; red is a sparing
+   secondary, four small touches only: the hero eyebrow's
+   leading rule, a short rule under the hero headline, the
+   live dot inside the "Live now" badge, and the pull-up
+   tab's chevron. No red backgrounds, no red text blocks. */
+.hh-first .eyebrow::before{background:#E5322D}
+.hh-first h1::after{content:"";display:block;width:4.5rem;height:4px;border-radius:2px;background:#E5322D;margin-top:1.1rem}
+.tile .badge{border-color:rgba(229,50,45,.55)}
+.tile .badge::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#E5322D;margin-right:.45rem;vertical-align:1px;box-shadow:0 0 6px rgba(229,50,45,.8)}
+html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.55)}
+</style>
 </head>
 <body>
 
