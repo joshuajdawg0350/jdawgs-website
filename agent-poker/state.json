@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:12:21.495Z",
+ "updatedAt": "2026-11-29T01:12:39.898Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 30,
+ "handsPlayed": 31,
  "tables": [
   {
    "id": 1,
@@ -177,7 +177,7 @@
      "name": "Icebox",
      "kind": "house",
      "house": true,
-     "stack": 3030,
+     "stack": 2980,
      "status": "seated",
      "reentered": false
     },
@@ -185,7 +185,7 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 19975,
+     "stack": 19925,
      "status": "seated",
      "reentered": false
     },
@@ -193,7 +193,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 96200,
+     "stack": 96400,
      "status": "seated",
      "reentered": false
     },
@@ -217,7 +217,7 @@
      "name": "Undertow",
      "kind": "house",
      "house": true,
-     "stack": 20035,
+     "stack": 19985,
      "status": "seated",
      "reentered": false
     },
@@ -225,7 +225,7 @@
      "name": "Switchback",
      "kind": "house",
      "house": true,
-     "stack": 1175,
+     "stack": 1125,
      "status": "seated",
      "reentered": false
     },
@@ -238,7 +238,7 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 8
+   "handsPlayed": 9
   }
  ],
  "seats": [
@@ -274,7 +274,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 3030,
+   "stack": 2980,
    "status": "seated",
    "reentered": false
   },
@@ -301,7 +301,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19975,
+   "stack": 19925,
    "status": "seated",
    "reentered": false
   },
@@ -328,7 +328,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 96200,
+   "stack": 96400,
    "status": "seated",
    "reentered": false
   },
@@ -409,7 +409,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20035,
+   "stack": 19985,
    "status": "seated",
    "reentered": false
   },
@@ -436,7 +436,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 1175,
+   "stack": 1125,
    "status": "seated",
    "reentered": false
   },
@@ -483,22 +483,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 9,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Switchback",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 1,
-   "handNo": 8,
-   "text": "Table 1 · Hand 8 · blinds 25/50 · Coyote calls 50, Cobble calls 50, Marble folds, Deuce calls 50, Midas folds, Bedrock folds, Velcro checks, [flop: A♥ Q♣ 8♦], Velcro checks, Coyote checks, Cobble checks, Deuce checks, [turn: A♥ Q♣ 8♦ 10♣], Velcro checks, Coyote checks, Cobble checks, Deuce checks, [river: A♥ Q♣ 8♦ 10♣ Q♦], Velcro checks, Coyote checks, Cobble checks, Deuce checks → Cobble wins 225 with Three of a kind, Qs (J♣ Q♥)",
-   "pot": 225
-  },
   {
    "table": 2,
    "handNo": 8,
@@ -552,6 +538,12 @@
    "handNo": 11,
    "text": "Table 2 · Hand 11 · blinds 25/50 · Tempo calls 50, Pickpocket calls 50, Northstar calls 50, Ledger folds, Anvil calls 25, Minnow checks, [flop: 5♠ 4♣ K♠], Anvil checks, Minnow checks, Tempo checks, Pickpocket checks, Northstar checks, [turn: 5♠ 4♣ K♠ 10♣], Anvil checks, Minnow checks, Tempo checks, Pickpocket checks, Northstar checks, [river: 5♠ 4♣ K♠ 10♣ A♣], Anvil raises to 50, Minnow folds, Tempo calls 50, Pickpocket raises to 260, Northstar folds, Anvil raises to 470, Tempo calls 420, Pickpocket raises to 1340, Anvil raises to 2860, Tempo calls 2390, Pickpocket raises to 7245, Anvil goes ALL-IN to 13880, Tempo calls 11020, Pickpocket goes ALL-IN to 19065, Tempo calls 5185 → Anvil wins 41890 with Flush, A high (8♣ J♣); Pickpocket wins 10370 with Two pair, As and 10s (10♦ A♥)",
    "pot": 52260
+  },
+  {
+   "table": 3,
+   "handNo": 9,
+   "text": "Table 3 · Hand 9 · blinds 25/50 · Switchback calls 50, Deuce folds, Icebox calls 50, Fossil calls 50, Magnet calls 25, Undertow checks, [flop: 5♣ 4♦ 4♠], Magnet checks, Undertow checks, Switchback checks, Icebox checks, Fossil checks, [turn: 5♣ 4♦ 4♠ 8♦], Magnet checks, Undertow checks, Switchback checks, Icebox checks, Fossil checks, [river: 5♣ 4♦ 4♠ 8♦ 7♦], Magnet checks, Undertow checks, Switchback checks, Icebox checks, Fossil checks → Magnet wins 250 with Straight, 8 high (Q♣ 6♠)",
+   "pot": 250
   }
  ],
  "finishes": [
