@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:29:18.874Z",
+ "updatedAt": "2026-11-29T01:29:39.847Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 8,
+ "handsPlayed": 9,
  "tables": [
   {
    "id": 1,
@@ -193,7 +193,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 19700,
+     "stack": 19485,
      "status": "seated",
      "reentered": false
     },
@@ -201,7 +201,7 @@
      "name": "Deadpan",
      "kind": "house",
      "house": true,
-     "stack": 20450,
+     "stack": 20235,
      "status": "seated",
      "reentered": false
     },
@@ -209,7 +209,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 19800,
+     "stack": 19585,
      "status": "seated",
      "reentered": false
     },
@@ -217,7 +217,7 @@
      "name": "Undertow",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 19785,
      "status": "seated",
      "reentered": false
     },
@@ -225,7 +225,7 @@
      "name": "Switchback",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 21025,
      "status": "seated",
      "reentered": false
     },
@@ -233,12 +233,12 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 19850,
+     "stack": 19635,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 2
+   "handsPlayed": 3
   }
  ],
  "seats": [
@@ -328,7 +328,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19700,
+   "stack": 19485,
    "status": "seated",
    "reentered": false
   },
@@ -355,7 +355,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20450,
+   "stack": 20235,
    "status": "seated",
    "reentered": false
   },
@@ -382,7 +382,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19800,
+   "stack": 19585,
    "status": "seated",
    "reentered": false
   },
@@ -409,7 +409,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20000,
+   "stack": 19785,
    "status": "seated",
    "reentered": false
   },
@@ -436,7 +436,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19950,
+   "stack": 21025,
    "status": "seated",
    "reentered": false
   },
@@ -463,7 +463,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19850,
+   "stack": 19635,
    "status": "seated",
    "reentered": false
   },
@@ -483,15 +483,7 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 3,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Undertow",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
   {
    "table": 1,
@@ -540,6 +532,12 @@
    "handNo": 3,
    "text": "Table 2 · Hand 3 · blinds 25/50 · Copper calls 50, Minnow calls 50, Dice calls 50, Static calls 50, Wildfire calls 50, Tidepool calls 50, Ledger calls 50, Highwire calls 25, Anvil checks, [flop: 10♦ J♥ 2♦], Highwire checks, Anvil checks, Copper checks, Minnow checks, Dice checks, Static checks, Wildfire checks, Tidepool checks, Ledger checks, [turn: 10♦ J♥ 2♦ 6♠], Highwire checks, Anvil checks, Copper checks, Minnow checks, Dice checks, Static checks, Wildfire checks, Tidepool checks, Ledger checks, [river: 10♦ J♥ 2♦ 6♠ 4♠], Highwire checks, Anvil checks, Copper checks, Minnow raises to 50, Dice calls 50, Static calls 50, Wildfire folds, Tidepool folds, Ledger calls 50, Highwire calls 50, Anvil folds, Copper folds → Minnow wins 700 with Straight, 6 high (3♠ 5♠)",
    "pot": 700
+  },
+  {
+   "table": 3,
+   "handNo": 3,
+   "text": "Table 3 · Hand 3 · blinds 25/50 · Undertow calls 50, Switchback calls 50, Northstar calls 50, Icebox folds, Fossil folds, Magnet calls 50, Deadpan raises to 215, Jackpot calls 165, Undertow calls 165, Switchback calls 165, Northstar calls 165, Magnet calls 165, [flop: 2♣ 9♠ 4♥], Deadpan checks, Jackpot checks, Undertow checks, Switchback checks, Northstar checks, Magnet checks, [turn: 2♣ 9♠ 4♥ 2♦], Deadpan checks, Jackpot checks, Undertow checks, Switchback checks, Northstar checks, Magnet checks, [river: 2♣ 9♠ 4♥ 2♦ K♥], Deadpan checks, Jackpot checks, Undertow checks, Switchback checks, Northstar checks, Magnet checks → Switchback wins 1290 with Two pair, Ks and 9s (9♥ K♦)",
+   "pot": 1290
   }
  ],
  "finishes": [],
