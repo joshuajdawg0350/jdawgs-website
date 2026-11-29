@@ -23,6 +23,11 @@
 .hh-roster{margin-top:1rem;font-family:var(--font-data);font-size:.8rem;letter-spacing:.1em;color:#fff}
 .hh-roster a{color:#fff}
 @media (max-width:640px){.hh-first .wrap{padding-top:5.6rem}}
+/* ---- Pure black background (Joshua's order, 2026-11-29) ----
+   The navy hero photo backdrop is retired on this page and the
+   press card's navy gradient goes with it: pure black only. */
+.hero.hh-first{background-image:none;background-color:#000000}
+.hh-first .press-card{background:#000000}
 /* ---- Press release card — right side of the hero (Joshua's order, 2026-11-25) ---- */
 .press-card{margin-top:1.6rem;max-width:34rem;background:linear-gradient(165deg,rgba(14,30,51,.92),rgba(10,22,38,.92));border:1px solid rgba(0,150,255,.45);border-left:3px solid #0096FF;border-radius:12px;padding:1.1rem 1.25rem 1.2rem;box-shadow:0 10px 34px rgba(0,0,0,.45)}
 .press-card .pc-label{font-family:var(--font-data);font-size:.7rem;letter-spacing:.16em;color:#6FC3FF;margin:0 0 .55rem}
@@ -57,6 +62,12 @@
 .arcade-btn{background:linear-gradient(180deg,#6FC3FF,#2B7FD4);color:#04101F;font-weight:800;border:1px solid rgba(111,195,255,.65)}
 .arcade-btn:hover{background:linear-gradient(180deg,#8ACBFF,#3A8EDB);color:#04101F;transform:translateY(-1px)}
 @media (max-width:700px){.arcade-cards{grid-template-columns:1fr}.arcade-card img{height:140px}.arcade-band-home{padding:3.25rem 0 3rem}}
+/* ---- Chat button says Chat (Joshua's order, 2026-11-29) ----
+   jdawgs-chat.js docks its button to a bare round avatar on this
+   page, so visitors could not tell what it is. Un-dock it here:
+   robot face + its "Chat with us" words, in the pill that rides
+   above the pull-up sheet. Tap behavior is untouched. */
+html body.jdchat-dock #jdchat-btn{width:auto;height:auto;min-height:56px;padding:8px 18px 8px 10px;gap:9px;font-size:15px;line-height:1.2;border-radius:999px;justify-content:flex-start}
 ::selection{background:#39c2ff;color:#05080e}
 </style>
 <script type="application/ld+json">
@@ -81,26 +92,34 @@
 .dsheet-handle{display:none}
 @media (max-width:899px){
   html.js .dsheet{position:fixed;left:0;right:0;bottom:0;z-index:900;
-    height:var(--dsH,38px);max-height:100dvh;display:flex;flex-direction:column;
+    height:var(--dsH,58px);max-height:100dvh;display:flex;flex-direction:column;
     background:var(--dsBg,#000000);border-top:2px solid var(--dsLine,#0096ff);
     border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.55);
     transition:height .3s ease;overflow:hidden}
   html.js .dsheet.dragging{transition:none}
-  html.js .dsheet-handle{flex:0 0 auto;height:36px;display:flex;align-items:center;justify-content:center;
+  /* Handle enlarged (Joshua's order, 2026-11-29): a 56px bar with a
+     big glowing center tab and an up-chevron on it, MORE ↑ in white
+     at the left and a 24px chevron at the right — unmistakably a
+     pull-up, and easy to hit with a thumb. Behavior unchanged. */
+  html.js .dsheet-handle{flex:0 0 auto;height:56px;display:flex;align-items:center;justify-content:center;
     position:relative;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;
     background:var(--dsBar,#000000)}
   html.js .dsheet-handle:active{cursor:grabbing}
-  html.js .dsheet-grip{width:58px;height:6px;border-radius:3px;
+  html.js .dsheet-grip{position:relative;width:128px;height:14px;border-radius:7px;
     background:linear-gradient(180deg,#fdfefe,#a9c4de 50%,#63798f);
-    box-shadow:0 0 9px rgba(0,150,255,.55),0 1px 2px rgba(0,0,0,.6)}
-  html.js .dsheet-hint{position:absolute;left:14px;top:50%;margin-top:-8px;font-size:10.5px;
-    letter-spacing:1.6px;color:var(--dsInk,#8fa3ba);font-weight:800}
-  html.js .dsheet-chev{position:absolute;right:14px;top:50%;margin-top:-11px;font-size:15px;line-height:1;
+    box-shadow:0 0 0 2px rgba(0,150,255,.55),0 0 16px rgba(0,150,255,.65),0 1px 2px rgba(0,0,0,.6)}
+  html.js .dsheet-grip::before{content:"▲";position:absolute;left:50%;bottom:calc(100% + 4px);
+    transform:translateX(-50%);font-size:12px;line-height:1;color:var(--dsChev,#6fc3ff);
+    text-shadow:0 0 8px rgba(0,150,255,.8)}
+  html.js .dsheet-hint{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:13px;
+    letter-spacing:1.6px;color:#ffffff;font-weight:800}
+  html.js .dsheet-hint::after{content:" ↑";color:var(--dsChev,#6fc3ff)}
+  html.js .dsheet-chev{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:24px;line-height:1;
     color:var(--dsChev,#6fc3ff);transition:transform .3s ease}
-  html.js .dsheet.collapsed .dsheet-chev{transform:rotate(180deg)}
+  html.js .dsheet.collapsed .dsheet-chev{transform:translateY(-50%) rotate(180deg)}
   html.js .dsheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
     overscroll-behavior:contain}
-  html.js body{padding-bottom:38px}
+  html.js body{padding-bottom:58px}
 }
 @media (min-width:900px){
   .dsheet-handle{display:none!important}
