@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:15:01.045Z",
+ "updatedAt": "2026-11-29T01:15:24.219Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 36,
+ "handsPlayed": 37,
  "tables": [
   {
    "id": 1,
@@ -169,7 +169,7 @@
      "name": "Icebox",
      "kind": "house",
      "house": true,
-     "stack": 2980,
+     "stack": 2930,
      "status": "seated",
      "reentered": false
     },
@@ -185,7 +185,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 76415,
+     "stack": 76490,
      "status": "seated",
      "reentered": false
     },
@@ -233,12 +233,12 @@
      "name": "Marble",
      "kind": "house",
      "house": true,
-     "stack": 22540,
+     "stack": 22515,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 10
+   "handsPlayed": 11
   }
  ],
  "seats": [
@@ -274,7 +274,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 2980,
+   "stack": 2930,
    "status": "seated",
    "reentered": false
   },
@@ -328,7 +328,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 76415,
+   "stack": 76490,
    "status": "seated",
    "reentered": false
   },
@@ -364,7 +364,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 22540,
+   "stack": 22515,
    "status": "seated",
    "reentered": false
   },
@@ -483,22 +483,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 11,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Fossil",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 10,
-   "text": "Table 2 · Hand 10 · blinds 25/50 · Minnow calls 50, Tempo folds, Pickpocket calls 50, Northstar folds, Ledger folds, Anvil checks, [flop: 5♣ 8♦ A♥], Anvil checks, Minnow checks, Pickpocket checks, [turn: 5♣ 8♦ A♥ 5♦], Anvil checks, Minnow checks, Pickpocket checks, [river: 5♣ 8♦ A♥ 5♦ Q♣], Anvil checks, Minnow checks, Pickpocket raises to 105, Anvil calls 105, Minnow calls 105 → Anvil wins 245 with Two pair, Qs and 5s (Q♠ J♥); Pickpocket wins 245 with Two pair, Qs and 5s (10♠ Q♥)",
-   "pot": 490
-  },
   {
    "table": 3,
    "handNo": 8,
@@ -552,6 +538,12 @@
    "handNo": 13,
    "text": "Table 2 · Hand 13 · blinds 25/50 · Northstar folds, Ledger folds, Anvil calls 50, Minnow calls 50, Tempo calls 25, Pickpocket checks, [flop: 8♣ 3♦ A♠], Tempo checks, Pickpocket checks, Anvil checks, Minnow checks, [turn: 8♣ 3♦ A♠ J♦], Tempo checks, Pickpocket checks, Anvil checks, Minnow checks, [river: 8♣ 3♦ A♠ J♦ K♦], Tempo checks, Pickpocket checks, Anvil checks, Minnow checks → Minnow wins 200 with Two pair, Ks and Js (K♣ J♣)",
    "pot": 200
+  },
+  {
+   "table": 3,
+   "handNo": 11,
+   "text": "Table 3 · Hand 11 · blinds 25/50 · Fossil folds, Magnet calls 50, Undertow folds, Marble folds, Icebox checks, [flop: Q♠ 6♠ 5♠], Icebox checks, Magnet checks, [turn: Q♠ 6♠ 5♠ A♠], Icebox checks, Magnet checks, [river: Q♠ 6♠ 5♠ A♠ J♦], Icebox checks, Magnet checks → Magnet wins 125 with Two pair, Js and 6s (J♣ 6♦)",
+   "pot": 125
   }
  ],
  "finishes": [
