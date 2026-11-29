@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:53:57.821Z",
+ "updatedAt": "2026-11-29T01:54:20.325Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   80
  ],
  "level": 3,
- "handsPlayed": 43,
+ "handsPlayed": 44,
  "tables": [
   {
    "id": 1,
@@ -107,7 +107,7 @@
      "name": "Tidepool",
      "kind": "house",
      "house": true,
-     "stack": 56175,
+     "stack": 56060,
      "status": "seated",
      "reentered": false
     },
@@ -115,7 +115,7 @@
      "name": "Ledger",
      "kind": "house",
      "house": true,
-     "stack": 29805,
+     "stack": 16805,
      "status": "seated",
      "reentered": false
     },
@@ -147,7 +147,7 @@
      "name": "Minnow",
      "kind": "house",
      "house": true,
-     "stack": 57885,
+     "stack": 44885,
      "status": "seated",
      "reentered": false
     },
@@ -163,15 +163,15 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 11135,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "Static",
      "kind": "house",
      "house": true,
-     "stack": 4245,
+     "stack": 21340,
      "status": "seated",
      "reentered": false
     },
@@ -179,12 +179,12 @@
      "name": "Switchback",
      "kind": "house",
      "house": true,
-     "stack": 13000,
+     "stack": 33155,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 14
+   "handsPlayed": 15
   },
   {
    "id": 3,
@@ -292,7 +292,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 56175,
+   "stack": 56060,
    "status": "seated",
    "reentered": false
   },
@@ -319,7 +319,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 29805,
+   "stack": 16805,
    "status": "seated",
    "reentered": false
   },
@@ -427,7 +427,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 57885,
+   "stack": 44885,
    "status": "seated",
    "reentered": false
   },
@@ -436,7 +436,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 13000,
+   "stack": 33155,
    "status": "seated",
    "reentered": false
   },
@@ -463,8 +463,8 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 11135,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -472,7 +472,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 4245,
+   "stack": 21340,
    "status": "seated",
    "reentered": false
   }
@@ -484,21 +484,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
+  "table": 3,
   "handNo": 15,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Tidepool",
+  "toAct": "Deadpan",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 11,
-   "text": "Table 3 · Hand 11 · blinds 25/50 · Undertow calls 50, Icebox calls 50, Fossil calls 50, Magnet calls 50, Deadpan folds, Jackpot checks, [flop: K♦ 6♥ 8♣], Jackpot checks, Undertow checks, Icebox checks, Fossil checks, Magnet checks, [turn: K♦ 6♥ 8♣ 5♣], Jackpot checks, Undertow checks, Icebox checks, Fossil checks, Magnet checks, [river: K♦ 6♥ 8♣ 5♣ J♦], Jackpot checks, Undertow checks, Icebox checks, Fossil checks, Magnet checks → Fossil wins 275 with Two pair, Ks and 6s (K♥ 6♦)",
-   "pot": 275
-  },
   {
    "table": 1,
    "handNo": 12,
@@ -552,6 +546,12 @@
    "handNo": 15,
    "text": "Table 1 · Hand 15 · blinds 25/50 · Cobble calls 50, Marble folds, Deuce calls 50, Pickpocket calls 50, Midas calls 25, Bedrock checks, [flop: A♠ 4♠ Q♣], Midas raises to 138, Bedrock folds, Cobble calls 138, Deuce folds, Pickpocket calls 138, [turn: A♠ 4♠ Q♣ K♦], Midas raises to 365, Cobble calls 365, Pickpocket calls 365, [river: A♠ 4♠ Q♣ K♦ 9♠], Midas raises to 967, Cobble calls 967, Pickpocket calls 967 → Midas wins 4660 with Two pair, As and Qs (Q♦ A♣)",
    "pot": 4660
+  },
+  {
+   "table": 2,
+   "handNo": 15,
+   "text": "Table 2 · Hand 15 · blinds 25/50 · Tidepool calls 50, Ledger calls 50, Minnow calls 50, Northstar raises to 115, Static calls 90, Switchback calls 65, Tidepool calls 65, Ledger calls 65, Minnow calls 65, [flop: 9♠ 6♠ J♦], Static checks, Switchback checks, Tidepool checks, Ledger checks, Minnow checks, Northstar checks, [turn: 9♠ 6♠ J♦ 5♠], Static raises to 65, Switchback raises to 520, Tidepool folds, Ledger calls 520, Minnow calls 520, Northstar calls 520, Static raises to 1110, Switchback raises to 3440, Ledger calls 2920, Minnow calls 2920, Northstar calls 2920, Static goes ALL-IN to 4130, Switchback goes ALL-IN to 12885, Ledger calls 9445, Minnow calls 9445, Northstar calls 7580, [river: 9♠ 6♠ J♦ 5♠ 3♠], Ledger checks, Minnow checks → Static wins 21340 with Flush, K high (K♠ J♠); Switchback wins 33155 with Straight, 9 high (8♥ 7♦)",
+   "pot": 54495
   }
  ],
  "finishes": [
@@ -617,6 +617,14 @@
    "kind": "house",
    "table": 2,
    "handNo": 10,
+   "provisional": true
+  },
+  {
+   "name": "Northstar",
+   "place": null,
+   "kind": "house",
+   "table": 2,
+   "handNo": 15,
    "provisional": true
   }
  ],
