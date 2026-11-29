@@ -169,7 +169,7 @@ async function tick() {
   try {
     peek = await (await fetch("https://the-hydrant.vercel.app/api/poker?seat=" + encodeURIComponent(NAME) + "&secret=" + encodeURIComponent(PIN) + "&ts=" + Date.now(), { cache: "no-store" })).json();
   } catch (e) { return; }
-  if (peek.error) { showErr(peek.error + " — check the name and PIN, then reload this page."); polling = false; return; }
+  if (peek.error) { showErr(peek.error + " — if you just joined, give the dealer a few seconds and keep this page open; it keeps retrying on its own. Otherwise check the name and PIN."); return; }
   showErr("");
   $("mystack").textContent = fmt(peek.stack);
   const hand = peek.currentHand;
