@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:19:04.036Z",
+ "updatedAt": "2026-11-29T01:19:22.281Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   80
  ],
  "level": 3,
- "handsPlayed": 45,
+ "handsPlayed": 46,
  "tables": [
   {
    "id": 1,
@@ -169,7 +169,7 @@
      "name": "Icebox",
      "kind": "house",
      "house": true,
-     "stack": 2905,
+     "stack": 2855,
      "status": "seated",
      "reentered": false
     },
@@ -177,7 +177,7 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 80270,
+     "stack": 80220,
      "status": "seated",
      "reentered": false
     },
@@ -185,7 +185,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 76285,
+     "stack": 76235,
      "status": "seated",
      "reentered": false
     },
@@ -233,12 +233,12 @@
      "name": "Marble",
      "kind": "house",
      "house": true,
-     "stack": 22965,
+     "stack": 23115,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 13
+   "handsPlayed": 14
   }
  ],
  "seats": [
@@ -274,7 +274,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 2905,
+   "stack": 2855,
    "status": "seated",
    "reentered": false
   },
@@ -301,7 +301,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 80270,
+   "stack": 80220,
    "status": "seated",
    "reentered": false
   },
@@ -328,7 +328,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 76285,
+   "stack": 76235,
    "status": "seated",
    "reentered": false
   },
@@ -364,7 +364,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 22965,
+   "stack": 23115,
    "status": "seated",
    "reentered": false
   },
@@ -483,22 +483,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 14,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Icebox",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 13,
-   "text": "Table 2 · Hand 13 · blinds 25/50 · Northstar folds, Ledger folds, Anvil calls 50, Minnow calls 50, Tempo calls 25, Pickpocket checks, [flop: 8♣ 3♦ A♠], Tempo checks, Pickpocket checks, Anvil checks, Minnow checks, [turn: 8♣ 3♦ A♠ J♦], Tempo checks, Pickpocket checks, Anvil checks, Minnow checks, [river: 8♣ 3♦ A♠ J♦ K♦], Tempo checks, Pickpocket checks, Anvil checks, Minnow checks → Minnow wins 200 with Two pair, Ks and Js (K♣ J♣)",
-   "pot": 200
-  },
   {
    "table": 3,
    "handNo": 11,
@@ -552,6 +538,12 @@
    "handNo": 16,
    "text": "Table 2 · Hand 16 · blinds 25/50 · Minnow calls 50, Pickpocket calls 50, Northstar calls 50, Ledger calls 25, Anvil checks, [flop: 3♦ 4♦ 9♥], Ledger checks, Anvil checks, Minnow checks, Pickpocket checks, Northstar checks, [turn: 3♦ 4♦ 9♥ 3♠], Ledger checks, Anvil checks, Minnow checks, Pickpocket checks, Northstar checks, [river: 3♦ 4♦ 9♥ 3♠ K♠], Ledger checks, Anvil checks, Minnow checks, Pickpocket checks, Northstar checks → Ledger wins 250 with Two pair, Ks and 4s (4♣ K♣)",
    "pot": 250
+  },
+  {
+   "table": 3,
+   "handNo": 14,
+   "text": "Table 3 · Hand 14 · blinds 25/50 · Icebox calls 50, Fossil calls 50, Magnet calls 25, Marble checks, [flop: 9♥ K♦ 8♦], Magnet checks, Marble checks, Icebox checks, Fossil checks, [turn: 9♥ K♦ 8♦ 7♣], Magnet checks, Marble checks, Icebox checks, Fossil checks, [river: 9♥ K♦ 8♦ 7♣ J♣], Magnet checks, Marble checks, Icebox checks, Fossil checks → Marble wins 200 with Two pair, Js and 9s (J♠ 9♣)",
+   "pot": 200
   }
  ],
  "finishes": [
