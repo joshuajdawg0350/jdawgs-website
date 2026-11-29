@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T04:27:33.241Z",
+ "updatedAt": "2026-11-29T04:27:51.461Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   100
  ],
  "level": 4,
- "handsPlayed": 63,
+ "handsPlayed": 64,
  "tables": [
   {
    "id": 1,
@@ -201,7 +201,7 @@
      "name": "Icebox",
      "kind": "house",
      "house": true,
-     "stack": 1280,
+     "stack": 1050,
      "status": "seated",
      "reentered": false
     },
@@ -209,7 +209,7 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 20230,
+     "stack": 20085,
      "status": "seated",
      "reentered": false
     },
@@ -217,7 +217,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 76055,
+     "stack": 75825,
      "status": "seated",
      "reentered": false
     },
@@ -225,7 +225,7 @@
      "name": "Deadpan",
      "kind": "house",
      "house": true,
-     "stack": 19695,
+     "stack": 19465,
      "status": "seated",
      "reentered": false
     },
@@ -233,7 +233,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 2215,
+     "stack": 3050,
      "status": "seated",
      "reentered": false
     },
@@ -246,7 +246,7 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 20
+   "handsPlayed": 21
   }
  ],
  "seats": [
@@ -282,7 +282,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 1280,
+   "stack": 1050,
    "status": "seated",
    "reentered": false
   },
@@ -309,7 +309,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20230,
+   "stack": 20085,
    "status": "seated",
    "reentered": false
   },
@@ -336,7 +336,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 76055,
+   "stack": 75825,
    "status": "seated",
    "reentered": false
   },
@@ -363,7 +363,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19695,
+   "stack": 19465,
    "status": "seated",
    "reentered": false
   },
@@ -390,7 +390,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 2215,
+   "stack": 3050,
    "status": "seated",
    "reentered": false
   },
@@ -500,22 +500,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 21,
-  "stage": "preflop",
-  "board": [],
-  "pot": 90,
-  "toAct": "Deadpan",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 18,
-   "text": "Table 3 · Hand 18 · blinds 25/50 · Icebox folds, Fossil calls 50, Magnet calls 50, Deadpan calls 50, Jackpot raises to 185, Undertow folds, Fossil calls 135, Magnet calls 135, Deadpan calls 135, [flop: 4♣ 7♣ 3♦], Jackpot checks, Fossil checks, Magnet checks, Deadpan checks, [turn: 4♣ 7♣ 3♦ 3♥], Jackpot raises to 70, Fossil folds, Magnet calls 70, Deadpan calls 70, [river: 4♣ 7♣ 3♦ 3♥ 4♦], Jackpot raises to 70, Magnet calls 70, Deadpan calls 70 → Jackpot wins 1210 with Two pair, As and 4s (A♦ A♠)",
-   "pot": 1210
-  },
   {
    "table": 1,
    "handNo": 19,
@@ -569,6 +555,12 @@
    "handNo": 21,
    "text": "Table 2 · Hand 21 · blinds 30/60 · vegachiefofstaff folds, Tidepool calls 60, Ledger folds, Minnow calls 60, Static calls 30, Switchback checks, [flop: 8♠ 10♦ 6♦], Static checks, Switchback checks, Tidepool checks, Minnow checks, [turn: 8♠ 10♦ 6♦ 4♠], Static checks, Switchback checks, Tidepool checks, Minnow checks, [river: 8♠ 10♦ 6♦ 4♠ Q♦], Static checks, Switchback checks, Tidepool checks, Minnow checks → Tidepool wins 240 with Pair of 10s (7♦ 10♠)",
    "pot": 240
+  },
+  {
+   "table": 3,
+   "handNo": 21,
+   "text": "Table 3 · Hand 21 · blinds 30/60 · Deadpan calls 60, Jackpot calls 60, Undertow folds, Icebox calls 60, Fossil calls 30, Magnet checks, [flop: 8♥ 10♠ J♠], Fossil checks, Magnet checks, Deadpan checks, Jackpot checks, Icebox checks, [turn: 8♥ 10♠ J♠ J♥], Fossil checks, Magnet checks, Deadpan checks, Jackpot raises to 85, Icebox calls 85, Fossil calls 85, Magnet calls 85, Deadpan calls 85, [river: 8♥ 10♠ J♠ J♥ 2♣], Fossil checks, Magnet checks, Deadpan checks, Jackpot raises to 85, Icebox calls 85, Fossil folds, Magnet calls 85, Deadpan calls 85 → Jackpot wins 1065 with Three of a kind, Js (J♦ 5♥)",
+   "pot": 1065
   }
  ],
  "finishes": [
