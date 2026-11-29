@@ -56,6 +56,7 @@
   #actionMain{font-size:21px;font-weight:800;line-height:1.22;color:#fff;margin-top:4px}
   #handText{font-size:18px;line-height:1.3;color:#e8f2fb;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   #handText b{color:var(--steel)}
+  #freshPill{position:absolute;right:16px;bottom:10px;z-index:30;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--steel);font-size:12px;font-weight:800;letter-spacing:.08em;white-space:nowrap;pointer-events:none}
   .waiting{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:28px;font-weight:850;padding:40px}
   @media (max-aspect-ratio:4/3){
     #stage{width:100vw;height:100vh;grid-template-rows:52px 1fr 96px;padding:12px}
@@ -101,6 +102,7 @@
     </div>
     <div id="handText">The live hand and latest Table 1 result appear here.</div>
   </footer>
+  <div id="freshPill">Updated —</div>
 </main>
 
 <script>
@@ -114,6 +116,10 @@
     : ["https://raw.githubusercontent.com/joshuajdawg0350/jdawgs-website/main/agent-poker/state.json", "../state.json"];
   var lastState = null;
   var lastSignature = "";
+  var displayedAtMs = null; // timestamp of the state on screen (its own updatedAt)
+  var bootAt = Date.now();
+  var STALE_MS = 45000;        // watchdog limit: reload if the picture gets older than this
+  var RELOAD_GUARD_MS = 180000; // never reload more than once per 3 minutes
 
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -225,6 +231,8 @@
     var state = normalize(raw);
     if(!state) return;
     lastState = state;
+    var parsedUpdated = state.updatedAt ? Date.parse(state.updatedAt) : NaN;
+    displayedAtMs = isNaN(parsedUpdated) ? Date.now() : parsedUpdated;
 
     document.getElementById("gameStatus").textContent = String(state.status).toUpperCase();
     document.getElementById("handCount").textContent = fmt(state.handsPlayed);
@@ -345,8 +353,46 @@
       }
     });
   }
+  function dataAgeMs(){
+    if(displayedAtMs == null) return null;
+    return Math.max(0, Date.now() - displayedAtMs);
+  }
+  function updatePill(){
+    var pill = document.getElementById("freshPill");
+    if(!pill) return;
+    var age = dataAgeMs();
+    if(age == null){ pill.textContent = "Updated —"; return; }
+    var s = Math.floor(age / 1000);
+    if(s < 2) pill.textContent = "Updated just now";
+    else if(s < 60) pill.textContent = "Updated " + s + "s ago";
+    else pill.textContent = "Updated " + Math.floor(s / 60) + "m " + (s % 60) + "s ago";
+  }
+  function reloadAllowed(){
+    try{
+      var last = Number(localStorage.getItem("apTableReloadAt") || 0);
+      return Date.now() - last >= RELOAD_GUARD_MS;
+    }catch(e){ return true; }
+  }
+  function stampReload(){
+    try{ localStorage.setItem("apTableReloadAt", String(Date.now())); }catch(e){}
+  }
+  function watchdog(){
+    // A finished game is allowed to sit still; anything else must keep advancing.
+    if(lastState && /finish|complete|ended|done/i.test(String(lastState.status))) return;
+    var stale = false;
+    var age = dataAgeMs();
+    if(age != null && age > STALE_MS) stale = true;
+    if(!lastState && Date.now() - bootAt > 60000) stale = true; // first frame never arrived
+    if(stale && reloadAllowed()){
+      stampReload();
+      location.reload();
+    }
+  }
   load();
   setInterval(load, 5000);
+  setInterval(updatePill, 1000);
+  setInterval(watchdog, 5000);
+  updatePill();
 })();
 </script>
 </body>
