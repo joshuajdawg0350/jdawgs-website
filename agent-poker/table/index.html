@@ -52,11 +52,11 @@
   .seat{position:absolute;width:196px;min-height:80px;transform:translate(-50%,-50%);background:#000;border:1px solid #4a6884;border-radius:14px;padding:9px 12px 8px;text-align:center;box-shadow:0 16px 32px rgba(0,0,0,.68),0 4px 9px rgba(0,0,0,.5);z-index:5;overflow:hidden}
   .seat .name{font-size:23px;font-weight:950;line-height:1.02;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 7px rgba(0,0,0,.75);position:relative;z-index:1}
   .seat .stackrow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:5px;position:relative;z-index:1}
-  .seat .chipstack{position:relative;width:26px;height:20px;flex:0 0 26px}
-  .seat .chipstack i{position:absolute;left:1px;width:24px;height:9px;border-radius:50%;background:conic-gradient(from 8deg,#e8f1f8 0 11%,var(--steel-dark) 11% 25%,#e8f1f8 25% 36%,var(--steel-dark) 36% 50%,#e8f1f8 50% 61%,var(--steel-dark) 61% 75%,#e8f1f8 75% 86%,var(--steel-dark) 86% 100%);border:1px solid #1d2c3a;box-shadow:0 1px 2px rgba(0,0,0,.65),inset 0 0 0 2.5px rgba(47,127,196,.55)}
-  .seat .chipstack i:nth-child(1){bottom:0}
-  .seat .chipstack i:nth-child(2){bottom:5px}
-  .seat .chipstack i:nth-child(3){bottom:10px}
+  .seat .stacks{position:relative;display:flex;align-items:flex-end;gap:4px;min-height:22px;padding-bottom:3px}
+  .seat .stacks:after{content:"";position:absolute;left:2px;right:2px;bottom:-1px;height:6px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(2.5px);z-index:0}
+  .seat .chipcol{position:relative;width:31px;flex:0 0 31px;z-index:1}
+  .seat .chip{position:absolute;left:0;width:31px;height:13px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 55%),radial-gradient(ellipse at center,#16406b 0 50%,rgba(0,0,0,0) 53%),conic-gradient(from 8deg,#d7e1ec 0deg 15deg,#0e2c49 15deg 45deg,#d7e1ec 45deg 60deg,#0e2c49 60deg 90deg,#d7e1ec 90deg 105deg,#0e2c49 105deg 135deg,#d7e1ec 135deg 150deg,#0e2c49 150deg 180deg,#d7e1ec 180deg 195deg,#0e2c49 195deg 225deg,#d7e1ec 225deg 240deg,#0e2c49 240deg 270deg,#d7e1ec 270deg 285deg,#0e2c49 285deg 315deg,#d7e1ec 315deg 330deg,#0e2c49 330deg 360deg);border:1px solid #aebdd0;box-shadow:inset 0 -3px 4px rgba(0,0,0,.55),inset 0 1px 2px rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.6)}
+  .seat .chip .cj{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-weight:800;font-size:9.5px;line-height:1;background:linear-gradient(165deg,#ffffff 0%,#c2cfdd 30%,#f4f8fc 52%,#8799ae 75%,#e3ebf3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
   .seat .stack{font-size:20px;font-weight:900;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,.7)}
   .seat .stack small{font-size:11px;color:var(--steel);letter-spacing:.11em;text-transform:uppercase;margin-right:5px}
   .seat .status{display:inline-block;margin-top:6px;padding:2.5px 10px;border-radius:999px;background:linear-gradient(180deg,#2b5c88,#173650);border:1px solid rgba(158,208,248,.45);box-shadow:inset 0 1px 0 rgba(230,244,255,.35),0 2px 6px rgba(0,0,0,.45);color:#e8f4ff;font-size:12px;font-weight:950;letter-spacing:.11em;text-transform:uppercase;position:relative;z-index:1}
@@ -81,7 +81,7 @@
     #stage{width:100vw;height:100vh;grid-template-rows:52px 1fr 96px;padding:12px}
     h1{font-size:27px}.sub{display:none}.stat{min-width:92px}.stat b{font-size:19px}
     #felt{width:86%;height:72%}#felt:before{inset:18px}.card{width:76px;height:108px}.card .corner{width:24px}.card .corner .r{font-size:21px}.card .corner .s{font-size:16px}.card .pip{font-size:46px}.card .pipRank{font-size:68px}.card.back .backJ{font-size:46px}.card.back:before{inset:5px}
-    .seat{width:166px}.seat .name{font-size:20px}.seat .stack{font-size:17px}
+    .seat{width:166px}.seat .name{font-size:20px}.seat .stack{font-size:17px}.seat .chipcol{width:26px;flex-basis:26px}.seat .chip{width:26px;height:11px}.seat .chip .cj{font-size:8px}
     #handText{font-size:15px}
   }
 </style>
@@ -262,6 +262,21 @@
   function emptyCard(label){
     return '<div class="card back" role="img" aria-label="' + esc(label) + ' — not yet dealt"><span class="backJ">J</span></div>';
   }
+  function chipColHtml(n){
+    var s = '<span class="chipcol" style="height:' + (13 + (n - 1) * 4.5) + 'px">';
+    for(var i = 0; i < n; i++){
+      s += '<i class="chip" style="bottom:' + (i * 4.5) + 'px;z-index:' + (i + 1) + '">' +
+        (i === n - 1 ? '<span class="cj">J</span>' : '') + '</i>';
+    }
+    return s + '</span>';
+  }
+  function stacksHtml(stack){
+    var v = Number(stack) || 0;
+    if(v <= 0) return '<span class="stacks" aria-hidden="true"></span>';
+    var n = Math.max(3, Math.min(16, Math.round(Math.sqrt(v) / 26)));
+    if(n > 8) return '<span class="stacks" aria-hidden="true">' + chipColHtml(Math.ceil(n / 2)) + chipColHtml(n - Math.ceil(n / 2)) + '</span>';
+    return '<span class="stacks" aria-hidden="true">' + chipColHtml(n) + '</span>';
+  }
   function seatPosition(index, count){
     if(count <= 1) return {x:50, y:88};
     var start = 90; // bottom center, where Midas sits when listed first
@@ -338,7 +353,7 @@
       if(isOut) cls += " out";
       seatHtml += '<div class="' + cls + '" style="left:' + pos.x + '%;top:' + pos.y + '%">' +
         '<div class="name">' + esc(s.name) + '</div>' +
-        '<div class="stackrow"><span class="chipstack" aria-hidden="true"><i></i><i></i><i></i></span>' +
+        '<div class="stackrow">' + stacksHtml(s.stack) +
         '<div class="stack"><small>Chips</small>' + fmt(s.stack) + '</div></div>' +
         '<div class="status">' + esc(displayStatus) + '</div></div>';
     });
