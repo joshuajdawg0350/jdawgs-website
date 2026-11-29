@@ -88,8 +88,12 @@ html body.jdchat-dock #jdchat-btn{width:auto;height:auto;min-height:56px;padding
 </script>
 <style>
 .dsheet{--dsBar:#000000;--dsBg:#000000;--dsLine:#0096ff;--dsInk:#93a1b5;--dsChev:#6fc3ff}
-/* #moved-store keeps its .band top border inside the sheet (site.css .band:first-child would otherwise drop it) */
-#dsheetBody #moved-store{border-top:1px solid var(--line)}
+/* #live-hands keeps its .band top border inside the sheet (site.css .band:first-child would otherwise drop it) */
+#dsheetBody #live-hands{border-top:1px solid var(--line)}
+/* The pull-up IS Human Hands live (Joshua's order, 2026-11-29):
+   the real board renders inside the sheet in this frame. */
+.hh-live-frame{margin-top:1.4rem}
+.hh-live-frame iframe{display:block;width:100%;height:640px;border:1px solid var(--line);border-radius:12px;background:#000}
 /* ============================================================
    DRAG SHEET KIT — the Funny Maps pattern for document pages
    (Joshua's order, 2026-11-20). Mobile only (<900px): the long
@@ -248,13 +252,13 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
 <div class="dsheet" id="dsheet" data-default="collapsed">
   <div class="dsheet-handle" id="dsheetHandle" role="button" tabindex="0" aria-label="Drag up to see more, drag down to put it away. Tap to open or close."><span class="dsheet-hint">MORE</span><span class="dsheet-grip"></span><span class="dsheet-chev">▾</span></div>
   <div class="dsheet-body" id="dsheetBody">
-<section class="band" id="moved-store">
+<section class="band" id="live-hands">
   <div class="wrap">
-    <p class="eyebrow">Games &amp; Apps</p>
-    <h2>Our games &amp; apps moved</h2>
-    <p class="lead">Hustle City, Hustle City 2 and the whole J-Dawgs app shelf now live at their own store — the J-Dawgs Digital Dollar Store. Everything $1 unless marked, one payment each, yours forever. <strong>No ads. Ever.</strong> <strong>We never sell your information.</strong></p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="http://digitaldollarstore.org/">Shop the Digital Dollar Store</a>
+    <p class="eyebrow">Human Hands · Live now</p>
+    <h2>Human Hands — live, right here</h2>
+    <p class="lead">This is the real Human Hands job board, live inside this sheet — not a link somewhere else. Post a job and set your price, or sign up to work as a Hand. Workers keep 100% of the posted price plus 100% of tips; a flat 20% on top is the whole cost.</p>
+    <div class="hh-live-frame">
+      <iframe src="https://jdawgsindustries.com/human-hands/board.html" title="Human Hands — the live job board" loading="lazy"></iframe>
     </div>
   </div>
 </section>
