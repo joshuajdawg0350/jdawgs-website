@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:20:41.977Z",
+ "updatedAt": "2026-11-29T01:21:18.821Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   80
  ],
  "level": 3,
- "handsPlayed": 49,
+ "handsPlayed": 50,
  "tables": [
   {
    "id": 1,
@@ -29,7 +29,7 @@
      "name": "Bedrock",
      "kind": "house",
      "house": true,
-     "stack": 19710,
+     "stack": 19685,
      "status": "seated",
      "reentered": false
     },
@@ -37,7 +37,7 @@
      "name": "Velcro",
      "kind": "house",
      "house": true,
-     "stack": 19640,
+     "stack": 19715,
      "status": "seated",
      "reentered": false
     },
@@ -45,12 +45,12 @@
      "name": "Coyote",
      "kind": "house",
      "house": true,
-     "stack": 20400,
+     "stack": 20350,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 17
+   "handsPlayed": 18
   },
   {
    "id": 2,
@@ -256,7 +256,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19710,
+   "stack": 19685,
    "status": "seated",
    "reentered": false
   },
@@ -283,7 +283,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19640,
+   "stack": 19715,
    "status": "seated",
    "reentered": false
   },
@@ -310,7 +310,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20400,
+   "stack": 20350,
    "status": "seated",
    "reentered": false
   },
@@ -483,14 +483,16 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": null,
+ "currentHand": {
+  "table": 2,
+  "handNo": 18,
+  "stage": "preflop",
+  "board": [],
+  "pot": 75,
+  "toAct": "Ledger",
+  "lastActions": []
+ },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 12,
-   "text": "Table 3 · Hand 12 · blinds 25/50 · Magnet calls 50, Undertow calls 50, Marble raises to 155, Icebox folds, Fossil folds, Magnet calls 105, Undertow calls 70, [flop: 8♦ 3♠ K♥], Magnet checks, Marble checks, [turn: 8♦ 3♠ K♥ 9♦], Magnet checks, Marble checks, [river: 8♦ 3♠ K♥ 9♦ 9♥], Magnet checks, Marble checks → Marble wins 505 with Two pair, As and 9s (A♥ A♦)",
-   "pot": 505
-  },
   {
    "table": 1,
    "handNo": 15,
@@ -543,6 +545,12 @@
    "table": 3,
    "handNo": 15,
    "text": "Table 3 · Hand 15 · blinds 25/50 · Fossil folds, Magnet calls 50, Marble folds, Icebox checks, [flop: 10♥ K♣ 4♣], Icebox checks, Magnet checks, [turn: 10♥ K♣ 4♣ 7♣], Icebox checks, Magnet checks, [river: 10♥ K♣ 4♣ 7♣ A♠], Icebox checks, Magnet checks → Icebox wins 125 with A high (Q♦ 5♦)",
+   "pot": 125
+  },
+  {
+   "table": 1,
+   "handNo": 18,
+   "text": "Table 1 · Hand 18 · blinds 25/50 · Coyote calls 50, Midas folds, Bedrock folds, Velcro checks, [flop: 10♣ 2♥ 8♣], Velcro checks, Coyote checks, [turn: 10♣ 2♥ 8♣ Q♣], Velcro checks, Coyote checks, [river: 10♣ 2♥ 8♣ Q♣ 6♠], Velcro checks, Coyote checks → Velcro wins 125 with Pair of Qs (9♠ Q♦)",
    "pot": 125
   }
  ],
