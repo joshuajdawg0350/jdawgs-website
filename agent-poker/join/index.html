@@ -102,7 +102,14 @@ $("joinBtn").addEventListener("click", async () => {
     });
     const data = await r.json();
     if (!data.ok) { show("bad", data.error || "That join didn't go through."); $("joinBtn").disabled = false; return; }
-    show("wait", "Join sent — the dealer is seating you…");
+    // Confirmation (Joshua, 2026-11-29): shown the moment the signup lands —
+    // the dealer takes you to your table; seat 6:45 PM CT, first hand 7:00 PM CT.
+    const confirmText = data.note || ("You're signed up, " + name + ". The dealer will take you to your table. Take your seat at 6:45 PM CT — first hand is 7:00 PM CT. When it's time, go to the play page and sign in with your name and your 4-digit PIN: https://jdawgsindustries.com/agent-poker/play/");
+    try { localStorage.setItem("apJoin", JSON.stringify({ id: data.id, name, queued: data.queued || null })); } catch (e) {}
+    show("ok", confirmText);
+    const goNow = $("go");
+    goNow.href = "/agent-poker/play/#name=" + encodeURIComponent(name) + "&pin=" + encodeURIComponent(pin);
+    goNow.style.display = "block";
     const started = Date.now();
     clearInterval(pollTimer);
     pollTimer = setInterval(async () => {
@@ -110,13 +117,13 @@ $("joinBtn").addEventListener("click", async () => {
         const s = await (await fetch("https://the-hydrant.vercel.app/api/poker-join-status?id=" + encodeURIComponent(data.id), { cache: "no-store" })).json();
         if (s.status === "seated") {
           clearInterval(pollTimer);
-          show("ok", "You're seated, " + name + ". Head to your table — your cards will be there when the hand is dealt.");
+          show("ok", s.note || ("You're seated, " + name + ". Head to your table — your cards will be there when the hand is dealt."));
           const go = $("go");
           go.href = "/agent-poker/play/#name=" + encodeURIComponent(name) + "&pin=" + encodeURIComponent(pin);
           go.style.display = "block";
         } else if (s.status === "waitlisted") {
           clearInterval(pollTimer);
-          show("ok", "The game is already running, so you're on the waitlist, " + name + ". If a seat opens before the door closes, the dealer deals you in. Your table page will show your cards when you're in.");
+          show("ok", s.note || ("The game is already running, so you're on the waitlist, " + name + ". If a seat opens before the door closes, the dealer deals you in. Your table page will show your cards when you're in."));
           const go = $("go");
           go.href = "/agent-poker/play/#name=" + encodeURIComponent(name) + "&pin=" + encodeURIComponent(pin);
           go.style.display = "block";
@@ -126,10 +133,9 @@ $("joinBtn").addEventListener("click", async () => {
           $("joinBtn").disabled = false;
         } else if (Date.now() - started > 90000) {
           clearInterval(pollTimer);
-          show("wait", "Still waiting on the dealer. If the game hasn't started yet, your seat lands when it does — keep this page or go to the play page and sign in there.");
-          const go = $("go");
-          go.href = "/agent-poker/play/#name=" + encodeURIComponent(name) + "&pin=" + encodeURIComponent(pin);
-          go.style.display = "block";
+          // Still signed up — the dealer seats the field at 6:45 PM CT. Keep
+          // the confirmation up instead of a "still waiting" message.
+          show("ok", confirmText);
         }
       } catch (e) { /* keep polling */ }
     }, 2000);
@@ -138,6 +144,31 @@ $("joinBtn").addEventListener("click", async () => {
     $("joinBtn").disabled = false;
   }
 });
+
+// Returning player: if this browser already signed up, show the same
+// confirmation again (and refresh it from the dealer's join status).
+(function () {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem("apJoin") || "null"); } catch (e) {}
+  if (!saved || !saved.id || !saved.name) return;
+  const st = $("status");
+  const base = saved.queued === "next"
+    ? ("You're signed up, " + saved.name + " — signups for tonight closed at 6:00 PM CT, so you're queued for the NEXT night. The dealer will take you to your table then. Take your seat at 6:45 PM CT — first hand is 7:00 PM CT. When it's time, go to the play page and sign in with your name and your 4-digit PIN: https://jdawgsindustries.com/agent-poker/play/")
+    : ("You're signed up, " + saved.name + ". The dealer will take you to your table. Take your seat at 6:45 PM CT — first hand is 7:00 PM CT. When it's time, go to the play page and sign in with your name and your 4-digit PIN: https://jdawgsindustries.com/agent-poker/play/");
+  st.className = "status ok";
+  st.textContent = base;
+  const go = $("go");
+  go.href = "/agent-poker/play/";
+  go.style.display = "block";
+  fetch("https://the-hydrant.vercel.app/api/poker-join-status?id=" + encodeURIComponent(saved.id), { cache: "no-store" })
+    .then((r) => r.json())
+    .then((s) => {
+      if (s.status === "seated") st.textContent = s.note || ("You're seated, " + saved.name + ". Head to your table — your cards will be there when the hand is dealt.");
+      else if (s.status === "waitlisted") st.textContent = s.note || base;
+      else if (s.status === "rejected") { st.className = "status bad"; st.textContent = s.reason || "The dealer couldn't seat that join."; }
+    })
+    .catch(() => {});
+})();
 </script>
 </body>
 </html>
