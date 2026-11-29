@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T02:46:14.210Z",
+ "updatedAt": "2026-11-29T02:46:27.255Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   80
  ],
  "level": 3,
- "handsPlayed": 50,
+ "handsPlayed": 51,
  "tables": [
   {
    "id": 1,
@@ -201,7 +201,7 @@
      "name": "Icebox",
      "kind": "house",
      "house": true,
-     "stack": 1090,
+     "stack": 1040,
      "status": "seated",
      "reentered": false
     },
@@ -217,7 +217,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 76025,
+     "stack": 75975,
      "status": "seated",
      "reentered": false
     },
@@ -225,7 +225,7 @@
      "name": "Deadpan",
      "kind": "house",
      "house": true,
-     "stack": 20220,
+     "stack": 20170,
      "status": "seated",
      "reentered": false
     },
@@ -233,7 +233,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 1450,
+     "stack": 1600,
      "status": "seated",
      "reentered": false
     },
@@ -246,7 +246,7 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 16
+   "handsPlayed": 17
   }
  ],
  "seats": [
@@ -282,7 +282,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 1090,
+   "stack": 1040,
    "status": "seated",
    "reentered": false
   },
@@ -336,7 +336,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 76025,
+   "stack": 75975,
    "status": "seated",
    "reentered": false
   },
@@ -363,7 +363,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20220,
+   "stack": 20170,
    "status": "seated",
    "reentered": false
   },
@@ -390,7 +390,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 1450,
+   "stack": 1600,
    "status": "seated",
    "reentered": false
   },
@@ -500,22 +500,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 17,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Undertow",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 1,
-   "handNo": 14,
-   "text": "Table 1 · Hand 14 · blinds 25/50 · Bedrock folds, Cobble calls 50, Marble folds, Deuce calls 50, Pickpocket calls 25, Midas checks, [flop: 8♦ 5♣ 3♦], Pickpocket raises to 60, Midas calls 60, Cobble folds, Deuce calls 60, [turn: 8♦ 5♣ 3♦ K♣], Pickpocket checks, Midas checks, Deuce checks, [river: 8♦ 5♣ 3♦ K♣ A♣], Pickpocket checks, Midas checks, Deuce checks → Midas wins 190 with Pair of 8s (8♣ 4♦); Deuce wins 190 with Pair of 8s (2♠ 8♥)",
-   "pot": 380
-  },
   {
    "table": 3,
    "handNo": 14,
@@ -569,6 +555,12 @@
    "handNo": 17,
    "text": "Table 2 · Hand 17 · blinds 25/50 · Ledger calls 50, Minnow calls 50, Static calls 50, Switchback calls 50, vegachiefofstaff calls 25, Tidepool checks, [flop: 5♣ 9♠ 4♣], vegachiefofstaff checks, Tidepool checks, Ledger checks, Minnow checks, Static checks, Switchback checks, [turn: 5♣ 9♠ 4♣ 10♠], vegachiefofstaff checks, Tidepool checks, Ledger checks, Minnow checks, Static checks, Switchback checks, [river: 5♣ 9♠ 4♣ 10♠ 10♦], vegachiefofstaff checks, Tidepool checks, Ledger checks, Minnow checks, Static checks, Switchback checks → vegachiefofstaff wins 300 with Two pair, 10s and 9s (K♠ 9♥)",
    "pot": 300
+  },
+  {
+   "table": 3,
+   "handNo": 17,
+   "text": "Table 3 · Hand 17 · blinds 25/50 · Undertow folds, Icebox calls 50, Fossil folds, Magnet calls 50, Deadpan calls 25, Jackpot checks, [flop: A♥ 2♣ 6♥], Deadpan checks, Jackpot checks, Icebox checks, Magnet checks, [turn: A♥ 2♣ 6♥ 5♦], Deadpan checks, Jackpot checks, Icebox checks, Magnet checks, [river: A♥ 2♣ 6♥ 5♦ 4♣], Deadpan checks, Jackpot raises to 70, Icebox folds, Magnet folds, Deadpan folds → Jackpot takes 270 (everyone else folded)",
+   "pot": 270
   }
  ],
  "finishes": [
