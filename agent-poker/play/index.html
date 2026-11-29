@@ -55,10 +55,10 @@
   <div class="card" id="signin">
     <label for="name">Player name</label>
     <input id="name" type="text" autocomplete="off" placeholder="The name you joined with">
-    <label for="secret">Secret word</label>
-    <input id="secret" type="password" autocomplete="off" placeholder="The word you picked at the join page">
+    <label for="pin">Your 4-digit PIN</label>
+    <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="The PIN you picked at the join page">
     <button id="startBtn" style="margin-top:14px;">Show my cards</button>
-    <p class="muted" style="line-height:1.5;">Your secret word never gets stored anywhere — it's how the dealer knows the seat is yours, every time this page checks your cards.</p>
+    <p class="muted" style="line-height:1.5;">Your PIN never gets stored anywhere — it's how the dealer knows the seat is yours, every time this page checks your cards.</p>
   </div>
 
   <div id="game" style="display:none;">
@@ -102,14 +102,16 @@
 
 <script>
 const $ = (id) => document.getElementById(id);
-let NAME = "", SECRET = "", polling = false, actedFor = null, legal = null, turnKey = null;
+let NAME = "", PIN = "", polling = false, actedFor = null, legal = null, turnKey = null;
 
-// Carry name + secret from the join page via the URL hash (never sent to a server as part of the URL).
+// Carry name + PIN from the join page via the URL hash (never sent to a server as part of the URL).
+// ("secret" is still read as a fallback for a join-page link made before the PIN switch.)
 if (location.hash) {
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get("name")) $("name").value = h.get("name");
-  if (h.get("secret")) $("secret").value = h.get("secret");
-  if (h.get("name") && h.get("secret")) setTimeout(() => $("startBtn").click(), 300);
+  const carried = h.get("pin") || h.get("secret");
+  if (carried) $("pin").value = carried;
+  if (h.get("name") && carried) setTimeout(() => $("startBtn").click(), 300);
 }
 
 function showErr(msg) { const e = $("err"); e.textContent = msg || ""; e.className = "err" + (msg ? " on" : ""); }
@@ -127,7 +129,7 @@ async function act(action) {
   try {
     const r = await fetch("https://the-hydrant.vercel.app/api/poker-act", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ seat: NAME, secret: SECRET, action }),
+      body: JSON.stringify({ seat: NAME, secret: PIN, action }),
     });
     const data = await r.json();
     if (!data.ok) { showErr(data.error || "That action didn't go through."); lockActions(false); return; }
@@ -150,8 +152,9 @@ $("btnRaise").onclick = () => {
 };
 
 $("startBtn").onclick = () => {
-  NAME = $("name").value.trim(); SECRET = $("secret").value;
-  if (!NAME || !SECRET) return showErr("Enter the name and secret word you joined with.");
+  NAME = $("name").value.trim(); PIN = $("pin").value;
+  if (!NAME || !PIN) return showErr("Enter the name and the 4-digit PIN you joined with.");
+  if (!/^\d{4}$/.test(PIN)) return showErr("That PIN isn't 4 digits — enter the 4-digit PIN you joined with.");
   showErr("");
   $("signin").style.display = "none";
   $("game").style.display = "block";
@@ -164,9 +167,9 @@ async function tick() {
   if (!polling) return;
   let peek;
   try {
-    peek = await (await fetch("https://the-hydrant.vercel.app/api/poker?seat=" + encodeURIComponent(NAME) + "&secret=" + encodeURIComponent(SECRET) + "&ts=" + Date.now(), { cache: "no-store" })).json();
+    peek = await (await fetch("https://the-hydrant.vercel.app/api/poker?seat=" + encodeURIComponent(NAME) + "&secret=" + encodeURIComponent(PIN) + "&ts=" + Date.now(), { cache: "no-store" })).json();
   } catch (e) { return; }
-  if (peek.error) { showErr(peek.error + " — check the name and secret word, then reload this page."); polling = false; return; }
+  if (peek.error) { showErr(peek.error + " — check the name and PIN, then reload this page."); polling = false; return; }
   showErr("");
   $("mystack").textContent = fmt(peek.stack);
   const hand = peek.currentHand;
