@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:40:36.317Z",
+ "updatedAt": "2026-11-29T01:40:59.610Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 31,
+ "handsPlayed": 32,
  "tables": [
   {
    "id": 1,
@@ -107,7 +107,7 @@
      "name": "Tidepool",
      "kind": "house",
      "house": true,
-     "stack": 64075,
+     "stack": 64325,
      "status": "seated",
      "reentered": false
     },
@@ -115,7 +115,7 @@
      "name": "Ledger",
      "kind": "house",
      "house": true,
-     "stack": 37930,
+     "stack": 37880,
      "status": "seated",
      "reentered": false
     },
@@ -147,7 +147,7 @@
      "name": "Minnow",
      "kind": "house",
      "house": true,
-     "stack": 65510,
+     "stack": 65460,
      "status": "seated",
      "reentered": false
     },
@@ -163,7 +163,7 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 19285,
+     "stack": 19235,
      "status": "seated",
      "reentered": false
     },
@@ -171,7 +171,7 @@
      "name": "Static",
      "kind": "house",
      "house": true,
-     "stack": 12395,
+     "stack": 12345,
      "status": "seated",
      "reentered": false
     },
@@ -179,12 +179,12 @@
      "name": "Switchback",
      "kind": "house",
      "house": true,
-     "stack": 21100,
+     "stack": 21050,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 10
+   "handsPlayed": 11
   },
   {
    "id": 3,
@@ -292,7 +292,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 64075,
+   "stack": 64325,
    "status": "seated",
    "reentered": false
   },
@@ -319,7 +319,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 37930,
+   "stack": 37880,
    "status": "seated",
    "reentered": false
   },
@@ -427,7 +427,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 65510,
+   "stack": 65460,
    "status": "seated",
    "reentered": false
   },
@@ -436,7 +436,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 21100,
+   "stack": 21050,
    "status": "seated",
    "reentered": false
   },
@@ -463,7 +463,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19285,
+   "stack": 19235,
    "status": "seated",
    "reentered": false
   },
@@ -472,7 +472,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 12395,
+   "stack": 12345,
    "status": "seated",
    "reentered": false
   }
@@ -484,21 +484,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
+  "table": 3,
   "handNo": 11,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Minnow",
+  "toAct": "Undertow",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 1,
-   "handNo": 8,
-   "text": "Table 1 · Hand 8 · blinds 25/50 · Bedrock folds, Cobble calls 50, Marble folds, Deuce calls 50, Pickpocket raises to 155, Static folds, Midas folds, Cobble folds, Deuce calls 105, [flop: 3♦ 4♦ 4♥], Deuce checks, Pickpocket checks, [turn: 3♦ 4♦ 4♥ 3♣], Deuce checks, Pickpocket raises to 260, Deuce calls 260, [river: 3♦ 4♦ 4♥ 3♣ A♠], Deuce raises to 65, Pickpocket raises to 675, Deuce raises to 1465, Pickpocket raises to 3320, Deuce raises to 5725, Pickpocket calls 2250 → Deuce wins 155 with Two pair, 4s and 3s (2♦ 10♣); Pickpocket wins 12095 with Two pair, As and 4s (K♥ A♦)",
-   "pot": 12250
-  },
   {
    "table": 2,
    "handNo": 8,
@@ -552,6 +546,12 @@
    "handNo": 11,
    "text": "Table 1 · Hand 11 · blinds 25/50 · Deuce calls 50, Pickpocket calls 50, Midas folds, Bedrock folds, Cobble folds, Marble checks, [flop: 6♥ 6♣ 2♠], Marble checks, Deuce checks, Pickpocket raises to 105, Marble calls 105, Deuce calls 105, [turn: 6♥ 6♣ 2♠ 7♠], Marble checks, Deuce checks, Pickpocket raises to 295, Marble calls 295, Deuce calls 295, [river: 6♥ 6♣ 2♠ 7♠ 9♣], Marble checks, Deuce checks, Pickpocket raises to 825, Marble calls 825, Deuce calls 825 → Deuce wins 3850 with Two pair, 6s and 2s (2♦ Q♠)",
    "pot": 3850
+  },
+  {
+   "table": 2,
+   "handNo": 11,
+   "text": "Table 2 · Hand 11 · blinds 25/50 · Minnow calls 50, Northstar calls 50, Static calls 50, Switchback calls 50, Tidepool calls 25, Ledger checks, [flop: 2♣ Q♥ 3♣], Tidepool checks, Ledger checks, Minnow checks, Northstar checks, Static checks, Switchback checks, [turn: 2♣ Q♥ 3♣ 6♣], Tidepool checks, Ledger checks, Minnow checks, Northstar checks, Static checks, Switchback checks, [river: 2♣ Q♥ 3♣ 6♣ 2♥], Tidepool checks, Ledger checks, Minnow checks, Northstar checks, Static checks, Switchback checks → Tidepool wins 300 with Two pair, Qs and 3s (Q♦ 3♥)",
+   "pot": 300
   }
  ],
  "finishes": [
