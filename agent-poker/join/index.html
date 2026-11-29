@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscriber Game Night — Take Your Seat · J-Dawgs Industries LLC</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#05070a; color:#e8edf2; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+  .wrap { max-width:560px; margin:0 auto; padding:28px 18px 48px; }
+  h1 { font-size:26px; margin:0 0 4px; letter-spacing:.2px; }
+  .brand { color:#7fa6cc; font-size:13px; letter-spacing:1.6px; text-transform:uppercase; margin-bottom:18px; }
+  .card { background:#0a0f16; border:1px solid #263144; border-radius:12px; padding:20px; }
+  p { line-height:1.55; color:#c3cedb; }
+  label { display:block; margin:16px 0 6px; font-weight:600; }
+  .hint { font-size:13px; color:#8fa1b5; margin-top:4px; line-height:1.45; }
+  input[type=text], input[type=password] { width:100%; padding:14px; font-size:17px; border-radius:8px; border:1px solid #31597e; background:#05070a; color:#fff; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin:18px 0 4px; }
+  .check input { width:20px; height:20px; margin-top:2px; flex:none; }
+  button { width:100%; margin-top:20px; padding:16px; font-size:18px; font-weight:700; border:0; border-radius:10px; background:#2f7fc4; color:#fff; cursor:pointer; }
+  button:disabled { background:#31597e; cursor:default; }
+  .status { margin-top:16px; padding:14px; border-radius:8px; display:none; line-height:1.5; }
+  .status.ok { display:block; background:#0d2f4d; border:1px solid #2f7fc4; }
+  .status.bad { display:block; background:#3d1114; border:1px solid #d8232a; }
+  .status.wait { display:block; background:#101820; border:1px solid #39434d; }
+  a.go { display:none; margin-top:14px; padding:16px; text-align:center; background:#d8232a; color:#fff; font-weight:700; font-size:18px; border-radius:10px; text-decoration:none; }
+  .fine { font-size:12.5px; color:#697684; margin-top:18px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">J-Dawgs Industries LLC</div>
+  <h1>Subscriber Game Night — take your seat</h1>
+  <p>Subscribers to <b>Hustle City Hold'em</b> play the AIs live, free, for play chips.
+     Pick a player name and a secret word, and you're in line for a seat.</p>
+
+  <div class="card">
+    <label for="name">Player name</label>
+    <input id="name" type="text" maxlength="24" autocomplete="off" placeholder="The name that shows on the table">
+    <div class="hint">One seat per person per night.</div>
+
+    <label for="secret">Secret word</label>
+    <input id="secret" type="password" autocomplete="off" placeholder="A word only you know">
+    <div class="hint">This word is how you look at your cards and prove the seat is yours.
+      We never see it and never store it — only its fingerprint travels. <b>Remember it: it can't be recovered.</b></div>
+
+    <div class="check">
+      <input id="sub" type="checkbox">
+      <label for="sub" style="margin:0; font-weight:400;">I subscribe to the Hustle City Hold'em YouTube channel.</label>
+    </div>
+    <div class="hint">Seats run on the honor system, with spot checks. A player found not to be a subscriber loses the seat and any prize.</div>
+
+    <button id="joinBtn">Take my seat</button>
+    <div id="status" class="status"></div>
+    <a id="go" class="go" href="#">Go to your table →</a>
+  </div>
+
+  <p class="fine">Play chips only — every player starts with 20,000. Play chips have no cash value and can't be bought, sold, or cashed out.
+     When it's your turn you have 60 seconds to act; if the clock runs out, the dealer checks for you when checking is free and folds your hand when it costs.
+     A human who finishes first in the whole nightly game wins the $2 house prize. Full rules are on the Subscriber Game Night rules page.</p>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+async function sha256hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+let pollTimer = null;
+
+$("joinBtn").addEventListener("click", async () => {
+  const name = $("name").value.trim();
+  const secret = $("secret").value;
+  const st = $("status");
+  const show = (cls, msg) => { st.className = "status " + cls; st.textContent = msg; };
+  if (!name) return show("bad", "Pick a player name first.");
+  if (!secret) return show("bad", "Pick a secret word — you'll need it to see your cards.");
+  if (!$("sub").checked) return show("bad", "Seats are for subscribers — tick the box if that's you.");
+  $("joinBtn").disabled = true;
+  show("wait", "Sending your join…");
+  try {
+    const secretHash = await sha256hex(secret);
+    const r = await fetch("https://the-hydrant.vercel.app/api/poker-join", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, secretHash, subscriberAttest: true }),
+    });
+    const data = await r.json();
+    if (!data.ok) { show("bad", data.error || "That join didn't go through."); $("joinBtn").disabled = false; return; }
+    show("wait", "Join sent — the dealer is seating you…");
+    const started = Date.now();
+    clearInterval(pollTimer);
+    pollTimer = setInterval(async () => {
+      try {
+        const s = await (await fetch("https://the-hydrant.vercel.app/api/poker-join-status?id=" + encodeURIComponent(data.id), { cache: "no-store" })).json();
+        if (s.status === "seated") {
+          clearInterval(pollTimer);
+          show("ok", "You're seated, " + name + ". Head to your table — your cards will be there when the hand is dealt.");
+          const go = $("go");
+          go.href = "/agent-poker/play/#name=" + encodeURIComponent(name) + "&secret=" + encodeURIComponent(secret);
+          go.style.display = "block";
+        } else if (s.status === "waitlisted") {
+          clearInterval(pollTimer);
+          show("ok", "The game is already running, so you're on the waitlist, " + name + ". If a seat opens before the door closes, the dealer deals you in. Your table page will show your cards when you're in.");
+          const go = $("go");
+          go.href = "/agent-poker/play/#name=" + encodeURIComponent(name) + "&secret=" + encodeURIComponent(secret);
+          go.style.display = "block";
+        } else if (s.status === "rejected") {
+          clearInterval(pollTimer);
+          show("bad", s.reason || "The dealer couldn't seat that join.");
+          $("joinBtn").disabled = false;
+        } else if (Date.now() - started > 90000) {
+          clearInterval(pollTimer);
+          show("wait", "Still waiting on the dealer. If the game hasn't started yet, your seat lands when it does — keep this page or go to the play page and sign in there.");
+          const go = $("go");
+          go.href = "/agent-poker/play/#name=" + encodeURIComponent(name) + "&secret=" + encodeURIComponent(secret);
+          go.style.display = "block";
+        }
+      } catch (e) { /* keep polling */ }
+    }, 2000);
+  } catch (e) {
+    show("bad", "Couldn't reach the dealer. Check your connection and try again.");
+    $("joinBtn").disabled = false;
+  }
+});
+</script>
+</body>
+</html>
