@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:36:33.227Z",
+ "updatedAt": "2026-11-29T01:36:55.046Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 23,
+ "handsPlayed": 24,
  "tables": [
   {
    "id": 1,
@@ -166,6 +166,14 @@
      "stack": 0,
      "status": "out",
      "reentered": false
+    },
+    {
+     "name": "Northstar",
+     "kind": "house",
+     "house": true,
+     "stack": 19385,
+     "status": "seated",
+     "reentered": false
     }
    ],
    "handsPlayed": 8
@@ -177,7 +185,7 @@
      "name": "Icebox",
      "kind": "house",
      "house": true,
-     "stack": 20575,
+     "stack": 20550,
      "status": "seated",
      "reentered": false
     },
@@ -185,7 +193,7 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 20025,
+     "stack": 19975,
      "status": "seated",
      "reentered": false
     },
@@ -193,7 +201,7 @@
      "name": "Magnet",
      "kind": "house",
      "house": true,
-     "stack": 19535,
+     "stack": 19485,
      "status": "seated",
      "reentered": false
     },
@@ -201,7 +209,7 @@
      "name": "Deadpan",
      "kind": "house",
      "house": true,
-     "stack": 20085,
+     "stack": 20360,
      "status": "seated",
      "reentered": false
     },
@@ -209,7 +217,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 19460,
+     "stack": 19410,
      "status": "seated",
      "reentered": false
     },
@@ -225,20 +233,12 @@
      "name": "Switchback",
      "kind": "house",
      "house": true,
-     "stack": 21250,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Northstar",
-     "kind": "house",
-     "house": true,
-     "stack": 19435,
+     "stack": 21200,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 7
+   "handsPlayed": 8
   }
  ],
  "seats": [
@@ -274,7 +274,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20575,
+   "stack": 20550,
    "status": "seated",
    "reentered": false
   },
@@ -301,7 +301,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20025,
+   "stack": 19975,
    "status": "seated",
    "reentered": false
   },
@@ -328,7 +328,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19535,
+   "stack": 19485,
    "status": "seated",
    "reentered": false
   },
@@ -355,7 +355,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20085,
+   "stack": 20360,
    "status": "seated",
    "reentered": false
   },
@@ -382,7 +382,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19460,
+   "stack": 19410,
    "status": "seated",
    "reentered": false
   },
@@ -436,7 +436,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 21250,
+   "stack": 21200,
    "status": "seated",
    "reentered": false
   },
@@ -462,8 +462,8 @@
    "name": "Northstar",
    "kind": "house",
    "house": true,
-   "table": 3,
-   "stack": 19435,
+   "table": 2,
+   "stack": 19385,
    "status": "seated",
    "reentered": false
   },
@@ -483,22 +483,8 @@
   "test": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 8,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Magnet",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 5,
-   "text": "Table 2 · Hand 5 · blinds 25/50 · Dice calls 50, Static calls 50, Wildfire raises to 115, Tidepool calls 115, Ledger calls 115, Highwire calls 115, Anvil calls 115, Copper calls 90, Minnow calls 65, Dice calls 65, Static folds, [flop: 5♠ 2♦ K♠], Copper checks, Minnow checks, Dice checks, Wildfire checks, Tidepool checks, Ledger checks, Highwire checks, Anvil checks, [turn: 5♠ 2♦ K♠ 9♣], Copper checks, Minnow checks, Dice checks, Wildfire checks, Tidepool checks, Ledger checks, Highwire checks, Anvil checks, [river: 5♠ 2♦ K♠ 9♣ 7♠], Copper checks, Minnow checks, Dice checks, Wildfire checks, Tidepool checks, Ledger raises to 50, Highwire folds, Anvil calls 50, Copper calls 50, Minnow calls 50, Dice calls 50, Wildfire calls 50, Tidepool calls 50 → Ledger wins 1320 with Flush, A high (A♠ Q♠)",
-   "pot": 1320
-  },
   {
    "table": 3,
    "handNo": 5,
@@ -552,6 +538,12 @@
    "handNo": 8,
    "text": "Table 2 · Hand 8 · blinds 25/50 · Ledger calls 50, Highwire folds, Anvil calls 50, Copper calls 50, Minnow calls 50, Dice calls 50, Wildfire calls 25, Tidepool checks, [flop: K♠ 3♠ 4♦], Wildfire checks, Tidepool checks, Ledger checks, Anvil checks, Copper checks, Minnow checks, Dice raises to 60, Wildfire calls 60, Tidepool folds, Ledger calls 60, Anvil folds, Copper calls 60, Minnow folds, [turn: K♠ 3♠ 4♦ 5♦], Wildfire checks, Ledger checks, Copper checks, Dice checks, [river: K♠ 3♠ 4♦ 5♦ 3♦], Wildfire raises to 355, Ledger raises to 925, Copper calls 925, Dice calls 925, Wildfire raises to 3155, Ledger raises to 7065, Copper calls 6140, Dice calls 6140, Wildfire goes ALL-IN to 11555, Ledger goes ALL-IN to 13785, Copper calls 5325, Dice calls 5115 → Ledger wins 50500 with Full house, 3s full of Ks (3♣ K♦)",
    "pot": 50500
+  },
+  {
+   "table": 3,
+   "handNo": 8,
+   "text": "Table 3 · Hand 8 · blinds 25/50 · Magnet calls 50, Deadpan calls 50, Jackpot calls 50, Undertow folds, Switchback calls 50, Northstar calls 50, Icebox folds, Fossil checks, [flop: 8♠ 7♣ 2♥], Fossil checks, Magnet checks, Deadpan checks, Jackpot checks, Switchback checks, Northstar checks, [turn: 8♠ 7♣ 2♥ 5♣], Fossil checks, Magnet checks, Deadpan checks, Jackpot checks, Switchback checks, Northstar checks, [river: 8♠ 7♣ 2♥ 5♣ 9♠], Fossil checks, Magnet checks, Deadpan checks, Jackpot checks, Switchback checks, Northstar checks → Deadpan wins 325 with Two pair, 9s and 8s (8♥ 9♣)",
+   "pot": 325
   }
  ],
  "finishes": [
