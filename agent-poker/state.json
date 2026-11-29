@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-29T01:09:22.461Z",
+ "updatedAt": "2026-11-29T01:09:44.907Z",
  "mode": "real",
  "date": "2026-11-28",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 23,
+ "handsPlayed": 24,
  "tables": [
   {
    "id": 1,
@@ -99,7 +99,7 @@
      "name": "Ledger",
      "kind": "house",
      "house": true,
-     "stack": 100860,
+     "stack": 100580,
      "status": "seated",
      "reentered": false
     },
@@ -115,7 +115,7 @@
      "name": "Anvil",
      "kind": "house",
      "house": true,
-     "stack": 12530,
+     "stack": 13840,
      "status": "seated",
      "reentered": false
     },
@@ -131,7 +131,7 @@
      "name": "Minnow",
      "kind": "house",
      "house": true,
-     "stack": 65980,
+     "stack": 65700,
      "status": "seated",
      "reentered": false
     },
@@ -147,15 +147,15 @@
      "name": "Static",
      "kind": "house",
      "house": true,
-     "stack": 165,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "Tempo",
      "kind": "house",
      "house": true,
-     "stack": 19405,
+     "stack": 19125,
      "status": "seated",
      "reentered": false
     },
@@ -163,7 +163,7 @@
      "name": "Pickpocket",
      "kind": "house",
      "house": true,
-     "stack": 19305,
+     "stack": 19025,
      "status": "seated",
      "reentered": false
     },
@@ -171,12 +171,12 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 20410,
+     "stack": 20385,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 8
+   "handsPlayed": 9
   },
   {
    "id": 3,
@@ -319,7 +319,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 100860,
+   "stack": 100580,
    "status": "seated",
    "reentered": false
   },
@@ -373,7 +373,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 12530,
+   "stack": 13840,
    "status": "seated",
    "reentered": false
   },
@@ -418,7 +418,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19305,
+   "stack": 19025,
    "status": "seated",
    "reentered": false
   },
@@ -427,7 +427,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 65980,
+   "stack": 65700,
    "status": "seated",
    "reentered": false
   },
@@ -445,7 +445,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19405,
+   "stack": 19125,
    "status": "seated",
    "reentered": false
   },
@@ -463,7 +463,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20410,
+   "stack": 20385,
    "status": "seated",
    "reentered": false
   },
@@ -472,8 +472,8 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 165,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   }
  ],
@@ -484,21 +484,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
-  "handNo": 9,
+  "table": 3,
+  "handNo": 7,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Anvil",
+  "toAct": "Magnet",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 4,
-   "text": "Table 3 · Hand 4 · blinds 25/50 · Switchback calls 50, Northstar calls 50, Icebox calls 50, Fossil folds, Magnet calls 50, Deadpan folds, Jackpot calls 25, Undertow checks, [flop: 4♦ 5♥ 2♣], Jackpot checks, Undertow checks, Switchback checks, Northstar checks, Icebox checks, Magnet checks, [turn: 4♦ 5♥ 2♣ 9♣], Jackpot checks, Undertow checks, Switchback checks, Northstar checks, Icebox checks, Magnet checks, [river: 4♦ 5♥ 2♣ 9♣ K♥], Jackpot checks, Undertow checks, Switchback checks, Northstar checks, Icebox checks, Magnet checks → Switchback wins 300 with Pair of Ks (J♠ K♦)",
-   "pot": 300
-  },
   {
    "table": 1,
    "handNo": 6,
@@ -552,6 +546,12 @@
    "handNo": 9,
    "text": "Table 1 · Hand 9 · blinds 25/50 · Cobble calls 50, Marble folds, Deuce calls 50, Midas folds, Bedrock calls 50, Velcro calls 25, Coyote checks, [flop: K♦ 3♥ 5♦], Velcro checks, Coyote checks, Cobble checks, Deuce checks, Bedrock checks, [turn: K♦ 3♥ 5♦ 4♦], Velcro checks, Coyote checks, Cobble checks, Deuce checks, Bedrock checks, [river: K♦ 3♥ 5♦ 4♦ 8♠], Velcro checks, Coyote checks, Cobble checks, Deuce checks, Bedrock checks → Coyote wins 250 with Pair of Ks (9♥ K♠)",
    "pot": 250
+  },
+  {
+   "table": 2,
+   "handNo": 9,
+   "text": "Table 2 · Hand 9 · blinds 25/50 · Anvil calls 50, Minnow calls 50, Static calls 50, Tempo calls 50, Pickpocket calls 50, Northstar folds, Ledger checks, [flop: 5♥ 6♦ A♣], Ledger checks, Anvil checks, Minnow checks, Static checks, Tempo checks, Pickpocket checks, [turn: 5♥ 6♦ A♣ A♦], Ledger checks, Anvil raises to 50, Minnow calls 50, Static goes ALL-IN to 115, Tempo calls 115, Pickpocket calls 115, Ledger calls 115, Anvil raises to 180, Minnow calls 130, Tempo calls 65, Pickpocket calls 65, Ledger calls 65, [river: 5♥ 6♦ A♣ A♦ 4♣], Ledger checks, Anvil raises to 50, Minnow calls 50, Tempo calls 50, Pickpocket calls 50, Ledger calls 50 → Anvil wins 1590 with Three of a kind, As (A♥ 10♣)",
+   "pot": 1590
   }
  ],
  "finishes": [
@@ -593,6 +593,14 @@
    "kind": "house",
    "table": 2,
    "handNo": 5,
+   "provisional": true
+  },
+  {
+   "name": "Static",
+   "place": null,
+   "kind": "house",
+   "table": 2,
+   "handNo": 9,
    "provisional": true
   }
  ],
