@@ -107,7 +107,11 @@
 (function(){
   "use strict";
   var params = new URLSearchParams(location.search);
-  var stateUrl = params.get("state") || "../state.json";
+  // Primary source: the repo raw file — it reflects every dealer commit instantly
+  // (the Pages-served copy lags behind Pages rebuilds). Pages copy stays as fallback.
+  var stateSources = params.get("state")
+    ? [params.get("state")]
+    : ["https://raw.githubusercontent.com/joshuajdawg0350/jdawgs-website/main/agent-poker/state.json", "../state.json"];
   var lastState = null;
   var lastSignature = "";
 
@@ -318,12 +322,17 @@
       text.textContent = "The latest Table 1 hand appears here as soon as the dealer posts it.";
     }
   }
-  function load(){
-    var url = stateUrl + (stateUrl.indexOf("?") >= 0 ? "&" : "?") + "ts=" + Date.now();
-    fetch(url, {cache:"no-store"}).then(function(r){
+  function fetchSource(idx){
+    if(idx >= stateSources.length) return Promise.reject(new Error("no source"));
+    var src = stateSources[idx];
+    var url = src + (src.indexOf("?") >= 0 ? "&" : "?") + "ts=" + Date.now();
+    return fetch(url, {cache:"no-store"}).then(function(r){
       if(!r.ok) throw new Error("state " + r.status);
       return r.json();
-    }).then(function(data){
+    }).catch(function(){ return fetchSource(idx + 1); });
+  }
+  function load(){
+    fetchSource(0).then(function(data){
       var sig = JSON.stringify([data.updatedAt, data.handsPlayed, data.handNo, data.currentHand, data.recentHands && data.recentHands.length]);
       if(sig !== lastSignature){
         lastSignature = sig;
