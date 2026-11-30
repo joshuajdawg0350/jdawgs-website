@@ -114,6 +114,20 @@ if (location.hash) {
   if (h.get("name") && carried) setTimeout(() => $("startBtn").click(), 300);
 }
 
+// Stay signed in on this phone: if this device saved a seat, restore it and
+// jump straight back to the table — no re-typing name + PIN after a reload,
+// a kicked tab, or a dead page. (Saved only on the player's own device.)
+try {
+  const sn = localStorage.getItem("ap_name"), sp = localStorage.getItem("ap_pin");
+  if (sn && sp && !$("name").value) { $("name").value = sn; $("pin").value = sp; setTimeout(() => $("startBtn").click(), 350); }
+} catch (e) {}
+
+// Keep the screen awake while seated — a sleeping phone is how players
+// lose their place mid-hand.
+let WL = null;
+async function keepAwake() { try { WL = await navigator.wakeLock.request("screen"); } catch (e) {} }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && NAME) keepAwake(); });
+
 function showErr(msg) { const e = $("err"); e.textContent = msg || ""; e.className = "err" + (msg ? " on" : ""); }
 function cardEl(txt, small) {
   const d = document.createElement("div");
@@ -156,11 +170,11 @@ $("startBtn").onclick = () => {
   if (!NAME || !PIN) return showErr("Enter the name and the 4-digit PIN you joined with.");
   if (!/^\d{4}$/.test(PIN)) return showErr("That PIN isn't 4 digits — enter the 4-digit PIN you joined with.");
   showErr("");
+  try { localStorage.setItem("ap_name", NAME); localStorage.setItem("ap_pin", PIN); } catch (e) {}
+  keepAwake();
   $("signin").style.display = "none";
   $("game").style.display = "block";
-  polling = true;
-  tick();
-  setInterval(tick, 2000);
+  if (!polling) { polling = true; tick(); setInterval(tick, 8000); }
 };
 
 async function tick() {
