@@ -1,58 +1,48 @@
 {
- "date": "2026-11-29",
- "updatedAt": "2026-11-30T05:12:00.011Z",
+ "date": "2026-11-30",
+ "updatedAt": "2026-11-30T06:10:22.082Z",
  "gameTime": "7 PM CT",
  "signupsClose": "6:00 PM CT",
- "closed": true,
- "totalSignedUp": 2,
- "humansCount": 2,
+ "closed": false,
+ "totalSignedUp": 0,
+ "humansCount": 0,
  "agentsCount": 0,
  "proposedTables": 1,
- "proposedHouseFill": 6,
+ "proposedHouseFill": 8,
  "proposedTablesDetail": [
   {
    "table": 1,
-   "real": 3,
-   "houseFill": 6
+   "real": 1,
+   "houseFill": 8
   }
  ],
- "line": "Signups closed for tonight — 2 in · 1 table tonight",
- "claimed": 2,
+ "line": "TONIGHT 7 PM CT — 0 signed up so far · Signups close 6:00 PM CT",
+ "claimed": 0,
  "openSeats": null,
  "seatsLeft": null,
- "full": true,
- "changed": false,
+ "full": false,
+ "changed": true,
  "partial": false,
- "humans": [
-  {
-   "name": "jdawg",
-   "via": "web-seated"
-  },
-  {
-   "name": "Cheryl",
-   "via": "web-seated"
-  }
- ],
+ "humans": [],
  "agents": [],
  "waitlisted": [],
  "afterClose": [],
  "sources": {
   "humanStore": {
    "ok": true,
-   "seated": 2,
+   "seated": 0,
    "pending": 0,
    "resultsDoc": "read"
   },
   "dealerState": {
    "ok": true,
-   "status": "running",
-   "guests": 0,
-   "humans": 2
+   "exists": false,
+   "note": "dealer state for tonight not created yet (dealer creates it when the night's game is set up)"
   },
   "moltbook": {
    "ok": true,
-   "thread": "0cef3720-453a-4ac3-9ee5-f8081ed041c9",
-   "joinComments": 0
+   "thread": null,
+   "note": "tonight's Moltbook game thread not posted yet — the agent door opens with the dealer's invite post"
   }
  }
 }
