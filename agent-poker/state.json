@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-11-30T02:06:35.616Z",
+ "updatedAt": "2026-11-30T02:24:01.431Z",
  "mode": "real",
  "date": "2026-11-29",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 2,
+ "handsPlayed": 4,
  "tables": [
   {
    "id": 1,
@@ -29,7 +29,7 @@
      "name": "jdawg",
      "kind": "human",
      "house": false,
-     "stack": 19875,
+     "stack": 18410,
      "status": "seated",
      "reentered": false
     },
@@ -37,7 +37,7 @@
      "name": "Cheryl",
      "kind": "human",
      "house": false,
-     "stack": 20650,
+     "stack": 20330,
      "status": "seated",
      "reentered": false
     },
@@ -45,7 +45,7 @@
      "name": "Ricochet",
      "kind": "house",
      "house": true,
-     "stack": 19850,
+     "stack": 62015,
      "status": "seated",
      "reentered": false
     },
@@ -53,15 +53,15 @@
      "name": "Ember",
      "kind": "house",
      "house": true,
-     "stack": 19850,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "Granite",
      "kind": "house",
      "house": true,
-     "stack": 19900,
+     "stack": 19850,
      "status": "seated",
      "reentered": false
     },
@@ -69,15 +69,15 @@
      "name": "Bulldog",
      "kind": "house",
      "house": true,
-     "stack": 19850,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "Snare",
      "kind": "house",
      "house": true,
-     "stack": 19850,
+     "stack": 19590,
      "status": "seated",
      "reentered": false
     },
@@ -85,53 +85,23 @@
      "name": "Piston",
      "kind": "house",
      "house": true,
-     "stack": 20175,
+     "stack": 19805,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 2,
-   "buttonName": "Cheryl",
+   "handsPlayed": 4,
+   "buttonName": "Granite",
    "currentHand": {
     "table": 1,
-    "handNo": 3,
-    "stage": "turn",
-    "board": [
-     "10♠",
-     "J♠",
-     "8♣",
-     "K♣"
-    ],
-    "pot": 4200,
-    "toAct": "jdawg",
+    "handNo": 5,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Cheryl",
     "lastActions": [
-     "Granite folds",
-     "Bulldog calls 50",
-     "Snare calls 50",
-     "Piston calls 50",
      "Midas folds",
-     "jdawg calls 50",
-     "Cheryl calls 50",
-     "Ricochet calls 25",
-     "Ember raises to 260",
-     "Bulldog folds",
-     "Snare calls 210",
-     "Piston calls 210",
-     "jdawg calls 210",
-     "Cheryl calls 210",
-     "Ricochet calls 210",
-     "Ricochet checks",
-     "Ember checks",
-     "Snare checks",
-     "Piston raises to 60",
-     "jdawg calls 60",
-     "Cheryl calls 60",
-     "Ricochet calls 60",
-     "Ember calls 60",
-     "Snare folds",
-     "Ricochet raises to 1145",
-     "Ember calls 1145",
-     "Piston folds"
+     "jdawg folds"
     ]
    }
   }
@@ -142,7 +112,7 @@
    "kind": "human",
    "house": false,
    "table": 1,
-   "stack": 19875,
+   "stack": 18410,
    "status": "seated",
    "reentered": false
   },
@@ -151,7 +121,7 @@
    "kind": "human",
    "house": false,
    "table": 1,
-   "stack": 20650,
+   "stack": 20330,
    "status": "seated",
    "reentered": false
   },
@@ -169,7 +139,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19850,
+   "stack": 62015,
    "status": "seated",
    "reentered": false
   },
@@ -178,8 +148,8 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19850,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -187,7 +157,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19900,
+   "stack": 19850,
    "status": "seated",
    "reentered": false
   },
@@ -196,8 +166,8 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19850,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -205,7 +175,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19850,
+   "stack": 19590,
    "status": "seated",
    "reentered": false
   },
@@ -214,7 +184,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20175,
+   "stack": 19805,
    "status": "seated",
    "reentered": false
   }
@@ -228,44 +198,14 @@
  "waitlist": [],
  "currentHand": {
   "table": 1,
-  "handNo": 3,
-  "stage": "turn",
-  "board": [
-   "10♠",
-   "J♠",
-   "8♣",
-   "K♣"
-  ],
-  "pot": 4200,
-  "toAct": "jdawg",
+  "handNo": 5,
+  "stage": "preflop",
+  "board": [],
+  "pot": 75,
+  "toAct": "Cheryl",
   "lastActions": [
-   "Granite folds",
-   "Bulldog calls 50",
-   "Snare calls 50",
-   "Piston calls 50",
    "Midas folds",
-   "jdawg calls 50",
-   "Cheryl calls 50",
-   "Ricochet calls 25",
-   "Ember raises to 260",
-   "Bulldog folds",
-   "Snare calls 210",
-   "Piston calls 210",
-   "jdawg calls 210",
-   "Cheryl calls 210",
-   "Ricochet calls 210",
-   "Ricochet checks",
-   "Ember checks",
-   "Snare checks",
-   "Piston raises to 60",
-   "jdawg calls 60",
-   "Cheryl calls 60",
-   "Ricochet calls 60",
-   "Ember calls 60",
-   "Snare folds",
-   "Ricochet raises to 1145",
-   "Ember calls 1145",
-   "Piston folds"
+   "jdawg folds"
   ]
  },
  "recentHands": [
@@ -280,9 +220,38 @@
    "handNo": 2,
    "text": "Table 1 · Hand 2 · blinds 25/50 · Ember calls 50, Granite calls 50, Bulldog calls 50, Snare raises to 100, Piston calls 100, Midas folds, jdawg calls 100, Cheryl calls 75, Ricochet calls 50, Ember calls 50, Granite calls 50, Bulldog calls 50, [flop: 4♦ K♥ 5♠], Cheryl checks, Ricochet checks, Ember checks, Granite checks, Bulldog checks, Snare checks, Piston checks, jdawg checks, [turn: 4♦ K♥ 5♠ 9♦], Cheryl checks, Ricochet checks, Ember checks, Granite checks, Bulldog checks, Snare checks, Piston checks, jdawg checks, [river: 4♦ K♥ 5♠ 9♦ 4♥], Cheryl checks, Ricochet checks, Ember checks, Granite checks, Bulldog checks, Snare checks, Piston checks, jdawg checks → Cheryl wins 800 with Two pair, Ks and 4s (8♦ K♠)",
    "pot": 800
+  },
+  {
+   "table": 1,
+   "handNo": 3,
+   "text": "Table 1 · Hand 3 · blinds 25/50 · Granite folds, Bulldog calls 50, Snare calls 50, Piston calls 50, Midas folds, jdawg calls 50, Cheryl calls 50, Ricochet calls 25, Ember raises to 260, Bulldog folds, Snare calls 210, Piston calls 210, jdawg calls 210, Cheryl calls 210, Ricochet calls 210, [flop: 10♠ J♠ 8♣], Ricochet checks, Ember checks, Snare checks, Piston raises to 60, jdawg calls 60, Cheryl calls 60, Ricochet calls 60, Ember calls 60, Snare folds, [turn: 10♠ J♠ 8♣ K♣], Ricochet raises to 1145, Ember calls 1145, Piston folds, jdawg calls 1145, Cheryl folds, [river: 10♠ J♠ 8♣ K♣ 6♠], Ricochet raises to 3205, Ember calls 3205, jdawg folds → Ricochet wins 11755 with Two pair, Ks and 8s (8♦ K♦)",
+   "pot": 11755
+  },
+  {
+   "table": 1,
+   "handNo": 4,
+   "text": "Table 1 · Hand 4 · blinds 25/50 · Bulldog calls 50, Snare folds, Piston calls 50, Midas folds, jdawg folds, Cheryl folds, Ricochet calls 50, Ember raises to 115, Granite folds, Bulldog calls 65, Piston folds, Ricochet calls 65, [flop: 3♣ Q♦ 9♥], Ember checks, Bulldog checks, Ricochet checks, [turn: 3♣ Q♦ 9♥ Q♠], Ember raises to 265, Bulldog calls 265, Ricochet raises to 850, Ember raises to 1945, Bulldog calls 1680, Ricochet raises to 5055, Ember raises to 10690, Bulldog calls 8745, Ricochet goes ALL-IN to 26820, Ember calls 4375, Bulldog calls 8995, [river: 3♣ Q♦ 9♥ Q♠ 9♣] → Ricochet wins 62015 with Full house, Qs full of 9s (Q♣ 8♥)",
+   "pot": 62015
   }
  ],
- "finishes": [],
+ "finishes": [
+  {
+   "name": "Bulldog",
+   "place": null,
+   "kind": "house",
+   "table": 1,
+   "handNo": 4,
+   "provisional": true
+  },
+  {
+   "name": "Ember",
+   "place": null,
+   "kind": "house",
+   "table": 1,
+   "handNo": 4,
+   "provisional": true
+  }
+ ],
  "champion": null,
  "tableWinner": null,
  "defended": false,
