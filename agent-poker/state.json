@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:26:17.564Z",
+ "updatedAt": "2026-12-01T01:26:37.533Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   80
  ],
  "level": 3,
- "handsPlayed": 46,
+ "handsPlayed": 47,
  "tables": [
   {
    "id": 1,
@@ -125,7 +125,7 @@
      "name": "Bedrock",
      "kind": "house",
      "house": true,
-     "stack": 14795,
+     "stack": 14770,
      "status": "seated",
      "reentered": false
     },
@@ -133,7 +133,7 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 165645,
+     "stack": 165775,
      "status": "seated",
      "reentered": false
     },
@@ -165,22 +165,14 @@
      "name": "Deuce",
      "kind": "house",
      "house": true,
-     "stack": 19695,
+     "stack": 19590,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 15,
+   "handsPlayed": 16,
    "buttonName": "Deuce",
-   "currentHand": {
-    "table": 2,
-    "handNo": 16,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Deuce",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 3,
@@ -251,8 +243,16 @@
     }
    ],
    "handsPlayed": 15,
-   "buttonName": "Glacier",
-   "currentHand": null
+   "buttonName": "Fossil",
+   "currentHand": {
+    "table": 3,
+    "handNo": 16,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Glacier",
+    "lastActions": []
+   }
   }
  ],
  "seats": [
@@ -387,7 +387,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 14795,
+   "stack": 14770,
    "status": "seated",
    "reentered": false
   },
@@ -405,7 +405,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19695,
+   "stack": 19590,
    "status": "seated",
    "reentered": false
   },
@@ -414,7 +414,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 165645,
+   "stack": 165775,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
+  "table": 3,
   "handNo": 16,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Deuce",
+  "toAct": "Glacier",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 1,
-   "handNo": 13,
-   "text": "Table 1 · Hand 13 · blinds 25/50 · Baseline calls 50, Icebox folds, Freezer folds, Jackpot checks, [flop: K♦ 4♠ 2♦], Jackpot checks, Baseline checks, [turn: K♦ 4♠ 2♦ K♣], Jackpot raises to 70, Baseline calls 70, [river: K♦ 4♠ 2♦ K♣ K♥], Jackpot raises to 70, Baseline raises to 145, Jackpot raises to 435, Baseline raises to 755, Jackpot goes ALL-IN to 765, Baseline raises to 1115 → Jackpot wins 1795 with Four of a kind, Ks (4♣ K♠); Baseline wins 350 with Three of a kind, Ks (8♣ 10♣)",
-   "pot": 2145
-  },
   {
    "table": 2,
    "handNo": 13,
@@ -567,6 +561,12 @@
    "handNo": 16,
    "text": "Table 1 · Hand 16 · blinds 25/50 · Jackpot calls 50, Baseline calls 50, Icebox folds, Freezer checks, [flop: Q♥ 10♠ K♣], Freezer checks, Jackpot checks, Baseline checks, [turn: Q♥ 10♠ K♣ 5♦], Freezer checks, Jackpot checks, Baseline checks, [river: Q♥ 10♠ K♣ 5♦ 2♠], Freezer checks, Jackpot checks, Baseline checks → Jackpot wins 175 with Pair of 10s (J♥ 10♥)",
    "pot": 175
+  },
+  {
+   "table": 2,
+   "handNo": 16,
+   "text": "Table 2 · Hand 16 · blinds 25/50 · Deuce calls 50, Bedrock folds, Northstar checks, [flop: Q♦ K♦ 6♠], Northstar checks, Deuce checks, [turn: Q♦ K♦ 6♠ 10♠], Northstar checks, Deuce checks, [river: Q♦ K♦ 6♠ 10♠ 6♥], Northstar raises to 55, Deuce calls 55 → Northstar wins 235 with Full house, 6s full of 10s (6♦ 10♥)",
+   "pot": 235
   }
  ],
  "finishes": [
