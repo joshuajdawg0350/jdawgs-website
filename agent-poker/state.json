@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:22:03.831Z",
+ "updatedAt": "2026-12-01T01:22:26.339Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 37,
+ "handsPlayed": 38,
  "tables": [
   {
    "id": 1,
@@ -109,23 +109,23 @@
      "name": "Professor",
      "kind": "house",
      "house": true,
-     "stack": 20060,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "Quarry",
      "kind": "house",
      "house": true,
-     "stack": 21070,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "Bedrock",
      "kind": "house",
      "house": true,
-     "stack": 15060,
+     "stack": 15010,
      "status": "seated",
      "reentered": false
     },
@@ -133,7 +133,7 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 124085,
+     "stack": 165265,
      "status": "seated",
      "reentered": false
     },
@@ -162,17 +162,9 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 12,
+   "handsPlayed": 13,
    "buttonName": "Professor",
-   "currentHand": {
-    "table": 2,
-    "handNo": 13,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Northstar",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 3,
@@ -251,8 +243,16 @@
     }
    ],
    "handsPlayed": 12,
-   "buttonName": "Deuce",
-   "currentHand": null
+   "buttonName": "River Rat",
+   "currentHand": {
+    "table": 3,
+    "handNo": 13,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Fossil",
+    "lastActions": []
+   }
   }
  ],
  "seats": [
@@ -333,8 +333,8 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20060,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -360,8 +360,8 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 21070,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -387,7 +387,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 15060,
+   "stack": 15010,
    "status": "seated",
    "reentered": false
   },
@@ -414,7 +414,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 124085,
+   "stack": 165265,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
+  "table": 3,
   "handNo": 13,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Northstar",
+  "toAct": "Fossil",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 1,
-   "handNo": 10,
-   "text": "Table 1 · Hand 10 · blinds 25/50 · Midas folds, Millstone calls 50, Brass calls 50, Jackpot folds, Ledger raises to 100, Baseline calls 50, Millstone folds, Brass calls 50, [flop: 6♥ 3♥ J♦], Ledger checks, Baseline checks, Brass checks, [turn: 6♥ 3♥ J♦ J♣], Ledger checks, Baseline checks, Brass checks, [river: 6♥ 3♥ J♦ J♣ Q♠], Ledger checks, Baseline checks, Brass checks → Baseline wins 350 with Two pair, Qs and Js (K♠ Q♦)",
-   "pot": 350
-  },
   {
    "table": 2,
    "handNo": 10,
@@ -567,6 +561,12 @@
    "handNo": 13,
    "text": "Table 1 · Hand 13 · blinds 25/50 · Baseline calls 50, Icebox folds, Freezer folds, Jackpot checks, [flop: K♦ 4♠ 2♦], Jackpot checks, Baseline checks, [turn: K♦ 4♠ 2♦ K♣], Jackpot raises to 70, Baseline calls 70, [river: K♦ 4♠ 2♦ K♣ K♥], Jackpot raises to 70, Baseline raises to 145, Jackpot raises to 435, Baseline raises to 755, Jackpot goes ALL-IN to 765, Baseline raises to 1115 → Jackpot wins 1795 with Four of a kind, Ks (4♣ K♠); Baseline wins 350 with Three of a kind, Ks (8♣ 10♣)",
    "pot": 2145
+  },
+  {
+   "table": 2,
+   "handNo": 13,
+   "text": "Table 2 · Hand 13 · blinds 25/50 · Northstar calls 50, Professor calls 50, Quarry calls 25, Bedrock checks, [flop: J♥ 10♦ K♥], Quarry checks, Bedrock checks, Northstar checks, Professor checks, [turn: J♥ 10♦ K♥ A♣], Quarry checks, Bedrock checks, Northstar raises to 55, Professor calls 55, Quarry calls 55, Bedrock folds, [river: J♥ 10♦ K♥ A♣ 10♠], Quarry checks, Northstar raises to 55, Professor raises to 115, Quarry calls 115, Northstar raises to 505, Professor raises to 935, Quarry calls 820, Northstar raises to 2580, Professor raises to 4390, Quarry calls 3455, Northstar raises to 11425, Professor raises to 19165, Quarry calls 14775, Northstar raises to 49235, Professor calls 790, Quarry calls 1800 → Northstar wins 90520 with Straight, A high (Q♦ 6♠)",
+   "pot": 90520
   }
  ],
  "finishes": [
@@ -672,6 +672,22 @@
    "kind": "house",
    "table": 1,
    "handNo": 12,
+   "provisional": true
+  },
+  {
+   "name": "Quarry",
+   "place": null,
+   "kind": "house",
+   "table": 2,
+   "handNo": 13,
+   "provisional": true
+  },
+  {
+   "name": "Professor",
+   "place": null,
+   "kind": "house",
+   "table": 2,
+   "handNo": 13,
    "provisional": true
   }
  ],
