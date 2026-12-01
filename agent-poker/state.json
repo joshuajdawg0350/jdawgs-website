@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:28:59.500Z",
+ "updatedAt": "2026-12-01T01:29:49.133Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   80
  ],
  "level": 3,
- "handsPlayed": 51,
+ "handsPlayed": 53,
  "tables": [
   {
    "id": 1,
@@ -45,7 +45,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 2090,
+     "stack": 2240,
      "status": "seated",
      "reentered": false
     },
@@ -61,7 +61,7 @@
      "name": "Baseline",
      "kind": "house",
      "house": true,
-     "stack": 118425,
+     "stack": 118375,
      "status": "seated",
      "reentered": false
     },
@@ -69,7 +69,7 @@
      "name": "Icebox",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 19900,
      "status": "seated",
      "reentered": false
     },
@@ -77,22 +77,14 @@
      "name": "Freezer",
      "kind": "house",
      "house": true,
-     "stack": 19550,
+     "stack": 19500,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 17,
+   "handsPlayed": 18,
    "buttonName": "Freezer",
-   "currentHand": {
-    "table": 1,
-    "handNo": 18,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Icebox",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 2,
@@ -133,7 +125,7 @@
      "name": "Bedrock",
      "kind": "house",
      "house": true,
-     "stack": 14770,
+     "stack": 14930,
      "status": "seated",
      "reentered": false
     },
@@ -141,7 +133,7 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 165725,
+     "stack": 165615,
      "status": "seated",
      "reentered": false
     },
@@ -173,13 +165,13 @@
      "name": "Deuce",
      "kind": "house",
      "house": true,
-     "stack": 19640,
+     "stack": 19590,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 17,
-   "buttonName": "Bedrock",
+   "handsPlayed": 18,
+   "buttonName": "Northstar",
    "currentHand": null
   },
   {
@@ -251,8 +243,16 @@
     }
    ],
    "handsPlayed": 17,
-   "buttonName": "River Rat",
-   "currentHand": null
+   "buttonName": "Anchor",
+   "currentHand": {
+    "table": 3,
+    "handNo": 18,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "River Rat",
+    "lastActions": []
+   }
   }
  ],
  "seats": [
@@ -324,7 +324,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 2090,
+   "stack": 2240,
    "status": "seated",
    "reentered": false
   },
@@ -378,7 +378,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 118425,
+   "stack": 118375,
    "status": "seated",
    "reentered": false
   },
@@ -387,7 +387,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 14770,
+   "stack": 14930,
    "status": "seated",
    "reentered": false
   },
@@ -405,7 +405,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19640,
+   "stack": 19590,
    "status": "seated",
    "reentered": false
   },
@@ -414,7 +414,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 165725,
+   "stack": 165615,
    "status": "seated",
    "reentered": false
   },
@@ -432,7 +432,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19950,
+   "stack": 19900,
    "status": "seated",
    "reentered": false
   },
@@ -459,7 +459,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19550,
+   "stack": 19500,
    "status": "seated",
    "reentered": false
   },
@@ -499,27 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 1,
+  "table": 3,
   "handNo": 18,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Icebox",
+  "toAct": "River Rat",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 14,
-   "text": "Table 3 · Hand 14 · blinds 25/50 · River Rat raises to 100, Anchor folds, Glacier calls 75, Fossil folds, [flop: 7♦ 9♦ A♦], Glacier checks, River Rat checks, [turn: 7♦ 9♦ A♦ J♠], Glacier checks, River Rat checks, [river: 7♦ 9♦ A♦ J♠ 4♥], Glacier checks, River Rat checks → River Rat wins 250 with Three of a kind, Js (J♥ J♣)",
-   "pot": 250
-  },
-  {
-   "table": 1,
-   "handNo": 15,
-   "text": "Table 1 · Hand 15 · blinds 25/50 · Freezer folds, Jackpot calls 50, Baseline calls 25, Icebox checks, [flop: 8♣ 6♠ 9♠], Baseline checks, Icebox checks, Jackpot checks, [turn: 8♣ 6♠ 9♠ Q♥], Baseline checks, Icebox checks, Jackpot checks, [river: 8♣ 6♠ 9♠ Q♥ A♥], Baseline checks, Icebox checks, Jackpot checks → Jackpot wins 150 with Pair of 9s (9♣ J♦)",
-   "pot": 150
-  },
   {
    "table": 2,
    "handNo": 15,
@@ -567,6 +555,18 @@
    "handNo": 17,
    "text": "Table 3 · Hand 17 · blinds 25/50 · Fossil calls 50, River Rat calls 50, Anchor calls 25, Glacier checks, [flop: 6♠ J♥ 2♥], Anchor checks, Glacier checks, Fossil checks, River Rat checks, [turn: 6♠ J♥ 2♥ 7♠], Anchor checks, Glacier checks, Fossil checks, River Rat checks, [river: 6♠ J♥ 2♥ 7♠ 3♦], Anchor checks, Glacier checks, Fossil checks, River Rat checks → Glacier wins 200 with Pair of Js (J♦ 4♠)",
    "pot": 200
+  },
+  {
+   "table": 1,
+   "handNo": 18,
+   "text": "Table 1 · Hand 18 · blinds 25/50 · Icebox calls 50, Freezer calls 50, Jackpot calls 25, Baseline checks, [flop: 8♥ A♣ K♠], Jackpot checks, Baseline checks, Icebox checks, Freezer checks, [turn: 8♥ A♣ K♠ 3♦], Jackpot checks, Baseline checks, Icebox checks, Freezer checks, [river: 8♥ A♣ K♠ 3♦ 5♦], Jackpot checks, Baseline checks, Icebox checks, Freezer checks → Jackpot wins 200 with Pair of As (7♥ A♦)",
+   "pot": 200
+  },
+  {
+   "table": 2,
+   "handNo": 18,
+   "text": "Table 2 · Hand 18 · blinds 25/50 · Northstar calls 50, Deuce calls 25, Bedrock checks, [flop: K♠ 7♥ 4♥], Deuce checks, Bedrock checks, Northstar checks, [turn: K♠ 7♥ 4♥ 8♠], Deuce checks, Bedrock checks, Northstar raises to 60, Deuce folds, Bedrock calls 60, [river: K♠ 7♥ 4♥ 8♠ 5♠], Bedrock checks, Northstar checks → Bedrock wins 270 with Pair of 2s (2♣ 2♦)",
+   "pot": 270
   }
  ],
  "finishes": [
