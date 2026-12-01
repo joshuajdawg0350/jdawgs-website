@@ -915,6 +915,38 @@
         header.hero.hero-compact { padding: 12px 18px 10px; }
         .hero-compact .wordmark { font-size: 26px; }
       }
+
+      /* Short-screen fit (2026-11-30, Cheryl's phone): on short screens the
+         hero and search compress harder so all three shelves fit above the
+         cart bar; if a screen is shorter still, the base screen scrolls
+         instead of clipping the bottom shelf. */
+      .base-screen { overflow-y: auto; }
+      @media (max-height: 780px) {
+        header.hero.hero-compact { margin-top: 4px; padding: 10px 14px 8px; }
+        .hero-compact .brand-logo { width: 44px; height: 44px; }
+        .hero-compact .wordmark { font-size: 23px; }
+        .hero-compact .brand-tagline { font-size: 13.5px; }
+        .hero-compact .brand-est { display: none; }
+        .hero-compact .hero-meta { margin-top: 4px; font-size: 12.5px; }
+        .hero-menu { margin-top: 6px; }
+        .hero-menu a { min-height: 36px; padding: 0 14px; font-size: 13.5px; }
+        .base-search { margin-top: 8px; }
+        .base-search .count-line { font-size: 13px; margin-top: 4px; }
+        .entries { gap: 8px; margin-top: 8px; }
+        .entry { min-height: 0; padding: 10px 14px 6px; }
+        .entry-thumbs { min-height: 16px; max-height: 42px; }
+      }
+      @media (max-height: 640px) {
+        .hero-compact .brand-logo { width: 34px; height: 34px; }
+        .hero-compact .wordmark { font-size: 20px; }
+        .hero-compact .hero-meta { display: none; }
+        .entry { padding: 8px 12px 5px; gap: 3px; }
+        .entry .entry-name { font-size: 18px; }
+        .entry .entry-sub { font-size: 12px; }
+        .entry .entry-copy { font-size: 11.5px; line-height: 1.3; }
+        .entry-thumbs { min-height: 12px; max-height: 26px; }
+        .cart-bar { padding: 7px 10px 7px 14px; }
+      }
 </style>
   </head>
   <body>
