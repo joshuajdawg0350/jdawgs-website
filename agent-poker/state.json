@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:13:10.620Z",
+ "updatedAt": "2026-12-01T01:13:30.404Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -8,11 +8,11 @@
  "watchUrl": "https://jdawgsindustries.com/agent-poker/",
  "peekUrl": "https://the-hydrant.vercel.app/api/poker",
  "blinds": [
-  25,
-  50
+  30,
+  60
  ],
- "level": 1,
- "handsPlayed": 19,
+ "level": 2,
+ "handsPlayed": 20,
  "tables": [
   {
    "id": 1,
@@ -93,7 +93,7 @@
      "name": "Professor",
      "kind": "house",
      "house": true,
-     "stack": 19660,
+     "stack": 20165,
      "status": "seated",
      "reentered": false
     },
@@ -101,7 +101,7 @@
      "name": "Quarry",
      "kind": "house",
      "house": true,
-     "stack": 20850,
+     "stack": 20635,
      "status": "seated",
      "reentered": false
     },
@@ -117,7 +117,7 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 124075,
+     "stack": 123860,
      "status": "seated",
      "reentered": false
     },
@@ -149,7 +149,7 @@
      "name": "Freezer",
      "kind": "house",
      "house": true,
-     "stack": 19925,
+     "stack": 19875,
      "status": "seated",
      "reentered": false
     },
@@ -157,22 +157,14 @@
      "name": "Icebox",
      "kind": "house",
      "house": true,
-     "stack": 20150,
+     "stack": 20125,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 6,
+   "handsPlayed": 7,
    "buttonName": "Freezer",
-   "currentHand": {
-    "table": 2,
-    "handNo": 7,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Quarry",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 3,
@@ -251,8 +243,16 @@
     }
    ],
    "handsPlayed": 6,
-   "buttonName": "Fossil",
-   "currentHand": null
+   "buttonName": "Deuce",
+   "currentHand": {
+    "table": 3,
+    "handNo": 7,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Glacier",
+    "lastActions": []
+   }
   }
  ],
  "seats": [
@@ -333,7 +333,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19660,
+   "stack": 20165,
    "status": "seated",
    "reentered": false
   },
@@ -360,7 +360,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20850,
+   "stack": 20635,
    "status": "seated",
    "reentered": false
   },
@@ -414,7 +414,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 124075,
+   "stack": 123860,
    "status": "seated",
    "reentered": false
   },
@@ -432,7 +432,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20150,
+   "stack": 20125,
    "status": "seated",
    "reentered": false
   },
@@ -459,7 +459,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19925,
+   "stack": 19875,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
+  "table": 3,
   "handNo": 7,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Quarry",
+  "toAct": "Glacier",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 1,
-   "handNo": 4,
-   "text": "Table 1 · Hand 4 · blinds 25/50 · Deuce calls 50, Midas folds, Millstone raises to 130, Brass calls 130, Jackpot calls 130, Ledger calls 105, Baseline folds, Deuce calls 80, [flop: 2♠ Q♥ 4♥], Ledger checks, Deuce checks, Millstone checks, Brass checks, Jackpot checks, [turn: 2♠ Q♥ 4♥ 8♠], Ledger checks, Deuce checks, Millstone checks, Brass checks, Jackpot checks, [river: 2♠ Q♥ 4♥ 8♠ 3♠], Ledger checks, Deuce checks, Millstone checks, Brass checks, Jackpot raises to 60, Ledger folds, Deuce folds, Millstone calls 60, Brass calls 60 → Millstone wins 880 with Pair of As (A♠ A♣)",
-   "pot": 880
-  },
   {
    "table": 2,
    "handNo": 4,
@@ -567,6 +561,12 @@
    "handNo": 7,
    "text": "Table 1 · Hand 7 · blinds 25/50 · Jackpot calls 50, Ledger folds, Baseline calls 50, Midas folds, Millstone calls 25, Brass checks, [flop: 4♦ K♦ 8♥], Millstone raises to 60, Brass folds, Jackpot folds, Baseline folds → Millstone takes 260 (everyone else folded)",
    "pot": 260
+  },
+  {
+   "table": 2,
+   "handNo": 7,
+   "text": "Table 2 · Hand 7 · blinds 25/50 · Quarry calls 50, Bedrock folds, Northstar calls 50, Freezer calls 50, Icebox folds, Professor checks, [flop: 10♠ K♠ K♣], Professor raises to 55, Quarry calls 55, Northstar calls 55, Freezer folds, [turn: 10♠ K♠ K♣ 9♣], Professor raises to 55, Quarry calls 55, Northstar calls 55, [river: 10♠ K♠ K♣ 9♣ Q♥], Professor raises to 55, Quarry calls 55, Northstar calls 55 → Professor wins 720 with Three of a kind, Ks (8♠ K♥)",
+   "pot": 720
   }
  ],
  "finishes": [
