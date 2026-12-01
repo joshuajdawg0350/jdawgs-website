@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:22:26.339Z",
+ "updatedAt": "2026-12-01T01:22:47.242Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 38,
+ "handsPlayed": 39,
  "tables": [
   {
    "id": 1,
@@ -160,6 +160,14 @@
      "stack": 0,
      "status": "out",
      "reentered": false
+    },
+    {
+     "name": "Deuce",
+     "kind": "house",
+     "house": true,
+     "stack": 19860,
+     "status": "seated",
+     "reentered": false
     }
    ],
    "handsPlayed": 13,
@@ -189,7 +197,7 @@
      "name": "River Rat",
      "kind": "house",
      "house": true,
-     "stack": 550,
+     "stack": 500,
      "status": "seated",
      "reentered": false
     },
@@ -197,7 +205,7 @@
      "name": "Anchor",
      "kind": "house",
      "house": true,
-     "stack": 120,
+     "stack": 320,
      "status": "seated",
      "reentered": false
     },
@@ -205,7 +213,7 @@
      "name": "Glacier",
      "kind": "house",
      "house": true,
-     "stack": 79390,
+     "stack": 79340,
      "status": "seated",
      "reentered": false
     },
@@ -229,30 +237,14 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 79740,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Deuce",
-     "kind": "house",
-     "house": true,
-     "stack": 19910,
+     "stack": 79690,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 12,
+   "handsPlayed": 13,
    "buttonName": "River Rat",
-   "currentHand": {
-    "table": 3,
-    "handNo": 13,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Fossil",
-    "lastActions": []
-   }
+   "currentHand": null
   }
  ],
  "seats": [
@@ -342,7 +334,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 550,
+   "stack": 500,
    "status": "seated",
    "reentered": false
   },
@@ -369,7 +361,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 120,
+   "stack": 320,
    "status": "seated",
    "reentered": false
   },
@@ -396,7 +388,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 79390,
+   "stack": 79340,
    "status": "seated",
    "reentered": false
   },
@@ -404,8 +396,8 @@
    "name": "Deuce",
    "kind": "house",
    "house": true,
-   "table": 3,
-   "stack": 19910,
+   "table": 2,
+   "stack": 19860,
    "status": "seated",
    "reentered": false
   },
@@ -477,7 +469,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 79740,
+   "stack": 79690,
    "status": "seated",
    "reentered": false
   },
@@ -498,22 +490,8 @@
   "human": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 13,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Fossil",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 10,
-   "text": "Table 2 · Hand 10 · blinds 25/50 · Freezer calls 50, Icebox folds, Professor folds, Quarry calls 50, Bedrock folds, Northstar checks, [flop: 8♠ 5♣ A♣], Northstar checks, Freezer checks, Quarry checks, [turn: 8♠ 5♣ A♣ 9♠], Northstar checks, Freezer checks, Quarry checks, [river: 8♠ 5♣ A♣ 9♠ 5♦], Northstar checks, Freezer checks, Quarry checks → Northstar wins 175 with Two pair, 8s and 5s (8♥ Q♠)",
-   "pot": 175
-  },
   {
    "table": 3,
    "handNo": 10,
@@ -567,6 +545,12 @@
    "handNo": 13,
    "text": "Table 2 · Hand 13 · blinds 25/50 · Northstar calls 50, Professor calls 50, Quarry calls 25, Bedrock checks, [flop: J♥ 10♦ K♥], Quarry checks, Bedrock checks, Northstar checks, Professor checks, [turn: J♥ 10♦ K♥ A♣], Quarry checks, Bedrock checks, Northstar raises to 55, Professor calls 55, Quarry calls 55, Bedrock folds, [river: J♥ 10♦ K♥ A♣ 10♠], Quarry checks, Northstar raises to 55, Professor raises to 115, Quarry calls 115, Northstar raises to 505, Professor raises to 935, Quarry calls 820, Northstar raises to 2580, Professor raises to 4390, Quarry calls 3455, Northstar raises to 11425, Professor raises to 19165, Quarry calls 14775, Northstar raises to 49235, Professor calls 790, Quarry calls 1800 → Northstar wins 90520 with Straight, A high (Q♦ 6♠)",
    "pot": 90520
+  },
+  {
+   "table": 3,
+   "handNo": 13,
+   "text": "Table 3 · Hand 13 · blinds 25/50 · Fossil calls 50, Deuce calls 50, River Rat calls 50, Anchor calls 25, Glacier checks, [flop: 2♣ 10♠ 7♥], Anchor checks, Glacier checks, Fossil checks, Deuce checks, River Rat checks, [turn: 2♣ 10♠ 7♥ 8♥], Anchor checks, Glacier checks, Fossil checks, Deuce checks, River Rat checks, [river: 2♣ 10♠ 7♥ 8♥ 5♠], Anchor checks, Glacier checks, Fossil checks, Deuce checks, River Rat checks → Anchor wins 250 with Pair of Qs (Q♥ Q♣)",
+   "pot": 250
   }
  ],
  "finishes": [
