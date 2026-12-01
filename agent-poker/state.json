@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:19:12.442Z",
+ "updatedAt": "2026-12-01T01:19:32.442Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 31,
+ "handsPlayed": 32,
  "tables": [
   {
    "id": 1,
@@ -93,7 +93,7 @@
      "name": "Professor",
      "kind": "house",
      "house": true,
-     "stack": 20265,
+     "stack": 20110,
      "status": "seated",
      "reentered": false
     },
@@ -101,7 +101,7 @@
      "name": "Quarry",
      "kind": "house",
      "house": true,
-     "stack": 20510,
+     "stack": 20895,
      "status": "seated",
      "reentered": false
     },
@@ -109,7 +109,7 @@
      "name": "Bedrock",
      "kind": "house",
      "house": true,
-     "stack": 15215,
+     "stack": 15060,
      "status": "seated",
      "reentered": false
     },
@@ -117,7 +117,7 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 124160,
+     "stack": 124135,
      "status": "seated",
      "reentered": false
     },
@@ -149,7 +149,7 @@
      "name": "Freezer",
      "kind": "house",
      "house": true,
-     "stack": 19725,
+     "stack": 19675,
      "status": "seated",
      "reentered": false
     },
@@ -162,17 +162,9 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 10,
+   "handsPlayed": 11,
    "buttonName": "Bedrock",
-   "currentHand": {
-    "table": 2,
-    "handNo": 11,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Icebox",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 3,
@@ -251,8 +243,16 @@
     }
    ],
    "handsPlayed": 10,
-   "buttonName": "Glacier",
-   "currentHand": null
+   "buttonName": "Fossil",
+   "currentHand": {
+    "table": 3,
+    "handNo": 11,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Anchor",
+    "lastActions": []
+   }
   }
  ],
  "seats": [
@@ -333,7 +333,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20265,
+   "stack": 20110,
    "status": "seated",
    "reentered": false
   },
@@ -360,7 +360,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20510,
+   "stack": 20895,
    "status": "seated",
    "reentered": false
   },
@@ -387,7 +387,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 15215,
+   "stack": 15060,
    "status": "seated",
    "reentered": false
   },
@@ -414,7 +414,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 124160,
+   "stack": 124135,
    "status": "seated",
    "reentered": false
   },
@@ -459,7 +459,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19725,
+   "stack": 19675,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
+  "table": 3,
   "handNo": 11,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Icebox",
+  "toAct": "Anchor",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 1,
-   "handNo": 8,
-   "text": "Table 1 · Hand 8 · blinds 25/50 · Ledger calls 50, Baseline folds, Midas folds, Millstone calls 50, Brass calls 25, Jackpot checks, [flop: 2♠ 7♣ 9♠], Brass checks, Jackpot checks, Ledger checks, Millstone checks, [turn: 2♠ 7♣ 9♠ Q♣], Brass checks, Jackpot raises to 60, Ledger calls 60, Millstone folds, Brass calls 60, [river: 2♠ 7♣ 9♠ Q♣ K♠], Brass checks, Jackpot raises to 70, Ledger calls 70, Brass calls 70 → Jackpot wins 590 with Flush, K high (4♠ 3♠)",
-   "pot": 590
-  },
   {
    "table": 2,
    "handNo": 8,
@@ -567,6 +561,12 @@
    "handNo": 11,
    "text": "Table 1 · Hand 11 · blinds 25/50 · Millstone calls 50, Brass raises to 170, Jackpot calls 170, Ledger calls 170, Baseline calls 145, Midas folds, Millstone calls 120, [flop: 5♣ K♦ 2♠], Baseline checks, Millstone checks, Brass checks, Jackpot checks, Ledger checks, [turn: 5♣ K♦ 2♠ K♣], Baseline checks, Millstone checks, Brass checks, Jackpot raises to 70, Ledger calls 70, Baseline calls 70, Millstone calls 70, Brass calls 70, [river: 5♣ K♦ 2♠ K♣ 7♥], Baseline checks, Millstone checks, Brass checks, Jackpot raises to 70, Ledger calls 70, Baseline calls 70, Millstone calls 70, Brass calls 70 → Jackpot wins 1600 with Three of a kind, Ks (Q♦ K♠)",
    "pot": 1600
+  },
+  {
+   "table": 2,
+   "handNo": 11,
+   "text": "Table 2 · Hand 11 · blinds 25/50 · Icebox folds, Professor calls 50, Quarry calls 50, Bedrock raises to 155, Northstar folds, Freezer folds, Professor calls 105, Quarry calls 105, [flop: J♠ 6♠ 4♠], Professor checks, Quarry checks, Bedrock checks, [turn: J♠ 6♠ 4♠ 7♦], Professor checks, Quarry checks, Bedrock checks, [river: J♠ 6♠ 4♠ 7♦ K♣], Professor checks, Quarry checks, Bedrock checks → Quarry wins 540 with Two pair, Ks and Js (K♥ J♥)",
+   "pot": 540
   }
  ],
  "finishes": [
