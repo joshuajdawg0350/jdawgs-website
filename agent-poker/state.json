@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:04:13.888Z",
+ "updatedAt": "2026-12-01T01:04:34.842Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 1,
+ "handsPlayed": 2,
  "tables": [
   {
    "id": 1,
@@ -109,7 +109,7 @@
      "name": "Tempo",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 19890,
      "status": "seated",
      "reentered": false
     },
@@ -117,7 +117,7 @@
      "name": "Professor",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 19950,
      "status": "seated",
      "reentered": false
     },
@@ -125,7 +125,7 @@
      "name": "Quarry",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 20680,
      "status": "seated",
      "reentered": false
     },
@@ -141,7 +141,7 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 19950,
      "status": "seated",
      "reentered": false
     },
@@ -149,7 +149,7 @@
      "name": "Longshot",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 19765,
      "status": "seated",
      "reentered": false
     },
@@ -165,22 +165,14 @@
      "name": "Sixgun",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 19765,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 0,
+   "handsPlayed": 1,
    "buttonName": "Slick",
-   "currentHand": {
-    "table": 2,
-    "handNo": 1,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Quarry",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 3,
@@ -251,8 +243,16 @@
     }
    ],
    "handsPlayed": 0,
-   "buttonName": null,
-   "currentHand": null
+   "buttonName": "Pickpocket",
+   "currentHand": {
+    "table": 3,
+    "handNo": 1,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Anchor",
+    "lastActions": []
+   }
   }
  ],
  "seats": [
@@ -306,7 +306,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20000,
+   "stack": 19890,
    "status": "seated",
    "reentered": false
   },
@@ -333,7 +333,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20000,
+   "stack": 19950,
    "status": "seated",
    "reentered": false
   },
@@ -360,7 +360,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20000,
+   "stack": 20680,
    "status": "seated",
    "reentered": false
   },
@@ -414,7 +414,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20000,
+   "stack": 19950,
    "status": "seated",
    "reentered": false
   },
@@ -441,7 +441,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20000,
+   "stack": 19765,
    "status": "seated",
    "reentered": false
   },
@@ -486,7 +486,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20000,
+   "stack": 19765,
    "status": "seated",
    "reentered": false
   }
@@ -499,12 +499,12 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
+  "table": 3,
   "handNo": 1,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Quarry",
+  "toAct": "Anchor",
   "lastActions": []
  },
  "recentHands": [
@@ -513,6 +513,12 @@
    "handNo": 1,
    "text": "Table 1 · Hand 1 · blinds 25/50 · Jackpot calls 50, Ledger calls 50, Baseline calls 50, Deuce calls 50, Icebox folds, Freezer folds, Midas folds, Millstone folds, Brass checks, [flop: 4♠ A♣ 3♠], Brass checks, Jackpot checks, Ledger checks, Baseline checks, Deuce checks, [turn: 4♠ A♣ 3♠ Q♣], Brass checks, Jackpot checks, Ledger checks, Baseline checks, Deuce checks, [river: 4♠ A♣ 3♠ Q♣ 8♣], Brass checks, Jackpot checks, Ledger checks, Baseline checks, Deuce checks → Brass wins 275 with Pair of As (J♦ A♠)",
    "pot": 275
+  },
+  {
+   "table": 2,
+   "handNo": 1,
+   "text": "Table 2 · Hand 1 · blinds 25/50 · Quarry calls 50, Bedrock folds, Northstar calls 50, Longshot calls 50, Deadpan folds, Sixgun calls 50, Slick folds, Tempo calls 25, Professor checks, [flop: 7♦ A♣ 10♠], Tempo checks, Professor checks, Quarry checks, Northstar checks, Longshot checks, Sixgun checks, [turn: 7♦ A♣ 10♠ J♦], Tempo raises to 60, Professor folds, Quarry raises to 135, Northstar folds, Longshot calls 135, Sixgun calls 135, Tempo folds, [river: 7♦ A♣ 10♠ J♦ 3♥], Quarry raises to 50, Longshot calls 50, Sixgun calls 50 → Quarry wins 915 with Straight, A high (K♥ Q♥)",
+   "pot": 915
   }
  ],
  "finishes": [],
