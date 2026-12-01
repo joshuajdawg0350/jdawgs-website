@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:23:30.217Z",
+ "updatedAt": "2026-12-01T01:23:50.599Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   80
  ],
  "level": 3,
- "handsPlayed": 40,
+ "handsPlayed": 41,
  "tables": [
   {
    "id": 1,
@@ -133,7 +133,7 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 165265,
+     "stack": 165215,
      "status": "seated",
      "reentered": false
     },
@@ -165,22 +165,14 @@
      "name": "Deuce",
      "kind": "house",
      "house": true,
-     "stack": 19860,
+     "stack": 19910,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 13,
+   "handsPlayed": 14,
    "buttonName": "Bedrock",
-   "currentHand": {
-    "table": 2,
-    "handNo": 14,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Bedrock",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 3,
@@ -251,8 +243,16 @@
     }
    ],
    "handsPlayed": 13,
-   "buttonName": "River Rat",
-   "currentHand": null
+   "buttonName": "Anchor",
+   "currentHand": {
+    "table": 3,
+    "handNo": 14,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "River Rat",
+    "lastActions": []
+   }
   }
  ],
  "seats": [
@@ -405,7 +405,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19860,
+   "stack": 19910,
    "status": "seated",
    "reentered": false
   },
@@ -414,7 +414,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 165265,
+   "stack": 165215,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
+  "table": 3,
   "handNo": 14,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Bedrock",
+  "toAct": "River Rat",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 1,
-   "handNo": 11,
-   "text": "Table 1 · Hand 11 · blinds 25/50 · Millstone calls 50, Brass raises to 170, Jackpot calls 170, Ledger calls 170, Baseline calls 145, Midas folds, Millstone calls 120, [flop: 5♣ K♦ 2♠], Baseline checks, Millstone checks, Brass checks, Jackpot checks, Ledger checks, [turn: 5♣ K♦ 2♠ K♣], Baseline checks, Millstone checks, Brass checks, Jackpot raises to 70, Ledger calls 70, Baseline calls 70, Millstone calls 70, Brass calls 70, [river: 5♣ K♦ 2♠ K♣ 7♥], Baseline checks, Millstone checks, Brass checks, Jackpot raises to 70, Ledger calls 70, Baseline calls 70, Millstone calls 70, Brass calls 70 → Jackpot wins 1600 with Three of a kind, Ks (Q♦ K♠)",
-   "pot": 1600
-  },
   {
    "table": 2,
    "handNo": 11,
@@ -567,6 +561,12 @@
    "handNo": 14,
    "text": "Table 1 · Hand 14 · blinds 25/50 · Icebox folds, Freezer folds, Jackpot calls 25, Baseline checks, [flop: 8♣ A♦ A♣], Jackpot checks, Baseline checks, [turn: 8♣ A♦ A♣ K♠], Jackpot checks, Baseline checks, [river: 8♣ A♦ A♣ K♠ 10♠], Jackpot raises to 70, Baseline calls 70 → Jackpot wins 240 with Straight, A high (Q♠ J♥)",
    "pot": 240
+  },
+  {
+   "table": 2,
+   "handNo": 14,
+   "text": "Table 2 · Hand 14 · blinds 25/50 · Bedrock folds, Northstar calls 25, Deuce checks, [flop: J♠ Q♦ 5♠], Northstar checks, Deuce raises to 60, Northstar folds → Deuce takes 160 (everyone else folded)",
+   "pot": 160
   }
  ],
  "finishes": [
