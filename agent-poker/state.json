@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:09:08.861Z",
+ "updatedAt": "2026-12-01T01:09:30.835Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 11,
+ "handsPlayed": 12,
  "tables": [
   {
    "id": 1,
@@ -62,14 +62,6 @@
      "kind": "house",
      "house": true,
      "stack": 20580,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Deuce",
-     "kind": "house",
-     "house": true,
-     "stack": 19710,
      "status": "seated",
      "reentered": false
     }
@@ -189,15 +181,15 @@
      "name": "Shadow",
      "kind": "house",
      "house": true,
-     "stack": 19925,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "River Rat",
      "kind": "house",
      "house": true,
-     "stack": 20125,
+     "stack": 175,
      "status": "seated",
      "reentered": false
     },
@@ -213,7 +205,7 @@
      "name": "Glacier",
      "kind": "house",
      "house": true,
-     "stack": 79690,
+     "stack": 79665,
      "status": "seated",
      "reentered": false
     },
@@ -221,8 +213,8 @@
      "name": "Undertow",
      "kind": "house",
      "house": true,
-     "stack": 19840,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
@@ -237,22 +229,22 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 79690,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Deuce",
+     "kind": "house",
+     "house": true,
+     "stack": 19710,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 3,
+   "handsPlayed": 4,
    "buttonName": "Anchor",
-   "currentHand": {
-    "table": 3,
-    "handNo": 4,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Fossil",
-    "lastActions": []
-   }
+   "currentHand": null
   }
  ],
  "seats": [
@@ -315,8 +307,8 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19925,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -342,7 +334,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20125,
+   "stack": 175,
    "status": "seated",
    "reentered": false
   },
@@ -396,7 +388,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 79690,
+   "stack": 79665,
    "status": "seated",
    "reentered": false
   },
@@ -404,7 +396,7 @@
    "name": "Deuce",
    "kind": "house",
    "house": true,
-   "table": 1,
+   "table": 3,
    "stack": 19710,
    "status": "seated",
    "reentered": false
@@ -423,8 +415,8 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19840,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -477,7 +469,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19950,
+   "stack": 79690,
    "status": "seated",
    "reentered": false
   },
@@ -498,22 +490,8 @@
   "human": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 4,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Fossil",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 1,
-   "text": "Table 2 · Hand 1 · blinds 25/50 · Quarry calls 50, Bedrock folds, Northstar calls 50, Longshot calls 50, Deadpan folds, Sixgun calls 50, Slick folds, Tempo calls 25, Professor checks, [flop: 7♦ A♣ 10♠], Tempo checks, Professor checks, Quarry checks, Northstar checks, Longshot checks, Sixgun checks, [turn: 7♦ A♣ 10♠ J♦], Tempo raises to 60, Professor folds, Quarry raises to 135, Northstar folds, Longshot calls 135, Sixgun calls 135, Tempo folds, [river: 7♦ A♣ 10♠ J♦ 3♥], Quarry raises to 50, Longshot calls 50, Sixgun calls 50 → Quarry wins 915 with Straight, A high (K♥ Q♥)",
-   "pot": 915
-  },
   {
    "table": 3,
    "handNo": 1,
@@ -567,6 +545,12 @@
    "handNo": 4,
    "text": "Table 2 · Hand 4 · blinds 25/50 · Freezer folds, Icebox folds, Slick calls 50, Professor calls 50, Quarry calls 50, Bedrock folds, Northstar raises to 105, Professor calls 55, Quarry calls 55, [flop: 6♠ Q♣ A♣], Northstar checks, Professor raises to 60, Quarry folds, Northstar calls 60, [turn: 6♠ Q♣ A♣ 9♥], Northstar checks, Professor checks, [river: 6♠ Q♣ A♣ 9♥ 7♠], Northstar checks, Professor checks → Northstar wins 510 with Pair of Ks (K♠ K♣)",
    "pot": 510
+  },
+  {
+   "table": 3,
+   "handNo": 4,
+   "text": "Table 3 · Hand 4 · blinds 25/50 · Fossil calls 50, Shadow calls 50, River Rat raises to 100, Anchor folds, Glacier folds, Undertow calls 50, Fossil calls 50, Shadow calls 50, [flop: 6♣ 10♠ J♣], Undertow checks, Fossil checks, Shadow checks, River Rat checks, [turn: 6♣ 10♠ J♣ 2♣], Undertow checks, Fossil checks, Shadow raises to 55, River Rat calls 55, Undertow calls 55, Fossil calls 55, [river: 6♣ 10♠ J♣ 2♣ 6♠], Undertow checks, Fossil raises to 50, Shadow raises to 105, River Rat calls 105, Undertow calls 105, Fossil raises to 710, Shadow raises to 1775, River Rat calls 1670, Undertow calls 1670, Fossil raises to 5785, Shadow raises to 12845, River Rat calls 11070, Undertow calls 11070, Fossil goes ALL-IN to 19795, Shadow calls 6925, River Rat calls 6950, Undertow calls 6840 → Fossil wins 79690 with Full house, 6s full of Js (J♥ 6♥)",
+   "pot": 79690
   }
  ],
  "finishes": [
@@ -623,6 +607,22 @@
    "place": null,
    "kind": "house",
    "table": 2,
+   "handNo": 4,
+   "provisional": true
+  },
+  {
+   "name": "Shadow",
+   "place": null,
+   "kind": "house",
+   "table": 3,
+   "handNo": 4,
+   "provisional": true
+  },
+  {
+   "name": "Undertow",
+   "place": null,
+   "kind": "house",
+   "table": 3,
    "handNo": 4,
    "provisional": true
   }
