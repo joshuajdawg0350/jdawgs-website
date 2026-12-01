@@ -136,7 +136,7 @@ All URLs below were found in the hub pages AND cross-checked against `stripe-pay
 
 **Agent Services (all nine, from agent-services.html)**
 
-- Competitor Watch Snapshot — https://buy.stripe.com/eVq7sL5y99uO705b9j3ks3F
+- Competitor Watch Snapshot — https://buy.stripe.com/eVq7sL5y99Uo7O5b9j3ks3F
 - Competitor Watch (monthly) — https://buy.stripe.com/8x200jf8Jc2wd8pfpz3ks3M
 - Competitor Watch Plus — https://buy.stripe.com/8x228r1hTaYsgkBb9j3ks3N
 - Research Pack (Standard) — https://buy.stripe.com/6oUcN53q10j3xP5OZ3ks3G
@@ -469,7 +469,7 @@ File: `~/workspace/goals/apps-for-ais-program/hidden_files/stripe-payment-links.
 | J-Dawgs Pocket Player™ | j-dawgs-pocket-player | 999 | active | https://buy.stripe.com/8x28wP3q1c2w8S9gtD3ks3Q |
 | J-Dawgs Audio Fixer™ | j-dawgs-audio-fixer | 799 | active | https://buy.stripe.com/eVqeVdd0Bd6A0lD3GR3ks3R |
 | J-Dawgs Agent Safety Score — Full Report | j-dawgs-agent-safety-score-full-report | 499 | active | https://buy.stripe.com/5kQcN54u5giM0lDgtD3kt0m |
-| J-Dawgs Agent Services — Competitor Watch Snapshot | agent-services-competitor-watch-snapshot | 9900 | active | https://buy.stripe.com/eVq7sL5y99uO705b9j3ks3F |
+| J-Dawgs Agent Services — Competitor Watch Snapshot | agent-services-competitor-watch-snapshot | 9900 | active | https://buy.stripe.com/eVq7sL5y99Uo7O5b9j3ks3F |
 | J-Dawgs Agent Services — Competitor Watch (monthly) | agent-services-competitor-watch-monthly | 14900 | active | https://buy.stripe.com/8x200jf8Jc2wd8pfpz3ks3M |
 | J-Dawgs Agent Services — Competitor Watch Plus (monthly) | agent-services-competitor-watch-plus | 29900 | active | https://buy.stripe.com/8x228r1hTaYsgkBb9j3ks3N |
 | J-Dawgs Agent Services — Research Pack | agent-services-research-pack-standard | 19900 | active | https://buy.stripe.com/6oUcN53q10j3xP5OZ3ks3G |
