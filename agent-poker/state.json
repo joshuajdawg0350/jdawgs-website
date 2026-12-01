@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:05:22.591Z",
+ "updatedAt": "2026-12-01T01:05:46.623Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 3,
+ "handsPlayed": 4,
  "tables": [
   {
    "id": 1,
@@ -29,7 +29,7 @@
      "name": "Millstone",
      "kind": "house",
      "house": true,
-     "stack": 19975,
+     "stack": 19745,
      "status": "seated",
      "reentered": false
     },
@@ -37,7 +37,7 @@
      "name": "Brass",
      "kind": "house",
      "house": true,
-     "stack": 20225,
+     "stack": 20115,
      "status": "seated",
      "reentered": false
     },
@@ -45,7 +45,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 19720,
      "status": "seated",
      "reentered": false
     },
@@ -53,7 +53,7 @@
      "name": "Ledger",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 19900,
      "status": "seated",
      "reentered": false
     },
@@ -61,7 +61,7 @@
      "name": "Baseline",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 20680,
      "status": "seated",
      "reentered": false
     },
@@ -69,7 +69,7 @@
      "name": "Deuce",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 19840,
      "status": "seated",
      "reentered": false
     },
@@ -90,17 +90,9 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 1,
+   "handsPlayed": 2,
    "buttonName": "Millstone",
-   "currentHand": {
-    "table": 1,
-    "handNo": 2,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Ledger",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 2,
@@ -179,8 +171,16 @@
     }
    ],
    "handsPlayed": 1,
-   "buttonName": "Slick",
-   "currentHand": null
+   "buttonName": "Tempo",
+   "currentHand": {
+    "table": 2,
+    "handNo": 2,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Bedrock",
+    "lastActions": []
+   }
   },
   {
    "id": 3,
@@ -270,7 +270,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19975,
+   "stack": 19745,
    "status": "seated",
    "reentered": false
   },
@@ -297,7 +297,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20225,
+   "stack": 20115,
    "status": "seated",
    "reentered": false
   },
@@ -324,7 +324,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19950,
+   "stack": 19720,
    "status": "seated",
    "reentered": false
   },
@@ -351,7 +351,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19950,
+   "stack": 19900,
    "status": "seated",
    "reentered": false
   },
@@ -378,7 +378,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19950,
+   "stack": 20680,
    "status": "seated",
    "reentered": false
   },
@@ -405,7 +405,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19950,
+   "stack": 19840,
    "status": "seated",
    "reentered": false
   },
@@ -499,12 +499,12 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 1,
+  "table": 2,
   "handNo": 2,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Ledger",
+  "toAct": "Bedrock",
   "lastActions": []
  },
  "recentHands": [
@@ -525,6 +525,12 @@
    "handNo": 1,
    "text": "Table 3 · Hand 1 · blinds 25/50 · Anchor calls 50, Glacier calls 50, Undertow folds, Bonfire calls 50, Fossil folds, Pickpocket calls 50, Shadow folds, River Rat checks, [flop: 8♠ 2♥ 7♦], River Rat checks, Anchor checks, Glacier checks, Bonfire checks, Pickpocket checks, [turn: 8♠ 2♥ 7♦ 10♦], River Rat checks, Anchor checks, Glacier checks, Bonfire checks, Pickpocket checks, [river: 8♠ 2♥ 7♦ 10♦ K♠], River Rat checks, Anchor checks, Glacier checks, Bonfire checks, Pickpocket checks → River Rat wins 275 with Two pair, Ks and 8s (K♥ 8♣)",
    "pot": 275
+  },
+  {
+   "table": 1,
+   "handNo": 2,
+   "text": "Table 1 · Hand 2 · blinds 25/50 · Ledger calls 50, Baseline calls 50, Deuce calls 50, Icebox folds, Freezer folds, Midas folds, Millstone calls 50, Brass calls 25, Jackpot raises to 110, Ledger folds, Baseline calls 60, Deuce calls 60, Millstone calls 60, Brass calls 60, [flop: 10♠ 7♥ 3♠], Brass checks, Jackpot raises to 60, Baseline calls 60, Deuce folds, Millstone calls 60, Brass folds, [turn: 10♠ 7♥ 3♠ K♠], Jackpot checks, Baseline checks, Millstone checks, [river: 10♠ 7♥ 3♠ K♠ 6♦], Jackpot raises to 60, Baseline calls 60, Millstone calls 60 → Baseline wins 960 with Pair of 10s (10♥ 8♠)",
+   "pot": 960
   }
  ],
  "finishes": [],
