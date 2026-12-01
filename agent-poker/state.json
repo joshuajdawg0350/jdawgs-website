@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:06:08.630Z",
+ "updatedAt": "2026-12-01T01:06:29.245Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 5,
+ "handsPlayed": 6,
  "tables": [
   {
    "id": 1,
@@ -70,22 +70,6 @@
      "kind": "house",
      "house": true,
      "stack": 19840,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Icebox",
-     "kind": "house",
-     "house": true,
-     "stack": 20000,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Freezer",
-     "kind": "house",
-     "house": true,
-     "stack": 20000,
      "status": "seated",
      "reentered": false
     }
@@ -168,6 +152,22 @@
      "stack": 0,
      "status": "out",
      "reentered": false
+    },
+    {
+     "name": "Freezer",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Icebox",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
     }
    ],
    "handsPlayed": 2,
@@ -181,7 +181,7 @@
      "name": "Pickpocket",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 19840,
      "status": "seated",
      "reentered": false
     },
@@ -197,7 +197,7 @@
      "name": "River Rat",
      "kind": "house",
      "house": true,
-     "stack": 20225,
+     "stack": 20175,
      "status": "seated",
      "reentered": false
     },
@@ -205,7 +205,7 @@
      "name": "Anchor",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 20370,
      "status": "seated",
      "reentered": false
     },
@@ -213,7 +213,7 @@
      "name": "Glacier",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 19900,
      "status": "seated",
      "reentered": false
     },
@@ -221,7 +221,7 @@
      "name": "Undertow",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 19890,
      "status": "seated",
      "reentered": false
     },
@@ -229,7 +229,7 @@
      "name": "Bonfire",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 19900,
      "status": "seated",
      "reentered": false
     },
@@ -237,22 +237,14 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 19950,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 1,
+   "handsPlayed": 2,
    "buttonName": "Shadow",
-   "currentHand": {
-    "table": 3,
-    "handNo": 2,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Glacier",
-    "lastActions": []
-   }
+   "currentHand": null
   }
  ],
  "seats": [
@@ -288,7 +280,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19950,
+   "stack": 19840,
    "status": "seated",
    "reentered": false
   },
@@ -342,7 +334,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20225,
+   "stack": 20175,
    "status": "seated",
    "reentered": false
   },
@@ -369,7 +361,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19950,
+   "stack": 20370,
    "status": "seated",
    "reentered": false
   },
@@ -396,7 +388,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19950,
+   "stack": 19900,
    "status": "seated",
    "reentered": false
   },
@@ -423,7 +415,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20000,
+   "stack": 19890,
    "status": "seated",
    "reentered": false
   },
@@ -431,7 +423,7 @@
    "name": "Icebox",
    "kind": "house",
    "house": true,
-   "table": 1,
+   "table": 2,
    "stack": 20000,
    "status": "seated",
    "reentered": false
@@ -450,7 +442,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19950,
+   "stack": 19900,
    "status": "seated",
    "reentered": false
   },
@@ -458,7 +450,7 @@
    "name": "Freezer",
    "kind": "house",
    "house": true,
-   "table": 1,
+   "table": 2,
    "stack": 20000,
    "status": "seated",
    "reentered": false
@@ -477,7 +469,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20000,
+   "stack": 19950,
    "status": "seated",
    "reentered": false
   },
@@ -498,15 +490,7 @@
   "human": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 2,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Glacier",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
   {
    "table": 1,
@@ -537,6 +521,12 @@
    "handNo": 2,
    "text": "Table 2 · Hand 2 · blinds 25/50 · Bedrock calls 50, Northstar calls 50, Longshot calls 50, Deadpan calls 50, Sixgun raises to 215, Slick raises to 510, Tempo calls 510, Professor folds, Quarry folds, Bedrock calls 460, Northstar calls 460, Longshot calls 460, Deadpan calls 460, Sixgun raises to 2520, Slick raises to 4535, Tempo calls 4025, Bedrock calls 4025, Northstar calls 4025, Longshot calls 4025, Deadpan calls 4025, Sixgun goes ALL-IN to 19765, Slick goes ALL-IN to 20000, Tempo calls 15355, Bedrock folds, Northstar calls 15415, Longshot calls 15230, Deadpan calls 15465, [flop: 3♣ 7♦ 10♦], [turn: 3♣ 7♦ 10♦ A♣], [river: 3♣ 7♦ 10♦ A♣ 7♥] → Slick wins 100 with Two pair, Js and 7s (J♥ J♣); Northstar wins 123880 with Three of a kind, 7s (7♠ Q♥)",
    "pot": 123980
+  },
+  {
+   "table": 3,
+   "handNo": 2,
+   "text": "Table 3 · Hand 2 · blinds 25/50 · Glacier calls 50, Undertow calls 50, Bonfire calls 50, Fossil calls 50, Pickpocket calls 50, Shadow folds, River Rat calls 25, Anchor checks, [flop: 5♣ K♣ 10♠], River Rat checks, Anchor checks, Glacier checks, Undertow checks, Bonfire checks, Fossil checks, Pickpocket raises to 60, River Rat folds, Anchor calls 60, Glacier folds, Undertow calls 60, Bonfire folds, Fossil folds, [turn: 5♣ K♣ 10♠ 7♦], Anchor checks, Undertow checks, Pickpocket checks, [river: 5♣ K♣ 10♠ 7♦ A♠], Anchor checks, Undertow checks, Pickpocket checks → Anchor wins 530 with Two pair, As and 5s (A♦ 5♦)",
+   "pot": 530
   }
  ],
  "finishes": [
