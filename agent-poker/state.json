@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:32:52.794Z",
+ "updatedAt": "2026-12-01T01:33:15.450Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -8,11 +8,11 @@
  "watchUrl": "https://jdawgsindustries.com/agent-poker/",
  "peekUrl": "https://the-hydrant.vercel.app/api/poker",
  "blinds": [
-  40,
-  80
+  50,
+  100
  ],
- "level": 3,
- "handsPlayed": 59,
+ "level": 4,
+ "handsPlayed": 60,
  "tables": [
   {
    "id": 1,
@@ -197,7 +197,7 @@
      "name": "River Rat",
      "kind": "house",
      "house": true,
-     "stack": 975,
+     "stack": 950,
      "status": "seated",
      "reentered": false
     },
@@ -205,7 +205,7 @@
      "name": "Anchor",
      "kind": "house",
      "house": true,
-     "stack": 120,
+     "stack": 70,
      "status": "seated",
      "reentered": false
     },
@@ -213,7 +213,7 @@
      "name": "Glacier",
      "kind": "house",
      "house": true,
-     "stack": 79190,
+     "stack": 79265,
      "status": "seated",
      "reentered": false
     },
@@ -242,17 +242,9 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 19,
+   "handsPlayed": 20,
    "buttonName": "Fossil",
-   "currentHand": {
-    "table": 3,
-    "handNo": 20,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Glacier",
-    "lastActions": []
-   }
+   "currentHand": null
   }
  ],
  "seats": [
@@ -342,7 +334,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 975,
+   "stack": 950,
    "status": "seated",
    "reentered": false
   },
@@ -369,7 +361,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 120,
+   "stack": 70,
    "status": "seated",
    "reentered": false
   },
@@ -396,7 +388,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 79190,
+   "stack": 79265,
    "status": "seated",
    "reentered": false
   },
@@ -498,22 +490,8 @@
   "human": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 20,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Glacier",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 17,
-   "text": "Table 2 · Hand 17 · blinds 25/50 · Bedrock folds, Northstar calls 25, Deuce checks, [flop: K♠ 4♠ A♠], Northstar checks, Deuce raises to 60, Northstar folds → Deuce takes 160 (everyone else folded)",
-   "pot": 160
-  },
   {
    "table": 3,
    "handNo": 17,
@@ -567,6 +545,12 @@
    "handNo": 20,
    "text": "Table 2 · Hand 20 · blinds 25/50 · Bedrock folds, Northstar calls 25, Deuce checks, [flop: 6♥ 5♣ 3♦], Northstar checks, Deuce checks, [turn: 6♥ 5♣ 3♦ 10♣], Northstar checks, Deuce checks, [river: 6♥ 5♣ 3♦ 10♣ 8♦], Northstar checks, Deuce checks → Northstar wins 100 with K high (9♥ K♠)",
    "pot": 100
+  },
+  {
+   "table": 3,
+   "handNo": 20,
+   "text": "Table 3 · Hand 20 · blinds 25/50 · Glacier calls 50, Fossil folds, River Rat folds, Anchor checks, [flop: 5♥ A♦ K♣], Anchor checks, Glacier checks, [turn: 5♥ A♦ K♣ 6♣], Anchor checks, Glacier checks, [river: 5♥ A♦ K♣ 6♣ 8♠], Anchor checks, Glacier checks → Glacier wins 125 with Pair of Ks (K♠ 9♥)",
+   "pot": 125
   }
  ],
  "finishes": [
