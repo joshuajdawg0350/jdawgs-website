@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:15:50.369Z",
+ "updatedAt": "2026-12-01T01:16:11.350Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 24,
+ "handsPlayed": 25,
  "tables": [
   {
    "id": 1,
@@ -37,7 +37,7 @@
      "name": "Brass",
      "kind": "house",
      "house": true,
-     "stack": 20220,
+     "stack": 20170,
      "status": "seated",
      "reentered": false
     },
@@ -45,7 +45,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 19600,
+     "stack": 19880,
      "status": "seated",
      "reentered": false
     },
@@ -53,7 +53,7 @@
      "name": "Ledger",
      "kind": "house",
      "house": true,
-     "stack": 19490,
+     "stack": 19310,
      "status": "seated",
      "reentered": false
     },
@@ -61,22 +61,14 @@
      "name": "Baseline",
      "kind": "house",
      "house": true,
-     "stack": 20395,
+     "stack": 20345,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 8,
+   "handsPlayed": 9,
    "buttonName": "Brass",
-   "currentHand": {
-    "table": 1,
-    "handNo": 9,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Baseline",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 2,
@@ -171,8 +163,16 @@
     }
    ],
    "handsPlayed": 8,
-   "buttonName": "Icebox",
-   "currentHand": null
+   "buttonName": "Professor",
+   "currentHand": {
+    "table": 2,
+    "handNo": 9,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Northstar",
+    "lastActions": []
+   }
   },
   {
    "id": 3,
@@ -297,7 +297,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20220,
+   "stack": 20170,
    "status": "seated",
    "reentered": false
   },
@@ -324,7 +324,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19600,
+   "stack": 19880,
    "status": "seated",
    "reentered": false
   },
@@ -351,7 +351,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19490,
+   "stack": 19310,
    "status": "seated",
    "reentered": false
   },
@@ -378,7 +378,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20395,
+   "stack": 20345,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 1,
+  "table": 2,
   "handNo": 9,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Baseline",
+  "toAct": "Northstar",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 5,
-   "text": "Table 3 · Hand 5 · blinds 25/50 · River Rat calls 50, Anchor calls 50, Glacier calls 50, Fossil folds, Deuce checks, [flop: 4♠ K♣ 3♦], Deuce checks, River Rat checks, Anchor checks, Glacier checks, [turn: 4♠ K♣ 3♦ 10♣], Deuce checks, River Rat checks, Anchor checks, Glacier checks, [river: 4♠ K♣ 3♦ 10♣ 6♥], Deuce checks, River Rat checks, Anchor checks, Glacier checks → Deuce wins 225 with Two pair, 4s and 3s (4♦ 3♥)",
-   "pot": 225
-  },
   {
    "table": 1,
    "handNo": 6,
@@ -567,6 +561,12 @@
    "handNo": 8,
    "text": "Table 3 · Hand 8 · blinds 25/50 · Fossil calls 50, Deuce calls 50, River Rat calls 50, Anchor calls 25, Glacier checks, [flop: 9♦ K♠ Q♠], Anchor checks, Glacier checks, Fossil checks, Deuce checks, River Rat checks, [turn: 9♦ K♠ Q♠ 9♠], Anchor checks, Glacier checks, Fossil checks, Deuce checks, River Rat checks, [river: 9♦ K♠ Q♠ 9♠ 8♦], Anchor checks, Glacier checks, Fossil checks, Deuce checks, River Rat checks → Fossil wins 125 with Two pair, Ks and 9s (3♠ K♣); Deuce wins 125 with Two pair, Ks and 9s (3♥ K♦)",
    "pot": 250
+  },
+  {
+   "table": 1,
+   "handNo": 9,
+   "text": "Table 1 · Hand 9 · blinds 25/50 · Baseline calls 50, Midas folds, Millstone folds, Brass calls 50, Jackpot calls 25, Ledger checks, [flop: J♥ 7♦ 8♣], Jackpot checks, Ledger raises to 60, Baseline folds, Brass folds, Jackpot calls 60, [turn: J♥ 7♦ 8♣ 2♠], Jackpot checks, Ledger checks, [river: J♥ 7♦ 8♣ 2♠ 7♠], Jackpot raises to 70, Ledger calls 70 → Jackpot wins 460 with Two pair, 8s and 7s (8♥ K♣)",
+   "pot": 460
   }
  ],
  "finishes": [
