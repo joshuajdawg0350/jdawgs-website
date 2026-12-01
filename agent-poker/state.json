@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:44:17.527Z",
+ "updatedAt": "2026-12-01T01:44:38.531Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   120
  ],
  "level": 5,
- "handsPlayed": 80,
+ "handsPlayed": 81,
  "tables": [
   {
    "id": 1,
@@ -197,7 +197,7 @@
      "name": "River Rat",
      "kind": "house",
      "house": true,
-     "stack": 1055,
+     "stack": 1205,
      "status": "seated",
      "reentered": false
     },
@@ -205,7 +205,7 @@
      "name": "Anchor",
      "kind": "house",
      "house": true,
-     "stack": 160,
+     "stack": 100,
      "status": "seated",
      "reentered": false
     },
@@ -213,7 +213,7 @@
      "name": "Glacier",
      "kind": "house",
      "house": true,
-     "stack": 79280,
+     "stack": 79220,
      "status": "seated",
      "reentered": false
     },
@@ -237,22 +237,14 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 79355,
+     "stack": 79325,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 26,
+   "handsPlayed": 27,
    "buttonName": "Glacier",
-   "currentHand": {
-    "table": 3,
-    "handNo": 27,
-    "stage": "preflop",
-    "board": [],
-    "pot": 90,
-    "toAct": "Anchor",
-    "lastActions": []
-   }
+   "currentHand": null
   }
  ],
  "seats": [
@@ -342,7 +334,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 1055,
+   "stack": 1205,
    "status": "seated",
    "reentered": false
   },
@@ -369,7 +361,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 160,
+   "stack": 100,
    "status": "seated",
    "reentered": false
   },
@@ -396,7 +388,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 79280,
+   "stack": 79220,
    "status": "seated",
    "reentered": false
   },
@@ -477,7 +469,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 79355,
+   "stack": 79325,
    "status": "seated",
    "reentered": false
   },
@@ -498,22 +490,8 @@
   "human": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 27,
-  "stage": "preflop",
-  "board": [],
-  "pot": 90,
-  "toAct": "Anchor",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 24,
-   "text": "Table 2 · Hand 24 · blinds 30/60 · Northstar calls 60, Deuce calls 30, Bedrock checks, [flop: 2♥ 3♣ 4♥], Deuce checks, Bedrock checks, Northstar checks, [turn: 2♥ 3♣ 4♥ K♠], Deuce checks, Bedrock checks, Northstar checks, [river: 2♥ 3♣ 4♥ K♠ 5♣], Deuce checks, Bedrock checks, Northstar raises to 65, Deuce calls 65, Bedrock calls 65 → Northstar wins 375 with Straight, 5 high (A♣ Q♦)",
-   "pot": 375
-  },
   {
    "table": 3,
    "handNo": 24,
@@ -567,6 +545,12 @@
    "handNo": 27,
    "text": "Table 2 · Hand 27 · blinds 30/60 · Northstar calls 60, Deuce calls 30, Bedrock raises to 120, Northstar calls 60, Deuce calls 60, [flop: 10♥ 2♦ 6♣], Deuce checks, Bedrock checks, Northstar checks, [turn: 10♥ 2♦ 6♣ 10♠], Deuce raises to 80, Bedrock calls 80, Northstar calls 80, [river: 10♥ 2♦ 6♣ 10♠ J♥], Deuce raises to 80, Bedrock calls 80, Northstar calls 80 → Deuce wins 840 with Three of a kind, 10s (10♣ 4♣)",
    "pot": 840
+  },
+  {
+   "table": 3,
+   "handNo": 27,
+   "text": "Table 3 · Hand 27 · blinds 30/60 · Anchor calls 60, Glacier calls 60, Fossil folds, River Rat checks, [flop: A♠ K♦ 10♠], River Rat checks, Anchor checks, Glacier checks, [turn: A♠ K♦ 10♠ 6♠], River Rat checks, Anchor checks, Glacier checks, [river: A♠ K♦ 10♠ 6♠ K♥], River Rat checks, Anchor checks, Glacier checks → River Rat wins 210 with Two pair, As and Ks (9♠ A♦)",
+   "pot": 210
   }
  ],
  "finishes": [
