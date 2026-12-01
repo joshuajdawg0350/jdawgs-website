@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:14:16.655Z",
+ "updatedAt": "2026-12-01T01:14:37.523Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 21,
+ "handsPlayed": 22,
  "tables": [
   {
    "id": 1,
@@ -29,7 +29,7 @@
      "name": "Millstone",
      "kind": "house",
      "house": true,
-     "stack": 20361,
+     "stack": 20311,
      "status": "seated",
      "reentered": false
     },
@@ -37,7 +37,7 @@
      "name": "Brass",
      "kind": "house",
      "house": true,
-     "stack": 20400,
+     "stack": 20220,
      "status": "seated",
      "reentered": false
     },
@@ -45,7 +45,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 19190,
+     "stack": 19600,
      "status": "seated",
      "reentered": false
     },
@@ -53,7 +53,7 @@
      "name": "Ledger",
      "kind": "house",
      "house": true,
-     "stack": 19670,
+     "stack": 19490,
      "status": "seated",
      "reentered": false
     },
@@ -66,17 +66,9 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 7,
+   "handsPlayed": 8,
    "buttonName": "Millstone",
-   "currentHand": {
-    "table": 1,
-    "handNo": 8,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Ledger",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 2,
@@ -171,8 +163,16 @@
     }
    ],
    "handsPlayed": 7,
-   "buttonName": "Freezer",
-   "currentHand": null
+   "buttonName": "Icebox",
+   "currentHand": {
+    "table": 2,
+    "handNo": 8,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Bedrock",
+    "lastActions": []
+   }
   },
   {
    "id": 3,
@@ -270,7 +270,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20361,
+   "stack": 20311,
    "status": "seated",
    "reentered": false
   },
@@ -297,7 +297,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20400,
+   "stack": 20220,
    "status": "seated",
    "reentered": false
   },
@@ -324,7 +324,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19190,
+   "stack": 19600,
    "status": "seated",
    "reentered": false
   },
@@ -351,7 +351,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19670,
+   "stack": 19490,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 1,
+  "table": 2,
   "handNo": 8,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Ledger",
+  "toAct": "Bedrock",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 4,
-   "text": "Table 3 · Hand 4 · blinds 25/50 · Fossil calls 50, Shadow calls 50, River Rat raises to 100, Anchor folds, Glacier folds, Undertow calls 50, Fossil calls 50, Shadow calls 50, [flop: 6♣ 10♠ J♣], Undertow checks, Fossil checks, Shadow checks, River Rat checks, [turn: 6♣ 10♠ J♣ 2♣], Undertow checks, Fossil checks, Shadow raises to 55, River Rat calls 55, Undertow calls 55, Fossil calls 55, [river: 6♣ 10♠ J♣ 2♣ 6♠], Undertow checks, Fossil raises to 50, Shadow raises to 105, River Rat calls 105, Undertow calls 105, Fossil raises to 710, Shadow raises to 1775, River Rat calls 1670, Undertow calls 1670, Fossil raises to 5785, Shadow raises to 12845, River Rat calls 11070, Undertow calls 11070, Fossil goes ALL-IN to 19795, Shadow calls 6925, River Rat calls 6950, Undertow calls 6840 → Fossil wins 79690 with Full house, 6s full of Js (J♥ 6♥)",
-   "pot": 79690
-  },
   {
    "table": 1,
    "handNo": 5,
@@ -567,6 +561,12 @@
    "handNo": 7,
    "text": "Table 3 · Hand 7 · blinds 25/50 · Glacier calls 50, Fossil folds, Deuce calls 50, River Rat calls 25, Anchor checks, [flop: J♥ K♦ 2♥], River Rat checks, Anchor checks, Glacier checks, Deuce checks, [turn: J♥ K♦ 2♥ 8♠], River Rat checks, Anchor checks, Glacier checks, Deuce checks, [river: J♥ K♦ 2♥ 8♠ 5♦], River Rat checks, Anchor checks, Glacier checks, Deuce checks → Deuce wins 200 with Two pair, 8s and 5s (8♦ 5♥)",
    "pot": 200
+  },
+  {
+   "table": 1,
+   "handNo": 8,
+   "text": "Table 1 · Hand 8 · blinds 25/50 · Ledger calls 50, Baseline folds, Midas folds, Millstone calls 50, Brass calls 25, Jackpot checks, [flop: 2♠ 7♣ 9♠], Brass checks, Jackpot checks, Ledger checks, Millstone checks, [turn: 2♠ 7♣ 9♠ Q♣], Brass checks, Jackpot raises to 60, Ledger calls 60, Millstone folds, Brass calls 60, [river: 2♠ 7♣ 9♠ Q♣ K♠], Brass checks, Jackpot raises to 70, Ledger calls 70, Brass calls 70 → Jackpot wins 590 with Flush, K high (4♠ 3♠)",
+   "pot": 590
   }
  ],
  "finishes": [
