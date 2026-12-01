@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:17:45.009Z",
+ "updatedAt": "2026-12-01T01:18:06.166Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 28,
+ "handsPlayed": 29,
  "tables": [
   {
    "id": 1,
@@ -101,7 +101,7 @@
      "name": "Quarry",
      "kind": "house",
      "house": true,
-     "stack": 20560,
+     "stack": 20510,
      "status": "seated",
      "reentered": false
     },
@@ -109,7 +109,7 @@
      "name": "Bedrock",
      "kind": "house",
      "house": true,
-     "stack": 15240,
+     "stack": 15215,
      "status": "seated",
      "reentered": false
     },
@@ -117,7 +117,7 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 124035,
+     "stack": 124160,
      "status": "seated",
      "reentered": false
     },
@@ -149,7 +149,7 @@
      "name": "Freezer",
      "kind": "house",
      "house": true,
-     "stack": 19775,
+     "stack": 19725,
      "status": "seated",
      "reentered": false
     },
@@ -162,17 +162,9 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 9,
+   "handsPlayed": 10,
    "buttonName": "Quarry",
-   "currentHand": {
-    "table": 2,
-    "handNo": 10,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Freezer",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 3,
@@ -251,8 +243,16 @@
     }
    ],
    "handsPlayed": 9,
-   "buttonName": "Anchor",
-   "currentHand": null
+   "buttonName": "Glacier",
+   "currentHand": {
+    "table": 3,
+    "handNo": 10,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "River Rat",
+    "lastActions": []
+   }
   }
  ],
  "seats": [
@@ -360,7 +360,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20560,
+   "stack": 20510,
    "status": "seated",
    "reentered": false
   },
@@ -387,7 +387,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 15240,
+   "stack": 15215,
    "status": "seated",
    "reentered": false
   },
@@ -414,7 +414,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 124035,
+   "stack": 124160,
    "status": "seated",
    "reentered": false
   },
@@ -459,7 +459,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19775,
+   "stack": 19725,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
+  "table": 3,
   "handNo": 10,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Freezer",
+  "toAct": "River Rat",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 1,
-   "handNo": 7,
-   "text": "Table 1 · Hand 7 · blinds 25/50 · Jackpot calls 50, Ledger folds, Baseline calls 50, Midas folds, Millstone calls 25, Brass checks, [flop: 4♦ K♦ 8♥], Millstone raises to 60, Brass folds, Jackpot folds, Baseline folds → Millstone takes 260 (everyone else folded)",
-   "pot": 260
-  },
   {
    "table": 2,
    "handNo": 7,
@@ -567,6 +561,12 @@
    "handNo": 10,
    "text": "Table 1 · Hand 10 · blinds 25/50 · Midas folds, Millstone calls 50, Brass calls 50, Jackpot folds, Ledger raises to 100, Baseline calls 50, Millstone folds, Brass calls 50, [flop: 6♥ 3♥ J♦], Ledger checks, Baseline checks, Brass checks, [turn: 6♥ 3♥ J♦ J♣], Ledger checks, Baseline checks, Brass checks, [river: 6♥ 3♥ J♦ J♣ Q♠], Ledger checks, Baseline checks, Brass checks → Baseline wins 350 with Two pair, Qs and Js (K♠ Q♦)",
    "pot": 350
+  },
+  {
+   "table": 2,
+   "handNo": 10,
+   "text": "Table 2 · Hand 10 · blinds 25/50 · Freezer calls 50, Icebox folds, Professor folds, Quarry calls 50, Bedrock folds, Northstar checks, [flop: 8♠ 5♣ A♣], Northstar checks, Freezer checks, Quarry checks, [turn: 8♠ 5♣ A♣ 9♠], Northstar checks, Freezer checks, Quarry checks, [river: 8♠ 5♣ A♣ 9♠ 5♦], Northstar checks, Freezer checks, Quarry checks → Northstar wins 175 with Two pair, 8s and 5s (8♥ Q♠)",
+   "pot": 175
   }
  ],
  "finishes": [
