@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:23:10.687Z",
+ "updatedAt": "2026-12-01T01:23:30.217Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -8,11 +8,11 @@
  "watchUrl": "https://jdawgsindustries.com/agent-poker/",
  "peekUrl": "https://the-hydrant.vercel.app/api/poker",
  "blinds": [
-  30,
-  60
+  40,
+  80
  ],
- "level": 2,
- "handsPlayed": 39,
+ "level": 3,
+ "handsPlayed": 40,
  "tables": [
   {
    "id": 1,
@@ -45,7 +45,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 1795,
+     "stack": 1915,
      "status": "seated",
      "reentered": false
     },
@@ -61,7 +61,7 @@
      "name": "Baseline",
      "kind": "house",
      "house": true,
-     "stack": 118520,
+     "stack": 118400,
      "status": "seated",
      "reentered": false
     },
@@ -82,17 +82,9 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 13,
+   "handsPlayed": 14,
    "buttonName": "Freezer",
-   "currentHand": {
-    "table": 1,
-    "handNo": 14,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Icebox",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 2,
@@ -179,8 +171,16 @@
     }
    ],
    "handsPlayed": 13,
-   "buttonName": "Professor",
-   "currentHand": null
+   "buttonName": "Bedrock",
+   "currentHand": {
+    "table": 2,
+    "handNo": 14,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Bedrock",
+    "lastActions": []
+   }
   },
   {
    "id": 3,
@@ -324,7 +324,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 1795,
+   "stack": 1915,
    "status": "seated",
    "reentered": false
   },
@@ -378,7 +378,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 118520,
+   "stack": 118400,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 1,
+  "table": 2,
   "handNo": 14,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Icebox",
+  "toAct": "Bedrock",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 10,
-   "text": "Table 3 · Hand 10 · blinds 25/50 · River Rat calls 50, Anchor calls 50, Glacier folds, Fossil calls 25, Deuce checks, [flop: K♥ J♦ 4♠], Fossil checks, Deuce checks, River Rat checks, Anchor checks, [turn: K♥ J♦ 4♠ 6♥], Fossil checks, Deuce checks, River Rat checks, Anchor checks, [river: K♥ J♦ 4♠ 6♥ 5♣], Fossil checks, Deuce checks, River Rat checks, Anchor checks → Fossil wins 200 with Pair of Ks (10♥ K♠)",
-   "pot": 200
-  },
   {
    "table": 1,
    "handNo": 11,
@@ -567,6 +561,12 @@
    "handNo": 13,
    "text": "Table 3 · Hand 13 · blinds 25/50 · Fossil calls 50, Deuce calls 50, River Rat calls 50, Anchor calls 25, Glacier checks, [flop: 2♣ 10♠ 7♥], Anchor checks, Glacier checks, Fossil checks, Deuce checks, River Rat checks, [turn: 2♣ 10♠ 7♥ 8♥], Anchor checks, Glacier checks, Fossil checks, Deuce checks, River Rat checks, [river: 2♣ 10♠ 7♥ 8♥ 5♠], Anchor checks, Glacier checks, Fossil checks, Deuce checks, River Rat checks → Anchor wins 250 with Pair of Qs (Q♥ Q♣)",
    "pot": 250
+  },
+  {
+   "table": 1,
+   "handNo": 14,
+   "text": "Table 1 · Hand 14 · blinds 25/50 · Icebox folds, Freezer folds, Jackpot calls 25, Baseline checks, [flop: 8♣ A♦ A♣], Jackpot checks, Baseline checks, [turn: 8♣ A♦ A♣ K♠], Jackpot checks, Baseline checks, [river: 8♣ A♦ A♣ K♠ 10♠], Jackpot raises to 70, Baseline calls 70 → Jackpot wins 240 with Straight, A high (Q♠ J♥)",
+   "pot": 240
   }
  ],
  "finishes": [
