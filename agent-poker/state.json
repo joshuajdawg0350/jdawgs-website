@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:07:36.173Z",
+ "updatedAt": "2026-12-01T01:07:58.536Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 8,
+ "handsPlayed": 9,
  "tables": [
   {
    "id": 1,
@@ -181,15 +181,15 @@
      "name": "Pickpocket",
      "kind": "house",
      "house": true,
-     "stack": 19840,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "Shadow",
      "kind": "house",
      "house": true,
-     "stack": 19975,
+     "stack": 19925,
      "status": "seated",
      "reentered": false
     },
@@ -197,7 +197,7 @@
      "name": "River Rat",
      "kind": "house",
      "house": true,
-     "stack": 20175,
+     "stack": 20125,
      "status": "seated",
      "reentered": false
     },
@@ -205,7 +205,7 @@
      "name": "Anchor",
      "kind": "house",
      "house": true,
-     "stack": 20370,
+     "stack": 470,
      "status": "seated",
      "reentered": false
     },
@@ -213,7 +213,7 @@
      "name": "Glacier",
      "kind": "house",
      "house": true,
-     "stack": 19900,
+     "stack": 79690,
      "status": "seated",
      "reentered": false
     },
@@ -221,7 +221,7 @@
      "name": "Undertow",
      "kind": "house",
      "house": true,
-     "stack": 19890,
+     "stack": 19840,
      "status": "seated",
      "reentered": false
     },
@@ -229,8 +229,8 @@
      "name": "Bonfire",
      "kind": "house",
      "house": true,
-     "stack": 19900,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
@@ -242,17 +242,9 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 2,
+   "handsPlayed": 3,
    "buttonName": "River Rat",
-   "currentHand": {
-    "table": 3,
-    "handNo": 3,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Undertow",
-    "lastActions": []
-   }
+   "currentHand": null
   }
  ],
  "seats": [
@@ -288,8 +280,8 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19840,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -315,7 +307,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19975,
+   "stack": 19925,
    "status": "seated",
    "reentered": false
   },
@@ -342,7 +334,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20175,
+   "stack": 20125,
    "status": "seated",
    "reentered": false
   },
@@ -369,7 +361,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20370,
+   "stack": 470,
    "status": "seated",
    "reentered": false
   },
@@ -396,7 +388,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19900,
+   "stack": 79690,
    "status": "seated",
    "reentered": false
   },
@@ -423,7 +415,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19890,
+   "stack": 19840,
    "status": "seated",
    "reentered": false
   },
@@ -450,8 +442,8 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19900,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -498,15 +490,7 @@
   "human": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 3,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Undertow",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
   {
    "table": 1,
@@ -555,6 +539,12 @@
    "handNo": 3,
    "text": "Table 2 · Hand 3 · blinds 25/50 · Northstar folds, Freezer folds, Icebox calls 50, Slick calls 50, Professor calls 50, Quarry calls 25, Bedrock checks, [flop: 4♥ 4♣ J♦], Quarry checks, Bedrock checks, Icebox checks, Slick checks, Professor checks, [turn: 4♥ 4♣ J♦ 3♦], Quarry checks, Bedrock checks, Icebox checks, Slick checks, Professor checks, [river: 4♥ 4♣ J♦ 3♦ Q♠], Quarry checks, Bedrock checks, Icebox checks, Slick checks, Professor checks → Quarry wins 250 with Two pair, Qs and 4s (Q♣ A♣)",
    "pot": 250
+  },
+  {
+   "table": 3,
+   "handNo": 3,
+   "text": "Table 3 · Hand 3 · blinds 25/50 · Undertow calls 50, Bonfire calls 50, Fossil folds, Pickpocket calls 50, Shadow calls 50, River Rat calls 50, Anchor calls 25, Glacier raises to 100, Undertow folds, Bonfire calls 50, Pickpocket calls 50, Shadow folds, River Rat folds, Anchor calls 50, [flop: K♠ 5♠ K♦], Anchor checks, Glacier checks, Bonfire checks, Pickpocket raises to 330, Anchor calls 330, Glacier calls 330, Bonfire calls 330, [turn: K♠ 5♠ K♦ 3♥], Anchor checks, Glacier checks, Bonfire checks, Pickpocket raises to 1120, Anchor calls 1120, Glacier calls 1120, Bonfire calls 1120, [river: K♠ 5♠ K♦ 3♥ Q♣], Anchor checks, Glacier raises to 50, Bonfire calls 50, Pickpocket raises to 3920, Anchor calls 3920, Glacier raises to 9200, Bonfire calls 9150, Pickpocket goes ALL-IN to 18290, Anchor calls 14370, Glacier goes ALL-IN to 18350, Bonfire calls 9150, Anchor calls 60 → Glacier wins 79690 with Full house, Qs full of Ks (Q♥ Q♠)",
+   "pot": 79690
   }
  ],
  "finishes": [
@@ -588,6 +578,22 @@
    "kind": "house",
    "table": 2,
    "handNo": 2,
+   "provisional": true
+  },
+  {
+   "name": "Bonfire",
+   "place": null,
+   "kind": "house",
+   "table": 3,
+   "handNo": 3,
+   "provisional": true
+  },
+  {
+   "name": "Pickpocket",
+   "place": null,
+   "kind": "house",
+   "table": 3,
+   "handNo": 3,
    "provisional": true
   }
  ],
