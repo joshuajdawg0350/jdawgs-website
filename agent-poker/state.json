@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:25:12.827Z",
+ "updatedAt": "2026-12-01T01:25:32.428Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   80
  ],
  "level": 3,
- "handsPlayed": 44,
+ "handsPlayed": 45,
  "tables": [
   {
    "id": 1,
@@ -197,7 +197,7 @@
      "name": "River Rat",
      "kind": "house",
      "house": true,
-     "stack": 650,
+     "stack": 775,
      "status": "seated",
      "reentered": false
     },
@@ -213,7 +213,7 @@
      "name": "Glacier",
      "kind": "house",
      "house": true,
-     "stack": 79240,
+     "stack": 79140,
      "status": "seated",
      "reentered": false
     },
@@ -237,22 +237,14 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 79640,
+     "stack": 79615,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 14,
+   "handsPlayed": 15,
    "buttonName": "Glacier",
-   "currentHand": {
-    "table": 3,
-    "handNo": 15,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Anchor",
-    "lastActions": []
-   }
+   "currentHand": null
   }
  ],
  "seats": [
@@ -342,7 +334,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 650,
+   "stack": 775,
    "status": "seated",
    "reentered": false
   },
@@ -396,7 +388,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 79240,
+   "stack": 79140,
    "status": "seated",
    "reentered": false
   },
@@ -477,7 +469,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 79640,
+   "stack": 79615,
    "status": "seated",
    "reentered": false
   },
@@ -498,22 +490,8 @@
   "human": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 15,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "Anchor",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 12,
-   "text": "Table 2 · Hand 12 · blinds 25/50 · Professor calls 50, Quarry calls 50, Bedrock folds, Northstar calls 50, Freezer folds, Icebox checks, [flop: 5♥ K♥ 10♦], Icebox checks, Professor checks, Quarry checks, Northstar checks, [turn: 5♥ K♥ 10♦ 9♠], Icebox checks, Professor checks, Quarry checks, Northstar checks, [river: 5♥ K♥ 10♦ 9♠ 2♥], Icebox checks, Professor checks, Quarry checks, Northstar checks → Quarry wins 225 with Two pair, Ks and 5s (K♠ 5♣)",
-   "pot": 225
-  },
   {
    "table": 3,
    "handNo": 12,
@@ -567,6 +545,12 @@
    "handNo": 15,
    "text": "Table 2 · Hand 15 · blinds 25/50 · Northstar calls 50, Deuce calls 25, Bedrock checks, [flop: 7♠ 9♠ 9♦], Deuce checks, Bedrock checks, Northstar raises to 55, Deuce calls 55, Bedrock calls 55, [turn: 7♠ 9♠ 9♦ 10♦], Deuce checks, Bedrock checks, Northstar raises to 55, Deuce calls 55, Bedrock calls 55, [river: 7♠ 9♠ 9♦ 10♦ K♦], Deuce checks, Bedrock checks, Northstar raises to 55, Deuce calls 55, Bedrock calls 55 → Northstar wins 645 with Three of a kind, 9s (Q♦ 9♣)",
    "pot": 645
+  },
+  {
+   "table": 3,
+   "handNo": 15,
+   "text": "Table 3 · Hand 15 · blinds 25/50 · Anchor folds, Glacier calls 50, Fossil folds, River Rat checks, [flop: 9♣ 8♥ K♣], River Rat checks, Glacier checks, [turn: 9♣ 8♥ K♣ K♥], River Rat checks, Glacier checks, [river: 9♣ 8♥ K♣ K♥ 2♥], River Rat raises to 50, Glacier calls 50 → River Rat wins 225 with Full house, Ks full of 2s (K♠ 2♦)",
+   "pot": 225
   }
  ],
  "finishes": [
