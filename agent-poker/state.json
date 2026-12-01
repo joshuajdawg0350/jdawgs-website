@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:37:41.223Z",
+ "updatedAt": "2026-12-01T01:38:09.799Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   100
  ],
  "level": 4,
- "handsPlayed": 67,
+ "handsPlayed": 68,
  "tables": [
   {
    "id": 1,
@@ -133,7 +133,7 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 165430,
+     "stack": 165370,
      "status": "seated",
      "reentered": false
     },
@@ -165,22 +165,14 @@
      "name": "Deuce",
      "kind": "house",
      "house": true,
-     "stack": 19830,
+     "stack": 19890,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 22,
+   "handsPlayed": 23,
    "buttonName": "Bedrock",
-   "currentHand": {
-    "table": 2,
-    "handNo": 23,
-    "stage": "preflop",
-    "board": [],
-    "pot": 90,
-    "toAct": "Bedrock",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 3,
@@ -251,8 +243,16 @@
     }
    ],
    "handsPlayed": 22,
-   "buttonName": "Anchor",
-   "currentHand": null
+   "buttonName": "Glacier",
+   "currentHand": {
+    "table": 3,
+    "handNo": 23,
+    "stage": "preflop",
+    "board": [],
+    "pot": 90,
+    "toAct": "Anchor",
+    "lastActions": []
+   }
   }
  ],
  "seats": [
@@ -405,7 +405,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19830,
+   "stack": 19890,
    "status": "seated",
    "reentered": false
   },
@@ -414,7 +414,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 165430,
+   "stack": 165370,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
+  "table": 3,
   "handNo": 23,
   "stage": "preflop",
   "board": [],
   "pot": 90,
-  "toAct": "Bedrock",
+  "toAct": "Anchor",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 1,
-   "handNo": 20,
-   "text": "Table 1 · Hand 20 · blinds 25/50 · Jackpot calls 50, Baseline folds, Icebox folds, Freezer checks, [flop: 6♥ 9♠ 3♦], Freezer checks, Jackpot checks, [turn: 6♥ 9♠ 3♦ 5♥], Freezer checks, Jackpot raises to 70, Freezer calls 70, [river: 6♥ 9♠ 3♦ 5♥ A♣], Freezer checks, Jackpot raises to 70, Freezer folds → Jackpot takes 335 (everyone else folded)",
-   "pot": 335
-  },
   {
    "table": 2,
    "handNo": 20,
@@ -567,6 +561,12 @@
    "handNo": 23,
    "text": "Table 1 · Hand 23 · blinds 30/60 · Baseline calls 60, Icebox folds, Freezer checks, [flop: 7♦ 3♠ 10♥], Freezer checks, Baseline checks, [turn: 7♦ 3♠ 10♥ 10♣], Freezer checks, Baseline checks, [river: 7♦ 3♠ 10♥ 10♣ 4♣], Freezer checks, Baseline checks → Baseline wins 150 with Pair of 10s (6♥ A♠)",
    "pot": 150
+  },
+  {
+   "table": 2,
+   "handNo": 23,
+   "text": "Table 2 · Hand 23 · blinds 30/60 · Bedrock folds, Northstar calls 30, Deuce checks, [flop: A♦ 7♥ J♣], Northstar checks, Deuce checks, [turn: A♦ 7♥ J♣ 8♠], Northstar checks, Deuce checks, [river: A♦ 7♥ J♣ 8♠ 2♠], Northstar checks, Deuce checks → Deuce wins 120 with Pair of As (5♣ A♠)",
+   "pot": 120
   }
  ],
  "finishes": [
