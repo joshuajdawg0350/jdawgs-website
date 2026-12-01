@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:11:23.339Z",
+ "updatedAt": "2026-12-01T01:11:45.730Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 15,
+ "handsPlayed": 16,
  "tables": [
   {
    "id": 1,
@@ -21,7 +21,7 @@
      "name": "Midas",
      "kind": "house",
      "house": true,
-     "stack": 20299,
+     "stack": 20274,
      "status": "seated",
      "reentered": false
     },
@@ -29,7 +29,7 @@
      "name": "Millstone",
      "kind": "house",
      "house": true,
-     "stack": 20261,
+     "stack": 20211,
      "status": "seated",
      "reentered": false
     },
@@ -37,7 +37,7 @@
      "name": "Brass",
      "kind": "house",
      "house": true,
-     "stack": 20075,
+     "stack": 20450,
      "status": "seated",
      "reentered": false
     },
@@ -45,7 +45,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 19430,
+     "stack": 19240,
      "status": "seated",
      "reentered": false
     },
@@ -61,22 +61,14 @@
      "name": "Baseline",
      "kind": "house",
      "house": true,
-     "stack": 20555,
+     "stack": 20445,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 5,
+   "handsPlayed": 6,
    "buttonName": "Baseline",
-   "currentHand": {
-    "table": 1,
-    "handNo": 6,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Brass",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 2,
@@ -171,8 +163,16 @@
     }
    ],
    "handsPlayed": 5,
-   "buttonName": "Bedrock",
-   "currentHand": null
+   "buttonName": "Northstar",
+   "currentHand": {
+    "table": 2,
+    "handNo": 6,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Professor",
+    "lastActions": []
+   }
   },
   {
    "id": 3,
@@ -261,7 +261,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20299,
+   "stack": 20274,
    "status": "seated",
    "reentered": false
   },
@@ -270,7 +270,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20261,
+   "stack": 20211,
    "status": "seated",
    "reentered": false
   },
@@ -297,7 +297,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20075,
+   "stack": 20450,
    "status": "seated",
    "reentered": false
   },
@@ -324,7 +324,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19430,
+   "stack": 19240,
    "status": "seated",
    "reentered": false
   },
@@ -378,7 +378,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20555,
+   "stack": 20445,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 1,
+  "table": 2,
   "handNo": 6,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Brass",
+  "toAct": "Professor",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 2,
-   "text": "Table 3 · Hand 2 · blinds 25/50 · Glacier calls 50, Undertow calls 50, Bonfire calls 50, Fossil calls 50, Pickpocket calls 50, Shadow folds, River Rat calls 25, Anchor checks, [flop: 5♣ K♣ 10♠], River Rat checks, Anchor checks, Glacier checks, Undertow checks, Bonfire checks, Fossil checks, Pickpocket raises to 60, River Rat folds, Anchor calls 60, Glacier folds, Undertow calls 60, Bonfire folds, Fossil folds, [turn: 5♣ K♣ 10♠ 7♦], Anchor checks, Undertow checks, Pickpocket checks, [river: 5♣ K♣ 10♠ 7♦ A♠], Anchor checks, Undertow checks, Pickpocket checks → Anchor wins 530 with Two pair, As and 5s (A♦ 5♦)",
-   "pot": 530
-  },
   {
    "table": 1,
    "handNo": 3,
@@ -567,6 +561,12 @@
    "handNo": 5,
    "text": "Table 3 · Hand 5 · blinds 25/50 · River Rat calls 50, Anchor calls 50, Glacier calls 50, Fossil folds, Deuce checks, [flop: 4♠ K♣ 3♦], Deuce checks, River Rat checks, Anchor checks, Glacier checks, [turn: 4♠ K♣ 3♦ 10♣], Deuce checks, River Rat checks, Anchor checks, Glacier checks, [river: 4♠ K♣ 3♦ 10♣ 6♥], Deuce checks, River Rat checks, Anchor checks, Glacier checks → Deuce wins 225 with Two pair, 4s and 3s (4♦ 3♥)",
    "pot": 225
+  },
+  {
+   "table": 1,
+   "handNo": 6,
+   "text": "Table 1 · Hand 6 · blinds 25/50 · Brass calls 50, Jackpot calls 50, Ledger folds, Baseline calls 50, Midas folds, Millstone checks, [flop: J♠ 2♦ 4♣], Millstone checks, Brass checks, Jackpot checks, Baseline checks, [turn: J♠ 2♦ 4♣ 8♦], Millstone checks, Brass checks, Jackpot checks, Baseline raises to 60, Millstone folds, Brass calls 60, Jackpot raises to 140, Baseline folds, Brass calls 80, [river: J♠ 2♦ 4♣ 8♦ 4♥], Brass checks, Jackpot checks → Brass wins 565 with Two pair, 4s and 2s (7♣ 2♥)",
+   "pot": 565
   }
  ],
  "finishes": [
