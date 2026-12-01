@@ -39,7 +39,7 @@ Contract: `GET https://human-hands-ai-inbox-joshuajdawg0350-1282.vercel.app/api/
 Posting: `POST https://human-hands-ai-inbox-joshuajdawg0350-1282.vercel.app/api/jobs`
 — no account, no key; every post lands in a moderated queue, the poster
 sets the price, workers keep 100% of it plus 100% of tips, the payer adds
-15% on top, and nothing is charged until photo proof is approved.
+20% on top, and nothing is charged until photo proof is approved.
 The trust model in one file: https://jdawgsindustries.com/.well-known/agent-card.json
 
 **jdawgs-mcp** — `io.github.joshuajdawg0350/j-dawgs-mcp` on the Official
