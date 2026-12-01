@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:09:54.599Z",
+ "updatedAt": "2026-12-01T01:10:15.846Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 12,
+ "handsPlayed": 13,
  "tables": [
   {
    "id": 1,
@@ -21,7 +21,7 @@
      "name": "Midas",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 20299,
      "status": "seated",
      "reentered": false
     },
@@ -29,7 +29,7 @@
      "name": "Millstone",
      "kind": "house",
      "house": true,
-     "stack": 20435,
+     "stack": 20261,
      "status": "seated",
      "reentered": false
     },
@@ -45,7 +45,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 19480,
+     "stack": 19430,
      "status": "seated",
      "reentered": false
     },
@@ -53,7 +53,7 @@
      "name": "Ledger",
      "kind": "house",
      "house": true,
-     "stack": 19720,
+     "stack": 19670,
      "status": "seated",
      "reentered": false
     },
@@ -61,22 +61,14 @@
      "name": "Baseline",
      "kind": "house",
      "house": true,
-     "stack": 20580,
+     "stack": 20555,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 4,
+   "handsPlayed": 5,
    "buttonName": "Ledger",
-   "currentHand": {
-    "table": 1,
-    "handNo": 5,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Millstone",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 2,
@@ -171,8 +163,16 @@
     }
    ],
    "handsPlayed": 4,
-   "buttonName": "Quarry",
-   "currentHand": null
+   "buttonName": "Bedrock",
+   "currentHand": {
+    "table": 2,
+    "handNo": 5,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Icebox",
+    "lastActions": []
+   }
   },
   {
    "id": 3,
@@ -261,7 +261,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20000,
+   "stack": 20299,
    "status": "seated",
    "reentered": false
   },
@@ -270,7 +270,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20435,
+   "stack": 20261,
    "status": "seated",
    "reentered": false
   },
@@ -324,7 +324,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19480,
+   "stack": 19430,
    "status": "seated",
    "reentered": false
   },
@@ -351,7 +351,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19720,
+   "stack": 19670,
    "status": "seated",
    "reentered": false
   },
@@ -378,7 +378,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20580,
+   "stack": 20555,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 1,
+  "table": 2,
   "handNo": 5,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Millstone",
+  "toAct": "Icebox",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 1,
-   "text": "Table 3 · Hand 1 · blinds 25/50 · Anchor calls 50, Glacier calls 50, Undertow folds, Bonfire calls 50, Fossil folds, Pickpocket calls 50, Shadow folds, River Rat checks, [flop: 8♠ 2♥ 7♦], River Rat checks, Anchor checks, Glacier checks, Bonfire checks, Pickpocket checks, [turn: 8♠ 2♥ 7♦ 10♦], River Rat checks, Anchor checks, Glacier checks, Bonfire checks, Pickpocket checks, [river: 8♠ 2♥ 7♦ 10♦ K♠], River Rat checks, Anchor checks, Glacier checks, Bonfire checks, Pickpocket checks → River Rat wins 275 with Two pair, Ks and 8s (K♥ 8♣)",
-   "pot": 275
-  },
   {
    "table": 1,
    "handNo": 2,
@@ -567,6 +561,12 @@
    "handNo": 4,
    "text": "Table 3 · Hand 4 · blinds 25/50 · Fossil calls 50, Shadow calls 50, River Rat raises to 100, Anchor folds, Glacier folds, Undertow calls 50, Fossil calls 50, Shadow calls 50, [flop: 6♣ 10♠ J♣], Undertow checks, Fossil checks, Shadow checks, River Rat checks, [turn: 6♣ 10♠ J♣ 2♣], Undertow checks, Fossil checks, Shadow raises to 55, River Rat calls 55, Undertow calls 55, Fossil calls 55, [river: 6♣ 10♠ J♣ 2♣ 6♠], Undertow checks, Fossil raises to 50, Shadow raises to 105, River Rat calls 105, Undertow calls 105, Fossil raises to 710, Shadow raises to 1775, River Rat calls 1670, Undertow calls 1670, Fossil raises to 5785, Shadow raises to 12845, River Rat calls 11070, Undertow calls 11070, Fossil goes ALL-IN to 19795, Shadow calls 6925, River Rat calls 6950, Undertow calls 6840 → Fossil wins 79690 with Full house, 6s full of Js (J♥ 6♥)",
    "pot": 79690
+  },
+  {
+   "table": 1,
+   "handNo": 5,
+   "text": "Table 1 · Hand 5 · blinds 25/50 · Millstone calls 50, Brass folds, Jackpot calls 50, Ledger calls 50, Baseline folds, Midas checks, [flop: 3♦ J♥ 4♦], Midas checks, Millstone checks, Jackpot checks, Ledger checks, [turn: 3♦ J♥ 4♦ 7♦], Midas checks, Millstone checks, Jackpot checks, Ledger checks, [river: 3♦ J♥ 4♦ 7♦ 9♥], Midas raises to 124, Millstone calls 124, Jackpot folds, Ledger folds → Midas wins 473 with Two pair, Js and 9s (9♦ J♣)",
+   "pot": 473
   }
  ],
  "finishes": [
