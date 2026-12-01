@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:38:09.799Z",
+ "updatedAt": "2026-12-01T01:38:32.814Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   100
  ],
  "level": 4,
- "handsPlayed": 68,
+ "handsPlayed": 69,
  "tables": [
   {
    "id": 1,
@@ -197,7 +197,7 @@
      "name": "River Rat",
      "kind": "house",
      "house": true,
-     "stack": 980,
+     "stack": 1010,
      "status": "seated",
      "reentered": false
     },
@@ -237,22 +237,14 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 79445,
+     "stack": 79415,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 22,
+   "handsPlayed": 23,
    "buttonName": "Glacier",
-   "currentHand": {
-    "table": 3,
-    "handNo": 23,
-    "stage": "preflop",
-    "board": [],
-    "pot": 90,
-    "toAct": "Anchor",
-    "lastActions": []
-   }
+   "currentHand": null
   }
  ],
  "seats": [
@@ -342,7 +334,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 980,
+   "stack": 1010,
    "status": "seated",
    "reentered": false
   },
@@ -477,7 +469,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 79445,
+   "stack": 79415,
    "status": "seated",
    "reentered": false
   },
@@ -498,22 +490,8 @@
   "human": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 23,
-  "stage": "preflop",
-  "board": [],
-  "pot": 90,
-  "toAct": "Anchor",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 20,
-   "text": "Table 2 · Hand 20 · blinds 25/50 · Bedrock folds, Northstar calls 25, Deuce checks, [flop: 6♥ 5♣ 3♦], Northstar checks, Deuce checks, [turn: 6♥ 5♣ 3♦ 10♣], Northstar checks, Deuce checks, [river: 6♥ 5♣ 3♦ 10♣ 8♦], Northstar checks, Deuce checks → Northstar wins 100 with K high (9♥ K♠)",
-   "pot": 100
-  },
   {
    "table": 3,
    "handNo": 20,
@@ -567,6 +545,12 @@
    "handNo": 23,
    "text": "Table 2 · Hand 23 · blinds 30/60 · Bedrock folds, Northstar calls 30, Deuce checks, [flop: A♦ 7♥ J♣], Northstar checks, Deuce checks, [turn: A♦ 7♥ J♣ 8♠], Northstar checks, Deuce checks, [river: A♦ 7♥ J♣ 8♠ 2♠], Northstar checks, Deuce checks → Deuce wins 120 with Pair of As (5♣ A♠)",
    "pot": 120
+  },
+  {
+   "table": 3,
+   "handNo": 23,
+   "text": "Table 3 · Hand 23 · blinds 30/60 · Anchor folds, Glacier folds, Fossil folds → River Rat takes 90 (everyone else folded)",
+   "pot": 90
   }
  ],
  "finishes": [
