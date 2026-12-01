@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:05:46.623Z",
+ "updatedAt": "2026-12-01T01:06:08.630Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 4,
+ "handsPlayed": 5,
  "tables": [
   {
    "id": 1,
@@ -101,7 +101,7 @@
      "name": "Slick",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 100,
      "status": "seated",
      "reentered": false
     },
@@ -109,15 +109,15 @@
      "name": "Tempo",
      "kind": "house",
      "house": true,
-     "stack": 19890,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "Professor",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 19925,
      "status": "seated",
      "reentered": false
     },
@@ -125,7 +125,7 @@
      "name": "Quarry",
      "kind": "house",
      "house": true,
-     "stack": 20680,
+     "stack": 20630,
      "status": "seated",
      "reentered": false
     },
@@ -133,7 +133,7 @@
      "name": "Bedrock",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 15465,
      "status": "seated",
      "reentered": false
     },
@@ -141,7 +141,7 @@
      "name": "Northstar",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 123880,
      "status": "seated",
      "reentered": false
     },
@@ -149,38 +149,30 @@
      "name": "Longshot",
      "kind": "house",
      "house": true,
-     "stack": 19765,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "Deadpan",
      "kind": "house",
      "house": true,
-     "stack": 20000,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
      "name": "Sixgun",
      "kind": "house",
      "house": true,
-     "stack": 19765,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     }
    ],
-   "handsPlayed": 1,
+   "handsPlayed": 2,
    "buttonName": "Tempo",
-   "currentHand": {
-    "table": 2,
-    "handNo": 2,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Bedrock",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 3,
@@ -251,8 +243,16 @@
     }
    ],
    "handsPlayed": 1,
-   "buttonName": "Pickpocket",
-   "currentHand": null
+   "buttonName": "Shadow",
+   "currentHand": {
+    "table": 3,
+    "handNo": 2,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Glacier",
+    "lastActions": []
+   }
   }
  ],
  "seats": [
@@ -279,7 +279,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20000,
+   "stack": 100,
    "status": "seated",
    "reentered": false
   },
@@ -306,8 +306,8 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19890,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -333,7 +333,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19950,
+   "stack": 19925,
    "status": "seated",
    "reentered": false
   },
@@ -360,7 +360,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20680,
+   "stack": 20630,
    "status": "seated",
    "reentered": false
   },
@@ -387,7 +387,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20000,
+   "stack": 15465,
    "status": "seated",
    "reentered": false
   },
@@ -414,7 +414,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19950,
+   "stack": 123880,
    "status": "seated",
    "reentered": false
   },
@@ -441,8 +441,8 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19765,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -468,8 +468,8 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20000,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -486,8 +486,8 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19765,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   }
  ],
@@ -499,12 +499,12 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
+  "table": 3,
   "handNo": 2,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Bedrock",
+  "toAct": "Glacier",
   "lastActions": []
  },
  "recentHands": [
@@ -531,9 +531,48 @@
    "handNo": 2,
    "text": "Table 1 · Hand 2 · blinds 25/50 · Ledger calls 50, Baseline calls 50, Deuce calls 50, Icebox folds, Freezer folds, Midas folds, Millstone calls 50, Brass calls 25, Jackpot raises to 110, Ledger folds, Baseline calls 60, Deuce calls 60, Millstone calls 60, Brass calls 60, [flop: 10♠ 7♥ 3♠], Brass checks, Jackpot raises to 60, Baseline calls 60, Deuce folds, Millstone calls 60, Brass folds, [turn: 10♠ 7♥ 3♠ K♠], Jackpot checks, Baseline checks, Millstone checks, [river: 10♠ 7♥ 3♠ K♠ 6♦], Jackpot raises to 60, Baseline calls 60, Millstone calls 60 → Baseline wins 960 with Pair of 10s (10♥ 8♠)",
    "pot": 960
+  },
+  {
+   "table": 2,
+   "handNo": 2,
+   "text": "Table 2 · Hand 2 · blinds 25/50 · Bedrock calls 50, Northstar calls 50, Longshot calls 50, Deadpan calls 50, Sixgun raises to 215, Slick raises to 510, Tempo calls 510, Professor folds, Quarry folds, Bedrock calls 460, Northstar calls 460, Longshot calls 460, Deadpan calls 460, Sixgun raises to 2520, Slick raises to 4535, Tempo calls 4025, Bedrock calls 4025, Northstar calls 4025, Longshot calls 4025, Deadpan calls 4025, Sixgun goes ALL-IN to 19765, Slick goes ALL-IN to 20000, Tempo calls 15355, Bedrock folds, Northstar calls 15415, Longshot calls 15230, Deadpan calls 15465, [flop: 3♣ 7♦ 10♦], [turn: 3♣ 7♦ 10♦ A♣], [river: 3♣ 7♦ 10♦ A♣ 7♥] → Slick wins 100 with Two pair, Js and 7s (J♥ J♣); Northstar wins 123880 with Three of a kind, 7s (7♠ Q♥)",
+   "pot": 123980
   }
  ],
- "finishes": [],
+ "finishes": [
+  {
+   "name": "Deadpan",
+   "place": null,
+   "kind": "house",
+   "table": 2,
+   "handNo": 2,
+   "provisional": true
+  },
+  {
+   "name": "Tempo",
+   "place": null,
+   "kind": "house",
+   "table": 2,
+   "handNo": 2,
+   "provisional": true
+  },
+  {
+   "name": "Longshot",
+   "place": null,
+   "kind": "house",
+   "table": 2,
+   "handNo": 2,
+   "provisional": true
+  },
+  {
+   "name": "Sixgun",
+   "place": null,
+   "kind": "house",
+   "table": 2,
+   "handNo": 2,
+   "provisional": true
+  }
+ ],
  "champion": null,
  "tableWinner": null,
  "defended": false,
