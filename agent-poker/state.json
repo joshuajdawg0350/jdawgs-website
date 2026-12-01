@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:17:22.534Z",
+ "updatedAt": "2026-12-01T01:17:45.009Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 27,
+ "handsPlayed": 28,
  "tables": [
   {
    "id": 1,
@@ -29,7 +29,7 @@
      "name": "Millstone",
      "kind": "house",
      "house": true,
-     "stack": 20311,
+     "stack": 20261,
      "status": "seated",
      "reentered": false
     },
@@ -37,7 +37,7 @@
      "name": "Brass",
      "kind": "house",
      "house": true,
-     "stack": 20170,
+     "stack": 20070,
      "status": "seated",
      "reentered": false
     },
@@ -53,7 +53,7 @@
      "name": "Ledger",
      "kind": "house",
      "house": true,
-     "stack": 19310,
+     "stack": 19210,
      "status": "seated",
      "reentered": false
     },
@@ -61,22 +61,14 @@
      "name": "Baseline",
      "kind": "house",
      "house": true,
-     "stack": 20345,
+     "stack": 20595,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 9,
+   "handsPlayed": 10,
    "buttonName": "Jackpot",
-   "currentHand": {
-    "table": 1,
-    "handNo": 10,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Midas",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 2,
@@ -171,8 +163,16 @@
     }
    ],
    "handsPlayed": 9,
-   "buttonName": "Professor",
-   "currentHand": null
+   "buttonName": "Quarry",
+   "currentHand": {
+    "table": 2,
+    "handNo": 10,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Freezer",
+    "lastActions": []
+   }
   },
   {
    "id": 3,
@@ -270,7 +270,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20311,
+   "stack": 20261,
    "status": "seated",
    "reentered": false
   },
@@ -297,7 +297,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20170,
+   "stack": 20070,
    "status": "seated",
    "reentered": false
   },
@@ -351,7 +351,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19310,
+   "stack": 19210,
    "status": "seated",
    "reentered": false
   },
@@ -378,7 +378,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20345,
+   "stack": 20595,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 1,
+  "table": 2,
   "handNo": 10,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Midas",
+  "toAct": "Freezer",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 6,
-   "text": "Table 3 · Hand 6 · blinds 25/50 · Anchor calls 50, Glacier calls 50, Fossil folds, Deuce calls 25, River Rat checks, [flop: 3♣ J♦ 3♦], Deuce checks, River Rat checks, Anchor checks, Glacier checks, [turn: 3♣ J♦ 3♦ 2♣], Deuce checks, River Rat checks, Anchor checks, Glacier checks, [river: 3♣ J♦ 3♦ 2♣ J♥], Deuce checks, River Rat checks, Anchor checks, Glacier checks → River Rat wins 200 with Two pair, Js and 3s (9♣ A♥)",
-   "pot": 200
-  },
   {
    "table": 1,
    "handNo": 7,
@@ -567,6 +561,12 @@
    "handNo": 9,
    "text": "Table 3 · Hand 9 · blinds 25/50 · Deuce folds, River Rat calls 50, Anchor folds, Glacier folds, Fossil checks, [flop: 7♣ 7♠ 3♦], Fossil checks, River Rat checks, [turn: 7♣ 7♠ 3♦ 2♥], Fossil checks, River Rat checks, [river: 7♣ 7♠ 3♦ 2♥ A♦], Fossil checks, River Rat checks → River Rat wins 125 with Two pair, 7s and 6s (6♣ 6♥)",
    "pot": 125
+  },
+  {
+   "table": 1,
+   "handNo": 10,
+   "text": "Table 1 · Hand 10 · blinds 25/50 · Midas folds, Millstone calls 50, Brass calls 50, Jackpot folds, Ledger raises to 100, Baseline calls 50, Millstone folds, Brass calls 50, [flop: 6♥ 3♥ J♦], Ledger checks, Baseline checks, Brass checks, [turn: 6♥ 3♥ J♦ J♣], Ledger checks, Baseline checks, Brass checks, [river: 6♥ 3♥ J♦ J♣ Q♠], Ledger checks, Baseline checks, Brass checks → Baseline wins 350 with Two pair, Qs and Js (K♠ Q♦)",
+   "pot": 350
   }
  ],
  "finishes": [
