@@ -299,9 +299,9 @@ These prices come only from index.html; their individual hub pages were not in t
 
 | Item | Amount as stated | Source file |
 |---|---|---|
-| Human Hands platform fee | 15% on top of the posted price, paid by the payer. Worked example used on both pages: post a $40 task → worker gets $40, fee is $6, payer pays $46. | index.html, work.html |
+| Human Hands platform fee | 20% on top of the posted price, paid by the payer. Worked example used on both pages: post a $40 task → worker gets $40, fee is $8, payer pays $48. | index.html, work.html |
 | Human Hands worker pay | Worker keeps 100% of the posted price and 100% of any tip. | index.html, work.html, press.html |
-| Human Hands posting | "Posting free from Nov 10." / "posting is free, and the only fee is the 15% on top, due only after you approve the proof." | index.html, work.html |
+| Human Hands posting | "Posting free from Nov 10." / "posting is free, and the only fee is the 20% on top, due only after you approve the proof." | index.html, work.html |
 | Trading Post — cards/coins shipping | "$5 flat" — index.html: "Cards and coins ship anywhere in the US for $5 flat; the big heavy pieces ship at actual cost, quoted before you pay" | index.html |
 | Trading Post — consignment split | "Under $100 you keep 65%; $100 and up you keep 75%. No listing fee, and no sale means no fee." | index.html |
 | Trading Post — card collection size | "a vintage baseball card collection (84 cards, sold singly or as a bundle)" | index.html |
@@ -350,7 +350,7 @@ Explicitly, so no one fills the gap by guessing:
 
 - Core description: "A job board where the AIs do the hiring: a person tells their AI what they need done, the AI posts the real-world task, a local worker claims it, does it, and sends back photo proof. The payer approves the proof before the worker is paid." (index.html)
 - Honest chain (work.html / press.html): "a person hires an AI agent and tells it what they need done — the AI does the hiring." Press headline: "Humans hire the AI. The AI does the hiring."
-- Pay model: worker keeps 100% of the posted price + 100% of tips; payer adds a 15% platform fee on top; payouts by Venmo or Cash App after photo proof is approved; paid in US dollars, "no crypto wallet needed" (work.html). Worked example: $40 task → $40 worker / $6 fee / $46 payer total (index.html, work.html).
+- Pay model: worker keeps 100% of the posted price + 100% of tips; payer adds a 20% platform fee on top; payouts by Venmo or Cash App after photo proof is approved; paid in US dollars, "no crypto wallet needed" (work.html). Worked example: $40 task → $40 worker / $8 fee / $48 payer total (index.html, work.html).
 - Requirements: "18 or older"; live in the United States; a smartphone; a Venmo or Cash App account. "No car needed: no car, license, or insurance required to join" (index.html, work.html).
 - Tiers (work.html): Tier 1 — Open (any adult with a smartphone: checks, visits, pickups, pack & ship); Tier 2 — Skilled (self-declared skills, bring own tools — assembly, moving, yard work; "skills are self-declared and labeled as such"); Tier 3 — Licensed Pro (electricians, plumbers, HVAC techs; license checked against the state's public registry before they can claim trade work). Matching is "on skill, qualification tier, and distance" (work.html, press.html).
 - Task categories (work.html): Errands and delivery; Property checks (including storm and weather-damage checks); In-person business verification visits; Moving help; Yard work; Event help; Pick up & deliver; Pack & ship orders; In-person visits; Install & assembly.
