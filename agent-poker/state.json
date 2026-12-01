@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:10:37.628Z",
+ "updatedAt": "2026-12-01T01:11:00.826Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 14,
+ "handsPlayed": 15,
  "tables": [
   {
    "id": 1,
@@ -189,7 +189,7 @@
      "name": "River Rat",
      "kind": "house",
      "house": true,
-     "stack": 175,
+     "stack": 125,
      "status": "seated",
      "reentered": false
     },
@@ -197,7 +197,7 @@
      "name": "Anchor",
      "kind": "house",
      "house": true,
-     "stack": 470,
+     "stack": 420,
      "status": "seated",
      "reentered": false
     },
@@ -205,7 +205,7 @@
      "name": "Glacier",
      "kind": "house",
      "house": true,
-     "stack": 79665,
+     "stack": 79615,
      "status": "seated",
      "reentered": false
     },
@@ -229,7 +229,7 @@
      "name": "Fossil",
      "kind": "house",
      "house": true,
-     "stack": 79690,
+     "stack": 79665,
      "status": "seated",
      "reentered": false
     },
@@ -237,22 +237,14 @@
      "name": "Deuce",
      "kind": "house",
      "house": true,
-     "stack": 19710,
+     "stack": 19885,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 4,
+   "handsPlayed": 5,
    "buttonName": "Glacier",
-   "currentHand": {
-    "table": 3,
-    "handNo": 5,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "River Rat",
-    "lastActions": []
-   }
+   "currentHand": null
   }
  ],
  "seats": [
@@ -342,7 +334,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 175,
+   "stack": 125,
    "status": "seated",
    "reentered": false
   },
@@ -369,7 +361,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 470,
+   "stack": 420,
    "status": "seated",
    "reentered": false
   },
@@ -396,7 +388,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 79665,
+   "stack": 79615,
    "status": "seated",
    "reentered": false
   },
@@ -405,7 +397,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19710,
+   "stack": 19885,
    "status": "seated",
    "reentered": false
   },
@@ -477,7 +469,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 79690,
+   "stack": 79665,
    "status": "seated",
    "reentered": false
   },
@@ -498,22 +490,8 @@
   "human": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 5,
-  "stage": "preflop",
-  "board": [],
-  "pot": 75,
-  "toAct": "River Rat",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 2,
-   "text": "Table 2 · Hand 2 · blinds 25/50 · Bedrock calls 50, Northstar calls 50, Longshot calls 50, Deadpan calls 50, Sixgun raises to 215, Slick raises to 510, Tempo calls 510, Professor folds, Quarry folds, Bedrock calls 460, Northstar calls 460, Longshot calls 460, Deadpan calls 460, Sixgun raises to 2520, Slick raises to 4535, Tempo calls 4025, Bedrock calls 4025, Northstar calls 4025, Longshot calls 4025, Deadpan calls 4025, Sixgun goes ALL-IN to 19765, Slick goes ALL-IN to 20000, Tempo calls 15355, Bedrock folds, Northstar calls 15415, Longshot calls 15230, Deadpan calls 15465, [flop: 3♣ 7♦ 10♦], [turn: 3♣ 7♦ 10♦ A♣], [river: 3♣ 7♦ 10♦ A♣ 7♥] → Slick wins 100 with Two pair, Js and 7s (J♥ J♣); Northstar wins 123880 with Three of a kind, 7s (7♠ Q♥)",
-   "pot": 123980
-  },
   {
    "table": 3,
    "handNo": 2,
@@ -567,6 +545,12 @@
    "handNo": 5,
    "text": "Table 2 · Hand 5 · blinds 25/50 · Icebox calls 50, Professor calls 50, Quarry calls 50, Bedrock calls 50, Northstar calls 25, Freezer checks, [flop: 2♠ J♦ 2♦], Northstar checks, Freezer checks, Icebox checks, Professor checks, Quarry checks, Bedrock checks, [turn: 2♠ J♦ 2♦ 6♣], Northstar checks, Freezer checks, Icebox checks, Professor checks, Quarry checks, Bedrock checks, [river: 2♠ J♦ 2♦ 6♣ K♦], Northstar checks, Freezer checks, Icebox checks, Professor checks, Quarry checks, Bedrock checks → Icebox wins 300 with Two pair, Ks and 6s (6♠ K♠)",
    "pot": 300
+  },
+  {
+   "table": 3,
+   "handNo": 5,
+   "text": "Table 3 · Hand 5 · blinds 25/50 · River Rat calls 50, Anchor calls 50, Glacier calls 50, Fossil folds, Deuce checks, [flop: 4♠ K♣ 3♦], Deuce checks, River Rat checks, Anchor checks, Glacier checks, [turn: 4♠ K♣ 3♦ 10♣], Deuce checks, River Rat checks, Anchor checks, Glacier checks, [river: 4♠ K♣ 3♦ 10♣ 6♥], Deuce checks, River Rat checks, Anchor checks, Glacier checks → Deuce wins 225 with Two pair, 4s and 3s (4♦ 3♥)",
+   "pot": 225
   }
  ],
  "finishes": [
