@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:18:51.562Z",
+ "updatedAt": "2026-12-01T01:19:12.442Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   60
  ],
  "level": 2,
- "handsPlayed": 30,
+ "handsPlayed": 31,
  "tables": [
   {
    "id": 1,
@@ -21,7 +21,7 @@
      "name": "Midas",
      "kind": "house",
      "house": true,
-     "stack": 20274,
+     "stack": 20224,
      "status": "seated",
      "reentered": false
     },
@@ -29,7 +29,7 @@
      "name": "Millstone",
      "kind": "house",
      "house": true,
-     "stack": 20261,
+     "stack": 19951,
      "status": "seated",
      "reentered": false
     },
@@ -37,7 +37,7 @@
      "name": "Brass",
      "kind": "house",
      "house": true,
-     "stack": 20070,
+     "stack": 19760,
      "status": "seated",
      "reentered": false
     },
@@ -45,7 +45,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 19880,
+     "stack": 21170,
      "status": "seated",
      "reentered": false
     },
@@ -53,7 +53,7 @@
      "name": "Ledger",
      "kind": "house",
      "house": true,
-     "stack": 19210,
+     "stack": 18900,
      "status": "seated",
      "reentered": false
     },
@@ -61,22 +61,14 @@
      "name": "Baseline",
      "kind": "house",
      "house": true,
-     "stack": 20595,
+     "stack": 20285,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 10,
+   "handsPlayed": 11,
    "buttonName": "Ledger",
-   "currentHand": {
-    "table": 1,
-    "handNo": 11,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Millstone",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 2,
@@ -171,8 +163,16 @@
     }
    ],
    "handsPlayed": 10,
-   "buttonName": "Quarry",
-   "currentHand": null
+   "buttonName": "Bedrock",
+   "currentHand": {
+    "table": 2,
+    "handNo": 11,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Icebox",
+    "lastActions": []
+   }
   },
   {
    "id": 3,
@@ -261,7 +261,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20274,
+   "stack": 20224,
    "status": "seated",
    "reentered": false
   },
@@ -270,7 +270,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20261,
+   "stack": 19951,
    "status": "seated",
    "reentered": false
   },
@@ -297,7 +297,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20070,
+   "stack": 19760,
    "status": "seated",
    "reentered": false
   },
@@ -324,7 +324,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19880,
+   "stack": 21170,
    "status": "seated",
    "reentered": false
   },
@@ -351,7 +351,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19210,
+   "stack": 18900,
    "status": "seated",
    "reentered": false
   },
@@ -378,7 +378,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20595,
+   "stack": 20285,
    "status": "seated",
    "reentered": false
   },
@@ -499,21 +499,15 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 1,
+  "table": 2,
   "handNo": 11,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Millstone",
+  "toAct": "Icebox",
   "lastActions": []
  },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 7,
-   "text": "Table 3 · Hand 7 · blinds 25/50 · Glacier calls 50, Fossil folds, Deuce calls 50, River Rat calls 25, Anchor checks, [flop: J♥ K♦ 2♥], River Rat checks, Anchor checks, Glacier checks, Deuce checks, [turn: J♥ K♦ 2♥ 8♠], River Rat checks, Anchor checks, Glacier checks, Deuce checks, [river: J♥ K♦ 2♥ 8♠ 5♦], River Rat checks, Anchor checks, Glacier checks, Deuce checks → Deuce wins 200 with Two pair, 8s and 5s (8♦ 5♥)",
-   "pot": 200
-  },
   {
    "table": 1,
    "handNo": 8,
@@ -567,6 +561,12 @@
    "handNo": 10,
    "text": "Table 3 · Hand 10 · blinds 25/50 · River Rat calls 50, Anchor calls 50, Glacier folds, Fossil calls 25, Deuce checks, [flop: K♥ J♦ 4♠], Fossil checks, Deuce checks, River Rat checks, Anchor checks, [turn: K♥ J♦ 4♠ 6♥], Fossil checks, Deuce checks, River Rat checks, Anchor checks, [river: K♥ J♦ 4♠ 6♥ 5♣], Fossil checks, Deuce checks, River Rat checks, Anchor checks → Fossil wins 200 with Pair of Ks (10♥ K♠)",
    "pot": 200
+  },
+  {
+   "table": 1,
+   "handNo": 11,
+   "text": "Table 1 · Hand 11 · blinds 25/50 · Millstone calls 50, Brass raises to 170, Jackpot calls 170, Ledger calls 170, Baseline calls 145, Midas folds, Millstone calls 120, [flop: 5♣ K♦ 2♠], Baseline checks, Millstone checks, Brass checks, Jackpot checks, Ledger checks, [turn: 5♣ K♦ 2♠ K♣], Baseline checks, Millstone checks, Brass checks, Jackpot raises to 70, Ledger calls 70, Baseline calls 70, Millstone calls 70, Brass calls 70, [river: 5♣ K♦ 2♠ K♣ 7♥], Baseline checks, Millstone checks, Brass checks, Jackpot raises to 70, Ledger calls 70, Baseline calls 70, Millstone calls 70, Brass calls 70 → Jackpot wins 1600 with Three of a kind, Ks (Q♦ K♠)",
+   "pot": 1600
   }
  ],
  "finishes": [
