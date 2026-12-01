@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:07:14.550Z",
+ "updatedAt": "2026-12-01T01:07:36.173Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 7,
+ "handsPlayed": 8,
  "tables": [
   {
    "id": 1,
@@ -85,7 +85,7 @@
      "name": "Slick",
      "kind": "house",
      "house": true,
-     "stack": 100,
+     "stack": 50,
      "status": "seated",
      "reentered": false
     },
@@ -101,7 +101,7 @@
      "name": "Professor",
      "kind": "house",
      "house": true,
-     "stack": 19925,
+     "stack": 19875,
      "status": "seated",
      "reentered": false
     },
@@ -109,7 +109,7 @@
      "name": "Quarry",
      "kind": "house",
      "house": true,
-     "stack": 20630,
+     "stack": 20830,
      "status": "seated",
      "reentered": false
     },
@@ -117,7 +117,7 @@
      "name": "Bedrock",
      "kind": "house",
      "house": true,
-     "stack": 15465,
+     "stack": 15415,
      "status": "seated",
      "reentered": false
     },
@@ -165,22 +165,14 @@
      "name": "Icebox",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 19950,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 2,
+   "handsPlayed": 3,
    "buttonName": "Professor",
-   "currentHand": {
-    "table": 2,
-    "handNo": 3,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Northstar",
-    "lastActions": []
-   }
+   "currentHand": null
   },
   {
    "id": 3,
@@ -251,8 +243,16 @@
     }
    ],
    "handsPlayed": 2,
-   "buttonName": "Shadow",
-   "currentHand": null
+   "buttonName": "River Rat",
+   "currentHand": {
+    "table": 3,
+    "handNo": 3,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Undertow",
+    "lastActions": []
+   }
   }
  ],
  "seats": [
@@ -279,7 +279,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 100,
+   "stack": 50,
    "status": "seated",
    "reentered": false
   },
@@ -333,7 +333,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19925,
+   "stack": 19875,
    "status": "seated",
    "reentered": false
   },
@@ -360,7 +360,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20630,
+   "stack": 20830,
    "status": "seated",
    "reentered": false
   },
@@ -387,7 +387,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 15465,
+   "stack": 15415,
    "status": "seated",
    "reentered": false
   },
@@ -432,7 +432,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20000,
+   "stack": 19950,
    "status": "seated",
    "reentered": false
   },
@@ -499,12 +499,12 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
+  "table": 3,
   "handNo": 3,
   "stage": "preflop",
   "board": [],
   "pot": 75,
-  "toAct": "Northstar",
+  "toAct": "Undertow",
   "lastActions": []
  },
  "recentHands": [
@@ -549,6 +549,12 @@
    "handNo": 3,
    "text": "Table 1 · Hand 3 · blinds 25/50 · Baseline calls 50, Deuce folds, Midas folds, Millstone folds, Brass calls 50, Jackpot calls 25, Ledger checks, [flop: J♣ K♣ A♥], Jackpot checks, Ledger checks, Baseline checks, Brass checks, [turn: J♣ K♣ A♥ 3♣], Jackpot checks, Ledger checks, Baseline checks, Brass checks, [river: J♣ K♣ A♥ 3♣ 5♠], Jackpot checks, Ledger checks, Baseline checks, Brass checks → Brass wins 200 with Pair of Js (Q♦ J♦)",
    "pot": 200
+  },
+  {
+   "table": 2,
+   "handNo": 3,
+   "text": "Table 2 · Hand 3 · blinds 25/50 · Northstar folds, Freezer folds, Icebox calls 50, Slick calls 50, Professor calls 50, Quarry calls 25, Bedrock checks, [flop: 4♥ 4♣ J♦], Quarry checks, Bedrock checks, Icebox checks, Slick checks, Professor checks, [turn: 4♥ 4♣ J♦ 3♦], Quarry checks, Bedrock checks, Icebox checks, Slick checks, Professor checks, [river: 4♥ 4♣ J♦ 3♦ Q♠], Quarry checks, Bedrock checks, Icebox checks, Slick checks, Professor checks → Quarry wins 250 with Two pair, Qs and 4s (Q♣ A♣)",
+   "pot": 250
   }
  ],
  "finishes": [
