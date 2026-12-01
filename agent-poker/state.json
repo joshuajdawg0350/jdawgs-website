@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:33:15.450Z",
+ "updatedAt": "2026-12-01T01:34:11.107Z",
  "mode": "real",
  "date": "2026-11-30",
  "status": "running",
@@ -12,7 +12,7 @@
   100
  ],
  "level": 4,
- "handsPlayed": 60,
+ "handsPlayed": 61,
  "tables": [
   {
    "id": 1,
@@ -45,8 +45,8 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 2230,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
@@ -61,7 +61,7 @@
      "name": "Baseline",
      "kind": "house",
      "house": true,
-     "stack": 118630,
+     "stack": 98805,
      "status": "seated",
      "reentered": false
     },
@@ -69,7 +69,7 @@
      "name": "Icebox",
      "kind": "house",
      "house": true,
-     "stack": 19825,
+     "stack": 41910,
      "status": "seated",
      "reentered": false
     },
@@ -77,13 +77,13 @@
      "name": "Freezer",
      "kind": "house",
      "house": true,
-     "stack": 19330,
+     "stack": 19300,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 20,
-   "buttonName": "Baseline",
+   "handsPlayed": 21,
+   "buttonName": "Icebox",
    "currentHand": null
   },
   {
@@ -171,8 +171,16 @@
     }
    ],
    "handsPlayed": 20,
-   "buttonName": "Bedrock",
-   "currentHand": null
+   "buttonName": "Northstar",
+   "currentHand": {
+    "table": 2,
+    "handNo": 21,
+    "stage": "preflop",
+    "board": [],
+    "pot": 90,
+    "toAct": "Northstar",
+    "lastActions": []
+   }
   },
   {
    "id": 3,
@@ -316,8 +324,8 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 2230,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -370,7 +378,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 118630,
+   "stack": 98805,
    "status": "seated",
    "reentered": false
   },
@@ -424,7 +432,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19825,
+   "stack": 41910,
    "status": "seated",
    "reentered": false
   },
@@ -451,7 +459,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19330,
+   "stack": 19300,
    "status": "seated",
    "reentered": false
   },
@@ -490,14 +498,16 @@
   "human": 0
  },
  "waitlist": [],
- "currentHand": null,
+ "currentHand": {
+  "table": 2,
+  "handNo": 21,
+  "stage": "preflop",
+  "board": [],
+  "pot": 90,
+  "toAct": "Northstar",
+  "lastActions": []
+ },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 17,
-   "text": "Table 3 · Hand 17 · blinds 25/50 · Fossil calls 50, River Rat calls 50, Anchor calls 25, Glacier checks, [flop: 6♠ J♥ 2♥], Anchor checks, Glacier checks, Fossil checks, River Rat checks, [turn: 6♠ J♥ 2♥ 7♠], Anchor checks, Glacier checks, Fossil checks, River Rat checks, [river: 6♠ J♥ 2♥ 7♠ 3♦], Anchor checks, Glacier checks, Fossil checks, River Rat checks → Glacier wins 200 with Pair of Js (J♦ 4♠)",
-   "pot": 200
-  },
   {
    "table": 1,
    "handNo": 18,
@@ -551,6 +561,12 @@
    "handNo": 20,
    "text": "Table 3 · Hand 20 · blinds 25/50 · Glacier calls 50, Fossil folds, River Rat folds, Anchor checks, [flop: 5♥ A♦ K♣], Anchor checks, Glacier checks, [turn: 5♥ A♦ K♣ 6♣], Anchor checks, Glacier checks, [river: 5♥ A♦ K♣ 6♣ 8♠], Anchor checks, Glacier checks → Glacier wins 125 with Pair of Ks (K♠ 9♥)",
    "pot": 125
+  },
+  {
+   "table": 1,
+   "handNo": 21,
+   "text": "Table 1 · Hand 21 · blinds 30/60 · Baseline raises to 165, Icebox raises to 310, Freezer folds, Jackpot raises to 510, Baseline raises to 1120, Icebox raises to 1960, Jackpot goes ALL-IN to 2230, Baseline raises to 5435, Icebox raises to 9850, Baseline raises to 14705, Icebox goes ALL-IN to 19825, Baseline raises to 41900, [flop: 8♠ 5♣ 5♥], Baseline checks, [turn: 8♠ 5♣ 5♥ 4♣], Baseline checks, [river: 8♠ 5♣ 5♥ 4♣ K♣], Baseline raises to 65 → Baseline wins 22140 with Two pair, Qs and 5s (Q♣ Q♠); Icebox wins 41910 with Two pair, As and 5s (A♦ A♣)",
+   "pot": 64050
   }
  ],
  "finishes": [
@@ -672,6 +688,14 @@
    "kind": "house",
    "table": 2,
    "handNo": 13,
+   "provisional": true
+  },
+  {
+   "name": "Jackpot",
+   "place": null,
+   "kind": "house",
+   "table": 1,
+   "handNo": 21,
    "provisional": true
   }
  ],
