@@ -102,10 +102,14 @@ footer{border-top:1px solid var(--line2);padding:14px 0 0;font-size:.9rem;color:
 <div class="dsheet" id="dsheet" data-default="collapsed">
   <div class="dsheet-handle" id="dsheetHandle" role="button" tabindex="0" aria-label="Drag up to see the full proof, drag down to put it away. Tap to open or close."><span class="dsheet-hint">PROOF</span><span class="dsheet-grip"></span><span class="dsheet-chev" id="dsheetChev">▾</span></div>
   <div class="dsheet-body" id="dsheetBody">
+<div class="panel" style="border-color:var(--gold);background:rgba(255,211,77,.06);margin-top:.6rem">
+<div class="big warn">Update — December 2, 2026</div>
+<p style="margin:.3rem 0 0">The Credential Compass app was updated on about November 26, 2026, after the proof run below. The scores below are the November 16, 2026 run against the previous build, kept as history. A full re-run against the current build is in progress and will be published here as a new dated run.</p>
+</div>
 <h2 style="margin-top:.6rem">First five checks — hits and misses</h2>
 <div class="panel"><div class="tblwrap"><table>
 <tr><th>Check</th><th>Result</th></tr>
-<tr><td>Build identity — tested file is byte-identical to the audited build buyers receive (SHA-256 match)</td><td><strong class="good">PASS</strong></td></tr>
+<tr><td>Build identity — audited build: 46,293 B, SHA-256 3c794a9e… (Nov 16 run) · current delivered build: 37,181 B, SHA-256 c3e070e3… — the delivered build changed after the run; re-run pending (see the December 2 update above)</td><td><strong class="warn">CHANGED</strong></td></tr>
 <tr><td>City of Springfield contractor confirmation page (springfieldmo.gov/233) — live, guidance still matches the city's own page</td><td><strong class="good">PASS</strong></td></tr>
 <tr><td>Springfield online search (springfieldmo.gov/1733) — a business license search, not a trade-cert search, exactly as the tool states</td><td><strong class="good">PASS</strong></td></tr>
 <tr><td>OSEC by-name search link — <strong>not found</strong> on the OSEC page Mon Nov 16, 2026; the page now leads with the state's MOPRO system</td><td><strong class="bad">MISS</strong></td></tr>
@@ -124,7 +128,7 @@ footer{border-top:1px solid var(--line2);padding:14px 0 0;font-size:.9rem;color:
 <h2>The scoreboard</h2>
 <div class="panel"><div class="tblwrap"><table>
 <tr><th>Suite</th><th>Ran</th><th>Passed / confirmed</th><th>Not confirmed</th></tr>
-<tr><td>Build identity — the file tested is byte-identical to the audited build buyers receive (SHA-256 match)</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>Build identity — audited build: 46,293 B, SHA-256 3c794a9e… (Nov 16 run) · current delivered build: 37,181 B, SHA-256 c3e070e3… (re-run pending — see the December 2 update above)</td><td>1</td><td>1</td><td>0</td></tr>
 <tr><td>Static fact audit — the claims inside the tool's own source, re-checked assertion by assertion</td><td>26</td><td>26</td><td>0</td></tr>
 <tr><td>Browser journeys — real Chromium driving the real tool at both phone sizes (360×740 and 390×844), every trade × both modes</td><td>138</td><td>138</td><td>0</td></tr>
 <tr><td>Live-source re-checks — the tool's guidance re-fetched against the official sources tonight</td><td>7</td><td>5</td><td><strong>2</strong></td></tr>
