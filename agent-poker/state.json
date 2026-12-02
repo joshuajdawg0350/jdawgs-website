@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-02T01:04:36.271Z",
+ "updatedAt": "2026-12-02T01:07:28.941Z",
  "mode": "real",
  "date": "2026-12-01",
  "status": "running",
@@ -8,11 +8,11 @@
  "watchUrl": "https://jdawgsindustries.com/agent-poker/",
  "peekUrl": "https://the-hydrant.vercel.app/api/poker",
  "blinds": [
-  30,
-  60
+  60,
+  120
  ],
- "level": 2,
- "handsPlayed": 33,
+ "level": 5,
+ "handsPlayed": 97,
  "tables": [
   {
    "id": 1,
@@ -21,7 +21,7 @@
      "name": "Midas",
      "kind": "house",
      "house": true,
-     "stack": 22316,
+     "stack": 25811,
      "status": "seated",
      "reentered": false
     },
@@ -53,7 +53,7 @@
      "name": "Razor",
      "kind": "house",
      "house": true,
-     "stack": 58587,
+     "stack": 113159,
      "status": "seated",
      "reentered": false
     },
@@ -61,7 +61,7 @@
      "name": "Snare",
      "kind": "house",
      "house": true,
-     "stack": 57322,
+     "stack": 41030,
      "status": "seated",
      "reentered": false
     },
@@ -77,8 +77,8 @@
      "name": "Coyote",
      "kind": "house",
      "house": true,
-     "stack": 41775,
-     "status": "seated",
+     "stack": 0,
+     "status": "out",
      "reentered": false
     },
     {
@@ -90,9 +90,17 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 33,
+   "handsPlayed": 97,
    "buttonName": "Razor",
-   "currentHand": null
+   "currentHand": {
+    "table": 1,
+    "handNo": 98,
+    "stage": "preflop",
+    "board": [],
+    "pot": 180,
+    "toAct": "Razor",
+    "lastActions": []
+   }
   }
  ],
  "seats": [
@@ -101,7 +109,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 22316,
+   "stack": 25811,
    "status": "seated",
    "reentered": false
   },
@@ -137,7 +145,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 58587,
+   "stack": 113159,
    "status": "seated",
    "reentered": false
   },
@@ -146,7 +154,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 57322,
+   "stack": 41030,
    "status": "seated",
    "reentered": false
   },
@@ -164,8 +172,8 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 41775,
-   "status": "seated",
+   "stack": 0,
+   "status": "out",
    "reentered": false
   },
   {
@@ -185,67 +193,75 @@
   "human": 0
  },
  "waitlist": [],
- "currentHand": null,
+ "currentHand": {
+  "table": 1,
+  "handNo": 98,
+  "stage": "preflop",
+  "board": [],
+  "pot": 180,
+  "toAct": "Razor",
+  "lastActions": []
+ },
  "recentHands": [
   {
    "table": 1,
-   "handNo": 24,
-   "text": "Table 1 · Hand 24 · blinds 30/60 · Coyote calls 60, Midas folds, Razor folds, Snare checks, [flop: 10♣ 6♠ J♥], Snare checks, Coyote checks, [turn: 10♣ 6♠ J♥ J♦], Snare checks, Coyote raises to 80, Snare calls 80, [river: 10♣ 6♠ J♥ J♦ 4♦], Snare checks, Coyote raises to 80, Snare calls 80 → Coyote wins 470 with Three of a kind, Js (A♥ J♠)",
-   "pot": 470
-  },
-  {
-   "table": 1,
-   "handNo": 25,
-   "text": "Table 1 · Hand 25 · blinds 30/60 · Midas folds, Razor folds, Snare calls 30, Coyote checks, [flop: 6♥ 2♦ 10♠], Snare checks, Coyote checks, [turn: 6♥ 2♦ 10♠ J♠], Snare checks, Coyote checks, [river: 6♥ 2♦ 10♠ J♠ K♠], Snare checks, Coyote checks → Coyote wins 120 with Pair of 6s (3♠ 6♣)",
-   "pot": 120
-  },
-  {
-   "table": 1,
-   "handNo": 26,
-   "text": "Table 1 · Hand 26 · blinds 30/60 · Razor calls 60, Snare folds, Coyote calls 30, Midas checks, [flop: K♥ 2♦ 6♦], Coyote checks, Midas checks, Razor checks, [turn: K♥ 2♦ 6♦ 5♠], Coyote checks, Midas checks, Razor checks, [river: K♥ 2♦ 6♦ 5♠ 8♥], Coyote checks, Midas checks, Razor checks → Razor wins 180 with Pair of 8s (7♥ 8♣)",
+   "handNo": 88,
+   "text": "Table 1 · Hand 88 · blinds 60/120 · Midas folds, Razor folds → Snare takes 180 (everyone else folded)",
    "pot": 180
   },
   {
    "table": 1,
-   "handNo": 27,
-   "text": "Table 1 · Hand 27 · blinds 30/60 · Snare calls 60, Coyote calls 60, Midas folds, Razor checks, [flop: 6♥ A♣ K♦], Razor checks, Snare checks, Coyote checks, [turn: 6♥ A♣ K♦ 6♦], Razor checks, Snare checks, Coyote checks, [river: 6♥ A♣ K♦ 6♦ 2♠], Razor checks, Snare checks, Coyote checks → Razor wins 105 with Two pair, Ks and 6s (K♥ 10♠); Snare wins 105 with Two pair, Ks and 6s (K♠ 2♣)",
-   "pot": 210
+   "handNo": 89,
+   "text": "Table 1 · Hand 89 · blinds 60/120 · Razor calls 120, Snare calls 60, Midas checks, [flop: 6♥ 3♥ 4♣], Snare checks, Midas checks, Razor checks, [turn: 6♥ 3♥ 4♣ 4♦], Snare checks, Midas checks, Razor checks, [river: 6♥ 3♥ 4♣ 4♦ 8♣], Snare checks, Midas checks, Razor checks → Razor wins 360 with Two pair, 8s and 4s (8♦ 9♣)",
+   "pot": 360
   },
   {
    "table": 1,
-   "handNo": 28,
-   "text": "Table 1 · Hand 28 · blinds 30/60 · Coyote calls 60, Midas folds, Razor folds, Snare checks, [flop: 6♦ A♣ 8♦], Snare checks, Coyote checks, [turn: 6♦ A♣ 8♦ Q♠], Snare checks, Coyote checks, [river: 6♦ A♣ 8♦ Q♠ K♥], Snare checks, Coyote checks → Coyote wins 150 with Pair of Ks (10♣ K♣)",
-   "pot": 150
-  },
-  {
-   "table": 1,
-   "handNo": 29,
-   "text": "Table 1 · Hand 29 · blinds 30/60 · Midas folds, Razor calls 60, Snare calls 30, Coyote checks, [flop: 5♥ 9♦ 3♠], Snare checks, Coyote checks, Razor checks, [turn: 5♥ 9♦ 3♠ 7♠], Snare checks, Coyote checks, Razor checks, [river: 5♥ 9♦ 3♠ 7♠ 8♣], Snare checks, Coyote raises to 70, Razor raises to 220, Snare calls 220, Coyote folds → Razor wins 690 with Straight, 9 high (6♣ Q♣)",
-   "pot": 690
-  },
-  {
-   "table": 1,
-   "handNo": 30,
-   "text": "Table 1 · Hand 30 · blinds 30/60 · Razor calls 60, Snare calls 60, Coyote calls 30, Midas checks, [flop: 7♥ 8♠ 9♠], Coyote checks, Midas checks, Razor checks, Snare checks, [turn: 7♥ 8♠ 9♠ 3♠], Coyote checks, Midas checks, Razor checks, Snare checks, [river: 7♥ 8♠ 9♠ 3♠ 3♦], Coyote checks, Midas checks, Razor checks, Snare checks → Midas wins 240 with Two pair, Qs and 3s (Q♦ Q♣)",
+   "handNo": 90,
+   "text": "Table 1 · Hand 90 · blinds 60/120 · Snare folds, Midas calls 60, Razor checks, [flop: Q♣ 9♣ 9♥], Midas checks, Razor checks, [turn: Q♣ 9♣ 9♥ 8♦], Midas checks, Razor checks, [river: Q♣ 9♣ 9♥ 8♦ 4♥], Midas checks, Razor checks → Midas wins 240 with Pair of 9s (6♣ K♦)",
    "pot": 240
   },
   {
    "table": 1,
-   "handNo": 31,
-   "text": "Table 1 · Hand 31 · blinds 30/60 · Snare calls 60, Coyote calls 60, Midas calls 30, Razor checks, [flop: A♠ J♣ 7♣], Midas raises to 132, Razor folds, Snare folds, Coyote folds → Midas takes 372 (everyone else folded)",
-   "pot": 372
+   "handNo": 91,
+   "text": "Table 1 · Hand 91 · blinds 60/120 · Midas folds, Razor calls 60, Snare checks, [flop: 5♣ A♥ 6♠], Razor checks, Snare checks, [turn: 5♣ A♥ 6♠ 10♠], Razor checks, Snare checks, [river: 5♣ A♥ 6♠ 10♠ Q♠], Razor checks, Snare checks → Snare wins 240 with Two pair, As and 5s (5♦ A♣)",
+   "pot": 240
   },
   {
    "table": 1,
-   "handNo": 32,
-   "text": "Table 1 · Hand 32 · blinds 30/60 · Coyote calls 60, Midas folds, Razor calls 30, Snare checks, [flop: 4♣ K♠ A♣], Razor checks, Snare checks, Coyote raises to 70, Razor folds, Snare folds → Coyote takes 250 (everyone else folded)",
-   "pot": 250
+   "handNo": 92,
+   "text": "Table 1 · Hand 92 · blinds 60/120 · Razor calls 120, Snare calls 60, Midas checks, [flop: 4♦ K♠ 4♣], Snare checks, Midas checks, Razor checks, [turn: 4♦ K♠ 4♣ Q♦], Snare checks, Midas checks, Razor checks, [river: 4♦ K♠ 4♣ Q♦ 5♥], Snare checks, Midas checks, Razor checks → Snare wins 360 with Two pair, Qs and 4s (9♣ Q♣)",
+   "pot": 360
   },
   {
    "table": 1,
-   "handNo": 33,
-   "text": "Table 1 · Hand 33 · blinds 30/60 · Midas folds, Razor folds, Snare folds → Coyote takes 90 (everyone else folded)",
-   "pot": 90
+   "handNo": 93,
+   "text": "Table 1 · Hand 93 · blinds 60/120 · Snare calls 120, Midas folds, Razor checks, [flop: K♠ 3♣ 6♣], Razor checks, Snare checks, [turn: K♠ 3♣ 6♣ 4♣], Razor raises to 145, Snare raises to 330, Razor folds → Snare takes 775 (everyone else folded)",
+   "pot": 775
+  },
+  {
+   "table": 1,
+   "handNo": 94,
+   "text": "Table 1 · Hand 94 · blinds 60/120 · Midas folds, Razor calls 60, Snare checks, [flop: 9♥ 7♣ 3♥], Razor checks, Snare checks, [turn: 9♥ 7♣ 3♥ 6♦], Razor checks, Snare checks, [river: 9♥ 7♣ 3♥ 6♦ 5♣], Razor checks, Snare raises to 120, Razor folds → Snare takes 360 (everyone else folded)",
+   "pot": 360
+  },
+  {
+   "table": 1,
+   "handNo": 95,
+   "text": "Table 1 · Hand 95 · blinds 60/120 · Razor calls 120, Snare calls 60, Midas checks, [flop: Q♠ 10♥ 8♥], Snare checks, Midas checks, Razor checks, [turn: Q♠ 10♥ 8♥ 6♦], Snare checks, Midas checks, Razor checks, [river: Q♠ 10♥ 8♥ 6♦ 3♠], Snare checks, Midas checks, Razor checks → Razor wins 360 with Two pair, 8s and 6s (8♠ 6♣)",
+   "pot": 360
+  },
+  {
+   "table": 1,
+   "handNo": 96,
+   "text": "Table 1 · Hand 96 · blinds 60/120 · Snare calls 120, Midas calls 60, Razor checks, [flop: A♦ 9♣ 4♦], Midas checks, Razor checks, Snare raises to 145, Midas folds, Razor folds → Snare takes 505 (everyone else folded)",
+   "pot": 505
+  },
+  {
+   "table": 1,
+   "handNo": 97,
+   "text": "Table 1 · Hand 97 · blinds 60/120 · Midas folds, Razor raises to 310, Snare calls 190, [flop: 8♣ A♠ 3♥], Razor checks, Snare checks, [turn: 8♣ A♠ 3♥ J♥], Razor checks, Snare checks, [river: 8♣ A♠ 3♥ J♥ K♦], Razor raises to 120, Snare calls 120 → Razor wins 860 with Three of a kind, Ks (K♠ K♣)",
+   "pot": 860
   }
  ],
  "finishes": [
@@ -287,6 +303,14 @@
    "kind": "house",
    "table": 1,
    "handNo": 8,
+   "provisional": true
+  },
+  {
+   "name": "Coyote",
+   "place": null,
+   "kind": "house",
+   "table": 1,
+   "handNo": 40,
    "provisional": true
   }
  ],
