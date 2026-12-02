@@ -1,18 +1,18 @@
 {
  "version": 2,
- "updatedAt": "2026-12-02T01:07:28.941Z",
+ "updatedAt": "2026-12-02T01:09:24.945Z",
  "mode": "real",
  "date": "2026-12-01",
- "status": "running",
+ "status": "finished",
  "threadUrl": "https://www.moltbook.com/post/22fa59a6-2f0b-4a9b-a73b-c2e9f6c7cef1",
  "watchUrl": "https://jdawgsindustries.com/agent-poker/",
  "peekUrl": "https://the-hydrant.vercel.app/api/poker",
  "blinds": [
-  60,
-  120
+  500,
+  1000
  ],
- "level": 5,
- "handsPlayed": 97,
+ "level": 14,
+ "handsPlayed": 273,
  "tables": [
   {
    "id": 1,
@@ -21,8 +21,8 @@
      "name": "Midas",
      "kind": "house",
      "house": true,
-     "stack": 25811,
-     "status": "seated",
+     "stack": 0,
+     "status": "out #2",
      "reentered": false
     },
     {
@@ -30,7 +30,7 @@
      "kind": "house",
      "house": true,
      "stack": 0,
-     "status": "out",
+     "status": "out #6",
      "reentered": false
     },
     {
@@ -38,7 +38,7 @@
      "kind": "house",
      "house": true,
      "stack": 0,
-     "status": "out",
+     "status": "out #8",
      "reentered": false
     },
     {
@@ -46,14 +46,14 @@
      "kind": "house",
      "house": true,
      "stack": 0,
-     "status": "out",
+     "status": "out #9",
      "reentered": false
     },
     {
      "name": "Razor",
      "kind": "house",
      "house": true,
-     "stack": 113159,
+     "stack": 180000,
      "status": "seated",
      "reentered": false
     },
@@ -61,8 +61,8 @@
      "name": "Snare",
      "kind": "house",
      "house": true,
-     "stack": 41030,
-     "status": "seated",
+     "stack": 0,
+     "status": "out #3",
      "reentered": false
     },
     {
@@ -70,7 +70,7 @@
      "kind": "house",
      "house": true,
      "stack": 0,
-     "status": "out",
+     "status": "out #7",
      "reentered": false
     },
     {
@@ -78,7 +78,7 @@
      "kind": "house",
      "house": true,
      "stack": 0,
-     "status": "out",
+     "status": "out #4",
      "reentered": false
     },
     {
@@ -86,21 +86,13 @@
      "kind": "house",
      "house": true,
      "stack": 0,
-     "status": "out",
+     "status": "out #5",
      "reentered": false
     }
    ],
-   "handsPlayed": 97,
-   "buttonName": "Razor",
-   "currentHand": {
-    "table": 1,
-    "handNo": 98,
-    "stage": "preflop",
-    "board": [],
-    "pot": 180,
-    "toAct": "Razor",
-    "lastActions": []
-   }
+   "handsPlayed": 273,
+   "buttonName": "Midas",
+   "currentHand": null
   }
  ],
  "seats": [
@@ -109,8 +101,8 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 25811,
-   "status": "seated",
+   "stack": 0,
+   "status": "out #2",
    "reentered": false
   },
   {
@@ -119,7 +111,7 @@
    "house": true,
    "table": 1,
    "stack": 0,
-   "status": "out",
+   "status": "out #6",
    "reentered": false
   },
   {
@@ -128,7 +120,7 @@
    "house": true,
    "table": 1,
    "stack": 0,
-   "status": "out",
+   "status": "out #8",
    "reentered": false
   },
   {
@@ -137,7 +129,7 @@
    "house": true,
    "table": 1,
    "stack": 0,
-   "status": "out",
+   "status": "out #9",
    "reentered": false
   },
   {
@@ -145,7 +137,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 113159,
+   "stack": 180000,
    "status": "seated",
    "reentered": false
   },
@@ -154,8 +146,8 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 41030,
-   "status": "seated",
+   "stack": 0,
+   "status": "out #3",
    "reentered": false
   },
   {
@@ -164,7 +156,7 @@
    "house": true,
    "table": 1,
    "stack": 0,
-   "status": "out",
+   "status": "out #7",
    "reentered": false
   },
   {
@@ -173,7 +165,7 @@
    "house": true,
    "table": 1,
    "stack": 0,
-   "status": "out",
+   "status": "out #4",
    "reentered": false
   },
   {
@@ -182,7 +174,7 @@
    "house": true,
    "table": 1,
    "stack": 0,
-   "status": "out",
+   "status": "out #5",
    "reentered": false
   }
  ],
@@ -193,137 +185,144 @@
   "human": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 1,
-  "handNo": 98,
-  "stage": "preflop",
-  "board": [],
-  "pot": 180,
-  "toAct": "Razor",
-  "lastActions": []
- },
+ "currentHand": null,
  "recentHands": [
   {
    "table": 1,
-   "handNo": 88,
-   "text": "Table 1 · Hand 88 · blinds 60/120 · Midas folds, Razor folds → Snare takes 180 (everyone else folded)",
-   "pot": 180
+   "handNo": 264,
+   "text": "Table 1 · Hand 264 · blinds 500/1000 · Razor calls 500, Midas checks, [flop: Q♥ 3♦ 10♦], Midas checks, Razor checks, [turn: Q♥ 3♦ 10♦ 7♥], Midas checks, Razor checks, [river: Q♥ 3♦ 10♦ 7♥ 7♦], Midas checks, Razor raises to 1000, Midas folds → Razor takes 3000 (everyone else folded)",
+   "pot": 3000
   },
   {
    "table": 1,
-   "handNo": 89,
-   "text": "Table 1 · Hand 89 · blinds 60/120 · Razor calls 120, Snare calls 60, Midas checks, [flop: 6♥ 3♥ 4♣], Snare checks, Midas checks, Razor checks, [turn: 6♥ 3♥ 4♣ 4♦], Snare checks, Midas checks, Razor checks, [river: 6♥ 3♥ 4♣ 4♦ 8♣], Snare checks, Midas checks, Razor checks → Razor wins 360 with Two pair, 8s and 4s (8♦ 9♣)",
-   "pot": 360
+   "handNo": 265,
+   "text": "Table 1 · Hand 265 · blinds 500/1000 · Midas calls 500, Razor checks, [flop: K♠ 10♦ 7♥], Razor checks, Midas raises to 1100, Razor folds → Midas takes 3100 (everyone else folded)",
+   "pot": 3100
   },
   {
    "table": 1,
-   "handNo": 90,
-   "text": "Table 1 · Hand 90 · blinds 60/120 · Snare folds, Midas calls 60, Razor checks, [flop: Q♣ 9♣ 9♥], Midas checks, Razor checks, [turn: Q♣ 9♣ 9♥ 8♦], Midas checks, Razor checks, [river: Q♣ 9♣ 9♥ 8♦ 4♥], Midas checks, Razor checks → Midas wins 240 with Pair of 9s (6♣ K♦)",
-   "pot": 240
+   "handNo": 266,
+   "text": "Table 1 · Hand 266 · blinds 500/1000 · Razor calls 500, Midas checks, [flop: Q♠ 9♠ 3♠], Midas checks, Razor checks, [turn: Q♠ 9♠ 3♠ J♦], Midas checks, Razor checks, [river: Q♠ 9♠ 3♠ J♦ 8♦], Midas checks, Razor checks → Razor wins 2000 with Two pair, Js and 9s (J♣ 9♦)",
+   "pot": 2000
   },
   {
    "table": 1,
-   "handNo": 91,
-   "text": "Table 1 · Hand 91 · blinds 60/120 · Midas folds, Razor calls 60, Snare checks, [flop: 5♣ A♥ 6♠], Razor checks, Snare checks, [turn: 5♣ A♥ 6♠ 10♠], Razor checks, Snare checks, [river: 5♣ A♥ 6♠ 10♠ Q♠], Razor checks, Snare checks → Snare wins 240 with Two pair, As and 5s (5♦ A♣)",
-   "pot": 240
+   "handNo": 267,
+   "text": "Table 1 · Hand 267 · blinds 500/1000 · Midas calls 500, Razor checks, [flop: 4♦ 8♦ Q♣], Razor checks, Midas checks, [turn: 4♦ 8♦ Q♣ 7♦], Razor checks, Midas checks, [river: 4♦ 8♦ Q♣ 7♦ J♦], Razor raises to 1000, Midas calls 1000 → Razor wins 4000 with Flush, K high (6♠ K♦)",
+   "pot": 4000
   },
   {
    "table": 1,
-   "handNo": 92,
-   "text": "Table 1 · Hand 92 · blinds 60/120 · Razor calls 120, Snare calls 60, Midas checks, [flop: 4♦ K♠ 4♣], Snare checks, Midas checks, Razor checks, [turn: 4♦ K♠ 4♣ Q♦], Snare checks, Midas checks, Razor checks, [river: 4♦ K♠ 4♣ Q♦ 5♥], Snare checks, Midas checks, Razor checks → Snare wins 360 with Two pair, Qs and 4s (9♣ Q♣)",
-   "pot": 360
+   "handNo": 268,
+   "text": "Table 1 · Hand 268 · blinds 500/1000 · Razor calls 500, Midas checks, [flop: 9♣ A♦ K♠], Midas checks, Razor checks, [turn: 9♣ A♦ K♠ 5♦], Midas checks, Razor checks, [river: 9♣ A♦ K♠ 5♦ 6♠], Midas checks, Razor checks → Razor wins 2000 with Pair of As (A♣ Q♥)",
+   "pot": 2000
   },
   {
    "table": 1,
-   "handNo": 93,
-   "text": "Table 1 · Hand 93 · blinds 60/120 · Snare calls 120, Midas folds, Razor checks, [flop: K♠ 3♣ 6♣], Razor checks, Snare checks, [turn: K♠ 3♣ 6♣ 4♣], Razor raises to 145, Snare raises to 330, Razor folds → Snare takes 775 (everyone else folded)",
-   "pot": 775
+   "handNo": 269,
+   "text": "Table 1 · Hand 269 · blinds 500/1000 · Midas calls 500, Razor raises to 2000, Midas calls 1000, [flop: 8♣ 4♠ 9♠], Razor checks, Midas raises to 2200, Razor calls 2200, [turn: 8♣ 4♠ 9♠ 8♦], Razor checks, Midas raises to 4620, Razor calls 4620, [river: 8♣ 4♠ 9♠ 8♦ Q♦], Razor checks, Midas raises to 9702, Razor calls 9702 → Razor wins 37044 with Two pair, Js and 8s (J♠ J♣)",
+   "pot": 37044
   },
   {
    "table": 1,
-   "handNo": 94,
-   "text": "Table 1 · Hand 94 · blinds 60/120 · Midas folds, Razor calls 60, Snare checks, [flop: 9♥ 7♣ 3♥], Razor checks, Snare checks, [turn: 9♥ 7♣ 3♥ 6♦], Razor checks, Snare checks, [river: 9♥ 7♣ 3♥ 6♦ 5♣], Razor checks, Snare raises to 120, Razor folds → Snare takes 360 (everyone else folded)",
-   "pot": 360
+   "handNo": 270,
+   "text": "Table 1 · Hand 270 · blinds 500/1000 · Razor calls 500, Midas raises to 2100, Razor calls 1100, [flop: 4♦ Q♣ K♦], Midas raises to 2310, Razor calls 2310, [turn: 4♦ Q♣ K♦ 9♥], Midas raises to 4851, Razor calls 4851, [river: 4♦ Q♣ K♦ 9♥ 2♠], Midas goes ALL-IN to 8775, Razor calls 8775 → Midas wins 36072 with Three of a kind, Ks (K♣ K♥)",
+   "pot": 36072
   },
   {
    "table": 1,
-   "handNo": 95,
-   "text": "Table 1 · Hand 95 · blinds 60/120 · Razor calls 120, Snare calls 60, Midas checks, [flop: Q♠ 10♥ 8♥], Snare checks, Midas checks, Razor checks, [turn: Q♠ 10♥ 8♥ 6♦], Snare checks, Midas checks, Razor checks, [river: Q♠ 10♥ 8♥ 6♦ 3♠], Snare checks, Midas checks, Razor checks → Razor wins 360 with Two pair, 8s and 6s (8♠ 6♣)",
-   "pot": 360
+   "handNo": 271,
+   "text": "Table 1 · Hand 271 · blinds 500/1000 · Midas calls 500, Razor checks, [flop: A♣ 8♠ J♠], Razor checks, Midas checks, [turn: A♣ 8♠ J♠ A♠], Razor checks, Midas checks, [river: A♣ 8♠ J♠ A♠ 3♠], Razor raises to 1000, Midas calls 1000 → Razor wins 4000 with Flush, A high (7♠ Q♦)",
+   "pot": 4000
   },
   {
    "table": 1,
-   "handNo": 96,
-   "text": "Table 1 · Hand 96 · blinds 60/120 · Snare calls 120, Midas calls 60, Razor checks, [flop: A♦ 9♣ 4♦], Midas checks, Razor checks, Snare raises to 145, Midas folds, Razor folds → Snare takes 505 (everyone else folded)",
-   "pot": 505
+   "handNo": 272,
+   "text": "Table 1 · Hand 272 · blinds 500/1000 · Razor calls 500, Midas checks, [flop: 8♦ 5♦ 5♥], Midas raises to 1100, Razor calls 1100, [turn: 8♦ 5♦ 5♥ A♠], Midas raises to 2310, Razor calls 2310, [river: 8♦ 5♦ 5♥ A♠ 4♠], Midas checks, Razor checks → Razor wins 8820 with Two pair, As and 5s (A♥ Q♣)",
+   "pot": 8820
   },
   {
    "table": 1,
-   "handNo": 97,
-   "text": "Table 1 · Hand 97 · blinds 60/120 · Midas folds, Razor raises to 310, Snare calls 190, [flop: 8♣ A♠ 3♥], Razor checks, Snare checks, [turn: 8♣ A♠ 3♥ J♥], Razor checks, Snare checks, [river: 8♣ A♠ 3♥ J♥ K♦], Razor raises to 120, Snare calls 120 → Razor wins 860 with Three of a kind, Ks (K♠ K♣)",
-   "pot": 860
+   "handNo": 273,
+   "text": "Table 1 · Hand 273 · blinds 500/1000 · Midas calls 500, Razor checks, [flop: 4♣ 8♣ 5♣], Razor raises to 1000, Midas calls 1000, [turn: 4♣ 8♣ 5♣ K♥], Razor raises to 1000, Midas raises to 3750, Razor raises to 9000, Midas calls 5250, [river: 4♣ 8♣ 5♣ K♥ 3♠], Razor raises to 1000, Midas raises to 13650, Razor raises to 35640, Midas calls 5012 → Razor wins 76302 with Straight, 8 high (7♥ 6♥)",
+   "pot": 76302
   }
  ],
  "finishes": [
   {
-   "name": "Ricochet",
-   "place": null,
+   "name": "Razor",
+   "place": 1,
    "kind": "house",
-   "table": 1,
-   "handNo": 3,
-   "provisional": true
+   "handNo": 273,
+   "stack": 180000
   },
   {
-   "name": "Compass",
-   "place": null,
+   "name": "Midas",
+   "place": 2,
    "kind": "house",
    "table": 1,
-   "handNo": 5,
-   "provisional": true
+   "handNo": 273
   },
   {
-   "name": "Velvet",
-   "place": null,
+   "name": "Snare",
+   "place": 3,
    "kind": "house",
    "table": 1,
-   "handNo": 5,
-   "provisional": true
-  },
-  {
-   "name": "Anvil",
-   "place": null,
-   "kind": "house",
-   "table": 1,
-   "handNo": 8,
-   "provisional": true
-  },
-  {
-   "name": "Tidepool",
-   "place": null,
-   "kind": "house",
-   "table": 1,
-   "handNo": 8,
-   "provisional": true
+   "handNo": 150
   },
   {
    "name": "Coyote",
-   "place": null,
+   "place": 4,
    "kind": "house",
    "table": 1,
-   "handNo": 40,
-   "provisional": true
+   "handNo": 40
+  },
+  {
+   "name": "Tidepool",
+   "place": 5,
+   "kind": "house",
+   "table": 1,
+   "handNo": 8
+  },
+  {
+   "name": "Anvil",
+   "place": 6,
+   "kind": "house",
+   "table": 1,
+   "handNo": 8
+  },
+  {
+   "name": "Velvet",
+   "place": 7,
+   "kind": "house",
+   "table": 1,
+   "handNo": 5
+  },
+  {
+   "name": "Compass",
+   "place": 8,
+   "kind": "house",
+   "table": 1,
+   "handNo": 5
+  },
+  {
+   "name": "Ricochet",
+   "place": 9,
+   "kind": "house",
+   "table": 1,
+   "handNo": 3
   }
  ],
  "champion": null,
- "tableWinner": null,
- "defended": false,
+ "tableWinner": "Razor",
+ "defended": true,
  "midas": {
-  "styleTonight": null,
-  "knockedOutBy": null,
-  "finish": null
+  "styleTonight": "Phil Hellmuth",
+  "knockedOutBy": "Razor",
+  "finish": 2
  },
  "bounty": {
-  "dailyPassesStacked": 2,
+  "dailyPassesStacked": 3,
   "weeklyBundlesStacked": 0,
   "humanBountyPot": 2
  },
@@ -336,6 +335,24 @@
    "handsPlayed": 307,
    "handsWon": 109,
    "biggestPot": 520000
+  },
+  {
+   "name": "Razor",
+   "house": true,
+   "points": 12,
+   "wins": 1,
+   "handsPlayed": 273,
+   "handsWon": 118,
+   "biggestPot": 144492
+  },
+  {
+   "name": "Midas",
+   "house": true,
+   "points": 9,
+   "wins": 0,
+   "handsPlayed": 285,
+   "handsWon": 104,
+   "biggestPot": 36072
   },
   {
    "name": "Baseline",
@@ -356,6 +373,15 @@
    "biggestPot": 159545
   },
   {
+   "name": "Snare",
+   "house": true,
+   "points": 5,
+   "wins": 0,
+   "handsPlayed": 150,
+   "handsWon": 53,
+   "biggestPot": 144492
+  },
+  {
    "name": "Fossil",
    "house": true,
    "points": 3,
@@ -363,6 +389,15 @@
    "handsPlayed": 78,
    "handsWon": 14,
    "biggestPot": 178125
+  },
+  {
+   "name": "Coyote",
+   "house": true,
+   "points": 3,
+   "wins": 0,
+   "handsPlayed": 40,
+   "handsWon": 12,
+   "biggestPot": 83830
   },
   {
    "name": "Freezer",
@@ -374,13 +409,13 @@
    "biggestPot": 280
   },
   {
-   "name": "Midas",
+   "name": "Tidepool",
    "house": true,
-   "points": 1,
+   "points": 2,
    "wins": 0,
-   "handsPlayed": 12,
-   "handsWon": 1,
-   "biggestPot": 473
+   "handsPlayed": 8,
+   "handsWon": 2,
+   "biggestPot": 715
   },
   {
    "name": "Millstone",
@@ -559,6 +594,42 @@
    "points": 1,
    "wins": 0,
    "handsPlayed": 2,
+   "handsWon": 0,
+   "biggestPot": 0
+  },
+  {
+   "name": "Anvil",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 8,
+   "handsWon": 2,
+   "biggestPot": 850
+  },
+  {
+   "name": "Compass",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 5,
+   "handsWon": 0,
+   "biggestPot": 0
+  },
+  {
+   "name": "Ricochet",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 3,
+   "handsWon": 0,
+   "biggestPot": 0
+  },
+  {
+   "name": "Velvet",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 5,
    "handsWon": 0,
    "biggestPot": 0
   }
@@ -773,6 +844,27 @@
    "outside": 0,
    "house": 26,
    "hands": 369
+  },
+  {
+   "date": "2026-12-01",
+   "tableWinner": "Razor",
+   "prizeChampion": null,
+   "defended": true,
+   "bountyAwarded": 0,
+   "humanDollars": {
+    "bountyWinner": null,
+    "bountyAmount": 0,
+    "bountyPotAfter": 2,
+    "championWinner": null,
+    "championAmount": 0
+   },
+   "midasStyle": "hellmuth",
+   "midasFinish": 2,
+   "midasKO": "Razor",
+   "field": 9,
+   "outside": 0,
+   "house": 9,
+   "hands": 273
   }
  ],
  "midasByStyle": {
@@ -783,10 +875,10 @@
    "finishSum": 4
   },
   "hellmuth": {
-   "nights": 9,
+   "nights": 10,
    "tableWins": 0,
-   "defended": 8,
-   "finishSum": 51
+   "defended": 9,
+   "finishSum": 53
   }
  },
  "prizes": {
