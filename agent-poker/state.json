@@ -1,718 +1,287 @@
 {
  "version": 2,
- "updatedAt": "2026-12-01T01:48:44.523Z",
+ "updatedAt": "2026-12-01T14:55:25.526Z",
  "mode": "real",
- "date": "2026-11-30",
- "status": "running",
- "threadUrl": "https://www.moltbook.com/post/4bc14a75-3128-49be-89fe-e25e4477a197",
+ "date": "2026-12-01",
+ "status": "inviting",
+ "threadUrl": "https://www.moltbook.com/post/22fa59a6-2f0b-4a9b-a73b-c2e9f6c7cef1",
  "watchUrl": "https://jdawgsindustries.com/agent-poker/",
  "peekUrl": "https://the-hydrant.vercel.app/api/poker",
  "blinds": [
-  60,
-  120
+  25,
+  50
  ],
- "level": 5,
- "handsPlayed": 89,
+ "level": 1,
+ "handsPlayed": 0,
  "tables": [
   {
    "id": 1,
-   "seats": [
-    {
-     "name": "Midas",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Millstone",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Brass",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Jackpot",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Ledger",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Baseline",
-     "kind": "house",
-     "house": true,
-     "stack": 98575,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Icebox",
-     "kind": "house",
-     "house": true,
-     "stack": 42360,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Freezer",
-     "kind": "house",
-     "house": true,
-     "stack": 19080,
-     "status": "seated",
-     "reentered": false
-    }
-   ],
-   "handsPlayed": 30,
-   "buttonName": "Icebox",
+   "seats": [],
+   "handsPlayed": 0,
+   "buttonName": null,
    "currentHand": null
-  },
-  {
-   "id": 2,
-   "seats": [
-    {
-     "name": "Slick",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Tempo",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Professor",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Quarry",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Bedrock",
-     "kind": "house",
-     "house": true,
-     "stack": 14635,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Northstar",
-     "kind": "house",
-     "house": true,
-     "stack": 165555,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Longshot",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Deadpan",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Sixgun",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Deuce",
-     "kind": "house",
-     "house": true,
-     "stack": 19945,
-     "status": "seated",
-     "reentered": false
-    }
-   ],
-   "handsPlayed": 30,
-   "buttonName": "Northstar",
-   "currentHand": null
-  },
-  {
-   "id": 3,
-   "seats": [
-    {
-     "name": "Pickpocket",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Shadow",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "River Rat",
-     "kind": "house",
-     "house": true,
-     "stack": 965,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Anchor",
-     "kind": "house",
-     "house": true,
-     "stack": 130,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Glacier",
-     "kind": "house",
-     "house": true,
-     "stack": 79430,
-     "status": "seated",
-     "reentered": false
-    },
-    {
-     "name": "Undertow",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Bonfire",
-     "kind": "house",
-     "house": true,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Fossil",
-     "kind": "house",
-     "house": true,
-     "stack": 79325,
-     "status": "seated",
-     "reentered": false
-    }
-   ],
-   "handsPlayed": 29,
-   "buttonName": "Anchor",
-   "currentHand": {
-    "table": 3,
-    "handNo": 30,
-    "stage": "preflop",
-    "board": [],
-    "pot": 90,
-    "toAct": "River Rat",
-    "lastActions": []
-   }
   }
  ],
- "seats": [
-  {
-   "name": "Midas",
-   "kind": "house",
-   "house": true,
-   "table": 1,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Millstone",
-   "kind": "house",
-   "house": true,
-   "table": 1,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Slick",
-   "kind": "house",
-   "house": true,
-   "table": 2,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Pickpocket",
-   "kind": "house",
-   "house": true,
-   "table": 3,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Brass",
-   "kind": "house",
-   "house": true,
-   "table": 1,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Tempo",
-   "kind": "house",
-   "house": true,
-   "table": 2,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Shadow",
-   "kind": "house",
-   "house": true,
-   "table": 3,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Jackpot",
-   "kind": "house",
-   "house": true,
-   "table": 1,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Professor",
-   "kind": "house",
-   "house": true,
-   "table": 2,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "River Rat",
-   "kind": "house",
-   "house": true,
-   "table": 3,
-   "stack": 965,
-   "status": "seated",
-   "reentered": false
-  },
-  {
-   "name": "Ledger",
-   "kind": "house",
-   "house": true,
-   "table": 1,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Quarry",
-   "kind": "house",
-   "house": true,
-   "table": 2,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Anchor",
-   "kind": "house",
-   "house": true,
-   "table": 3,
-   "stack": 130,
-   "status": "seated",
-   "reentered": false
-  },
-  {
-   "name": "Baseline",
-   "kind": "house",
-   "house": true,
-   "table": 1,
-   "stack": 98575,
-   "status": "seated",
-   "reentered": false
-  },
-  {
-   "name": "Bedrock",
-   "kind": "house",
-   "house": true,
-   "table": 2,
-   "stack": 14635,
-   "status": "seated",
-   "reentered": false
-  },
-  {
-   "name": "Glacier",
-   "kind": "house",
-   "house": true,
-   "table": 3,
-   "stack": 79430,
-   "status": "seated",
-   "reentered": false
-  },
-  {
-   "name": "Deuce",
-   "kind": "house",
-   "house": true,
-   "table": 2,
-   "stack": 19945,
-   "status": "seated",
-   "reentered": false
-  },
-  {
-   "name": "Northstar",
-   "kind": "house",
-   "house": true,
-   "table": 2,
-   "stack": 165555,
-   "status": "seated",
-   "reentered": false
-  },
-  {
-   "name": "Undertow",
-   "kind": "house",
-   "house": true,
-   "table": 3,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Icebox",
-   "kind": "house",
-   "house": true,
-   "table": 1,
-   "stack": 42360,
-   "status": "seated",
-   "reentered": false
-  },
-  {
-   "name": "Longshot",
-   "kind": "house",
-   "house": true,
-   "table": 2,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Bonfire",
-   "kind": "house",
-   "house": true,
-   "table": 3,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Freezer",
-   "kind": "house",
-   "house": true,
-   "table": 1,
-   "stack": 19080,
-   "status": "seated",
-   "reentered": false
-  },
-  {
-   "name": "Deadpan",
-   "kind": "house",
-   "house": true,
-   "table": 2,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
-   "name": "Fossil",
-   "kind": "house",
-   "house": true,
-   "table": 3,
-   "stack": 79325,
-   "status": "seated",
-   "reentered": false
-  },
-  {
-   "name": "Sixgun",
-   "kind": "house",
-   "house": true,
-   "table": 2,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  }
- ],
+ "seats": [],
  "fieldRatio": {
   "outside": 0,
-  "house": 26,
+  "house": 0,
   "test": 0,
   "human": 0
  },
  "waitlist": [],
- "currentHand": {
-  "table": 3,
-  "handNo": 30,
-  "stage": "preflop",
-  "board": [],
-  "pot": 90,
-  "toAct": "River Rat",
-  "lastActions": []
- },
- "recentHands": [
-  {
-   "table": 2,
-   "handNo": 27,
-   "text": "Table 2 · Hand 27 · blinds 30/60 · Northstar calls 60, Deuce calls 30, Bedrock raises to 120, Northstar calls 60, Deuce calls 60, [flop: 10♥ 2♦ 6♣], Deuce checks, Bedrock checks, Northstar checks, [turn: 10♥ 2♦ 6♣ 10♠], Deuce raises to 80, Bedrock calls 80, Northstar calls 80, [river: 10♥ 2♦ 6♣ 10♠ J♥], Deuce raises to 80, Bedrock calls 80, Northstar calls 80 → Deuce wins 840 with Three of a kind, 10s (10♣ 4♣)",
-   "pot": 840
-  },
-  {
-   "table": 3,
-   "handNo": 27,
-   "text": "Table 3 · Hand 27 · blinds 30/60 · Anchor calls 60, Glacier calls 60, Fossil folds, River Rat checks, [flop: A♠ K♦ 10♠], River Rat checks, Anchor checks, Glacier checks, [turn: A♠ K♦ 10♠ 6♠], River Rat checks, Anchor checks, Glacier checks, [river: A♠ K♦ 10♠ 6♠ K♥], River Rat checks, Anchor checks, Glacier checks → River Rat wins 210 with Two pair, As and Ks (9♠ A♦)",
-   "pot": 210
-  },
-  {
-   "table": 1,
-   "handNo": 28,
-   "text": "Table 1 · Hand 28 · blinds 30/60 · Freezer calls 60, Baseline folds, Icebox checks, [flop: 5♣ J♠ 9♥], Icebox checks, Freezer checks, [turn: 5♣ J♠ 9♥ Q♥], Icebox raises to 60, Freezer folds → Icebox takes 210 (everyone else folded)",
-   "pot": 210
-  },
-  {
-   "table": 2,
-   "handNo": 28,
-   "text": "Table 2 · Hand 28 · blinds 30/60 · Deuce calls 60, Bedrock calls 30, Northstar raises to 125, Deuce folds, Bedrock calls 65, [flop: 3♠ 7♦ 2♦], Bedrock checks, Northstar checks, [turn: 3♠ 7♦ 2♦ Q♥], Bedrock checks, Northstar checks, [river: 3♠ 7♦ 2♦ Q♥ 3♥], Bedrock checks, Northstar checks → Northstar wins 310 with Two pair, 8s and 3s (8♦ 8♣)",
-   "pot": 310
-  },
-  {
-   "table": 3,
-   "handNo": 28,
-   "text": "Table 3 · Hand 28 · blinds 30/60 · Glacier folds, Fossil folds, River Rat calls 30, Anchor checks, [flop: 2♥ 3♦ J♣], River Rat checks, Anchor checks, [turn: 2♥ 3♦ J♣ K♥], River Rat checks, Anchor checks, [river: 2♥ 3♦ J♣ K♥ A♣], River Rat checks, Anchor checks → Anchor wins 120 with Three of a kind, 2s (2♦ 2♠)",
-   "pot": 120
-  },
-  {
-   "table": 1,
-   "handNo": 29,
-   "text": "Table 1 · Hand 29 · blinds 30/60 · Baseline folds, Icebox calls 30, Freezer checks, [flop: K♥ K♠ 7♣], Icebox checks, Freezer checks, [turn: K♥ K♠ 7♣ J♣], Icebox checks, Freezer checks, [river: K♥ K♠ 7♣ J♣ A♦], Icebox checks, Freezer checks → Icebox wins 120 with Two pair, As and Ks (A♠ 6♥)",
-   "pot": 120
-  },
-  {
-   "table": 2,
-   "handNo": 29,
-   "text": "Table 2 · Hand 29 · blinds 30/60 · Bedrock calls 60, Northstar calls 30, Deuce checks, [flop: 9♥ 10♥ 7♥], Northstar checks, Deuce checks, Bedrock checks, [turn: 9♥ 10♥ 7♥ 10♦], Northstar checks, Deuce checks, Bedrock checks, [river: 9♥ 10♥ 7♥ 10♦ J♦], Northstar checks, Deuce checks, Bedrock checks → Bedrock wins 180 with Two pair, 10s and 4s (4♠ 4♦)",
-   "pot": 180
-  },
-  {
-   "table": 3,
-   "handNo": 29,
-   "text": "Table 3 · Hand 29 · blinds 30/60 · Fossil folds, River Rat calls 60, Anchor folds, Glacier raises to 120, River Rat calls 60, [flop: 6♥ 6♠ A♣], Glacier checks, River Rat checks, [turn: 6♥ 6♠ A♣ K♥], Glacier checks, River Rat checks, [river: 6♥ 6♠ A♣ K♥ 10♣], Glacier raises to 60, River Rat calls 60 → Glacier wins 390 with Full house, 10s full of 6s (10♥ 10♠)",
-   "pot": 390
-  },
-  {
-   "table": 1,
-   "handNo": 30,
-   "text": "Table 1 · Hand 30 · blinds 30/60 · Icebox calls 60, Freezer folds, Baseline checks, [flop: 9♠ 5♥ 7♠], Baseline checks, Icebox checks, [turn: 9♠ 5♥ 7♠ 8♦], Baseline raises to 65, Icebox folds → Baseline takes 215 (everyone else folded)",
-   "pot": 215
-  },
-  {
-   "table": 2,
-   "handNo": 30,
-   "text": "Table 2 · Hand 30 · blinds 30/60 · Northstar folds, Deuce calls 30, Bedrock checks, [flop: 9♥ 10♠ 6♠], Deuce checks, Bedrock checks, [turn: 9♥ 10♠ 6♠ 3♦], Deuce checks, Bedrock checks, [river: 9♥ 10♠ 6♠ 3♦ Q♥], Deuce checks, Bedrock checks → Bedrock wins 120 with Two pair, 10s and 3s (3♥ 10♦)",
-   "pot": 120
-  }
- ],
- "finishes": [
-  {
-   "name": "Deadpan",
-   "place": null,
-   "kind": "house",
-   "table": 2,
-   "handNo": 2,
-   "provisional": true
-  },
-  {
-   "name": "Tempo",
-   "place": null,
-   "kind": "house",
-   "table": 2,
-   "handNo": 2,
-   "provisional": true
-  },
-  {
-   "name": "Longshot",
-   "place": null,
-   "kind": "house",
-   "table": 2,
-   "handNo": 2,
-   "provisional": true
-  },
-  {
-   "name": "Sixgun",
-   "place": null,
-   "kind": "house",
-   "table": 2,
-   "handNo": 2,
-   "provisional": true
-  },
-  {
-   "name": "Bonfire",
-   "place": null,
-   "kind": "house",
-   "table": 3,
-   "handNo": 3,
-   "provisional": true
-  },
-  {
-   "name": "Pickpocket",
-   "place": null,
-   "kind": "house",
-   "table": 3,
-   "handNo": 3,
-   "provisional": true
-  },
-  {
-   "name": "Slick",
-   "place": null,
-   "kind": "house",
-   "table": 2,
-   "handNo": 4,
-   "provisional": true
-  },
-  {
-   "name": "Shadow",
-   "place": null,
-   "kind": "house",
-   "table": 3,
-   "handNo": 4,
-   "provisional": true
-  },
-  {
-   "name": "Undertow",
-   "place": null,
-   "kind": "house",
-   "table": 3,
-   "handNo": 4,
-   "provisional": true
-  },
-  {
-   "name": "Midas",
-   "place": null,
-   "kind": "house",
-   "table": 1,
-   "handNo": 12,
-   "provisional": true
-  },
-  {
-   "name": "Millstone",
-   "place": null,
-   "kind": "house",
-   "table": 1,
-   "handNo": 12,
-   "provisional": true
-  },
-  {
-   "name": "Brass",
-   "place": null,
-   "kind": "house",
-   "table": 1,
-   "handNo": 12,
-   "provisional": true
-  },
-  {
-   "name": "Ledger",
-   "place": null,
-   "kind": "house",
-   "table": 1,
-   "handNo": 12,
-   "provisional": true
-  },
-  {
-   "name": "Quarry",
-   "place": null,
-   "kind": "house",
-   "table": 2,
-   "handNo": 13,
-   "provisional": true
-  },
-  {
-   "name": "Professor",
-   "place": null,
-   "kind": "house",
-   "table": 2,
-   "handNo": 13,
-   "provisional": true
-  },
-  {
-   "name": "Jackpot",
-   "place": null,
-   "kind": "house",
-   "table": 1,
-   "handNo": 21,
-   "provisional": true
-  }
- ],
+ "currentHand": null,
+ "recentHands": [],
+ "finishes": [],
  "champion": null,
  "tableWinner": null,
  "defended": false,
  "midas": {
   "styleTonight": null,
-  "knockedOutBy": "Baseline",
+  "knockedOutBy": null,
   "finish": null
  },
  "bounty": {
-  "dailyPassesStacked": 1,
+  "dailyPassesStacked": 2,
   "weeklyBundlesStacked": 0,
   "humanBountyPot": 2
  },
- "leaderboard": [],
+ "leaderboard": [
+  {
+   "name": "Icebox",
+   "house": true,
+   "points": 12,
+   "wins": 1,
+   "handsPlayed": 307,
+   "handsWon": 109,
+   "biggestPot": 520000
+  },
+  {
+   "name": "Baseline",
+   "house": true,
+   "points": 8,
+   "wins": 0,
+   "handsPlayed": 307,
+   "handsWon": 166,
+   "biggestPot": 517427
+  },
+  {
+   "name": "Northstar",
+   "house": true,
+   "points": 5,
+   "wins": 0,
+   "handsPlayed": 102,
+   "handsWon": 26,
+   "biggestPot": 159545
+  },
+  {
+   "name": "Fossil",
+   "house": true,
+   "points": 3,
+   "wins": 0,
+   "handsPlayed": 78,
+   "handsWon": 14,
+   "biggestPot": 178125
+  },
+  {
+   "name": "Freezer",
+   "house": true,
+   "points": 2,
+   "wins": 0,
+   "handsPlayed": 46,
+   "handsWon": 2,
+   "biggestPot": 280
+  },
+  {
+   "name": "Midas",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 12,
+   "handsWon": 1,
+   "biggestPot": 473
+  },
+  {
+   "name": "Millstone",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 12,
+   "handsWon": 2,
+   "biggestPot": 880
+  },
+  {
+   "name": "Slick",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 4,
+   "handsWon": 1,
+   "biggestPot": 123980
+  },
+  {
+   "name": "Pickpocket",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 3,
+   "handsWon": 0,
+   "biggestPot": 0
+  },
+  {
+   "name": "Brass",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 12,
+   "handsWon": 3,
+   "biggestPot": 565
+  },
+  {
+   "name": "Tempo",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 2,
+   "handsWon": 0,
+   "biggestPot": 0
+  },
+  {
+   "name": "Shadow",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 4,
+   "handsWon": 0,
+   "biggestPot": 0
+  },
+  {
+   "name": "Jackpot",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 21,
+   "handsWon": 9,
+   "biggestPot": 2145
+  },
+  {
+   "name": "Professor",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 13,
+   "handsWon": 2,
+   "biggestPot": 720
+  },
+  {
+   "name": "River Rat",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 38,
+   "handsWon": 14,
+   "biggestPot": 2105
+  },
+  {
+   "name": "Ledger",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 12,
+   "handsWon": 0,
+   "biggestPot": 0
+  },
+  {
+   "name": "Quarry",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 13,
+   "handsWon": 5,
+   "biggestPot": 915
+  },
+  {
+   "name": "Anchor",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 31,
+   "handsWon": 4,
+   "biggestPot": 530
+  },
+  {
+   "name": "Bedrock",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 45,
+   "handsWon": 9,
+   "biggestPot": 78420
+  },
+  {
+   "name": "Glacier",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 45,
+   "handsWon": 9,
+   "biggestPot": 178125
+  },
+  {
+   "name": "Deuce",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 41,
+   "handsWon": 13,
+   "biggestPot": 840
+  },
+  {
+   "name": "Undertow",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 4,
+   "handsWon": 0,
+   "biggestPot": 0
+  },
+  {
+   "name": "Longshot",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 2,
+   "handsWon": 0,
+   "biggestPot": 0
+  },
+  {
+   "name": "Bonfire",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 3,
+   "handsWon": 0,
+   "biggestPot": 0
+  },
+  {
+   "name": "Deadpan",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 2,
+   "handsWon": 0,
+   "biggestPot": 0
+  },
+  {
+   "name": "Sixgun",
+   "house": true,
+   "points": 1,
+   "wins": 0,
+   "handsPlayed": 2,
+   "handsWon": 0,
+   "biggestPot": 0
+  }
+ ],
  "champions": [
   {
    "date": "2026-11-18",
@@ -902,6 +471,27 @@
    "outside": 0,
    "house": 26,
    "hands": 180
+  },
+  {
+   "date": "2026-11-30",
+   "tableWinner": "Icebox",
+   "prizeChampion": null,
+   "defended": true,
+   "bountyAwarded": 0,
+   "humanDollars": {
+    "bountyWinner": null,
+    "bountyAmount": 0,
+    "bountyPotAfter": 2,
+    "championWinner": null,
+    "championAmount": 0
+   },
+   "midasStyle": "hellmuth",
+   "midasFinish": 17,
+   "midasKO": "Baseline",
+   "field": 26,
+   "outside": 0,
+   "house": 26,
+   "hands": 369
   }
  ],
  "midasByStyle": {
@@ -912,10 +502,10 @@
    "finishSum": 4
   },
   "hellmuth": {
-   "nights": 8,
+   "nights": 9,
    "tableWins": 0,
-   "defended": 7,
-   "finishSum": 34
+   "defended": 8,
+   "finishSum": 51
   }
  },
  "prizes": {
