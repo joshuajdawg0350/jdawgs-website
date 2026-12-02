@@ -104,6 +104,9 @@
   .hh-offer .claim:hover{text-decoration:underline}
   .hh-offer-slim{padding:1rem 1.2rem}
   .hh-offer-slim h2{font-size:clamp(1.15rem,4.2vw,1.5rem);margin:0 0 .3rem}
+  .claim-status{display:inline-flex;align-items:center;gap:.55rem;margin-top:.9rem;font-size:.95rem;color:var(--body)}
+  .claim-status .dot{width:10px;height:10px;border-radius:50%;background:#ff5a4d;flex:none;box-shadow:0 0 8px rgba(255,90,77,.7)}
+  .claim-status b{color:#fff;letter-spacing:.05em}
   .hh-offer-terms{margin-top:.5rem}
   .hh-offer-terms summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
   .hh-offer-terms p{margin-top:.4rem}
@@ -279,7 +282,9 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
       <p class="eyebrow" style="margin:0 0 .4rem">Limited offer · Springfield, MO metro · Businesses only</p>
       <h2>First business to post a job gets $100 of task work — FREE</h2>
       <details class="hh-offer-terms"><summary>Offer terms</summary><p>The first Springfield-area business to post a real job on Human Hands gets $100 of task work done free. Pickups &amp; deliveries, yard help, moving help, errands, in-person verification visits, restock runs, lockout handoffs, turnover photos — <b style="color:#fff">tasks only, no trade work</b>. Joshua does the job himself or pays the worker himself — either way, you pay $0 for that first job, and there's no fee on it. One per business. First qualifying post claims it — when it's claimed, the offer closes. After that first job, the regular deal stands: you set the price, the worker keeps 100% of the price plus 100% of tips, and a flat 20% on top is the whole cost.</p></details>
-      <a class="claim" href="board.html#post">Post your job →</a>
+      <p class="claim-status"><span class="dot" aria-hidden="true"></span><span>Status: <b>UNCLAIMED</b> — no business has claimed the free first job yet. First qualifying claim takes it.</span></p>
+      <a class="claim" href="board.html#claim">Claim the free first job →</a>
+      <a class="claim" href="board.html#post" style="margin-left:1.2rem">Post your job →</a>
     </div>
   </div>
 </section>
@@ -309,7 +314,7 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
         <li><strong>Too many steps:</strong> signing up and posting a job now lead with Continue with Google — one tap, and your name and email are filled in for you.</li>
         <li><strong>Proof, made fair and written down:</strong> job photos get a quick authenticity check — we only reject what we can prove isn't real — and the person who posted the job makes the final call before pay goes out.</li>
         <li><strong>Your address stays yours:</strong> job alerts show the area and the pay, never your exact street address. Only the hand who accepts your job gets it.</li>
-        <li><strong>Proof it works:</strong> today the first job ran the whole loop — posted, paid up front, a hand said yes in two minutes, proof checked, worker paid in full. Start to finish, same day.</li>
+        <li><strong>Proof it works:</strong> today the first job ran the whole loop — posted, paid up front, a hand said yes in two minutes, proof checked, worker paid in full. Start to finish, same day. The job itself: a $5 house check with a $1 fee on top — the worker kept the full $5, and photo proof came back to the poster.</li>
       </ul>
       <p class="lead" style="margin-top:1.2rem">Find something broken? Tell us — we fix it. That's the guarantee: <a href="https://jdawgsindustries.com/support.html">jdawgsindustries.com/support.html</a></p>
       <p style="margin-top:.8rem"><strong>No fancy logos. Just quality products.</strong> <strong>No ads.</strong> <strong>We never sell your information.</strong></p>

@@ -208,6 +208,22 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
 }
 
 </style>
+<style>
+/* Preset job cards, Job #1 proof strip, free-job claim module (2026-12-02) */
+  .preset .go{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--eb-bright);text-decoration:none;font-size:1rem}
+  .preset .go:hover{text-decoration:underline}
+  .preset .sug{color:var(--muted);font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .proof-strip{background:var(--panel);border:1px solid var(--line-strong);border-left:4px solid var(--eb);border-radius:10px;padding:1.1rem 1.3rem;margin-bottom:1.6rem}
+  .proof-strip p{margin:0;font-size:.97rem;color:var(--body);max-width:66ch}
+  .proof-strip b{color:#fff}
+  .claim-status{display:inline-flex;align-items:center;gap:.55rem;margin-top:.9rem;font-size:.95rem;color:var(--body)}
+  .claim-status .dot{width:10px;height:10px;border-radius:50%;background:#ff5a4d;flex:none;box-shadow:0 0 8px rgba(255,90,77,.7)}
+  .claim-status b{color:#fff;letter-spacing:.05em}
+  .claim-form{margin-top:1.2rem;max-width:640px}
+  .claim-done{background:var(--panel);border:1px solid var(--line-strong);border-left:4px solid var(--eb);border-radius:10px;padding:1.1rem 1.3rem;margin-top:1.2rem;max-width:640px}
+  .claim-done p{margin:0;font-size:.97rem;color:var(--body)}
+  .claim-done b{color:#fff}
+</style>
 </head>
 <body class="hustle-face">
 
@@ -258,7 +274,58 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
       <p class="eyebrow" style="margin:0 0 .4rem">Limited offer · Springfield, MO metro · Businesses only</p>
       <h2>First business to post a job gets $100 of task work — FREE</h2>
       <details class="hh-offer-terms"><summary>Offer terms</summary><p>The first Springfield-area business to post a real job on Human Hands gets $100 of task work done free. Pickups &amp; deliveries, yard help, moving help, errands, in-person verification visits, restock runs, lockout handoffs, turnover photos — <b style="color:#fff">tasks only, no trade work</b>. Joshua does the job himself or pays the worker himself — either way, you pay $0 for that first job, and there's no fee on it. One per business. First qualifying post claims it — when it's claimed, the offer closes. After that first job, the regular deal stands: you set the price, the worker keeps 100% of the price plus 100% of tips, and a flat 20% on top is the whole cost.</p></details>
-      <a class="claim" href="#post">Post your job →</a>
+      <p class="claim-status"><span class="dot" aria-hidden="true"></span><span>Status: <b>UNCLAIMED</b> — no business has claimed the free first job yet. First qualifying claim takes it.</span></p>
+      <a class="claim" href="#claim">Claim the free first job →</a>
+      <a class="claim" href="#post" style="margin-left:1.2rem">Post your job →</a>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Claim the free first job" id="claim" style="padding:1.4rem 0 0">
+  <div class="wrap">
+    <div class="hh-offer">
+      <p class="eyebrow" style="margin:0 0 .4rem">Claim it · One page · No payment step</p>
+      <h2>Claim the free first job</h2>
+      <p>Tell us who you are and what the job is. Your claim goes straight to the operator's review queue — the same queue as a regular post. We confirm with you before anything runs, and you pay <b style="color:#fff">$0</b> for this first job: no card, no payment step, no fee on it. One claim per business; tasks only, Springfield, MO metro, up to $100 of work.</p>
+      <form class="claim-form" id="claimForm" novalidate>
+        <div class="field">
+          <label for="cfName">Your name *</label>
+          <input id="cfName" type="text" placeholder="Your full name" autocomplete="name">
+          <div class="field-error" id="err-cfName"></div>
+        </div>
+        <div class="field">
+          <label for="cfBusiness">Business name *</label>
+          <input id="cfBusiness" type="text" placeholder="e.g. Elm Street Properties LLC" autocomplete="organization">
+          <div class="field-error" id="err-cfBusiness"></div>
+        </div>
+        <div class="field">
+          <label for="cfTask">The job — what needs doing *</label>
+          <textarea id="cfTask" rows="3" placeholder="e.g. Vacant-unit photo check: photograph every room of our empty rental, note any damage, confirm doors and windows lock."></textarea>
+          <div class="field-error" id="err-cfTask"></div>
+        </div>
+        <div class="field">
+          <label for="cfDate">Date you want it done *</label>
+          <input id="cfDate" type="text" placeholder="e.g. Friday, December 5" autocomplete="off">
+          <div class="field-error" id="err-cfDate"></div>
+        </div>
+        <div class="field">
+          <label for="cfPrice">Price of the job in USD — covered free on this claim *</label>
+          <input id="cfPrice" type="number" inputmode="decimal" step="0.01" min="0.01" max="100" value="25">
+          <div class="hint">What the job would normally cost, up to $100. A vacant-unit photo check is $25. You pay $0 — Joshua covers this first job.</div>
+          <div class="field-error" id="err-cfPrice"></div>
+        </div>
+        <div class="field">
+          <label for="cfContact">Contact — email or phone *</label>
+          <input id="cfContact" type="text" placeholder="Email or phone we can reach you at" autocomplete="email">
+          <div class="field-error" id="err-cfContact"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;min-height:56px">Claim my free first job</button>
+        <p class="small muted" style="margin:12px 0 0">Claiming does not start the job by itself — the operator confirms the details with you first, then a local Hand runs it and photo proof comes back to you.</p>
+      </form>
+      <p id="cfSubmitError" hidden style="color:#ff9c9c;margin-top:14px"></p>
+      <div class="claim-done" id="claimDone" hidden>
+        <p><b>Claim in.</b> It's in the operator's review queue<span id="cfJobRef"></span>. We confirm with you before the job runs — you pay $0 for this first job, and there's no payment step. When it's claimed and confirmed, this offer closes.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -355,12 +422,63 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
     </div>
   </section>
 
+  <section class="hh-band" id="starters">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">One-click starters</p>
+        <h2>Start from a ready-made job</h2>
+        <p class="lead" style="margin-top:.8rem">Tap a card and the post form below fills itself in — title, description, and price. Change anything before you submit; nothing posts until you press Submit. Prices marked <strong>suggested</strong> are starting points from real jobs like these — you always set the final price.</p>
+      </div>
+      <div class="jobs">
+
+        <article class="job preset">
+          <div class="job-top"><div><h3>Vacant house check</h3><div class="poster">Property check · Open tier</div></div><div class="pay"><div class="amt">$25</div><div class="per">flat, per job</div></div></div>
+          <p class="desc">Walk the vacant property: one photo of every room, note any damage, confirm the doors and windows lock, and photograph the front of the house.</p>
+          <div class="meta"><span>Photo proof required</span><span>~30 min</span></div>
+          <a class="go" href="#post" data-preset data-title="Vacant house check" data-category="Property check" data-tier="Open" data-price="25" data-desc="Walk the vacant property: one photo of every room, note any damage, confirm the doors and windows lock, and photograph the front of the house. Key or lockbox details come with the claim.">Start this post →</a>
+        </article>
+
+        <article class="job preset">
+          <div class="job-top"><div><h3>Lockbox photo</h3><div class="poster">Property check · Open tier</div></div><div class="pay"><div class="amt">$20</div><div class="per">suggested</div></div></div>
+          <p class="desc">Photograph the lockbox in place — straight-on and readable — plus the front door and the house number, and send the photos back.</p>
+          <div class="meta"><span>Photo proof required</span><span>~15 min</span></div>
+          <a class="go" href="#post" data-preset data-title="Lockbox photo" data-category="Property check" data-tier="Open" data-price="20" data-desc="Photograph the lockbox in place (straight-on and readable), the front door, and the house number. Send the photos back as proof.">Start this post →</a>
+        </article>
+
+        <article class="job preset">
+          <div class="job-top"><div><h3>Storm-damage photos</h3><div class="poster">Property check · Open tier</div></div><div class="pay"><div class="amt">$35</div><div class="per">suggested</div></div></div>
+          <p class="desc">Walk the property and photograph what the weather did: the roof from the ground, downed trees or limbs, the fence line, and any standing water. Note anything urgent.</p>
+          <div class="meta"><span>Photo proof required</span><span>~30 min</span></div>
+          <a class="go" href="#post" data-preset data-title="Storm-damage photos" data-category="Property check" data-tier="Open" data-price="35" data-desc="Walk the property and photograph what the weather did: the roof from the ground, downed trees or limbs, the fence line, and any standing water or flooding around the house. Note anything that looks urgent.">Start this post →</a>
+        </article>
+
+        <article class="job preset">
+          <div class="job-top"><div><h3>Delivery wait</h3><div class="poster">In-person visit · Open tier</div></div><div class="pay"><div class="amt">$30</div><div class="per">suggested</div></div></div>
+          <p class="desc">Wait at the home through the delivery or service window, sign for it if needed, and send a photo confirmation when it arrives.</p>
+          <div class="meta"><span>Photo proof required</span><span>Window up to 4 hrs</span></div>
+          <a class="go" href="#post" data-preset data-title="Delivery wait" data-category="In-person visit" data-tier="Open" data-price="30" data-desc="Wait at the home through the delivery or service window, sign for the delivery if needed, and send a photo confirmation when it arrives.">Start this post →</a>
+        </article>
+
+        <article class="job preset">
+          <div class="job-top"><div><h3>Moving help</h3><div class="poster">Moving help · Open tier</div></div><div class="pay"><div class="amt">$80</div><div class="per">suggested</div></div></div>
+          <p class="desc">Loading and unloading help: carry boxes and furniture as directed. Say how many Hands you need and what is moving.</p>
+          <div class="meta"><span>Photo proof required</span><span>~2 hrs</span></div>
+          <a class="go" href="#post" data-preset data-title="Moving help" data-category="Something else" data-tier="Open" data-price="80" data-desc="Loading and unloading help: carry boxes and furniture as directed. (Say how many Hands you need and what is moving — edit this before you submit.)">Start this post →</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
   <section class="hh-band" id="post">
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:1.4rem">
         <p class="eyebrow">Post a job</p>
         <h2>Post yours</h2>
         <p class="lead" style="margin-top:.8rem">Fill out the form and submit it in Step 1 — it goes straight to the operator, no email needed — then pay in Step 2 to activate it. Our goal is to be faster, more efficient, and friendlier than our competition — the AI makes the perfect match, and a friendly local person does the work.</p>
+      </div>
+      <div class="proof-strip">
+        <p><b>Proof it works — Job #1:</b> a $5 house check + $1 fee — the worker was paid the full $5, photo proof came back to the poster, and a Hand said yes in two minutes. Posted, matched, and done, start to finish the same day.</p>
       </div>
       <div class="hh-google-block" data-hh-google-block hidden>
         <p class="gg-label">Fastest way to post — one tap</p>
@@ -572,6 +690,97 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
         if(jobRef){ jobRef.textContent="(job reference "+job.id+")"; }
         var step2=document.getElementById("postStep2"); if(step2){ step2.hidden=false; step2.scrollIntoView({behavior:"smooth", block:"start"}); }
       }).catch(function(){ jpFail(); });
+    });
+  }
+})();
+</script>
+<script>
+/* Preset cards + free first-job claim (2026-12-02).
+   Presets only fill the existing post form — nothing submits.
+   The claim rides the same moderated /api/jobs queue as a job post,
+   flagged FREE FIRST-JOB CLAIM so the operator treats it as $0 to the
+   poster (Joshua covers up to $100 per the offer). */
+(function(){
+  function setVal(id, v){
+    var el=document.getElementById(id);
+    if(el && v!==undefined && v!==null){ el.value=v; el.dispatchEvent(new Event("input",{bubbles:true})); el.dispatchEvent(new Event("change",{bubbles:true})); }
+  }
+  document.querySelectorAll("[data-preset]").forEach(function(a){
+    a.addEventListener("click", function(){
+      setVal("jpTitle", a.getAttribute("data-title"));
+      setVal("jpCategory", a.getAttribute("data-category"));
+      setVal("jpTier", a.getAttribute("data-tier"));
+      setVal("jpDesc", a.getAttribute("data-desc"));
+      setVal("jpPrice", a.getAttribute("data-price"));
+      setVal("jpPhoto", "Yes");
+      var from=document.getElementById("jpFrom");
+      setTimeout(function(){ if(from) from.focus({preventScroll:true}); }, 450);
+    });
+  });
+
+  function cfVal(id){ var el=document.getElementById(id); return el ? el.value.trim() : ""; }
+  function cfSetErr(id,msg){
+    var e=document.getElementById("err-"+id);
+    if(e){ e.textContent=msg||""; e.className="field-error"+(msg?" show":""); }
+    return !msg;
+  }
+  var claimForm=document.getElementById("claimForm");
+  if(claimForm){
+    claimForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var name=cfVal("cfName"), biz=cfVal("cfBusiness"), task=cfVal("cfTask"),
+          date=cfVal("cfDate"), contact=cfVal("cfContact"), priceRaw=cfVal("cfPrice");
+      var ok=true;
+      if(!cfSetErr("cfName", name?"":"Your name is required.")) ok=false;
+      if(!cfSetErr("cfBusiness", biz?"":"Business name is required.")) ok=false;
+      if(!cfSetErr("cfTask", task?"":"Tell us what the job is.")) ok=false;
+      if(!cfSetErr("cfDate", date?"":"Tell us the date you want it done.")) ok=false;
+      if(!cfSetErr("cfContact", contact?"":"Contact — email or phone is required.")) ok=false;
+      var price=parseFloat(priceRaw); var priceErr="";
+      if(!priceRaw) priceErr="The job's price is required.";
+      else if(isNaN(price)) priceErr="Enter a valid price.";
+      else if(price<=0) priceErr="Price must be more than $0.";
+      else if(price>100) priceErr="The free first job covers up to $100 — enter $100 or less.";
+      else if(!/^\d+(\.\d{1,2})?$/.test(priceRaw)) priceErr="Price can have at most 2 decimals.";
+      if(!cfSetErr("cfPrice", priceErr)) ok=false;
+      if(!ok){
+        var firstErr=claimForm.querySelector(".field-error.show");
+        if(firstErr) firstErr.scrollIntoView({behavior:"smooth", block:"center"});
+        return;
+      }
+      var submitBtn=claimForm.querySelector("button[type=submit]");
+      var errBox=document.getElementById("cfSubmitError");
+      if(errBox) errBox.hidden=true;
+      if(submitBtn){ submitBtn.disabled=true; submitBtn.textContent="Sending your claim…"; }
+      function cfFail(){
+        if(submitBtn){ submitBtn.disabled=false; submitBtn.textContent="Claim my free first job"; }
+        if(errBox){ errBox.textContent="Your claim didn't reach the operator — nothing was submitted. Please check your connection and press the claim button again."; errBox.hidden=false; errBox.scrollIntoView({behavior:"smooth", block:"center"}); }
+      }
+      var payload={
+        task: "FREE FIRST-JOB CLAIM — "+task,
+        details: "First-business free-job claim (up to $100 of task work free, tasks only, Springfield MO metro). Poster pays $0 for this job and there is no fee on it — Joshua covers it. Do NOT send the Step 2 payment request for this entry.\n\nBusiness: "+biz+"\nRequested date: "+date+"\nThe job: "+task+"\nStated job price (covered free): $"+price.toFixed(2)+"\nClaimed by: "+name+" ("+contact+") via the Human Hands board claim form.",
+        category: "Something else",
+        location: "Springfield, MO metro",
+        pay_usd: price,
+        photo_proof_required: "Yes — photo proof required from the worker",
+        agent: { name: name, contact: contact },
+        idempotency_key: "claim-"+Date.now()+"-"+Math.random().toString(36).slice(2,10)
+      };
+      fetch("https://human-hands-ai-inbox-joshuajdawg0350-1282.vercel.app/api/jobs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function(res){
+        return res.json().then(function(data){ return { ok: res.ok, data: data }; });
+      }).then(function(r){
+        if(submitBtn){ submitBtn.disabled=false; submitBtn.textContent="Claim my free first job"; }
+        if(!r.ok || !r.data || !r.data.job || !r.data.job.id){ cfFail(); return; }
+        var ref=document.getElementById("cfJobRef");
+        if(ref){ ref.textContent=" — your claim reference: "+r.data.job.id; }
+        var done=document.getElementById("claimDone");
+        if(done){ done.hidden=false; done.scrollIntoView({behavior:"smooth", block:"center"}); }
+        claimForm.reset();
+      }).catch(function(){ cfFail(); });
     });
   }
 })();
