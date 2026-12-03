@@ -1,9 +1,9 @@
 {
- "date": "2026-12-02",
- "updatedAt": "2026-12-03T05:10:15.814Z",
+ "date": "2026-12-03",
+ "updatedAt": "2026-12-03T06:10:18.924Z",
  "gameTime": "7 PM CT",
  "signupsClose": "6:00 PM CT",
- "closed": true,
+ "closed": false,
  "totalSignedUp": 0,
  "humansCount": 0,
  "agentsCount": 0,
@@ -16,12 +16,12 @@
    "houseFill": 8
   }
  ],
- "line": "Signups closed for tonight — 0 in · 1 table tonight",
+ "line": "TONIGHT 7 PM CT — 0 signed up so far · Signups close 6:00 PM CT",
  "claimed": 0,
  "openSeats": null,
  "seatsLeft": null,
- "full": true,
- "changed": false,
+ "full": false,
+ "changed": true,
  "partial": false,
  "humans": [],
  "agents": [],
@@ -36,14 +36,13 @@
   },
   "dealerState": {
    "ok": true,
-   "status": "inviting",
-   "guests": 0,
-   "humans": 0
+   "exists": false,
+   "note": "dealer state for tonight not created yet (dealer creates it when the night's game is set up)"
   },
   "moltbook": {
    "ok": true,
-   "thread": "4f5d1862-ea7c-4a9e-94a7-f4a8555fc974",
-   "joinComments": 0
+   "thread": null,
+   "note": "tonight's Moltbook game thread not posted yet — the agent door opens with the dealer's invite post"
   }
  }
 }
