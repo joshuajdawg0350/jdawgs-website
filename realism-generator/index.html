@@ -523,6 +523,67 @@
         </div>
       </section>
 
+      <!-- ============ BUILD-ON STUDIO (2026-12-04) ============
+           Take the prompt you just made and keep building on top of
+           it — round after round of additions layered onto the same
+           prompt, no size limit — until it is one big prompt that's
+           exactly right. Then save it to the library, reopen it any
+           time, and copy the whole thing in one tap, exactly as built. -->
+      <section class="plate" id="plateBuildOn" aria-label="Keep building on your prompt">
+        <div class="plate-head"><h2>Keep Building — round after round, one big prompt</h2></div>
+        <p class="master-note">Got your prompt above? Don't stop there. Tap <b>Build on this</b> on the one you like — or paste any prompt below — then keep adding rounds: more detail, new rules, examples, anything. Each round layers onto the same prompt, as big as you want it, starting always from the prompt you began with. When it's perfect, <b>save it</b> and <b>copy the whole thing</b> in one tap — exactly as built, nothing cut.</p>
+        <div class="field">
+          <label class="field-label" for="boSeed">Start from a prompt you already have</label>
+          <textarea id="boSeed" rows="3" autocomplete="off" placeholder="Paste a prompt here — or tap “Build on this” on a prompt above…"></textarea>
+        </div>
+        <div class="m-actions">
+          <button type="button" class="btn-blue" id="boStart">Start building on this</button>
+          <span class="copy-note" id="boSeedNote"></span>
+        </div>
+        <div id="boWork" hidden>
+          <div class="field" style="margin-top:14px">
+            <label class="field-label" for="boText">Your growing prompt — you can also edit it directly, any time</label>
+            <textarea id="boText" rows="10" autocomplete="off"></textarea>
+            <p class="copy-note" id="boCount"></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="boAdd">Add a round — what else should it say, do, or avoid?</label>
+            <textarea id="boAdd" rows="3" autocomplete="off" placeholder="e.g. Also: every price must come from the facts I gave you — never invent one…"></textarea>
+          </div>
+          <div class="s-chips" id="boChips" role="group" aria-label="Quick additions">
+            <button type="button" class="chip" data-add="Add more detail: be specific and concrete everywhere it counts — names, numbers, and examples over general words.">Add more detail</button>
+            <button type="button" class="chip" data-add="Add worked examples: include at least one full example of exactly what a great result looks like.">Add examples</button>
+            <button type="button" class="chip" data-add="Use plain words throughout — no jargon, no hype words, nothing a busy person would have to look up.">Plainer words</button>
+            <button type="button" class="chip" data-add="Work step by step: lay out the steps in order and follow them in order, one at a time.">Step-by-step</button>
+            <button type="button" class="chip" data-add="Never invent facts: if something is not given, say what is missing and ask — never guess, never fill gaps with made-up details.">Never invent facts</button>
+            <button type="button" class="chip" data-add="Before finishing, check your work against every instruction above and fix anything that misses one.">Add a self-check</button>
+          </div>
+          <div class="m-actions">
+            <button type="button" class="btn-blue" id="boAddBtn">Add this round</button>
+            <button type="button" class="btn-ghost" id="boUndo" disabled>Undo last round</button>
+            <span class="copy-note" id="boRoundNote"></span>
+          </div>
+          <ul class="v2-changes" id="boRounds"></ul>
+          <div class="field" style="margin-top:10px">
+            <label class="field-label" for="boName">Name it (for your library)</label>
+            <input type="text" id="boName" autocomplete="off" placeholder="e.g. My shop ad prompt — final" />
+          </div>
+          <div class="out-actions">
+            <button type="button" class="btn-blue" id="boCopy">Copy the whole prompt</button>
+            <button type="button" class="btn-chrome" id="boSave">Save to my library</button>
+            <span class="copy-note" id="boNote"></span>
+          </div>
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label class="field-label" for="boOpen">Reopen a saved prompt and keep building on it</label>
+          <select id="boOpen"><option value="">— pick a saved prompt —</option></select>
+        </div>
+        <div class="m-actions">
+          <button type="button" class="btn-chrome" id="boOpenBtn">Reopen &amp; keep building</button>
+          <span class="copy-note" id="boOpenNote"></span>
+        </div>
+      </section>
+
       <!-- ============ READY-MADE LIBRARY (v2 addition, 2026-11-25) ============ -->
       <section class="plate" id="plateReadyMade" aria-label="Ready-made prompt library">
         <div class="plate-head"><h2>Ready-Made Library</h2></div>
@@ -630,7 +691,7 @@
       <section class="plate" id="plateOffer" aria-label="Free versus the full Master, and questions">
         <div class="plate-head"><h2>Free to try — the full Master is $2.99, once</h2></div>
         <p><b>Free, right here:</b> type what you want to make, tap “Make my prompts,” and get <b>three ready-to-copy prompts</b> — no account, no install, nothing leaves your device.</p>
-        <p><b>The full Master — $2.99 one-time (not a subscription):</b> everything on this page, opened up — the <b>30-engine Master Workbench</b>, the Prompt Translator, the Chain Builder, Critique &amp; Upgrade, and Library 2.0 for saving your best prompts. One payment via Stripe; tap to pay with Apple Pay, Google Pay, or Link — whichever your phone offers.</p>
+        <p><b>The full Master — $2.99 one-time (not a subscription):</b> everything on this page, opened up — the <b>30-engine Master Workbench</b>, the Prompt Translator, the Chain Builder, Critique &amp; Upgrade, the <b>Build-On Studio</b> — keep adding rounds to one prompt until it's one big prompt that's exactly right — and Library 2.0 for saving your best prompts. One payment via Stripe; tap to pay with Apple Pay, Google Pay, or Link — whichever your phone offers.</p>
         <p><a href="https://buy.stripe.com/cNi9AT8Kl0jO2tL5OZ3kt0N" target="_blank" rel="noopener"><b>Get the full Master — $2.99</b></a></p>
         <p><a href="../proof-prompt-generator.html"><b>See it run first — real inputs, real outputs, misses included (proof page)</b></a></p>
         <p><b>Questions, answered straight:</b></p>
@@ -2382,6 +2443,14 @@
             note.className = "copy-note";
             btn.addEventListener("click", function () { copyDoorText(v.text, txt, note, btn, label); });
             actions.appendChild(btn);
+            var bBtn = document.createElement("button");
+            bBtn.type = "button";
+            bBtn.className = "btn-ghost";
+            bBtn.textContent = "Build on this →";
+            bBtn.addEventListener("click", function () {
+              if (window.HCPG_BuildOn) window.HCPG_BuildOn.seed(v.text, goal);
+            });
+            actions.appendChild(bBtn);
             actions.appendChild(note);
             wrapBlock.appendChild(actions);
             card.appendChild(wrapBlock);
@@ -3029,6 +3098,11 @@
           libPersist();
           renderLib();
         }
+        /* Bridges for the Build-On Studio (2026-12-04): it saves into
+           this same library and reopens items from it, so a built
+           prompt shows up here the moment it is saved. */
+        window.HCPG.libAddExternal = function (item) { libAdd(item); };
+        window.HCPG.libItems = function () { return lib.items; };
         function allTags() {
           var seen = {};
           lib.items.forEach(function (it) { (it.tags || []).forEach(function (t) { seen[t] = true; }); });
@@ -3101,6 +3175,9 @@
           mkBtn("Copy JSON", function (b) {
             var note = document.createElement("span");
             copyText(specJSON(it, it.engine, it.text, it.negative), txt, note, b);
+          });
+          mkBtn("Keep building", function () {
+            if (window.HCPG_BuildOn) window.HCPG_BuildOn.seed(it.text, it.title);
           });
           mkBtn(it.fav ? "★ Favorited" : "☆ Favorite", function (b) {
             it.fav = !it.fav;
@@ -4128,6 +4205,236 @@ if(b&&e.target&&b.contains&&b.contains(e.target)&&b.scrollTop<=0&&e.touches[0].c
   $("v2SbPickA").addEventListener("click", function () { pick("A"); });
   $("v2SbPickB").addEventListener("click", function () { pick("B"); });
 })();
+</script>
+
+<script>
+  /* ============================================================
+     BUILD-ON STUDIO (2026-12-04) — after the questions hand you a
+     prompt, keep building on top of it: round after round of
+     additions layered onto the SAME prompt, no size cap, until it
+     is one big prompt that's perfect. Then save it (into Library
+     2.0, the same library everything else uses) and copy the whole
+     thing in one tap — exactly as built, byte for byte: the copy
+     path below selects the working text itself and copies the
+     selection, so nothing is added and nothing is cut.
+     A brand-new prompt still starts clean — Build-On only ever
+     continues a prompt the user deliberately brought here.
+     ============================================================ */
+  (function () {
+    "use strict";
+    var $ = function (id) { return document.getElementById(id); };
+    var LIB_KEY = "hcpg.master.library.v1"; /* same key Library 2.0 uses */
+    var stack = [];   /* previous versions of the working text (undo) */
+    var rounds = [];  /* the additions, in order */
+
+    function toast(msg) {
+      var t = $("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(function () { t.classList.remove("show"); }, 2400);
+    }
+    function wordCount(s) {
+      var m = s.replace(/\s+$/, "").match(/\S+/g);
+      return m ? m.length : 0;
+    }
+    function renderState() {
+      var text = $("boText").value;
+      $("boCount").textContent = text.length.toLocaleString() + " characters · " +
+        wordCount(text).toLocaleString() + " words · " + rounds.length +
+        (rounds.length === 1 ? " round" : " rounds") + " added";
+      $("boUndo").disabled = !stack.length;
+      var list = $("boRounds");
+      list.innerHTML = "";
+      rounds.forEach(function (r, i) {
+        var li = document.createElement("li");
+        li.textContent = "Round " + (i + 1) + " — " + (r.length > 90 ? r.slice(0, 90) + "…" : r);
+        list.appendChild(li);
+      });
+    }
+    function setWorking(text, title) {
+      stack = [];
+      rounds = [];
+      $("boText").value = text || "";
+      $("boWork").hidden = false;
+      if (title) $("boName").value = title;
+      renderState();
+    }
+    function seed(text, title) {
+      if (!text) return;
+      setWorking(text, title ? title + " — built on" : "");
+      $("plateBuildOn").scrollIntoView({ block: "start", behavior: "smooth" });
+      toast("Loaded — keep building below");
+    }
+    window.HCPG_BuildOn = { seed: seed };
+
+    /* ---- start from a pasted prompt ---- */
+    $("boStart").addEventListener("click", function () {
+      var v = $("boSeed").value.trim();
+      if (!v) {
+        $("boSeedNote").textContent = "Paste a prompt in the box first — or tap “Build on this” on a prompt above.";
+        $("boSeedNote").className = "copy-note warn";
+        $("boSeed").focus();
+        return;
+      }
+      $("boSeedNote").textContent = "";
+      setWorking(v, "");
+      $("boText").focus();
+    });
+
+    /* ---- quick-add chips fill the round box ---- */
+    Array.prototype.forEach.call(document.querySelectorAll("#boChips .chip"), function (c) {
+      c.addEventListener("click", function () {
+        var add = c.getAttribute("data-add") || "";
+        var cur = $("boAdd").value.trim();
+        $("boAdd").value = cur ? cur + " " + add : add;
+        $("boAdd").focus();
+      });
+    });
+
+    /* ---- add a round: layer it onto the same prompt ---- */
+    $("boAddBtn").addEventListener("click", function () {
+      var add = $("boAdd").value.trim();
+      if (!add) {
+        $("boRoundNote").textContent = "Write the round first — or tap a quick addition above.";
+        $("boRoundNote").className = "copy-note warn";
+        $("boAdd").focus();
+        return;
+      }
+      stack.push($("boText").value);
+      var base = $("boText").value.replace(/\s+$/, "");
+      $("boText").value = base ? base + "\n\n" + add : add;
+      rounds.push(add);
+      $("boAdd").value = "";
+      $("boRoundNote").textContent = "Round " + rounds.length + " added — it's in the prompt above.";
+      $("boRoundNote").className = "copy-note ok";
+      renderState();
+    });
+    $("boUndo").addEventListener("click", function () {
+      if (!stack.length) return;
+      $("boText").value = stack.pop();
+      rounds.pop();
+      $("boRoundNote").textContent = "Last round taken back off.";
+      $("boRoundNote").className = "copy-note";
+      renderState();
+    });
+    $("boText").addEventListener("input", renderState);
+
+    /* ---- copy the whole prompt, exactly as built ----
+       Selects the working text itself and copies the selection, so
+       the clipboard gets the prompt byte for byte — no credit line,
+       no trimming, no truncation, however big it has grown. */
+    $("boCopy").addEventListener("click", function () {
+      var ta = $("boText"), note = $("boNote");
+      var text = ta.value;
+      if (!text.trim()) {
+        note.textContent = "Nothing to copy yet — start building first.";
+        note.className = "copy-note warn";
+        return;
+      }
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) { /* best-effort */ }
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      if (ok) {
+        note.textContent = "Copied — the whole prompt, exactly as built (" + text.length.toLocaleString() + " characters).";
+        note.className = "copy-note ok";
+        toast("Whole prompt copied");
+      } else {
+        note.textContent = "Copy was blocked — the whole prompt above is selected. Long-press it and tap Copy.";
+        note.className = "copy-note warn";
+        toast("Text selected — long-press to copy");
+      }
+      var btn = $("boCopy"), old = btn.textContent;
+      btn.textContent = ok ? "Copied ✓" : "Selected — long-press";
+      setTimeout(function () { btn.textContent = old; }, 2400);
+    });
+
+    /* ---- save into Library 2.0 ---- */
+    function readLibItems() {
+      if (window.HCPG && window.HCPG.libItems) return window.HCPG.libItems();
+      try {
+        var raw = localStorage.getItem(LIB_KEY);
+        return raw ? (JSON.parse(raw) || []) : [];
+      } catch (e) { return []; }
+    }
+    function refreshOpenSelect(keepId) {
+      var sel = $("boOpen");
+      var items = readLibItems();
+      sel.innerHTML = '<option value="">— pick a saved prompt —</option>';
+      items.forEach(function (it) {
+        var o = document.createElement("option");
+        o.value = it.id;
+        o.textContent = it.title + " · " + new Date(it.ts).toLocaleDateString();
+        sel.appendChild(o);
+      });
+      if (keepId) sel.value = keepId;
+    }
+    $("boSave").addEventListener("click", function () {
+      var text = $("boText").value;
+      var note = $("boNote");
+      if (!text.trim()) {
+        note.textContent = "Nothing to save yet — start building first.";
+        note.className = "copy-note warn";
+        return;
+      }
+      var title = $("boName").value.trim();
+      if (!title) {
+        var firstLine = text.trim().split("\n")[0];
+        title = firstLine.length > 48 ? firstLine.slice(0, 48) + "…" : firstLine;
+      }
+      var item = {
+        kind: "prompt", title: title, family: "buildon", engine: "buildon",
+        engineName: "Build-On Studio", text: text, tags: ["build-on"], fav: false
+      };
+      if (window.HCPG && window.HCPG.libAddExternal) {
+        window.HCPG.libAddExternal(item);
+      } else {
+        /* Library script unavailable — write the same store directly. */
+        try {
+          var items = readLibItems();
+          item.id = "it" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+          item.ts = Date.now();
+          items.unshift(item);
+          localStorage.setItem(LIB_KEY, JSON.stringify(items));
+        } catch (e) {
+          note.textContent = "Save failed — storage is blocked in this browser.";
+          note.className = "copy-note warn";
+          return;
+        }
+      }
+      note.textContent = "Saved to your library — reopen it below any time and keep building.";
+      note.className = "copy-note ok";
+      toast("Saved to your library");
+      refreshOpenSelect();
+    });
+
+    /* ---- reopen a saved prompt and keep building ---- */
+    $("boOpenBtn").addEventListener("click", function () {
+      var id = $("boOpen").value;
+      var note = $("boOpenNote");
+      if (!id) {
+        note.textContent = "Pick a saved prompt from the list first.";
+        note.className = "copy-note warn";
+        return;
+      }
+      var items = readLibItems(), found = null;
+      items.forEach(function (it) { if (it.id === id) found = it; });
+      if (!found) {
+        note.textContent = "That one isn't in the library anymore.";
+        note.className = "copy-note warn";
+        refreshOpenSelect();
+        return;
+      }
+      note.textContent = "";
+      setWorking(found.text, found.title);
+      $("plateBuildOn").scrollIntoView({ block: "start", behavior: "smooth" });
+      toast("Reopened — keep building");
+    });
+    $("boOpen").addEventListener("focus", function () { refreshOpenSelect($("boOpen").value); });
+    refreshOpenSelect();
+  })();
 </script>
 </body>
 </html>
