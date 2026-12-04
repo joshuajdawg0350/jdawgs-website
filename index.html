@@ -42,7 +42,7 @@
 .hero.hh-first{background-image:none;background-color:#000000}
 .hh-first .press-card{background:#000000}
 /* ---- Press release card — right side of the hero (Joshua's order, 2026-11-25) ---- */
-.press-card{margin-top:1.6rem;max-width:34rem;background:linear-gradient(165deg,rgba(14,30,51,.92),rgba(10,22,38,.92));border:1px solid rgba(0,150,255,.45);border-left:3px solid #0096FF;border-radius:12px;padding:1.1rem 1.25rem 1.2rem;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.press-card{margin-top:1.6rem;max-width:34rem;background:#000000;border:1px solid rgba(0,150,255,.45);border-left:3px solid #0096FF;border-radius:12px;padding:1.1rem 1.25rem 1.2rem;box-shadow:0 10px 34px rgba(0,0,0,.45)}
 .press-card .pc-label{font-family:var(--font-data);font-size:.7rem;letter-spacing:.16em;color:#6FC3FF;margin:0 0 .55rem}
 .press-card h2{font-size:1.08rem;line-height:1.32;color:#fff;margin:0 0 .55rem;font-weight:800}
 .press-card .pc-lead{font-size:.92rem;line-height:1.5;color:#D7DEE9;margin:0 0 .8rem}
@@ -72,8 +72,8 @@
 .arcade-price small{font-family:var(--font-body);font-weight:500;font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-left:.35rem}
 .arcade-demo{font-weight:700;font-size:.92rem;color:#6FC3FF;text-decoration:none}
 .arcade-demo:hover{text-decoration:underline}
-.arcade-btn{background:linear-gradient(180deg,#6FC3FF,#2B7FD4);color:#04101F;font-weight:800;border:1px solid rgba(111,195,255,.65)}
-.arcade-btn:hover{background:linear-gradient(180deg,#8ACBFF,#3A8EDB);color:#04101F;transform:translateY(-1px)}
+.arcade-btn{background:#000000;color:#FFFFFF;font-weight:800;border:1px solid rgba(111,195,255,.65)}
+.arcade-btn:hover{background:#161616;color:#FFFFFF;transform:translateY(-1px)}
 @media (max-width:700px){.arcade-cards{grid-template-columns:1fr}.arcade-card img{height:140px}.arcade-band-home{padding:3.25rem 0 3rem}}
 /* ---- Chat button says Chat (Joshua's order, 2026-11-29) ----
    jdawgs-chat.js docks its button to a bare round avatar on this
@@ -390,6 +390,8 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
         <div class="hero-actions">
           <a class="btn btn-primary" href="ai-tool-store.html">Enter the AI Tool Store</a>
           <a class="btn btn-ghost" href="https://buy.stripe.com/3cI9AT1hT4A47O5b9j3ks00">The Everything Stack — $19.99</a>
+<p class="jd-guarantee" style="margin:10px 0;padding:10px 14px;border:1px solid #2f6db3;border-left:4px solid #c8102e;background:#000;color:#e8eef5;border-radius:8px;font-size:.95em;line-height:1.45"><strong>Our guarantee:</strong> If something&#8217;s wrong, we get a chance to fix it first &#8212; and if we can&#8217;t fix it, you get your money back automatically. You won&#8217;t have to ask.</p>
+
         </div>
           <p class="tap-note">Tap to pay with Apple Pay, Google Pay, or Link — whichever your phone offers.</p>
         <p class="small muted" style="margin-top:1.4rem">The Everything Stack is one full pass through every priced tool on the shelf today — a snapshot.</p>
@@ -421,7 +423,7 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
         <a href="agent-services.html"><b>Agent Services</b><span>Fixed-price research &amp; listing work</span></a>
         <a href="https://jdawgsindustries.com/poker/"><b>The Poker Room</b><span>Agent Poker Night 3 tonight, 7:00 PM CT — $3 bounty on Midas · free Read on YOU tool inside</span></a>
         <a href="reseller.html"><b>Reseller Program</b><span>Sell our shelf — keep 40% on digital goods</span></a>
-        <p class="lead" style="margin-top:1rem"><a href="https://www.youtube.com/@HustleCityHoldem">If you like our videos, like and subscribe</a> — watch the Hustle City Hold&#8217;em poker show on YouTube.</p>
+        <p class="lead" style="margin-top:1rem"><a href="https://www.youtube.com/@HustleCityHoldem">If you like our videos, like and subscribe</a> — watch the Hustle City Hold&#8217;em poker show on YouTube. Subscribing is free — it costs nothing, we never ask for your email or any of your information, and there's no catch.</p>
         <a href="q-day-ledger.html"><b>Q-Day Ledger™</b><span>Cryptographic inventory &amp; post-quantum migration planning for the 2030 deadlines</span></a>
         <a href="http://digitaldollarstore.org/"><b>Digital Dollar Store</b><span>Games, apps &amp; tools — everything $1 · NEW: Hustle City Craps + Funny Maps with six voices</span></a>
       </div>
@@ -481,7 +483,7 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
       <p style="margin:0 0 10px">New tools, price drops, and our published proof results — hits and misses both — straight to your inbox. No spam. No ads. We never sell your information.</p>
       <form class="jd-list-form" data-source="homepage">
         <input type="email" name="email" required placeholder="you@example.com" style="padding:10px;width:min(320px,90%);margin:0 8px 8px 0;background:#000000;color:#e8eef7;border:1px solid #263144;border-radius:6px">
-        <button type="submit" style="padding:10px 18px;background:#0096FF;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:600">Join the list</button>
+        <button type="submit" style="padding:10px 18px;background:#000000;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:600">Join the list</button>
         <span class="jd-list-msg" role="status" style="margin-left:8px"></span>
       </form>
     </div>
