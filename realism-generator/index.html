@@ -1501,14 +1501,19 @@
              contradicting them with the daylight default */
           var gLow = " " + goalText.toLowerCase() + " ";
           if (/\b(sunset|sunrise|golden hour|dawn)\b/.test(gLow)) $("lighting").value = "golden";
+          else $("lighting").value = "daylight";
           /* a place or a building is a wide shot, not a head-and-shoulders
              portrait — unless a person is the named subject */
           var placeCue = /\b(shop|store|building|house|home|street|city|skyline|landscape|farm|barn|bridge|church|school|restaurant|office|warehouse|cabin|tower|downtown|neighborhood|park|beach|mountain|mountains|lake|river|field|yard|garden|room|kitchen|garage|porch|harbor|airport|station)\b/.test(gLow);
           var personCue = /\b(man|woman|guy|girl|boy|cowboy|cowgirl|worker|king|queen|lady|gentleman|portrait|face|selfie|son|daughter|mom|dad|mother|father|husband|wife|boyfriend|girlfriend|person|people|kid|child|baby)\b/.test(gLow);
           if (placeCue && !personCue) $("shot").value = "wide";
+          else $("shot").value = "portrait";
           if (charName) {
             $("likenessName").value = charName;
             if (!likeness.on) $("likenessLock").click();
+          } else {
+            $("likenessName").value = "";
+            if (likeness.on) $("likenessLock").click();
           }
           render();
         };
