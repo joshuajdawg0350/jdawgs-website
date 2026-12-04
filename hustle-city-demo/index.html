@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://jdawgsindustries.com/hustle-city-demo/" />
 <style>
   :root{
-    --bg:#07090c; --bg2:#0b0e13; --panel:#000000; --panel2:#151b24; --panel3:#1a222e;
+    --bg:#000000; --bg2:#000000; --panel:#000000; --panel2:#000000; --panel3:#000000;
     --line:#2a323f; --line2:#39434f;
     --text:#f2f5f9; --dim:#aeb9c6; --faint:#7d8896;
     --silver:#d7dee9; --gold:#f0b73e; --green:#3ecf6f; --red:#ff5147; --amber:#ffb02e;
@@ -58,7 +58,7 @@
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
     min-height:48px; padding:10px 18px; border-radius:10px; border:2px solid var(--ink); outline:1px solid var(--line2);
-    background:linear-gradient(180deg,#232d3c,#151b24); color:var(--text); font-size:16px; font-weight:800;
+    background:linear-gradient(180deg,#000000,#151b24); color:var(--text); font-size:16px; font-weight:800;
     letter-spacing:.02em; touch-action:manipulation; user-select:none;
     transition:transform .16s var(--spring), box-shadow .16s ease, background .16s ease; box-shadow:0 3px 0 var(--ink), 0 8px 18px rgba(0,0,0,.28);
   }
@@ -97,7 +97,7 @@
   .iconbtn{ width:44px; height:44px; border-radius:10px; border:1px solid var(--line); background:var(--panel2); color:var(--silver); font-size:18px; display:inline-flex; align-items:center; justify-content:center; }
 
   /* ---------- title ---------- */
-  #screen-title{ min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:32px 20px; background:radial-gradient(120% 60% at 50% 0%, #131a24 0%, var(--bg) 62%); }
+  #screen-title{ min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:32px 20px; background:radial-gradient(120% 60% at 50% 0%, #000000 0%, var(--bg) 62%); }
   .logo-city{ font-size:14px; letter-spacing:.52em; color:var(--neon); font-weight:900; text-transform:uppercase; margin-bottom:8px; padding-left:.52em; }
   .logo-main{ font-size:clamp(52px, 15vw, 92px); line-height:.95; font-weight:900; letter-spacing:.01em; color:var(--silver); text-transform:uppercase; }
   .logo-main .tm{ font-size:.28em; vertical-align:super; color:var(--dim); letter-spacing:0; }
@@ -502,7 +502,7 @@
     text-shadow:0 1px 0 rgba(255,255,255,.65);
   }
   .btn.primary:active{ box-shadow:0 1px 0 #10151d, inset 0 1px 0 #fff; }
-  .btn{ background:linear-gradient(180deg,#3b4a61 0%,#232d3c 45%,#141a24 100%); box-shadow:0 3px 0 var(--ink), 0 8px 18px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.22); }
+  .btn{ background:linear-gradient(180deg,#000000 0%,#000000 45%,#141a24 100%); box-shadow:0 3px 0 var(--ink), 0 8px 18px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.22); }
   .btn:disabled{ filter:grayscale(.55) brightness(.72); box-shadow:0 2px 0 var(--ink); text-shadow:none; }
   .btn svg{ flex:none; }
 
@@ -522,7 +522,7 @@
 
   /* --- HUD: chrome strip --- */
   body.in-game #hud{
-    background:linear-gradient(180deg,#232f42 0%,#131a26 55%,#000000 100%);
+    background:linear-gradient(180deg,#000000 0%,#131a26 55%,#000000 100%);
     border-bottom:2px solid #0a0d12;
     box-shadow:0 1px 0 rgba(215,222,233,.4), 0 12px 28px rgba(0,0,0,.5), 0 0 24px rgba(127,212,255,.08);
   }
@@ -538,11 +538,11 @@
     border:2px solid #05070a; outline:1px solid #8a4d77; border-radius:12px; padding:6px 10px; min-height:42px;
     box-shadow:0 3px 0 rgba(0,0,0,.55), 0 0 20px rgba(255,46,136,.16), inset 0 1px 0 rgba(255,255,255,.18);
   }
-  .stash-chip{ background:linear-gradient(180deg,#2a3444,#12161f); border-color:#5a6c85; box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 2px 6px rgba(0,0,0,.4); }
+  .stash-chip{ background:linear-gradient(180deg,#000000,#12161f); border-color:#5a6c85; box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 2px 6px rgba(0,0,0,.4); }
 
   /* --- market rows: raised chrome cards + icon chips --- */
   .goodrow{
-    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 48%,rgba(0,0,0,.22)),linear-gradient(180deg,#1a2331,#000000);
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 48%,rgba(0,0,0,.22)),linear-gradient(180deg,#000000,#000000);
     border:2px solid #05070a; outline:1px solid #46536a; border-radius:12px;
     box-shadow:0 3px 0 rgba(0,0,0,.6), 0 6px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.14);
     padding:6px 7px; min-height:52px; margin-top:6px;
@@ -550,28 +550,28 @@
   .goodrow.sel{ outline:2px solid var(--neon); border-color:#0a3548; box-shadow:0 3px 0 rgba(0,0,0,.6), 0 0 20px rgba(41,230,255,.35), inset 0 1px 0 rgba(255,255,255,.16); }
   .gicon{
     flex:none; width:36px; height:36px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center;
-    background:linear-gradient(180deg,#39485e,#000000 60%,#232f42); border:1px solid #5a6c85; color:#dfe9f5;
+    background:linear-gradient(180deg,#000000,#000000 60%,#000000); border:1px solid #5a6c85; color:#dfe9f5;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 6px rgba(0,0,0,.45), 0 2px 5px rgba(0,0,0,.4);
   }
   .gicon svg{ width:21px; height:21px; }
   .goodrow .gprice{ color:#fff; text-shadow:0 1px 0 #05070a; }
-  .goodrow .gown{ background:linear-gradient(180deg,#1c2635,#080b10); border-color:#05070a; outline-color:#54677f; box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 2px 5px rgba(0,0,0,.6); }
+  .goodrow .gown{ background:linear-gradient(180deg,#000000,#080b10); border-color:#05070a; outline-color:#54677f; box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 2px 5px rgba(0,0,0,.6); }
   .goodrow .qbtn{ min-width:76px; min-height:44px; font-size:14px; gap:5px; border-radius:10px; }
   .goodrow .qbtn svg{ width:17px; height:17px; }
 
   /* --- bulk trade bar: framed chrome console --- */
   .tradebar{
-    background:linear-gradient(180deg,rgba(127,212,255,.08),rgba(0,0,0,.18)),linear-gradient(180deg,#182130,#000000);
+    background:linear-gradient(180deg,rgba(127,212,255,.08),rgba(0,0,0,.18)),linear-gradient(180deg,#000000,#000000);
     border:1px solid #54677f; border-radius:12px; padding:9px; margin-top:9px;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 0 18px rgba(127,212,255,.10);
   }
-  .tradebar .qtybox{ background:linear-gradient(180deg,#232f42,#000000); border-color:#54677f; box-shadow:inset 0 2px 6px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.12); color:#fff; }
+  .tradebar .qtybox{ background:linear-gradient(180deg,#000000,#000000); border-color:#54677f; box-shadow:inset 0 2px 6px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.12); color:#fff; }
   .tradebar .trade-actions .btn{ min-height:46px; font-size:15.5px; }
 
   /* --- city buttons: tinted glass tiles with a chrome GO pill --- */
   #destList{ gap:7px; }
   .destrow{
-    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 50%,rgba(0,0,0,.25)),linear-gradient(180deg,#1b2534,#000000);
+    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 50%,rgba(0,0,0,.25)),linear-gradient(180deg,#000000,#000000);
     border:2px solid #05070a; outline:1px solid #46536a; border-radius:12px; min-height:52px; padding:7px 9px;
     box-shadow:0 3px 0 rgba(0,0,0,.6), 0 6px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.14);
   }
@@ -584,7 +584,7 @@
   }
   .destrow .dtag{ font-size:14px; }
   .waitbtn{
-    background:linear-gradient(180deg,#bfe9ff 0%,#7fd4ff 35%,#2f9fd8 70%,#1c6f9e 100%); color:#06222f; border-color:#0a2c3d;
+    background:#000000; color:#FFFFFF; border-color:#0a2c3d;
     min-height:48px; font-size:16px; letter-spacing:.04em;
     box-shadow:0 3px 0 #0a2c3d, 0 8px 18px rgba(127,212,255,.25), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 4px rgba(6,60,90,.4);
     text-shadow:0 1px 0 rgba(255,255,255,.55);
@@ -699,7 +699,7 @@
   .deal-card{
     position:relative; display:flex; align-items:center; gap:11px; overflow:hidden;
     border-radius:14px; padding:11px 13px 14px;
-    background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 42%,rgba(0,0,0,.26)),linear-gradient(180deg,#182130,#000000);
+    background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 42%,rgba(0,0,0,.26)),linear-gradient(180deg,#000000,#000000);
     border:2px solid #05070a; outline:1px solid #54677f;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 10px 24px rgba(0,0,0,.45), 0 0 22px rgba(127,212,255,.13);
     animation:dealIn .38s var(--spring) both;
@@ -934,7 +934,7 @@
   .rescue-terms{ display:flex; gap:7px; margin:10px 0 0; }
   .rescue-terms span{
     flex:1; text-align:center; font-size:10px; font-weight:800; letter-spacing:.12em; color:var(--dim);
-    background:linear-gradient(180deg,#232f42,#000000); border:1px solid #54677f; border-radius:9px; padding:6px 4px 7px;
+    background:linear-gradient(180deg,#000000,#000000); border:1px solid #54677f; border-radius:9px; padding:6px 4px 7px;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 2px 5px rgba(0,0,0,.5);
   }
   .rescue-terms b{ display:block; font-size:16.5px; letter-spacing:0; color:var(--gold); margin-top:1px; text-shadow:0 1px 0 #05070a; }
@@ -970,7 +970,7 @@
   .newgame-summary{ display:flex; gap:7px; margin:12px 0 2px; }
   .newgame-summary span{
     flex:1; text-align:center; font-size:10px; font-weight:800; letter-spacing:.12em; color:var(--dim);
-    background:linear-gradient(180deg,#232f42,#000000); border:1px solid #54677f; border-radius:9px; padding:6px 4px 7px;
+    background:linear-gradient(180deg,#000000,#000000); border:1px solid #54677f; border-radius:9px; padding:6px 4px 7px;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 2px 5px rgba(0,0,0,.5);
   }
   .newgame-summary b{ display:block; font-size:16.5px; letter-spacing:0; color:var(--gold); margin-top:1px; text-shadow:0 1px 0 #05070a; }
@@ -3995,7 +3995,7 @@ refresh();
     padding:15px 18px; border-radius:13px; font-size:17px; font-weight:900; letter-spacing:.05em; color:#0a0f16;
     background:linear-gradient(180deg,#ffffff,#c9d6e4 55%,#93a7bc); box-shadow:0 4px 0 #5c7089, 0 10px 26px rgba(57,194,255,.25); }
   .demo-btn:active{ transform:translateY(2px); box-shadow:0 2px 0 #5c7089; }
-  .demo-btn.blue{ background:linear-gradient(180deg,#aee3ff,#39c2ff 55%,#1c7fb8); box-shadow:0 4px 0 #0f4d75, 0 10px 26px rgba(57,194,255,.35); color:#04121f; }
+  .demo-btn.blue{ background:#000000; box-shadow:0 4px 0 #161616, 0 10px 26px rgba(0,0,0,.35); color:#FFFFFF; }
   .demo-btn.ghost{ background:transparent; color:#c9d6e4; border:1px solid rgba(160,190,220,.45); box-shadow:none; font-size:14px; padding:12px 14px; }
   .demo-brand{ margin-top:14px; font-size:12.5px; color:#8fa3b8; }
   .demo-brand b{ color:#dfe9f4; }
