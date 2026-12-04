@@ -275,7 +275,7 @@ tr.notstocked td{opacity:.48}
 #craps-root:empty{display:none}
 #sidecraps-root:empty{display:none}
 .craps-overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:14px 12px 26px;
-  background:radial-gradient(120% 60% at 50% -10%,rgba(57,194,255,.16),transparent 60%),radial-gradient(90% 50% at 85% 0%,rgba(255,93,162,.12),transparent 55%),linear-gradient(180deg,#05070b,#000000)}
+  background:radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.06),transparent 60%),radial-gradient(90% 50% at 85% 0%,rgba(255,45,64,.10),transparent 55%),#000000}
 .craps{width:min(560px,100%);margin:auto 0}
 .craps .kick{font-family:"Barlow Condensed";font-weight:700;letter-spacing:.3em;font-size:12px;color:var(--gold);text-transform:uppercase;margin:0 0 4px;text-align:center}
 .craps h3{margin:0 0 10px;font-family:Anton;font-size:clamp(28px,7vw,40px);letter-spacing:.03em;text-transform:uppercase;text-align:center}
@@ -581,7 +581,7 @@ tr.notstocked td{opacity:.48}
   #col-right #col-drugs{border-right:none;border-bottom:1px solid var(--line2)}
 }
 @media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
-#screen-over{min-height:100dvh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 20px 40px;background:radial-gradient(120% 90% at 50% 0%,#0d1524 0%,var(--bg) 60%)}
+#screen-over{min-height:100dvh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 20px 40px;background:radial-gradient(120% 90% at 50% 0%,#000000 0%,var(--bg) 60%)}
 #screen-over .over-in{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center}
 #screen-over .over-title{font-size:clamp(38px,10vw,58px);margin:2px 0 14px;line-height:1.02}
 #screen-over .over-art{width:100%;border:1px solid var(--line2);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.55),0 0 22px rgba(57,194,255,.10)}
@@ -2758,7 +2758,7 @@ loadBest(); refreshBest();
       + '<h2 style="font-size:34px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em;">Demo Over</h2>'
       + (nw ? '<p style="font-size:17px;color:#ffd34d;margin:6px 0;">You ended the demo at net worth ' + nw + '.</p>' : '')
       + '<p style="font-size:17px;line-height:1.55;color:#a9c2dc;">That\'s the free demo \u2014 the full game is 45 days, all seven cities, and the craps finale with King Balsey.</p>'
-      + '<a href="' + BUY_URL + '" style="display:block;margin:22px auto 12px;max-width:420px;background:linear-gradient(180deg,#57ccff,#1288c9);color:#02141f;font-weight:800;font-size:19px;text-decoration:none;padding:16px 18px;border-radius:12px;text-transform:uppercase;letter-spacing:.03em;">Get the Hustle City 2 app \u2014 $1.00</a>' + '<p style="font-size:13.5px;color:#7e9cbd;margin:0 0 12px;">Tap to pay with Apple Pay, Google Pay, or Link — whichever your phone offers.</p>'
+      + '<a href="' + BUY_URL + '" style="display:block;margin:22px auto 12px;max-width:420px;background:#000000;color:#FFFFFF;font-weight:800;font-size:19px;text-decoration:none;padding:16px 18px;border-radius:12px;text-transform:uppercase;letter-spacing:.03em;">Get the Hustle City 2 app \u2014 $1.00</a>' + '<p style="font-size:13.5px;color:#7e9cbd;margin:0 0 12px;">Tap to pay with Apple Pay, Google Pay, or Link — whichever your phone offers.</p>'
       + '<a href="#" onclick="location.reload();return false;" style="color:#7e9cbd;font-size:14px;">\u21ba Play the demo again</a>'
       + '<p style="margin-top:20px;font-size:12.5px;color:#6d7f97;"><b>No ads. Ever.</b> &nbsp;\u00b7&nbsp; <b>We never sell your information.</b></p>'
       + '</div>';
