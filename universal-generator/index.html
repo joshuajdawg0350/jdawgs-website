@@ -63,7 +63,7 @@
         border: 1px solid var(--line);
         border-radius: 999px;
         padding: 7px 16px 7px 19px;
-        background: linear-gradient(180deg, #1a222f, #000000);
+        background: #000000;
         box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
       }
       h1 {
@@ -162,7 +162,7 @@
       .chip:active { transform: translateY(1px); }
       .chip.active {
         border-color: var(--blue); color: #fff;
-        background: linear-gradient(180deg, #1d6fc4, var(--blue-deep));
+        background: #000000;
         box-shadow: 0 0 14px rgba(56, 169, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.25);
       }
 
@@ -182,7 +182,7 @@
       .btn-blue {
         min-height: 50px; padding: 10px 18px;
         border: 1px solid #2f8fe0; border-radius: 11px; cursor: pointer;
-        background: linear-gradient(180deg, #2b93ec, var(--blue-deep));
+        background: #000000;
         color: #fff; font: inherit; font-weight: 700; font-size: 15.5px;
         box-shadow: 0 0 16px rgba(56,169,255,0.28), inset 0 1px 0 rgba(255,255,255,0.3);
         white-space: nowrap;
@@ -209,7 +209,7 @@
         transition: left .18s ease;
       }
       .switch[aria-checked="true"] {
-        background: linear-gradient(180deg, #1d6fc4, var(--blue-deep)); border-color: var(--blue);
+        background: #000000; border-color: var(--blue);
         box-shadow: 0 0 12px rgba(56, 169, 255, 0.35);
       }
       .switch[aria-checked="true"] .knob { left: 24px; }
@@ -264,7 +264,7 @@
       }
       .toast {
         position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(80px);
-        background: linear-gradient(180deg, #1d6fc4, var(--blue-deep));
+        background: #000000;
         color: #fff; font-weight: 700; font-size: 15px;
         padding: 12px 22px; border-radius: 999px;
         box-shadow: 0 10px 30px rgba(0,0,0,0.55), 0 0 18px rgba(56,169,255,0.4);
@@ -297,7 +297,7 @@
       .family-blurb { font-size: 13px; color: var(--muted); line-height: 1.3; }
       .family-btn.active {
         border-color: var(--blue); color: #fff;
-        background: linear-gradient(180deg, #1d6fc4, var(--blue-deep));
+        background: #000000;
         box-shadow: 0 0 14px rgba(56, 169, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.25);
       }
       .family-btn.active .family-blurb { color: #dceeff; }
@@ -413,7 +413,7 @@
         border: 1px solid var(--line); background: #000000; color: var(--ink);
         font: inherit; font-size: 14px; font-weight: 600;
       }
-      .lib-btns button.fav-on { border-color: var(--blue); color: #fff; background: linear-gradient(180deg, #1d6fc4, var(--blue-deep)); }
+      .lib-btns button.fav-on { border-color: var(--blue); color: #fff; background: #000000; }
       .lib-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       @media (max-width: 560px) { .lib-tools { grid-template-columns: 1fr; } }
       .slot-box { border: 1px dashed var(--line); border-radius: 10px; padding: 11px 12px; margin-top: 10px; }
@@ -1746,14 +1746,19 @@
              contradicting them with the daylight default */
           var gLow = " " + goalText.toLowerCase() + " ";
           if (/\b(sunset|sunrise|golden hour|dawn)\b/.test(gLow)) $("lighting").value = "golden";
+          else $("lighting").value = "daylight";
           /* a place or a building is a wide shot, not a head-and-shoulders
              portrait — unless a person is the named subject */
           var placeCue = /\b(shop|store|building|house|home|street|city|skyline|landscape|farm|barn|bridge|church|school|restaurant|office|warehouse|cabin|tower|downtown|neighborhood|park|beach|mountain|mountains|lake|river|field|yard|garden|room|kitchen|garage|porch|harbor|airport|station)\b/.test(gLow);
           var personCue = /\b(man|woman|guy|girl|boy|cowboy|cowgirl|worker|king|queen|lady|gentleman|portrait|face|selfie|son|daughter|mom|dad|mother|father|husband|wife|boyfriend|girlfriend|person|people|kid|child|baby)\b/.test(gLow);
           if (placeCue && !personCue) $("shot").value = "wide";
+          else $("shot").value = "portrait";
           if (charName) {
             $("likenessName").value = charName;
             if (!likeness.on) $("likenessLock").click();
+          } else {
+            $("likenessName").value = "";
+            if (likeness.on) $("likenessLock").click();
           }
           render();
         };
