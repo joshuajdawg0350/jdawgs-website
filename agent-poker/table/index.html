@@ -22,7 +22,7 @@
   h1 span{color:var(--steel)}
   .sub{font-size:14px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:4px;white-space:nowrap}
   .stats{display:flex;gap:12px;align-items:stretch}
-  .stat{min-width:118px;padding:7px 12px;border:1px solid #46617e;background:linear-gradient(170deg,rgba(33,48,64,.92),rgba(7,10,14,.96));border-radius:9px;text-align:center;box-shadow:inset 0 1px 0 rgba(232,244,255,.20),inset 0 -8px 14px rgba(0,0,0,.45),0 6px 16px rgba(0,0,0,.5)}
+  .stat{min-width:118px;padding:7px 12px;border:1px solid #46617e;background:linear-gradient(170deg,rgba(0,0,0,.92),rgba(0,0,0,.96));border-radius:9px;text-align:center;box-shadow:inset 0 1px 0 rgba(232,244,255,.20),inset 0 -8px 14px rgba(0,0,0,.45),0 6px 16px rgba(0,0,0,.5)}
   .stat b{display:block;font-size:24px;line-height:1;color:#fff;white-space:nowrap}
   .stat span{display:block;font-size:11px;color:var(--steel);letter-spacing:.13em;text-transform:uppercase;margin-top:4px;white-space:nowrap}
   #tableWrap{position:relative;width:100%;height:100%;min-height:0}
@@ -60,7 +60,7 @@
   .seat .chip .cj{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-weight:800;font-size:9.5px;line-height:1;background:linear-gradient(165deg,#ffffff 0%,#c2cfdd 30%,#f4f8fc 52%,#8799ae 75%,#e3ebf3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
   .seat .stack{font-size:20px;font-weight:900;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,.7)}
   .seat .stack small{font-size:11px;color:var(--steel);letter-spacing:.11em;text-transform:uppercase;margin-right:5px}
-  .seat .status{display:inline-block;margin-top:6px;padding:2.5px 10px;border-radius:999px;background:linear-gradient(180deg,#2b5c88,#173650);border:1px solid rgba(158,208,248,.45);box-shadow:inset 0 1px 0 rgba(230,244,255,.35),0 2px 6px rgba(0,0,0,.45);color:#e8f4ff;font-size:12px;font-weight:950;letter-spacing:.11em;text-transform:uppercase;position:relative;z-index:1}
+  .seat .status{display:inline-block;margin-top:6px;padding:2.5px 10px;border-radius:999px;background:#000000;border:1px solid rgba(158,208,248,.45);box-shadow:inset 0 1px 0 rgba(230,244,255,.35),0 2px 6px rgba(0,0,0,.45);color:#e8f4ff;font-size:12px;font-weight:950;letter-spacing:.11em;text-transform:uppercase;position:relative;z-index:1}
   .seat.midas{border-color:#e8f2fb;background:#000;box-shadow:0 0 0 2px var(--steel-dark),0 0 36px rgba(124,199,255,.5),0 16px 32px rgba(0,0,0,.68)}
   .seat.midas .name{color:var(--steel)}
   .seat.midas .status{background:linear-gradient(180deg,#a8d8ff,var(--steel));color:#06121e;border-color:#eaf6ff}
@@ -73,7 +73,7 @@
   .seat.out .name{color:#8b98a5}
   .seat.out .stack{color:#aeb9c4}
   .seat.out .status{background:#262e36;color:#aeb9c4;border-color:#3a444f;box-shadow:none}
-  footer{border:1px solid #46617e;background:linear-gradient(170deg,rgba(33,48,64,.92),rgba(7,10,14,.97));border-radius:11px;padding:8px 13px;display:grid;grid-template-columns:152px 1fr;gap:13px;align-items:center;overflow:hidden;box-shadow:inset 0 1px 0 rgba(232,244,255,.18),inset 0 -8px 14px rgba(0,0,0,.45),0 8px 20px rgba(0,0,0,.5)}
+  footer{border:1px solid #46617e;background:linear-gradient(170deg,rgba(0,0,0,.92),rgba(0,0,0,.97));border-radius:11px;padding:8px 13px;display:grid;grid-template-columns:152px 1fr;gap:13px;align-items:center;overflow:hidden;box-shadow:inset 0 1px 0 rgba(232,244,255,.18),inset 0 -8px 14px rgba(0,0,0,.45),0 8px 20px rgba(0,0,0,.5)}
   /* OTHER-TABLES PANEL (Joshua 2026-11-28 22:20 CT): restored after a brief Table-1-only
      pass, at ~80% of its original size. Standings only — names + chip stacks, OUT marked.
      No board cards, no hand text ever render here (footerFor/rosterHtml paint names+stacks). */
@@ -117,7 +117,7 @@
   #stage.hasMinis #minis{display:flex;flex-direction:column;gap:8px;padding:2px}
   .minisBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px}
   .minisBarLabel{font-size:12px;font-weight:950;letter-spacing:.16em;color:var(--steel);text-transform:uppercase;white-space:nowrap}
-  .minisSwitch{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 14px 6px 8px;background:#0d1622;border:1px solid #46617e;border-radius:999px;color:var(--ink);font:inherit;font-size:13px;font-weight:900;letter-spacing:.08em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .minisSwitch{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 14px 6px 8px;background:#000000;border:1px solid #46617e;border-radius:999px;color:var(--ink);font:inherit;font-size:13px;font-weight:900;letter-spacing:.08em;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .minisSwitch .track{position:relative;width:46px;height:26px;flex:0 0 46px;border-radius:999px;background:#262e36;border:1px solid #3a444f}
   .minisSwitch .dot{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#aeb9c4;transition:left .15s ease,background .15s ease}
   .minisSwitch[aria-checked="true"] .track{background:linear-gradient(180deg,#2b5c88,#173650);border-color:rgba(158,208,248,.45)}
@@ -126,7 +126,7 @@
   .minisRow.off{display:none}
   .mini{position:relative;flex:1 1 280px;min-width:min(280px,100%);height:218px;background:#000;border:1px solid #46617e;border-radius:11px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(232,244,255,.14),0 8px 20px rgba(0,0,0,.5)}
   .miniHide{position:absolute;top:6px;right:6px;z-index:8;width:38px;height:38px;border-radius:50%;border:1px solid rgba(158,208,248,.5);background:rgba(5,10,16,.85);color:#e8f4ff;font-size:19px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
-  .miniChip{display:inline-flex;align-items:stretch;flex:0 1 auto;height:44px;border:1px solid #46617e;border-radius:999px;background:#0d1622;overflow:hidden}
+  .miniChip{display:inline-flex;align-items:stretch;flex:0 1 auto;height:44px;border:1px solid #46617e;border-radius:999px;background:#000000;overflow:hidden}
   .miniShow{display:inline-flex;align-items:center;padding:0 4px 0 16px;background:none;border:0;color:var(--ink);font:inherit;font-size:13.5px;font-weight:900;letter-spacing:.05em;cursor:pointer;min-height:44px;white-space:nowrap}
   .miniShow .showWord{color:var(--steel);text-transform:uppercase;font-size:11.5px;letter-spacing:.12em}
   .miniDismiss{width:44px;min-height:44px;background:none;border:0;border-left:1px solid #315d82;color:#b9c9da;font-size:17px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -151,7 +151,7 @@
   .mseat .mname{font-size:11px;font-weight:950;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mseat .mstackrow{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:1px}
   .mseat .mstack{font-size:10.5px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
-  .mseat .mstatus{display:inline-block;margin-top:2px;padding:1px 6px;border-radius:999px;background:linear-gradient(180deg,#2b5c88,#173650);border:1px solid rgba(158,208,248,.45);color:#e8f4ff;font-size:7.5px;font-weight:950;letter-spacing:.09em;text-transform:uppercase}
+  .mseat .mstatus{display:inline-block;margin-top:2px;padding:1px 6px;border-radius:999px;background:#000000;border:1px solid rgba(158,208,248,.45);color:#e8f4ff;font-size:7.5px;font-weight:950;letter-spacing:.09em;text-transform:uppercase}
   .mseat.toact{border-color:#ff5960;background:#2b0407;box-shadow:0 0 0 2px #ff1a22,0 0 10px 2px rgba(255,15,25,.8)}
   .mseat.folded .mname{color:#9fb0bf}
   .mseat.out{border-color:#39434d}
@@ -189,7 +189,7 @@
       <div class="stat"><b id="blinds">—</b><span>Blinds · Level</span></div>
       <div class="stat"><b id="tableHands">—</b><span>Table 1 hands</span></div>
     </div>
-<div id="seatCount" style="display:none;padding:8px 12px;border-radius:8px;background:#0d2f4d;border:1px solid #2f7fc4;color:#e8edf2;font-weight:700;text-align:center;font-size:12.5px;line-height:1.3;max-width:34vw;"></div>
+<div id="seatCount" style="display:none;padding:8px 12px;border-radius:8px;background:#000000;border:1px solid #2f7fc4;color:#e8edf2;font-weight:700;text-align:center;font-size:12.5px;line-height:1.3;max-width:34vw;"></div>
 <script>
 (function(){
   var el=document.getElementById("seatCount");
