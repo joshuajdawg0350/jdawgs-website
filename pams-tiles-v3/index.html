@@ -16,8 +16,8 @@
         color-scheme: dark;
         --bg:#000000;
         --bg2:#000000;
-        --panel:#101827;
-        --panel2:#16223a;
+        --panel:#000000;
+        --panel2:#000000;
         --line:#2b3d5f;
         --ink:#f4f8ff;
         --ink-dim:#c3d3ee;
@@ -74,7 +74,7 @@
       .btn{
         touch-action:none;
         font-family:inherit; font-weight:800; color:var(--ink); cursor:pointer;
-        background:linear-gradient(180deg,#22335a,#141f38);
+        background:#000000;
         border:2px solid #7d9cc6; border-radius:16px;
         min-height:56px; padding:12px 20px; font-size:20px;
         display:inline-flex; align-items:center; justify-content:center; gap:10px;
@@ -83,7 +83,7 @@
       .btn:active{ transform:scale(.97); }
       .btn:focus-visible{ outline:3px solid var(--blue); outline-offset:2px; }
       .btn.primary{
-        background:linear-gradient(180deg,#4fc3ff,#0f7fd6);
+        background:#000000;
         border-color:#e8f6ff; color:#ffffff; text-shadow:0 1px 3px rgba(0,40,80,.55);
         box-shadow:0 6px 22px rgba(53,182,255,.45), inset 0 1px 0 rgba(255,255,255,.5);
       }
@@ -131,7 +131,7 @@
       .card-peace svg{ width:64px; height:64px; filter:drop-shadow(0 0 10px rgba(53,182,255,.8)); }
       .noads{
         margin:14px auto 0; display:inline-block; font-size:23px; font-weight:900; letter-spacing:.4px;
-        color:#fff; background:linear-gradient(180deg,#22335a,#101a30);
+        color:#fff; background:#000000;
         border:2px solid var(--blue); border-radius:999px; padding:9px 22px;
         box-shadow:0 0 20px rgba(53,182,255,.35), inset 0 1px 0 rgba(255,255,255,.15);
       }
@@ -196,7 +196,7 @@
         /* The board sits on a clean dark panel, always: the city glows
            around it, never behind the letters. Readability is the gate. */
         margin:6px 10px 0;
-        background:linear-gradient(180deg, rgba(10,16,30,.90), rgba(6,9,18,.95));
+        background:linear-gradient(180deg, rgba(0,0,0,.90), rgba(0,0,0,.95));
         border:2px solid rgba(95,150,220,.35); border-radius:20px;
         box-shadow:0 10px 30px rgba(0,0,0,.5), inset 0 0 34px rgba(53,182,255,.05);
       }
@@ -307,7 +307,7 @@
       }
       .overlay.show{ display:flex; }
       .card{
-        background:linear-gradient(180deg,#16233d,#0c1425); border:2px solid var(--blue);
+        background:#000000; border:2px solid var(--blue);
         border-radius:24px; padding:28px 24px; text-align:center; max-width:430px; width:100%;
         box-shadow:0 0 44px rgba(53,182,255,.35);
         /* Safe centering: auto margins center the card when it fits
