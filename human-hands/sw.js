@@ -6,10 +6,10 @@
    served stale from the app's own cache. Images/icons stay cache-first
    with a background refresh. Push: job alerts from the HH backend
    (POST /api/push/send) land here and open the board on tap.
-   Version: 2026-11-23-2 (cache hh-app-v2) — bump both on every deploy
+   Version: 2026-11-23-2 (cache hh-app-v3) — bump both on every deploy
    that changes the shell; the version stamp is also printed on
    alerts.html so support can see what a phone is actually serving. */
-const CACHE = 'hh-app-v2';
+const CACHE = 'hh-app-v3';
 const VERSION = '2026-11-23-2';
 const SHELL = [
   '/human-hands/board.html',
