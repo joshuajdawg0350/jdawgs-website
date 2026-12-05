@@ -2616,6 +2616,7 @@ function chooseEvent(index){
 function endGame(){
   S.gameOver = true; S.screen = "over"; S.pendingEvent = null; S.pendingBoss = null; S.eventQueue = [];
   const nw = netWorth();
+  if(window.HC_HS)HC_HS.offer('hc1',nw);
   if(S.health <= 0) S.endNote = "You woke up in a hospital bed. The hustle is over — the debt collectors get the coat, the stash, and the story.";
   else if(S.declinedLoan) S.endNote = "You looked at the Shark's money and walked away from it. No loan, no lifeline — the run ends with your pride intact and the Charger up on blocks.";
   else if(S.brokeOut) S.endNote = "Flat broke — and the Shark doesn't ask twice. The one lifeline was already spent, so the street keeps what's left.";
@@ -4272,5 +4273,6 @@ refresh();
 </style>
 <a id="arcadeBackBtn" href="https://digitaldollarstore.org/arcade/" aria-label="Back to the Hustle City Arcade">&#8592; BACK TO ARCADE</a>
 <!-- /ARCADE-BACK-BTN -->
+<script src="https://digitaldollarstore.org/arcade/hs.js"></script>
 </body>
 </html>
