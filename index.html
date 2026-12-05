@@ -93,18 +93,28 @@ html body.jdchat-dock #jdchat-btn{width:auto;height:auto;min-height:56px;padding
    ends, title, video, pitch, price and buy button all swap together
    to the next product. No half-states. */
 .rot-title{font-family:var(--font-display);font-weight:800;font-stretch:118%;letter-spacing:-.01em;line-height:1.02;font-size:clamp(2rem,6.4vw,3.1rem);margin:0 auto 1.2rem;max-width:760px;color:#fff;text-transform:uppercase;text-align:center}
-.adwin{background:#000000;border:2px solid rgba(0,150,255,.55);border-radius:18px;padding:1.4rem 1.4rem 1.6rem;margin:0 auto;max-width:760px;box-shadow:0 14px 44px rgba(0,0,0,.6)}
+/* Window shrunk 30% (Joshua, 2026-12-04): max-width 760px -> 532px. */
+.adwin{background:#000000;border:2px solid rgba(0,150,255,.55);border-radius:18px;padding:1.4rem 1.4rem 1.6rem;margin:0 auto;max-width:532px;box-shadow:0 14px 44px rgba(0,0,0,.6)}
 .adwin .aw-video{display:block;width:100%;height:auto;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.14)}
+.adwin .aw-vwrap{position:relative}
+.adwin .aw-sound{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:.45rem;background:rgba(0,0,0,.82);color:#fff;border:1.5px solid rgba(255,255,255,.65);border-radius:999px;padding:.5rem .85rem;font-family:var(--font-body);font-weight:700;font-size:.88rem;line-height:1;cursor:pointer}
+.adwin .aw-sound svg{display:block;width:18px;height:18px;fill:currentColor}
+.adwin .aw-sound .ic-on{display:none}
+.adwin .aw-sound.on{background:#fff;color:#000;border-color:#fff}
+.adwin .aw-sound.on .ic-on{display:block}
+.adwin .aw-sound.on .ic-off{display:none}
+.adwin .aw-sound .aw-sound-state{font-weight:800;text-transform:uppercase;font-size:.74rem;letter-spacing:.06em}
 .adwin .aw-pitch{margin:1.05rem 0 0;font-size:1.06rem;line-height:1.55;color:#D7DEE9}
 .adwin .aw-pitch strong{color:#fff}
 .adwin .aw-price{font-family:var(--font-display);font-weight:800;font-size:clamp(1.7rem,4.6vw,2.2rem);color:#fff;margin:1.15rem 0 .2rem}
 .adwin .aw-price small{font-family:var(--font-body);font-weight:500;font-size:.85rem;color:#D7DEE9;letter-spacing:.04em}
-.aw-buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:84px;margin-top:1rem;padding:1.1rem 1rem;background:#0096FF;color:#FFFFFF;font-family:var(--font-display);font-weight:800;font-size:clamp(1.45rem,5vw,1.9rem);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;border-radius:14px;border:2px solid #6FC3FF;box-shadow:0 10px 30px rgba(0,150,255,.35);text-align:center}
-.aw-buy:hover{background:#1FA2FF;color:#FFFFFF}
+/* Buy button halved + white with black writing (Joshua, 2026-12-04). */
+.aw-buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin-top:1rem;padding:.55rem .5rem;background:#FFFFFF;color:#000000;font-family:var(--font-display);font-weight:800;font-size:clamp(.73rem,2.5vw,.95rem);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;border-radius:14px;border:2px solid #6FC3FF;box-shadow:0 10px 30px rgba(0,150,255,.35);text-align:center}
+.aw-buy:hover{background:#000000;color:#FFFFFF}
 .aw-buy:active{transform:translateY(1px)}
 .adwin .aw-try{display:block;margin-top:.95rem;text-align:center;font-weight:700;font-size:1rem;color:#6FC3FF;text-decoration:none}
 .adwin .aw-try:hover{text-decoration:underline}
-@media (max-width:640px){.adwin{padding:1.1rem 1rem 1.3rem}.prompt-ads{padding:2.5rem 0 2.75rem}}
+@media (max-width:640px){.adwin{padding:1.1rem 1rem 1.3rem;width:70%}.prompt-ads{padding:2.5rem 0 2.75rem}}
 ::selection{background:#39c2ff;color:#05080e}
 </style>
 <script type="application/ld+json">
@@ -289,9 +299,16 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
          swap the two "video" paths in the rotator data when the files are relayed. -->
     <h2 class="rot-title" id="rotTitle">10-Question Prompt Builder</h2>
     <article class="adwin" id="adWindow">
+      <div class="aw-vwrap">
       <video class="aw-video" id="rotVideo" autoplay muted playsinline controls preload="auto" poster="assets/ad-prompt-builder-1024x576.png">
         <source id="rotSource" src="assets/video/prompt-builder-30s.mp4" type="video/mp4">
       </video>
+      <button type="button" class="aw-sound" id="awSoundBtn" aria-pressed="false" aria-label="Turn the commercial sound on or off">
+        <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8l6 8M22 8l-6 8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span>Sound</span><span class="aw-sound-state" id="awSoundState">Off</span>
+      </button>
+      </div>
       <p class="aw-pitch" id="rotPitch">Say what you want to make in plain words, answer <strong>10 questions</strong>, and get an <strong>expert-grade prompt</strong> back — then keep building on it, round after round in the <strong>Build-On Studio</strong>, until it&rsquo;s one big prompt that&rsquo;s exactly right. Save it, copy it whole, paste it into any AI. <strong>Free to try</strong> — no account, no install, nothing leaves your device.</p>
       <p class="aw-price" id="rotPrice">$2.99 <small>one time · not a subscription · yours forever</small></p>
       <a class="aw-buy" id="rotBuy" href="https://buy.stripe.com/cNi9AT8Kl0jO2tL5OZ3kt0N">Tap Here to Buy — 10-Question Prompt Builder</a>
@@ -320,8 +337,17 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
   var title=document.getElementById('rotTitle'), video=document.getElementById('rotVideo'),
       source=document.getElementById('rotSource'), pitch=document.getElementById('rotPitch'),
       price=document.getElementById('rotPrice'), buy=document.getElementById('rotBuy'),
-      tryLink=document.getElementById('rotTry'), idx=0, fallback=null, soundOn=false;
+      tryLink=document.getElementById('rotTry'), idx=0, fallback=null, soundOn=false,
+      soundBtn=document.getElementById('awSoundBtn'), soundState=document.getElementById('awSoundState'),
+      autoSoundDone=false;
   if(!title||!video||!buy) return;
+  /* One place that owns the sound state: the video's mute flag and the
+     SOUND button on the player always agree. */
+  function setSound(on){
+    soundOn=on; video.muted=!on; if(on) video.volume=1;
+    if(soundBtn){ soundBtn.classList.toggle('on',on); soundBtn.setAttribute('aria-pressed',on?'true':'false'); }
+    if(soundState) soundState.textContent=on?'On':'Off';
+  }
   function show(i){
     idx=i; var p=PRODUCTS[i];
     /* Swap EVERYTHING in one synchronous pass — title, commercial, pitch,
@@ -343,8 +369,24 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
   function next(){ show((idx+1)%PRODUCTS.length); }
   video.addEventListener('ended',next);
   video.addEventListener('error',function(){ clearTimeout(fallback); fallback=setTimeout(next,45000); },true);
-  /* Tap = sound on (standard browser rule: muted autoplay, sound on tap). */
-  video.addEventListener('click',function(){ soundOn=true; video.muted=false; if(video.paused){ var pr=video.play(); if(pr&&pr.catch) pr.catch(function(){}); } });
+  /* Browsers forbid sound before the visitor interacts, so the commercial
+     autoplays muted — then the FIRST tap or keypress anywhere on the page
+     turns the sound on (Joshua, 2026-12-04). Only the first one: if the
+     visitor later mutes with the SOUND button, page taps stay out of it. */
+  function firstTouch(e){
+    if(autoSoundDone) return;
+    if(e.target&&e.target.closest&&e.target.closest('#awSoundBtn')) return;
+    autoSoundDone=true; setSound(true);
+  }
+  document.addEventListener('pointerdown',firstTouch);
+  document.addEventListener('keydown',firstTouch);
+  /* The SOUND button on the player toggles mute both ways. */
+  if(soundBtn) soundBtn.addEventListener('click',function(e){
+    e.stopPropagation(); autoSoundDone=true; setSound(!soundOn);
+    if(video.paused){ var pr=video.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+  });
+  /* Tap on the commercial itself = sound on too. */
+  video.addEventListener('click',function(){ autoSoundDone=true; setSound(true); if(video.paused){ var pr=video.play(); if(pr&&pr.catch) pr.catch(function(){}); } });
   show(0);
 })();
 </script>
