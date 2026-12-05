@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-05T23:04:09.753Z",
+ "updatedAt": "2026-12-05T23:50:37.746Z",
  "mode": "real",
  "date": "2026-12-05",
  "status": "inviting",
@@ -16,18 +16,37 @@
  "tables": [
   {
    "id": 1,
-   "seats": [],
+   "seats": [
+    {
+     "name": "Theresa",
+     "kind": "human",
+     "house": false,
+     "stack": 0,
+     "status": "out",
+     "reentered": false
+    }
+   ],
    "handsPlayed": 0,
    "buttonName": null,
    "currentHand": null
   }
  ],
- "seats": [],
+ "seats": [
+  {
+   "name": "Theresa",
+   "kind": "human",
+   "house": false,
+   "table": 1,
+   "stack": 0,
+   "status": "out",
+   "reentered": false
+  }
+ ],
  "fieldRatio": {
   "outside": 0,
   "house": 0,
   "test": 0,
-  "human": 0
+  "human": 1
  },
  "waitlist": [],
  "currentHand": null,
