@@ -2305,6 +2305,7 @@ function titleFor(nw){
 function showOverScreen(fate,note){
  recordBest();
  const nw=netWorth();
+ if(window.HC_HS)HC_HS.offer('hc2',nw);
  const art=$("#overArt");
  if(fate==="win"){ art.src="assets/lm-king-poster.webp"; art.alt="King Balsey dethroned — the crown is yours"; }
  else if(fate==="blocks"){ art.src="assets/charger-blocks.webp"; art.alt="Your black Charger up on blocks behind a chain-link fence — wheels gone, paint fading"; }
@@ -2779,5 +2780,6 @@ loadBest(); refreshBest();
 </style>
 <a id="arcadeBackBtn" href="https://digitaldollarstore.org/arcade/" aria-label="Back to the Hustle City Arcade">&#8592; BACK TO ARCADE</a>
 <!-- /ARCADE-BACK-BTN -->
+<script src="https://digitaldollarstore.org/arcade/hs.js"></script>
 </body>
 </html>
