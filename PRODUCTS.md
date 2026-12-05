@@ -41,13 +41,16 @@ catalogs, llms files, social posts, video descriptions). If a surface says
   "Don't post it for 299 anywhere… and anywhere it is fix it"), every website
   surface now SAYS $19.99 (swept and deployed 2026-12-05: homepage price list,
   realism-generator product page, proof page, reseller page, Q-Day Ledger
-  cross-promo, both llms files, DDS index + catalog + llms). SUPERSEDED: the
-  earlier rule in this file ("every surface must keep saying $2.99 until the
-  Stripe price exists") no longer applies. INTERNAL NOTE: the Stripe register
-  still charges **$2.99** on the existing buy link — the $19.99 price/link is
-  being created in the Stripe dashboard flip (separate job in progress); buy
-  links swap to the new link when it exists. Gumroad stays $2.99 (settled,
-  separate ruling — not a website surface).
+  cross-promo, both llms files, DDS index + catalog + llms + arcade card).
+  SUPERSEDED: the earlier rule in this file ("every surface must keep saying
+  $2.99 until the Stripe price exists") no longer applies. **Stripe flip DONE
+  (2026-12-05):** the live buy link is the $19.99 link
+  https://buy.stripe.com/9B6fZh8Kl6Ic0lDfpz3ku2L — it is on every website
+  surface (homepage, realism-generator, proof page, DDS index/catalog/arcade).
+  The old link https://buy.stripe.com/cNi9AT8Kl0jO2tL5OZ3kt0N is DEACTIVATED
+  and accepts no payment; the proof page's older second Master link
+  (00waEX3q1d6A1pH7X73kt0W) was retired onto the new link in the same sweep.
+  Gumroad stays $2.99 (settled, separate ruling — not a website surface).
 - Cross-Platform: $29.99 one time, live and verified.
 - Prompt Generator (the Space): no storefront price on the websites.
 
