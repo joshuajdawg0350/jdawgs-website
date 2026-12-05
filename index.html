@@ -109,73 +109,33 @@ html body.jdchat-dock #jdchat-btn{width:auto;height:auto;min-height:56px;padding
 .adwin .aw-price{font-family:var(--font-display);font-weight:800;font-size:clamp(1.7rem,4.6vw,2.2rem);color:#fff;margin:1.15rem 0 .2rem}
 .adwin .aw-price small{font-family:var(--font-body);font-weight:500;font-size:.85rem;color:#D7DEE9;letter-spacing:.04em}
 /* Buy button halved + white with black writing (Joshua, 2026-12-04). */
-.aw-buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin-top:1rem;padding:.55rem .5rem;background:#FFFFFF;color:#000000;font-family:var(--font-display);font-weight:800;font-size:clamp(.73rem,2.5vw,.95rem);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;border-radius:14px;border:2px solid #6FC3FF;box-shadow:0 10px 30px rgba(0,150,255,.35);text-align:center}
+.aw-buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:1rem;padding:.55rem .5rem;background:#FFFFFF;color:#000000;font-family:var(--font-display);font-weight:800;font-size:clamp(.85rem,3.4vw,.95rem);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;border-radius:14px;border:2px solid #6FC3FF;box-shadow:0 10px 30px rgba(0,150,255,.35);text-align:center}
 .aw-buy:hover{background:#000000;color:#FFFFFF}
 .aw-buy:active{transform:translateY(1px)}
 .adwin .aw-try{display:block;margin-top:.95rem;text-align:center;font-weight:700;font-size:1rem;color:#6FC3FF;text-decoration:none}
 .adwin .aw-try:hover{text-decoration:underline}
-@media (max-width:640px){.adwin{padding:1.1rem 1rem 1.3rem;width:70%}.prompt-ads{padding:2.5rem 0 2.75rem}}
+@media (max-width:640px){.adwin{padding:1.1rem 1rem 1.3rem}.prompt-ads{padding:2.5rem 0 2.75rem}}
+/* ---- On-video label (Joshua, 2026-12-05: "you forgot the label") ----
+   The playing commercial carries its own name + price tag ON the
+   video, swapping with the commercial — the product on screen is
+   identified at every moment, even when the title above the window
+   has scrolled off a phone screen. */
+.adwin .aw-tag{position:absolute;left:10px;bottom:10px;z-index:3;display:inline-flex;align-items:center;background:rgba(0,0,0,.85);color:#fff;border:1.5px solid rgba(111,195,255,.85);border-radius:999px;padding:.45rem .8rem;font-family:var(--font-body);font-weight:700;font-size:.85rem;line-height:1;pointer-events:none;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.adwin .aw-tag{font-size:.76rem;padding:.4rem .65rem}}
+/* Anchor jumps land below the fixed header, not under it. */
+section[id]{scroll-margin-top:84px}
 ::selection{background:#39c2ff;color:#05080e}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"J-Dawgs Industries LLC","alternateName":["J-DAWGS INDUSTRIES","JDawgs Industries","J-Dawgs"],"founder":{"@type":"Person","name":"Joshua Dawson"},"address":{"@type":"PostalAddress","addressLocality":"Springfield","addressRegion":"MO","addressCountry":"US"},"email":"joshuajdawg0350@gmail.com","sameAs":["https://linktr.ee/jdawgs","https://jdawgs.gumroad.com","https://github.com/joshuajdawg0350","https://muse.ai/s/ai-tool-store-xng6xkxwjkxl2xab/UoF72OkKI7j33Q2ITxmrZyIr4nv40QtYfj2AgESh_k8","https://jdawgsindustries.com/human-hands/","https://muse.ai/s/j-dawgs-agent-exchange-ih6xlnihzxdhxc/ZbleqxFHRE0NcswaBkyN13y9lLp5rPAgHTb6t8ii-PY","https://muse.ai/s/selling-website-xij6xkxuxkxy7cxxo/6OdKXk-tcAnCrK8M-DuEiyYuKf0AK24A1EeWn9CrFYI"]}
 </script>
 <style>
-.dsheet{--dsBar:#000000;--dsBg:#000000;--dsLine:#0096ff;--dsInk:#93a1b5;--dsChev:#6fc3ff}
-/* #live-hands keeps its .band top border inside the sheet (site.css .band:first-child would otherwise drop it) */
-#dsheetBody #live-hands{border-top:1px solid var(--line)}
-/* The pull-up IS Human Hands live (Joshua's order, 2026-11-29):
-   the real board renders inside the sheet in this frame. */
+/* Human Hands live board — in the page, in order. (It used to live
+   inside the pull-up drag sheet; the sheet was retired in the
+   one-page rebuild, Joshua 2026-12-05.) */
 .hh-live-frame{margin-top:1.4rem}
 .hh-live-frame iframe{display:block;width:100%;height:640px;border:1px solid var(--line);border-radius:12px;background:#000}
-/* ============================================================
-   DRAG SHEET KIT — the Funny Maps pattern for document pages
-   (Joshua's order, 2026-11-20). Mobile only (<900px): the long
-   content lives in a fixed bottom sheet with a chrome drag
-   handle and three snap stops — full 72% / half 42% / collapsed
-   (handle only). Drag, flick, or tap the handle. Desktop and
-   no-JS: the sheet is plain document flow, identical to before.
-   Per-surface colors come from CSS vars set in the page:
-     --dsBar  handle bar background      --dsBg   sheet body background
-     --dsLine top border / accent color  --dsInk  hint text color
-     --dsChev chevron color
-   ============================================================ */
-.dsheet-handle{display:none}
-@media (max-width:899px){
-  html.js .dsheet{position:fixed;left:0;right:0;bottom:0;z-index:900;
-    height:var(--dsH,58px);max-height:100dvh;display:flex;flex-direction:column;
-    background:var(--dsBg,#000000);border-top:2px solid var(--dsLine,#0096ff);
-    border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.55);
-    transition:height .3s ease;overflow:hidden}
-  html.js .dsheet.dragging{transition:none}
-  /* Handle enlarged (Joshua's order, 2026-11-29): a 56px bar with a
-     big glowing center tab and an up-chevron on it, MORE ↑ in white
-     at the left and a 24px chevron at the right — unmistakably a
-     pull-up, and easy to hit with a thumb. Behavior unchanged. */
-  html.js .dsheet-handle{flex:0 0 auto;height:56px;display:flex;align-items:center;justify-content:center;
-    position:relative;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;
-    background:var(--dsBar,#000000)}
-  html.js .dsheet-handle:active{cursor:grabbing}
-  html.js .dsheet-grip{position:relative;width:128px;height:14px;border-radius:7px;
-    background:linear-gradient(180deg,#fdfefe,#a9c4de 50%,#63798f);
-    box-shadow:0 0 0 2px rgba(0,150,255,.55),0 0 16px rgba(0,150,255,.65),0 1px 2px rgba(0,0,0,.6)}
-  html.js .dsheet-grip::before{content:"▲";position:absolute;left:50%;bottom:calc(100% + 4px);
-    transform:translateX(-50%);font-size:12px;line-height:1;color:var(--dsChev,#6fc3ff);
-    text-shadow:0 0 8px rgba(0,150,255,.8)}
-  html.js .dsheet-hint{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:13px;
-    letter-spacing:1.6px;color:#ffffff;font-weight:800}
-  html.js .dsheet-hint::after{content:" ↑";color:var(--dsChev,#6fc3ff)}
-  html.js .dsheet-chev{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:24px;line-height:1;
-    color:var(--dsChev,#6fc3ff);transition:transform .3s ease}
-  html.js .dsheet.collapsed .dsheet-chev{transform:translateY(-50%) rotate(180deg)}
-  html.js .dsheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
-    overscroll-behavior:contain}
-  html.js body{padding-bottom:58px}
-}
-@media (min-width:900px){
-  .dsheet-handle{display:none!important}
-}
-
+@media (max-width:640px){.hh-live-frame iframe{height:520px}}
 </style>
 <style>
 /* ---- Homepage header menu (Joshua's order, 2026-11-25) ----
@@ -223,15 +183,14 @@ header.site-header .nav-toggle:hover{background:rgba(94,168,232,.20)}
 <style>
 /* ---- Hints of red (Joshua's order, 2026-11-29) ----
    Steel blue stays the primary accent; red is a sparing
-   secondary, four small touches only: the hero eyebrow's
-   leading rule, a short rule under the hero headline, the
-   live dot inside the "Live now" badge, and the pull-up
-   tab's chevron. No red backgrounds, no red text blocks. */
+   secondary, three small touches only: the hero eyebrow's
+   leading rule, a short rule under the hero headline, and the
+   live dot inside the "Live now" badge. No red backgrounds,
+   no red text blocks. */
 .hh-first .eyebrow::before{background:#E5322D}
 .hh-first h1::after{content:"";display:block;width:4.5rem;height:4px;border-radius:2px;background:#E5322D;margin-top:1.1rem}
 .tile .badge{border-color:rgba(229,50,45,.55)}
 .tile .badge::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#E5322D;margin-right:.45rem;vertical-align:1px;box-shadow:0 0 6px rgba(229,50,45,.8)}
-html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.55)}
 </style>
 </head>
 <body>
@@ -300,7 +259,7 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
     <h2 class="rot-title" id="rotTitle">10-Question Prompt Builder</h2>
     <article class="adwin" id="adWindow">
       <div class="aw-vwrap">
-      <video class="aw-video" id="rotVideo" autoplay muted playsinline controls preload="auto" poster="assets/ad-prompt-builder-1024x576.png">
+      <video class="aw-video" id="rotVideo" autoplay muted playsinline preload="auto" poster="assets/ad-prompt-builder-1024x576.png">
         <source id="rotSource" src="assets/video/prompt-builder-30s.mp4" type="video/mp4">
       </video>
       <button type="button" class="aw-sound" id="awSoundBtn" aria-pressed="false" aria-label="Turn the commercial sound on or off">
@@ -308,6 +267,7 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
         <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
         <span>Sound</span><span class="aw-sound-state" id="awSoundState">Off</span>
       </button>
+      <span class="aw-tag" id="rotTag">10-Question Prompt Builder · $2.99</span>
       </div>
       <p class="aw-pitch" id="rotPitch">Say what you want to make in plain words, answer <strong>10 questions</strong>, and get an <strong>expert-grade prompt</strong> back — then keep building on it, round after round in the <strong>Build-On Studio</strong>, until it&rsquo;s one big prompt that&rsquo;s exactly right. Save it, copy it whole, paste it into any AI. <strong>Free to try</strong> — no account, no install, nothing leaves your device.</p>
       <p class="aw-price" id="rotPrice">$2.99 <small>one time · not a subscription · yours forever</small></p>
@@ -339,7 +299,7 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
       price=document.getElementById('rotPrice'), buy=document.getElementById('rotBuy'),
       tryLink=document.getElementById('rotTry'), idx=0, fallback=null, soundOn=false,
       soundBtn=document.getElementById('awSoundBtn'), soundState=document.getElementById('awSoundState'),
-      autoSoundDone=false;
+      tag=document.getElementById('rotTag');
   if(!title||!video||!buy) return;
   /* One place that owns the sound state: the video's mute flag and the
      SOUND button on the player always agree. */
@@ -353,6 +313,7 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
     /* Swap EVERYTHING in one synchronous pass — title, commercial, pitch,
        price and buy button change together, never in a half-state. */
     title.textContent=p.name;
+    if(tag) tag.textContent=p.name+' · '+p.price;
     pitch.innerHTML=p.pitch;
     price.innerHTML=p.price+' <small>one time · not a subscription · yours forever</small>';
     buy.href=p.buy; buy.textContent='Tap Here to Buy \u2014 '+p.name;
@@ -369,31 +330,130 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
   function next(){ show((idx+1)%PRODUCTS.length); }
   video.addEventListener('ended',next);
   video.addEventListener('error',function(){ clearTimeout(fallback); fallback=setTimeout(next,45000); },true);
-  /* Browsers forbid sound before the visitor interacts, so the commercial
-     autoplays muted — then the FIRST tap or keypress anywhere on the page
-     turns the sound on (Joshua, 2026-12-04). Only the first one: if the
-     visitor later mutes with the SOUND button, page taps stay out of it. */
-  function firstTouch(e){
-    if(autoSoundDone) return;
-    if(e.target&&e.target.closest&&e.target.closest('#awSoundBtn')) return;
-    autoSoundDone=true; setSound(true);
-  }
-  document.addEventListener('pointerdown',firstTouch);
-  document.addEventListener('keydown',firstTouch);
-  /* The SOUND button on the player toggles mute both ways. */
+  /* SOUND LAW (Joshua, 2026-12-05: "Turn it off"): the commercials are
+     SILENT. They autoplay muted and stay muted while they rotate. The
+     only way sound ever comes on is the visitor deliberately tapping
+     the SOUND button on the player — no page tap, no keypress, and no
+     tap on the video itself unmutes anything, ever. The SOUND button
+     toggles mute both ways and is the one owner of the sound state. */
   if(soundBtn) soundBtn.addEventListener('click',function(e){
-    e.stopPropagation(); autoSoundDone=true; setSound(!soundOn);
+    e.stopPropagation(); setSound(!soundOn);
     if(video.paused){ var pr=video.play(); if(pr&&pr.catch) pr.catch(function(){}); }
   });
-  /* Tap on the commercial itself = sound on too. */
-  video.addEventListener('click',function(){ autoSoundDone=true; setSound(true); if(video.paused){ var pr=video.play(); if(pr&&pr.catch) pr.catch(function(){}); } });
   show(0);
 })();
 </script>
 
-<div class="dsheet" id="dsheet" data-default="collapsed">
-  <div class="dsheet-handle" id="dsheetHandle" role="button" tabindex="0" aria-label="Drag up to see more, drag down to put it away. Tap to open or close."><span class="dsheet-hint">MORE</span><span class="dsheet-grip"></span><span class="dsheet-chev">▾</span></div>
-  <div class="dsheet-body" id="dsheetBody">
+<!-- ONE PAGE (Joshua, 2026-12-05): the pull-up drag sheet is retired.
+     Everything lives in the page, in order, on every screen size. -->
+
+<section class="band shop" id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Products — the price list</p>
+      <h2>What we sell, what it costs</h2>
+      <p class="lead">Every price here is the price at the register: one payment, no subscriptions, yours forever. And the standing deal on everything we sell — if we can&rsquo;t fix it, we will refund you.</p>
+    </div>
+    <div class="rows">
+      <article class="product">
+        <div class="p-body">
+          <h3>10-Question Prompt Builder</h3>
+          <p>Say what you want to make in plain words, answer 10 questions, and get an expert-grade prompt back — then keep building on it in the Build-On Studio. Free to try: no account, no install, nothing leaves your device.</p>
+          <p><a href="realism-generator/">Try it free first — see it run →</a></p>
+        </div>
+        <div class="p-buy">
+          <p class="p-price">$2.99<small>One time · Yours forever</small></p>
+          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/cNi9AT8Kl0jO2tL5OZ3kt0N">Buy — Prompt Builder</a>
+        </div>
+      </article>
+      <article class="product">
+        <div class="p-body">
+          <h3>Cross-Platform AI Prompt Generator</h3>
+          <p>State any goal once and get an expert-grade prompt formatted for the AI that does the work — whichever one you use — with the 30-engine Master Workbench, the Prompt Translator, the Chain Builder, Critique &amp; Upgrade, and Library 2.0. Free to try.</p>
+          <p><a href="universal-generator/">Try it free first — see it run →</a></p>
+        </div>
+        <div class="p-buy">
+          <p class="p-price">$29.99<small>One time · Yours forever</small></p>
+          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/9B6aEX1hT0jO9Wdcdn3ku2J">Buy — Cross-Platform</a>
+        </div>
+      </article>
+      <article class="product">
+        <div class="p-body">
+          <h3>The Everything Stack</h3>
+          <p>One full pass through every priced tool on the AI Tool Store shelf today — auditors, checkers, repair benches and pre-flight guards that run in your browser. Priced tools run $0.50–$1.00 per use; the Stack is the whole shelf in one payment.</p>
+          <p><a href="ai-tool-store.html">About the AI Tool Store →</a></p>
+        </div>
+        <div class="p-buy">
+          <p class="p-price">$19.99<small>One time · Yours forever</small></p>
+          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/3cI9AT1hT4A47O5b9j3ks00">Buy — Everything Stack</a>
+        </div>
+      </article>
+      <article class="product">
+        <div class="p-body">
+          <h3>Digital Dollar Store</h3>
+          <p>Our games, apps and tools store — Hustle City games, Funny Maps, Lil Spotters and more. Everything on the shelf is $1.</p>
+          <p><a href="http://digitaldollarstore.org/">Browse the shelf →</a></p>
+        </div>
+        <div class="p-buy">
+          <p class="p-price">$1<small>Everything · One dollar</small></p>
+          <a class="btn btn-primary btn-sm" href="http://digitaldollarstore.org/">Visit the Digital Dollar Store</a>
+        </div>
+      </article>
+    </div>
+    <div class="sec-head" style="margin-top:3.5rem">
+      <p class="eyebrow">Services — done for you</p>
+      <h2>The Sprint, and the services inside it</h2>
+      <p class="lead">Fixed prices, quoted once, every fact sourced. Bought separately the three Sprint services run $487 — the bundle is $449.</p>
+    </div>
+    <div class="rows">
+      <article class="product">
+        <div class="p-body">
+          <h3>The Sprint — all three services, one bundle</h3>
+          <p>AI Setup, Business Video and Listing Refresh, done for you in one run. Straightforward work, a clear guarantee, and the whole job priced before it starts.</p>
+          <p><a href="sprint/">See the Sprint — what you get →</a></p>
+        </div>
+        <div class="p-buy">
+          <p class="p-price">$449<small>Bundle · $487 separately</small></p>
+          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/3cIbJ1aSt3w02tLfpz3ku2E">Buy — The Sprint</a>
+        </div>
+      </article>
+      <article class="product">
+        <div class="p-body">
+          <h3>AI Setup</h3>
+          <p>Your AI tools set up and working for your business — accounts, prompts and workflows, done for you. Part of the Sprint, or on its own.</p>
+          <p><a href="sprint/">See it in the Sprint →</a></p>
+        </div>
+        <div class="p-buy">
+          <p class="p-price">$299<small>One time</small></p>
+          <a class="btn btn-ghost btn-sm" href="sprint/">AI Setup — details</a>
+        </div>
+      </article>
+      <article class="product">
+        <div class="p-body">
+          <h3>Business Video</h3>
+          <p>A finished video for your business — made, checked, and delivered ready to post. Part of the Sprint, or on its own.</p>
+          <p><a href="sprint/">See it in the Sprint →</a></p>
+        </div>
+        <div class="p-buy">
+          <p class="p-price">$149<small>One time</small></p>
+          <a class="btn btn-ghost btn-sm" href="sprint/">Business Video — details</a>
+        </div>
+      </article>
+      <article class="product">
+        <div class="p-body">
+          <h3>Mini-Movie</h3>
+          <p>A short finished movie, made for you — your people, your story, our studio. Tell us what you have in mind and we will quote the exact job before any money moves.</p>
+          <p><a href="mailto:joshuajdawg0350@gmail.com?subject=Mini-Movie">Ask about a Mini-Movie →</a></p>
+        </div>
+        <div class="p-buy">
+          <p class="p-price">$79<small>One time</small></p>
+          <a class="btn btn-ghost btn-sm" href="mailto:joshuajdawg0350@gmail.com?subject=Mini-Movie">Mini-Movie — ask us</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="live-hands">
   <div class="wrap">
     <p class="eyebrow">Human Hands · Live now</p>
@@ -574,6 +634,21 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
 
 </main>
 
+<section class="band" id="contact">
+  <div class="wrap">
+    <div class="pass-band">
+      <p class="eyebrow">Contact</p>
+      <h2>Talk to us</h2>
+      <p class="lead">A question, a job for Human Hands, or a problem with anything we sold — one email or one call reaches us. J-Dawgs Industries LLC, Springfield, Missouri.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:joshuajdawg0350@gmail.com">joshuajdawg0350@gmail.com</a>
+        <a class="btn btn-ghost" href="tel:+14173240216">Call or text (417) 324-0216</a>
+        <a class="btn btn-ghost" href="support.html">Support &amp; the Fix-It Guarantee</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="site-footer">
   <div class="wrap">
     <div class="cols">
@@ -633,8 +708,6 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
     <p class="foot-note">No ads. Nothing on this site tracks you. © 2026 Joshua Dawson · J-Dawgs Industries LLC, Springfield, MO.</p>
   </div>
 </footer>
-  </div>
-</div>
 
 <script>
 document.querySelectorAll('.jd-list-form').forEach(function(f){
@@ -661,156 +734,6 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script src="jdawgs-chat.js" defer></script>
-<script>
-/* ============================================================
-   DRAG SHEET KIT — behavior (the Funny Maps pattern, Joshua
-   2026-11-20). Pointer drag on the handle with velocity flick
-   detection; tap toggles collapsed/open; stops full 72% /
-   half 42% / collapsed (handle only). Default stop comes from
-   the sheet's data-default attribute ("collapsed" unless the
-   surface sets otherwise). Anchor links into the sheet open it
-   and scroll its body. The JDawgs chat button/panel, when
-   present, rides on top of the sheet's top edge.
-   Exposes window.__dsheet = { open(name), snap() }.
-   ============================================================ */
-(function () {
-  'use strict';
-  var sheet = document.getElementById('dsheet');
-  var handle = document.getElementById('dsheetHandle');
-  var body = document.getElementById('dsheetBody');
-  if (!sheet || !handle || !body) return;
-  var narrow = window.matchMedia('(max-width: 899px)');
-  var FRAC = { full: 0.72, half: 0.42 };
-  var ORDER = ['collapsed', 'half', 'full'];
-  var snap = sheet.getAttribute('data-default') || 'collapsed';
-  if (ORDER.indexOf(snap) === -1) snap = 'collapsed';
-  var lastOpen = snap === 'collapsed' ? 'half' : snap, drag = null;
 
-  function vh() { return window.innerHeight || document.documentElement.clientHeight; }
-  function collapsedH() { return handle.offsetHeight + 2; }
-  function snapPx(name) { return name === 'collapsed' ? collapsedH() : Math.round(FRAC[name] * vh()); }
-  function curH() { return sheet.getBoundingClientRect().height; }
-
-  var chatBtn = null, chatPanel = null;
-  function rideChat(h) {
-    if (!chatBtn) chatBtn = document.getElementById('jdchat-btn');
-    if (!chatPanel) chatPanel = document.getElementById('jdchat-panel');
-    if (chatBtn) chatBtn.style.bottom = (h + 10) + 'px';
-    if (chatPanel) chatPanel.style.bottom = (h + 66) + 'px';
-  }
-  function unrideChat() {
-    if (chatBtn) { chatBtn.style.bottom = ''; chatBtn = null; }
-    if (chatPanel) { chatPanel.style.bottom = ''; chatPanel = null; }
-  }
-
-  function applySnap(name) {
-    snap = name;
-    if (name !== 'collapsed') lastOpen = name;
-    sheet.classList.toggle('collapsed', name === 'collapsed');
-    sheet.style.setProperty('--dsH', snapPx(name) + 'px');
-    if (narrow.matches) rideChat(snapPx(name)); else unrideChat();
-  }
-  function nearest(h) {
-    var best = ORDER[0], bd = Infinity;
-    for (var i = 0; i < ORDER.length; i++) {
-      var d = Math.abs(snapPx(ORDER[i]) - h);
-      if (d < bd) { bd = d; best = ORDER[i]; }
-    }
-    return best;
-  }
-  function stepped(name, dir) {
-    var i = ORDER.indexOf(name) + dir;
-    return ORDER[Math.max(0, Math.min(ORDER.length - 1, i))];
-  }
-
-  handle.addEventListener('pointerdown', function (e) {
-    if (!narrow.matches) return;
-    drag = { id: e.pointerId, startY: e.clientY, startH: curH(),
-             lastY: e.clientY, lastT: performance.now(), vel: 0, moved: 0 };
-    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
-    sheet.classList.add('dragging');
-    e.preventDefault();
-  });
-  handle.addEventListener('pointermove', function (e) {
-    if (!drag || e.pointerId !== drag.id) return;
-    var now = performance.now(), dt = now - drag.lastT;
-    if (dt > 0) drag.vel = 0.7 * drag.vel + 0.3 * ((e.clientY - drag.lastY) / dt);
-    drag.lastY = e.clientY; drag.lastT = now;
-    drag.moved = Math.max(drag.moved, Math.abs(e.clientY - drag.startY));
-    var h = drag.startH - (e.clientY - drag.startY);
-    h = Math.max(collapsedH(), Math.min(snapPx('full'), h));
-    sheet.style.setProperty('--dsH', h + 'px');
-    rideChat(h);
-  });
-  function endDrag(e) {
-    if (!drag || (e && e.pointerId !== drag.id)) return;
-    var wasTap = drag.moved < 9, vel = drag.vel;
-    drag = null;
-    sheet.classList.remove('dragging');
-    if (wasTap) { applySnap(snap === 'collapsed' ? lastOpen : 'collapsed'); return; }
-    var target = nearest(curH());
-    if (vel > 0.45) target = stepped(target, -1);
-    else if (vel < -0.45) target = stepped(target, 1);
-    applySnap(target);
-  }
-  handle.addEventListener('pointerup', endDrag);
-  handle.addEventListener('pointercancel', endDrag);
-  handle.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      applySnap(snap === 'collapsed' ? lastOpen : 'collapsed');
-    }
-  });
-
-  /* Anchor links whose target lives inside the sheet: open the
-     sheet and scroll its body to the target. */
-  function scrollBodyTo(el) {
-    var y = el.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 8;
-    body.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
-  }
-  document.addEventListener('click', function (e) {
-    if (!narrow.matches) return;
-    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
-    if (!a) return;
-    var id = a.getAttribute('href');
-    if (!id || id.length < 2) return;
-    var el = null;
-    try { el = document.querySelector(id); } catch (err) {}
-    if (el && body.contains(el)) {
-      applySnap('full');
-      setTimeout(function () { scrollBodyTo(el); }, 340);
-    }
-  }, true);
-  if (window.location.hash && window.location.hash.length > 1) {
-    var hel = null;
-    try { hel = document.querySelector(window.location.hash); } catch (err) {}
-    if (hel && body.contains(hel) && narrow.matches) {
-      applySnap('full');
-      setTimeout(function () { scrollBodyTo(hel); }, 350);
-    }
-  }
-
-  function onResize() {
-    if (drag) return;
-    if (!narrow.matches) { sheet.style.removeProperty('--dsH'); sheet.classList.remove('dragging'); unrideChat(); }
-    else applySnap(snap);
-  }
-  window.addEventListener('resize', onResize);
-  if (narrow.addEventListener) narrow.addEventListener('change', onResize);
-  onResize();
-  /* The chat widget loads deferred — catch it a few times early. */
-  var tries = 0, iv = setInterval(function () {
-    tries++;
-    if (narrow.matches) rideChat(snapPx(snap));
-    if (chatBtn || tries > 10) clearInterval(iv);
-  }, 700);
-
-  window.__dsheet = {
-    open: function (name) { if (ORDER.indexOf(name) !== -1) applySnap(name); },
-    snap: function () { return snap; }
-  };
-})();
-
-</script>
 </body>
 </html>
