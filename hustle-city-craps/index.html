@@ -796,6 +796,7 @@ function settle(){
 
 /* ---------- new run ---------- */
 function newRun(){
+ if(window.HC_HS&&(G.won+G.lost)>0)HC_HS.offer('craps',G.best);
  clearTimers();
  G.cash=START_CASH; G.won=0; G.lost=0; G.point=null; G.catches=2; G.stake=100;
  G.cur=null; G.rolling=false; G.inRound=false; G.roundOver=false;
@@ -1130,5 +1131,6 @@ window.__spTestStart=function(seed){ SP.rng=mulberry32(seed>>>0); SP.started=tru
 </style>
 <a id="arcadeBackBtn" href="https://digitaldollarstore.org/arcade/" aria-label="Back to the Hustle City Arcade">&#8592; BACK TO ARCADE</a>
 <!-- /ARCADE-BACK-BTN -->
+<script src="https://digitaldollarstore.org/arcade/hs.js"></script>
 </body>
 </html>
