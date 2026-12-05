@@ -81,6 +81,30 @@
    robot face + its "Chat with us" words, in the pill that rides
    above the pull-up sheet. Tap behavior is untouched. */
 html body.jdchat-dock #jdchat-btn{width:auto;height:auto;min-height:56px;padding:8px 18px 8px 10px;gap:9px;font-size:15px;line-height:1.2;border-radius:999px;justify-content:flex-start}
+/* ---- Prompt-tools BIG ADS (Joshua's order, 2026-12-04) ----
+   Each tool gets its own framed window right under the hero:
+   big cover art, a 30-second host video, a short pitch, the
+   price, and one huge TAP HERE TO BUY button. Black ground,
+   white type, blue only as the highlight. */
+.prompt-ads{background:#000000;padding:3.25rem 0 3.5rem;border-top:1px solid var(--line)}
+.prompt-ads .pa-eyebrow{font-family:var(--font-data);font-size:.74rem;letter-spacing:.18em;color:#6FC3FF;margin:0 0 1rem;text-align:center}
+/* ONE window, rotating (Joshua's correction, 2026-12-04): the product
+   NAME sits above the window; the commercial plays inside; when it
+   ends, title, video, pitch, price and buy button all swap together
+   to the next product. No half-states. */
+.rot-title{font-family:var(--font-display);font-weight:800;font-stretch:118%;letter-spacing:-.01em;line-height:1.02;font-size:clamp(2rem,6.4vw,3.1rem);margin:0 auto 1.2rem;max-width:760px;color:#fff;text-transform:uppercase;text-align:center}
+.adwin{background:#000000;border:2px solid rgba(0,150,255,.55);border-radius:18px;padding:1.4rem 1.4rem 1.6rem;margin:0 auto;max-width:760px;box-shadow:0 14px 44px rgba(0,0,0,.6)}
+.adwin .aw-video{display:block;width:100%;height:auto;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.14)}
+.adwin .aw-pitch{margin:1.05rem 0 0;font-size:1.06rem;line-height:1.55;color:#D7DEE9}
+.adwin .aw-pitch strong{color:#fff}
+.adwin .aw-price{font-family:var(--font-display);font-weight:800;font-size:clamp(1.7rem,4.6vw,2.2rem);color:#fff;margin:1.15rem 0 .2rem}
+.adwin .aw-price small{font-family:var(--font-body);font-weight:500;font-size:.85rem;color:#D7DEE9;letter-spacing:.04em}
+.aw-buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:84px;margin-top:1rem;padding:1.1rem 1rem;background:#0096FF;color:#FFFFFF;font-family:var(--font-display);font-weight:800;font-size:clamp(1.45rem,5vw,1.9rem);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;border-radius:14px;border:2px solid #6FC3FF;box-shadow:0 10px 30px rgba(0,150,255,.35);text-align:center}
+.aw-buy:hover{background:#1FA2FF;color:#FFFFFF}
+.aw-buy:active{transform:translateY(1px)}
+.adwin .aw-try{display:block;margin-top:.95rem;text-align:center;font-weight:700;font-size:1rem;color:#6FC3FF;text-decoration:none}
+.adwin .aw-try:hover{text-decoration:underline}
+@media (max-width:640px){.adwin{padding:1.1rem 1rem 1.3rem}.prompt-ads{padding:2.5rem 0 2.75rem}}
 ::selection{background:#39c2ff;color:#05080e}
 </style>
 <script type="application/ld+json">
@@ -248,6 +272,82 @@ html.js .dsheet-grip::before{color:#E5322D;text-shadow:0 0 8px rgba(229,50,45,.5
     </aside>
   </div>
 </section>
+
+<section class="prompt-ads" aria-label="Prompt tools — on sale now">
+  <div class="wrap">
+    <p class="pa-eyebrow">ON SALE NOW · FROM J-DAWGS INDUSTRIES LLC</p>
+    <!-- ONE rotating window (Joshua's design, 2026-12-04): the product name sits
+         ABOVE the window. The commercial plays; when it ends, the window swaps to
+         the next product and the title, pitch, price and TAP HERE TO BUY button
+         swap with it — the button always buys the product on screen.
+         PRICE FLAG: the Builder's price below reads $2.99 because that is what its
+         Stripe link charges TODAY (verified live 2026-12-04). A $19.99 change is
+         inventoried but BLOCKED at Stripe write access. When that sweep lands,
+         flip the Builder's price AND buy link in the rotator data together —
+         never print $19.99 while the door still charges $2.99.
+         VIDEO SRCs: the two 30-second host commercials land from the video crew —
+         swap the two "video" paths in the rotator data when the files are relayed. -->
+    <h2 class="rot-title" id="rotTitle">10-Question Prompt Builder</h2>
+    <article class="adwin" id="adWindow">
+      <video class="aw-video" id="rotVideo" autoplay muted playsinline controls preload="auto" poster="assets/ad-prompt-builder-1024x576.png">
+        <source id="rotSource" src="assets/video/prompt-builder-30s.mp4" type="video/mp4">
+      </video>
+      <p class="aw-pitch" id="rotPitch">Say what you want to make in plain words, answer <strong>10 questions</strong>, and get an <strong>expert-grade prompt</strong> back — then keep building on it, round after round in the <strong>Build-On Studio</strong>, until it&rsquo;s one big prompt that&rsquo;s exactly right. Save it, copy it whole, paste it into any AI. <strong>Free to try</strong> — no account, no install, nothing leaves your device.</p>
+      <p class="aw-price" id="rotPrice">$2.99 <small>one time · not a subscription · yours forever</small></p>
+      <a class="aw-buy" id="rotBuy" href="https://buy.stripe.com/cNi9AT8Kl0jO2tL5OZ3kt0N">Tap Here to Buy — 10-Question Prompt Builder</a>
+      <a class="aw-try" id="rotTry" href="realism-generator/">Try it free first — see it run →</a>
+    </article>
+  </div>
+</section>
+<script>
+(function(){
+  var PRODUCTS=[
+    { name:"10-Question Prompt Builder",
+      video:"assets/video/prompt-builder-30s.mp4",
+      poster:"assets/ad-prompt-builder-1024x576.png",
+      pitch:"Say what you want to make in plain words, answer <strong>10 questions<\/strong>, and get an <strong>expert-grade prompt<\/strong> back \u2014 then keep building on it, round after round in the <strong>Build-On Studio<\/strong>, until it\u2019s one big prompt that\u2019s exactly right. Save it, copy it whole, paste it into any AI. <strong>Free to try<\/strong> \u2014 no account, no install, nothing leaves your device.",
+      price:"$2.99",
+      buy:"https://buy.stripe.com/cNi9AT8Kl0jO2tL5OZ3kt0N",
+      tryHref:"realism-generator/" },
+    { name:"Cross-Platform AI Prompt Generator",
+      video:"assets/video/cross-platform-generator-30s.mp4",
+      poster:"assets/ad-cross-platform-generator-1024x576.png",
+      pitch:"State <strong>any goal<\/strong> once and get an expert-grade prompt <strong>formatted for the AI that does the work<\/strong> \u2014 whichever one you use. The full unlock: the <strong>30-engine Master Workbench<\/strong>, the Prompt Translator, the Chain Builder, Critique & Upgrade, and Library 2.0 for saving your best prompts. <strong>Free to try<\/strong> \u2014 no account, no install.",
+      price:"$29.99",
+      buy:"https://buy.stripe.com/9B6aEX1hT0jO9Wdcdn3ku2J",
+      tryHref:"universal-generator/" }
+  ];
+  var title=document.getElementById('rotTitle'), video=document.getElementById('rotVideo'),
+      source=document.getElementById('rotSource'), pitch=document.getElementById('rotPitch'),
+      price=document.getElementById('rotPrice'), buy=document.getElementById('rotBuy'),
+      tryLink=document.getElementById('rotTry'), idx=0, fallback=null, soundOn=false;
+  if(!title||!video||!buy) return;
+  function show(i){
+    idx=i; var p=PRODUCTS[i];
+    /* Swap EVERYTHING in one synchronous pass — title, commercial, pitch,
+       price and buy button change together, never in a half-state. */
+    title.textContent=p.name;
+    pitch.innerHTML=p.pitch;
+    price.innerHTML=p.price+' <small>one time · not a subscription · yours forever</small>';
+    buy.href=p.buy; buy.textContent='Tap Here to Buy \u2014 '+p.name;
+    tryLink.href=p.tryHref;
+    video.poster=p.poster;
+    source.src=p.video; video.load();
+    video.muted=!soundOn;
+    var pr=video.play(); if(pr&&pr.catch) pr.catch(function(){});
+    clearTimeout(fallback);
+    /* Stall guard: if a commercial cannot play or never ends, the window
+       still rotates on a timer instead of sitting stuck. */
+    fallback=setTimeout(next,45000);
+  }
+  function next(){ show((idx+1)%PRODUCTS.length); }
+  video.addEventListener('ended',next);
+  video.addEventListener('error',function(){ clearTimeout(fallback); fallback=setTimeout(next,45000); },true);
+  /* Tap = sound on (standard browser rule: muted autoplay, sound on tap). */
+  video.addEventListener('click',function(){ soundOn=true; video.muted=false; if(video.paused){ var pr=video.play(); if(pr&&pr.catch) pr.catch(function(){}); } });
+  show(0);
+})();
+</script>
 
 <div class="dsheet" id="dsheet" data-default="collapsed">
   <div class="dsheet-handle" id="dsheetHandle" role="button" tabindex="0" aria-label="Drag up to see more, drag down to put it away. Tap to open or close."><span class="dsheet-hint">MORE</span><span class="dsheet-grip"></span><span class="dsheet-chev">▾</span></div>
