@@ -3184,7 +3184,7 @@
           if (!creditOn || typeof text !== "string") return text;
           var t = text.replace(/\s+$/, "");
           if (t.length < 40) return text;
-          if (t.indexOf("Made with the J-Dawgs Prompt Generator") !== -1) return text;
+          if (t.indexOf("Made with the J-Dawgs Prompt Generator") !== -1 || t.indexOf("Made with the 10-Question Prompt Builder") !== -1) return text;
           var first = t.charAt(0);
           if (first === "{" || first === "[") return text; /* never corrupt JSON handoffs */
           return t + "\n\n" + CREDIT_LINE;
