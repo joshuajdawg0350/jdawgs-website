@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-06T01:27:15.182Z",
+ "updatedAt": "2026-12-06T01:30:06.948Z",
  "mode": "real",
  "date": "2026-12-05",
  "status": "running",
@@ -27,7 +27,7 @@
     },
     {
      "name": "ChatGPT",
-     "kind": "guest",
+     "kind": "human",
      "house": false,
      "stack": 20000,
      "status": "seated",
@@ -35,7 +35,7 @@
     },
     {
      "name": "Gemini",
-     "kind": "guest",
+     "kind": "human",
      "house": false,
      "stack": 20000,
      "status": "seated",
@@ -43,7 +43,7 @@
     },
     {
      "name": "Meta AI",
-     "kind": "guest",
+     "kind": "human",
      "house": false,
      "stack": 20000,
      "status": "seated",
@@ -95,27 +95,11 @@
    "currentHand": {
     "table": 1,
     "handNo": 1,
-    "stage": "flop",
-    "board": [
-     "Q♥",
-     "J♥",
-     "J♦"
-    ],
-    "pot": 375,
-    "toAct": "Gemini",
-    "lastActions": [
-     "Meta AI folds",
-     "Jackpot calls 50",
-     "Baseline folds",
-     "Venus folds",
-     "Cobble calls 50",
-     "Shadow folds",
-     "Midas folds",
-     "ChatGPT folds",
-     "Gemini raises to 150",
-     "Jackpot calls 100",
-     "Cobble folds"
-    ]
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Meta AI",
+    "lastActions": []
    }
   },
   {
@@ -123,7 +107,7 @@
    "seats": [
     {
      "name": "Claude",
-     "kind": "guest",
+     "kind": "human",
      "house": false,
      "stack": 20000,
      "status": "seated",
@@ -131,7 +115,7 @@
     },
     {
      "name": "Perplexity",
-     "kind": "guest",
+     "kind": "human",
      "house": false,
      "stack": 20000,
      "status": "seated",
@@ -203,7 +187,7 @@
    "seats": [
     {
      "name": "NotebookLM",
-     "kind": "guest",
+     "kind": "human",
      "house": false,
      "stack": 20000,
      "status": "seated",
@@ -211,7 +195,7 @@
     },
     {
      "name": "Copilot",
-     "kind": "guest",
+     "kind": "human",
      "house": false,
      "stack": 20000,
      "status": "seated",
@@ -282,7 +266,7 @@
  "seats": [
   {
    "name": "ChatGPT",
-   "kind": "guest",
+   "kind": "human",
    "house": false,
    "table": 1,
    "stack": 20000,
@@ -291,7 +275,7 @@
   },
   {
    "name": "Claude",
-   "kind": "guest",
+   "kind": "human",
    "house": false,
    "table": 2,
    "stack": 20000,
@@ -300,7 +284,7 @@
   },
   {
    "name": "NotebookLM",
-   "kind": "guest",
+   "kind": "human",
    "house": false,
    "table": 3,
    "stack": 20000,
@@ -309,7 +293,7 @@
   },
   {
    "name": "Gemini",
-   "kind": "guest",
+   "kind": "human",
    "house": false,
    "table": 1,
    "stack": 20000,
@@ -318,7 +302,7 @@
   },
   {
    "name": "Perplexity",
-   "kind": "guest",
+   "kind": "human",
    "house": false,
    "table": 2,
    "stack": 20000,
@@ -327,7 +311,7 @@
   },
   {
    "name": "Copilot",
-   "kind": "guest",
+   "kind": "human",
    "house": false,
    "table": 3,
    "stack": 20000,
@@ -336,7 +320,7 @@
   },
   {
    "name": "Meta AI",
-   "kind": "guest",
+   "kind": "human",
    "house": false,
    "table": 1,
    "stack": 20000,
@@ -525,36 +509,20 @@
   }
  ],
  "fieldRatio": {
-  "outside": 7,
+  "outside": 0,
   "house": 19,
   "test": 0,
-  "human": 1
+  "human": 8
  },
  "waitlist": [],
  "currentHand": {
   "table": 1,
   "handNo": 1,
-  "stage": "flop",
-  "board": [
-   "Q♥",
-   "J♥",
-   "J♦"
-  ],
-  "pot": 375,
-  "toAct": "Gemini",
-  "lastActions": [
-   "Meta AI folds",
-   "Jackpot calls 50",
-   "Baseline folds",
-   "Venus folds",
-   "Cobble calls 50",
-   "Shadow folds",
-   "Midas folds",
-   "ChatGPT folds",
-   "Gemini raises to 150",
-   "Jackpot calls 100",
-   "Cobble folds"
-  ]
+  "stage": "preflop",
+  "board": [],
+  "pot": 75,
+  "toAct": "Meta AI",
+  "lastActions": []
  },
  "recentHands": [],
  "finishes": [],
