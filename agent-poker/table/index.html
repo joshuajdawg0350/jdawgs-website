@@ -83,7 +83,7 @@
   .seat.out .name{color:#8b98a5}
   .seat.out .stack{color:#aeb9c4}
   .seat.out .status{background:#262e36;color:#aeb9c4;border-color:#3a444f;box-shadow:none}
-  footer{border:1px solid #46617e;background:linear-gradient(170deg,rgba(0,0,0,.92),rgba(0,0,0,.97));border-radius:11px;padding:8px 13px;display:grid;grid-template-columns:152px 1fr auto;gap:13px;align-items:center;overflow:hidden;box-shadow:inset 0 1px 0 rgba(232,244,255,.18),inset 0 -8px 14px rgba(0,0,0,.45),0 8px 20px rgba(0,0,0,.5)}
+  footer{border:1px solid #46617e;background:linear-gradient(170deg,rgba(0,0,0,.92),rgba(0,0,0,.97));border-radius:11px;padding:8px 13px;display:grid;grid-template-columns:1fr auto;gap:13px;align-items:center;overflow:hidden;box-shadow:inset 0 1px 0 rgba(232,244,255,.18),inset 0 -8px 14px rgba(0,0,0,.45),0 8px 20px rgba(0,0,0,.5)}
   /* OTHER-TABLES PANEL (Joshua 2026-11-28 22:20 CT): restored after a brief Table-1-only
      pass, at ~80% of its original size. Standings only — names + chip stacks, OUT marked.
      No board cards, no hand text ever render here (footerFor/rosterHtml paint names+stacks). */
@@ -99,6 +99,21 @@
   #ddsAd .ddsName{font-size:15px;font-weight:950;letter-spacing:.1em;color:#fff;line-height:1.15}
   #ddsAd .ddsLine{font-size:11.5px;font-weight:800;color:var(--steel);line-height:1.2}
   #ddsAd .ddsUrl{font-size:11px;font-weight:700;color:var(--muted);line-height:1.2}
+  /* NAMED SEATS STANDINGS STRIP (Joshua 2026-12-05 19:10 CT): replaces the
+     retired OTHER TABLES rotation in the footer. The nine named seats —
+     Midas, the seven AIs, Theresa — with table, stack, and status from the
+     same polled state; a busted seat dims but never disappears. Treatment
+     mirrors the proven feed-page named bar (black/white/blue highlight). */
+  #namedStrip{display:flex;gap:9px;align-items:stretch;min-width:0}
+  #namedStrip .nlab{color:var(--steel);font-size:11px;font-weight:950;letter-spacing:.1em;text-transform:uppercase;align-self:center;white-space:nowrap;line-height:1.35}
+  #namedTiles{display:flex;gap:6px;align-items:stretch;flex:1;min-width:0}
+  #namedTiles .nseat{flex:1;min-width:0;background:#131922;border:1px solid #263242;border-radius:8px;padding:4px 5px;display:flex;flex-direction:column;justify-content:center}
+  #namedTiles .nseat .nm{color:#fff;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+  #namedTiles .nseat .ns{color:#e8edf4;font-size:11.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+  #namedTiles .nseat .ns.st{color:var(--muted);font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+  #namedTiles .nseat .ns .tbl{color:var(--steel);font-weight:900}
+  #namedTiles .nseat .ns.dim{color:var(--muted)}
+  #namedTiles .nseat.out{opacity:.5}
   #freshPill{position:absolute;right:16px;bottom:10px;z-index:30;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--steel);font-size:12px;font-weight:800;letter-spacing:.08em;white-space:nowrap;pointer-events:none}
   .waiting{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:28px;font-weight:850;padding:40px}
   #feltWords{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
@@ -236,11 +251,10 @@
   </div>
 
   <footer>
-    <div>
-      <div id="actionKicker">Other tables</div>
-      <div id="actionMain">Loading tonight's game…</div>
+    <div id="namedStrip">
+      <div class="nlab">Named seats — live</div>
+      <div id="namedTiles"><div class="nseat"><div class="nm">Loading tonight's game…</div></div></div>
     </div>
-    <div id="handText">The other tables' standings rotate through here.</div>
     <a id="ddsAd" href="https://digitaldollarstore.org">
       <span class="ddsName">DIGITAL DOLLAR STORE</span>
       <span class="ddsLine">Every game a dollar.</span>
@@ -557,51 +571,45 @@
       text: rosterHtml(o)
     };
   }
-  function paintFooter(fade){
-    var kicker = document.getElementById("actionKicker");
-    var main = document.getElementById("actionMain");
-    var text = document.getElementById("handText");
-    var list = activeOthers();
-    if(!list.length){
-      var f0 = footerFor(null);
-      kicker.textContent = f0.kicker;
-      main.textContent = f0.main;
-      text.textContent = f0.text;
-      rotShownId = null;
-      return;
+  var NAMED_STRIP = ["Midas", "ChatGPT", "Claude", "NotebookLM", "Gemini", "Perplexity", "Copilot", "Meta AI", "Theresa"];
+  function namedSeatInfo(name){
+    if(!lastState) return null;
+    var i, j, s;
+    var t1 = lastState.seats || [];
+    for(i = 0; i < t1.length; i++){
+      if(t1[i].name === name) return { table: 1, stack: t1[i].stack, status: t1[i].status };
     }
-    if(!fade && rotShownId != null){
-      for(var i = 0; i < list.length; i++){
-        if(list[i].id === rotShownId){ rotIdx = i; break; }
+    var others = lastState.others || [];
+    for(i = 0; i < others.length; i++){
+      var roster = others[i].roster || [];
+      for(j = 0; j < roster.length; j++){
+        if(roster[j].name === name) return { table: others[i].id, stack: roster[j].stack, status: roster[j].status };
       }
     }
-    if(rotIdx >= list.length) rotIdx = 0;
-    var o = list[rotIdx];
-    var changed = rotShownId !== o.id;
-    var f = footerFor(o);
-    rotShownId = o.id;
-    function apply(){
-      kicker.textContent = f.kicker;
-      main.textContent = f.main;
-      text.innerHTML = f.text;
-      kicker.style.opacity = "";
-      main.style.opacity = "";
-      text.style.opacity = "";
-    }
-    if(fade && changed){
-      kicker.style.opacity = "0";
-      main.style.opacity = "0";
-      text.style.opacity = "0";
-      setTimeout(apply, 280);
-    } else {
-      apply();
-    }
+    return null;
+  }
+  function paintFooter(){
+    // NAMED SEATS STANDINGS STRIP (Joshua 2026-12-05 19:10 CT): the footer
+    // no longer rotates the other tables - it holds the nine named seats
+    // with table, stack, and status from the same polled state, repainted
+    // on every render. A busted seat dims but never disappears; a named
+    // player with no seat yet reads "not seated yet".
+    var host = document.getElementById("namedTiles");
+    if(!host) return;
+    host.innerHTML = NAMED_STRIP.map(function(name){
+      var s = namedSeatInfo(name);
+      if(!s) return '<div class="nseat"><div class="nm">' + esc(name) + '</div><div class="ns dim">not seated yet</div></div>';
+      var status = String(s.status || "seated");
+      var out = /out/i.test(status) || Number(s.stack) === 0;
+      return '<div class="nseat' + (out ? ' out' : '') + '"><div class="nm">' + esc(name) + '</div>' +
+        '<div class="ns"><span class="tbl">T' + esc(s.table) + '</span> \u00b7 ' + fmt(s.stack) + '</div>' +
+        '<div class="ns st">' + esc(status) + '</div></div>';
+    }).join("");
   }
   function rotateFooter(){
-    var list = activeOthers();
-    if(list.length < 2){ paintFooter(false); return; }
-    rotIdx = (rotIdx + 1) % list.length;
-    paintFooter(true);
+    // The footer no longer rotates - the standings strip is fixed. This
+    // tick (kept on its 5s interval) simply repaints it from latest state.
+    paintFooter(false);
   }
   function fetchSource(idx){
     if(idx >= stateSources.length) return Promise.reject(new Error("no source"));
@@ -624,7 +632,7 @@
     }).catch(function(){
       // Keep the last good table on screen. No error card, no blank screen.
       if(!lastState){
-        document.getElementById("actionMain").textContent = "Waiting for tonight's table state…";
+        var nt = document.getElementById("namedTiles"); if(nt) nt.innerHTML = '<div class="nseat"><div class="nm">Waiting for tonight’s table state…</div></div>';
       }
     });
   }
