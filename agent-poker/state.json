@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-06T02:33:05.797Z",
+ "updatedAt": "2026-12-06T03:11:49.186Z",
  "mode": "real",
  "date": "2026-12-05",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 6,
+ "handsPlayed": 13,
  "tables": [
   {
    "id": 1,
@@ -45,7 +45,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 20380,
+     "stack": 20475,
      "status": "seated",
      "reentered": false
     },
@@ -53,7 +53,7 @@
      "name": "Baseline",
      "kind": "house",
      "house": true,
-     "stack": 20265,
+     "stack": 20430,
      "status": "seated",
      "reentered": false
     },
@@ -61,7 +61,7 @@
      "name": "Venus",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 19875,
      "status": "seated",
      "reentered": false
     },
@@ -69,7 +69,7 @@
      "name": "Cobble",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 20225,
      "status": "seated",
      "reentered": false
     },
@@ -77,7 +77,7 @@
      "name": "Shadow",
      "kind": "house",
      "house": true,
-     "stack": 19880,
+     "stack": 19470,
      "status": "seated",
      "reentered": false
     },
@@ -90,69 +90,9 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 2,
-   "buttonName": "Gemini",
-   "currentHand": {
-    "table": 1,
-    "handNo": 3,
-    "stage": "preflop",
-    "board": [],
-    "pot": 125,
-    "toAct": "Gemini",
-    "lastActions": [
-     "Venus folds",
-     "Cobble folds",
-     "Shadow calls 50",
-     "Grok folds",
-     "Midas folds",
-     "ChatGPT folds"
-    ],
-    "holes": {
-     "Midas": [
-      "2♥",
-      "9♠"
-     ],
-     "ChatGPT": [
-      "6♠",
-      "3♥"
-     ],
-     "Gemini": [
-      "9♦",
-      "K♥"
-     ],
-     "Jackpot": [
-      "10♥",
-      "8♠"
-     ],
-     "Baseline": [
-      "Q♣",
-      "7♣"
-     ],
-     "Venus": [
-      "6♣",
-      "4♦"
-     ],
-     "Cobble": [
-      "8♦",
-      "3♠"
-     ],
-     "Shadow": [
-      "K♣",
-      "5♦"
-     ],
-     "Grok": [
-      "7♥",
-      "10♣"
-     ]
-    },
-    "folded": [
-     "Venus",
-     "Cobble",
-     "Grok",
-     "Midas",
-     "ChatGPT"
-    ]
-   }
+   "handsPlayed": 5,
+   "buttonName": "Baseline",
+   "currentHand": null
   },
   {
    "id": 2,
@@ -185,7 +125,7 @@
      "name": "Ember",
      "kind": "house",
      "house": true,
-     "stack": 20038,
+     "stack": 22618,
      "status": "seated",
      "reentered": false
     },
@@ -193,7 +133,7 @@
      "name": "Hammer",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 19280,
      "status": "seated",
      "reentered": false
     },
@@ -201,7 +141,7 @@
      "name": "Longshot",
      "kind": "house",
      "house": true,
-     "stack": 19840,
+     "stack": 19170,
      "status": "seated",
      "reentered": false
     },
@@ -209,7 +149,7 @@
      "name": "Deadpan",
      "kind": "house",
      "house": true,
-     "stack": 19840,
+     "stack": 19790,
      "status": "seated",
      "reentered": false
     },
@@ -217,7 +157,7 @@
      "name": "Velcro",
      "kind": "house",
      "house": true,
-     "stack": 20557,
+     "stack": 20037,
      "status": "seated",
      "reentered": false
     },
@@ -225,14 +165,67 @@
      "name": "Minnow",
      "kind": "house",
      "house": true,
-     "stack": 19900,
+     "stack": 19230,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 2,
-   "buttonName": "Perplexity",
-   "currentHand": null
+   "handsPlayed": 4,
+   "buttonName": "Hammer",
+   "currentHand": {
+    "table": 2,
+    "handNo": 5,
+    "stage": "preflop",
+    "board": [],
+    "pot": 175,
+    "toAct": "Perplexity",
+    "lastActions": [
+     "Velcro calls 50",
+     "Minnow calls 50",
+     "Claude folds"
+    ],
+    "holes": {
+     "Claude": [
+      "Q♦",
+      "6♣"
+     ],
+     "Perplexity": [
+      "9♣",
+      "8♥"
+     ],
+     "Theresa": [
+      "2♣",
+      "4♠"
+     ],
+     "Ember": [
+      "5♥",
+      "A♦"
+     ],
+     "Hammer": [
+      "3♥",
+      "7♠"
+     ],
+     "Longshot": [
+      "Q♥",
+      "4♥"
+     ],
+     "Deadpan": [
+      "K♠",
+      "3♦"
+     ],
+     "Velcro": [
+      "9♦",
+      "8♦"
+     ],
+     "Minnow": [
+      "7♦",
+      "Q♣"
+     ]
+    },
+    "folded": [
+     "Claude"
+    ]
+   }
   },
   {
    "id": 3,
@@ -257,7 +250,7 @@
      "name": "Piston",
      "kind": "house",
      "house": true,
-     "stack": 19760,
+     "stack": 19610,
      "status": "seated",
      "reentered": false
     },
@@ -265,7 +258,7 @@
      "name": "Bulldog",
      "kind": "house",
      "house": true,
-     "stack": 19635,
+     "stack": 19585,
      "status": "seated",
      "reentered": false
     },
@@ -273,7 +266,7 @@
      "name": "Bedrock",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 20300,
      "status": "seated",
      "reentered": false
     },
@@ -281,7 +274,7 @@
      "name": "Deuce",
      "kind": "house",
      "house": true,
-     "stack": 20400,
+     "stack": 20250,
      "status": "seated",
      "reentered": false
     },
@@ -289,7 +282,7 @@
      "name": "Pearl",
      "kind": "house",
      "house": true,
-     "stack": 19775,
+     "stack": 19925,
      "status": "seated",
      "reentered": false
     },
@@ -297,7 +290,7 @@
      "name": "Dice",
      "kind": "house",
      "house": true,
-     "stack": 20555,
+     "stack": 20405,
      "status": "seated",
      "reentered": false
     },
@@ -310,8 +303,8 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 2,
-   "buttonName": "Copilot",
+   "handsPlayed": 4,
+   "buttonName": "Bulldog",
    "currentHand": null
   }
  ],
@@ -393,7 +386,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20380,
+   "stack": 20475,
    "status": "seated",
    "reentered": false
   },
@@ -402,7 +395,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20038,
+   "stack": 22618,
    "status": "seated",
    "reentered": false
   },
@@ -411,7 +404,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19760,
+   "stack": 19610,
    "status": "seated",
    "reentered": false
   },
@@ -420,7 +413,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20265,
+   "stack": 20430,
    "status": "seated",
    "reentered": false
   },
@@ -429,7 +422,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19950,
+   "stack": 19280,
    "status": "seated",
    "reentered": false
   },
@@ -438,7 +431,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19635,
+   "stack": 19585,
    "status": "seated",
    "reentered": false
   },
@@ -447,7 +440,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20000,
+   "stack": 19875,
    "status": "seated",
    "reentered": false
   },
@@ -456,7 +449,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19840,
+   "stack": 19170,
    "status": "seated",
    "reentered": false
   },
@@ -465,7 +458,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19950,
+   "stack": 20300,
    "status": "seated",
    "reentered": false
   },
@@ -474,7 +467,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19950,
+   "stack": 20225,
    "status": "seated",
    "reentered": false
   },
@@ -483,7 +476,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19840,
+   "stack": 19790,
    "status": "seated",
    "reentered": false
   },
@@ -492,7 +485,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20400,
+   "stack": 20250,
    "status": "seated",
    "reentered": false
   },
@@ -501,7 +494,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 19880,
+   "stack": 19470,
    "status": "seated",
    "reentered": false
   },
@@ -510,7 +503,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 20557,
+   "stack": 20037,
    "status": "seated",
    "reentered": false
   },
@@ -519,7 +512,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19775,
+   "stack": 19925,
    "status": "seated",
    "reentered": false
   },
@@ -528,7 +521,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19900,
+   "stack": 19230,
    "status": "seated",
    "reentered": false
   },
@@ -537,7 +530,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20555,
+   "stack": 20405,
    "status": "seated",
    "reentered": false
   },
@@ -568,85 +561,60 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 1,
-  "handNo": 3,
+  "table": 2,
+  "handNo": 5,
   "stage": "preflop",
   "board": [],
-  "pot": 125,
-  "toAct": "Gemini",
+  "pot": 175,
+  "toAct": "Perplexity",
   "lastActions": [
-   "Venus folds",
-   "Cobble folds",
-   "Shadow calls 50",
-   "Grok folds",
-   "Midas folds",
-   "ChatGPT folds"
+   "Velcro calls 50",
+   "Minnow calls 50",
+   "Claude folds"
   ],
   "holes": {
-   "Midas": [
-    "2♥",
-    "9♠"
+   "Claude": [
+    "Q♦",
+    "6♣"
    ],
-   "ChatGPT": [
-    "6♠",
-    "3♥"
+   "Perplexity": [
+    "9♣",
+    "8♥"
    ],
-   "Gemini": [
+   "Theresa": [
+    "2♣",
+    "4♠"
+   ],
+   "Ember": [
+    "5♥",
+    "A♦"
+   ],
+   "Hammer": [
+    "3♥",
+    "7♠"
+   ],
+   "Longshot": [
+    "Q♥",
+    "4♥"
+   ],
+   "Deadpan": [
+    "K♠",
+    "3♦"
+   ],
+   "Velcro": [
     "9♦",
-    "K♥"
+    "8♦"
    ],
-   "Jackpot": [
-    "10♥",
-    "8♠"
-   ],
-   "Baseline": [
-    "Q♣",
-    "7♣"
-   ],
-   "Venus": [
-    "6♣",
-    "4♦"
-   ],
-   "Cobble": [
-    "8♦",
-    "3♠"
-   ],
-   "Shadow": [
-    "K♣",
-    "5♦"
-   ],
-   "Grok": [
-    "7♥",
-    "10♣"
+   "Minnow": [
+    "7♦",
+    "Q♣"
    ]
   },
   "folded": [
-   "Venus",
-   "Cobble",
-   "Grok",
-   "Midas",
-   "ChatGPT"
+   "Claude"
   ]
  },
  "recentHands": [
-  {
-   "table": 1,
-   "handNo": 1,
-   "text": "Table 1 · Hand 1 · blinds 25/50 · Meta AI folds, Jackpot calls 50, Baseline folds, Venus folds, Cobble calls 50, Shadow folds, Midas folds, ChatGPT folds, Gemini raises to 200, Jackpot calls 150, Cobble folds, [flop: Q♥ J♥ J♦], Gemini raises to 225, Jackpot raises to 540, Gemini folds → Jackpot takes 1240 (everyone else folded)",
-   "pot": 1240
-  },
-  {
-   "table": 2,
-   "handNo": 1,
-   "text": "Table 2 · Hand 1 · blinds 25/50 · Ember calls 50, Hammer calls 50, Longshot calls 50, Deadpan calls 50, Velcro calls 50, Minnow calls 50, Claude folds, Perplexity calls 25, Theresa checks, [flop: 10♦ Q♦ 7♥], Perplexity checks, Theresa checks, Ember checks, Hammer checks, Longshot raises to 60, Deadpan calls 60, Velcro calls 60, Minnow folds, Perplexity folds, Theresa folds, Ember folds, Hammer folds, [turn: 10♦ Q♦ 7♥ 8♣], Longshot checks, Deadpan checks, Velcro checks, [river: 10♦ Q♦ 7♥ 8♣ K♣], Longshot checks, Deadpan checks, Velcro checks → Velcro wins 580 with Two pair, Ks and 10s (10♠ K♠)",
-   "pot": 580
-  },
-  {
-   "table": 3,
-   "handNo": 1,
-   "text": "Table 3 · Hand 1 · blinds 25/50 · Bulldog calls 50, Bedrock calls 50, Deuce calls 50, Pearl calls 50, Dice calls 50, Glacier folds, NotebookLM folds, Copilot folds, Piston checks, [flop: 5♥ 4♠ 8♦], Piston checks, Bulldog checks, Bedrock checks, Deuce checks, Pearl checks, Dice checks, [turn: 5♥ 4♠ 8♦ 7♣], Piston checks, Bulldog checks, Bedrock checks, Deuce checks, Pearl checks, Dice raises to 70, Piston calls 70, Bulldog calls 70, Bedrock folds, Deuce folds, Pearl folds, [river: 5♥ 4♠ 8♦ 7♣ J♥], Piston checks, Bulldog checks, Dice raises to 70, Piston calls 70, Bulldog calls 70 → Dice wins 745 with Straight, 9 high (9♥ 6♥)",
-   "pot": 745
-  },
   {
    "table": 1,
    "handNo": 2,
@@ -664,6 +632,48 @@
    "handNo": 2,
    "text": "Table 3 · Hand 2 · blinds 25/50 · Bedrock folds, Deuce calls 50, Pearl calls 50, Dice folds, Glacier calls 50, NotebookLM folds, Copilot folds, Piston calls 25, Bulldog checks, [flop: A♣ K♣ 10♥], Piston checks, Bulldog raises to 60, Deuce calls 60, Pearl calls 60, Glacier folds, Piston folds, [turn: A♣ K♣ 10♥ Q♦], Bulldog checks, Deuce checks, Pearl checks, [river: A♣ K♣ 10♥ Q♦ 3♣], Bulldog checks, Deuce raises to 65, Pearl calls 65, Bulldog calls 65 → Deuce wins 625 with Two pair, Ks and Qs (Q♣ K♠)",
    "pot": 625
+  },
+  {
+   "table": 1,
+   "handNo": 3,
+   "text": "Table 1 · Hand 3 · blinds 25/50 · Venus folds, Cobble folds, Shadow calls 50, Grok folds, Midas folds, ChatGPT folds, Gemini folds, Jackpot calls 25, Baseline checks, [flop: Q♥ J♥ J♦], Jackpot checks, Baseline checks, Shadow checks, [turn: Q♥ J♥ J♦ 4♠], Jackpot checks, Baseline checks, Shadow checks, [river: Q♥ J♥ J♦ 4♠ 8♥], Jackpot raises to 70, Baseline calls 70, Shadow calls 70 → Baseline wins 360 with Two pair, Qs and Js (Q♣ 7♣)",
+   "pot": 360
+  },
+  {
+   "table": 2,
+   "handNo": 3,
+   "text": "Table 2 · Hand 3 · blinds 25/50 · Longshot calls 50, Deadpan calls 50, Velcro calls 50, Minnow calls 50, Claude folds, Perplexity folds, Theresa folds, Ember calls 25, Hammer checks, [flop: 8♦ 5♦ K♦], Ember raises to 180, Hammer folds, Longshot folds, Deadpan folds, Velcro calls 180, Minnow folds, [turn: 8♦ 5♦ K♦ 2♥], Ember raises to 395, Velcro calls 395, [river: 8♦ 5♦ K♦ 2♥ 6♦], Ember raises to 870, Velcro calls 870 → Ember wins 1595 with Two pair, 8s and 5s (8♥ 5♥); Velcro wins 1595 with Two pair, 8s and 5s (8♠ 5♠)",
+   "pot": 3190
+  },
+  {
+   "table": 3,
+   "handNo": 3,
+   "text": "Table 3 · Hand 3 · blinds 25/50 · Deuce calls 50, Pearl calls 50, Dice calls 50, Glacier folds, NotebookLM folds, Copilot folds, Piston calls 50, Bulldog calls 25, Bedrock checks, [flop: A♣ 10♥ 4♥], Bulldog checks, Bedrock checks, Deuce checks, Pearl checks, Dice checks, Piston checks, [turn: A♣ 10♥ 4♥ K♠], Bulldog checks, Bedrock checks, Deuce checks, Pearl checks, Dice checks, Piston checks, [river: A♣ 10♥ 4♥ K♠ 6♥], Bulldog checks, Bedrock checks, Deuce checks, Pearl checks, Dice checks, Piston checks → Pearl wins 300 with Flush, 10 high (7♥ 2♥)",
+   "pot": 300
+  },
+  {
+   "table": 1,
+   "handNo": 4,
+   "text": "Table 1 · Hand 4 · blinds 25/50 · Cobble calls 50, Shadow calls 50, Grok folds, Midas folds, ChatGPT folds, Gemini folds, Jackpot calls 50, Baseline folds, Venus checks, [flop: 10♠ 9♣ 7♦], Venus checks, Cobble checks, Shadow checks, Jackpot checks, [turn: 10♠ 9♣ 7♦ 9♦], Venus checks, Cobble checks, Shadow checks, Jackpot checks, [river: 10♠ 9♣ 7♦ 9♦ J♦], Venus checks, Cobble raises to 50, Shadow calls 50, Jackpot calls 50, Venus calls 50 → Cobble wins 425 with Flush, Q high (6♦ Q♦)",
+   "pot": 425
+  },
+  {
+   "table": 2,
+   "handNo": 4,
+   "text": "Table 2 · Hand 4 · blinds 25/50 · Deadpan folds, Velcro calls 50, Minnow calls 50, Claude folds, Perplexity folds, Theresa folds, Ember raises to 155, Hammer calls 130, Longshot calls 105, Velcro calls 105, Minnow calls 105, [flop: 3♣ K♠ 9♣], Hammer checks, Longshot checks, Velcro checks, Minnow checks, Ember checks, [turn: 3♣ K♠ 9♣ 7♠], Hammer checks, Longshot checks, Velcro checks, Minnow checks, Ember checks, [river: 3♣ K♠ 9♣ 7♠ K♣], Hammer checks, Longshot checks, Velcro checks, Minnow checks, Ember raises to 465, Hammer calls 465, Longshot calls 465, Velcro calls 465, Minnow calls 465 → Ember wins 3100 with Three of a kind, Ks (A♠ K♥)",
+   "pot": 3100
+  },
+  {
+   "table": 3,
+   "handNo": 4,
+   "text": "Table 3 · Hand 4 · blinds 25/50 · Pearl calls 50, Dice calls 50, Glacier folds, NotebookLM folds, Copilot folds, Piston calls 50, Bulldog folds, Bedrock calls 25, Deuce checks, [flop: 2♠ 5♣ 5♥], Bedrock checks, Deuce checks, Pearl checks, Dice checks, Piston checks, [turn: 2♠ 5♣ 5♥ 8♦], Bedrock checks, Deuce checks, Pearl checks, Dice checks, Piston checks, [river: 2♠ 5♣ 5♥ 8♦ J♦], Bedrock raises to 50, Deuce calls 50, Pearl calls 50, Dice calls 50, Piston calls 50 → Bedrock wins 500 with Three of a kind, 5s (K♦ 5♦)",
+   "pot": 500
+  },
+  {
+   "table": 1,
+   "handNo": 5,
+   "text": "Table 1 · Hand 5 · blinds 25/50 · Shadow calls 50, Grok folds, Midas folds, ChatGPT folds, Gemini folds, Jackpot calls 50, Baseline calls 50, Venus folds, Cobble checks, [flop: 4♦ 2♦ 3♥], Cobble checks, Shadow checks, Jackpot checks, Baseline checks, [turn: 4♦ 2♦ 3♥ 8♦], Cobble checks, Shadow checks, Jackpot raises to 70, Baseline folds, Cobble folds, Shadow calls 70, [river: 4♦ 2♦ 3♥ 8♦ 9♦], Shadow checks, Jackpot raises to 70, Shadow calls 70 → Jackpot wins 505 with Flush, Q high (Q♦ 3♦)",
+   "pot": 505
   }
  ],
  "finishes": [],
