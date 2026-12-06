@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-06T03:20:00.282Z",
+ "updatedAt": "2026-12-06T03:22:26.229Z",
  "mode": "real",
  "date": "2026-12-05",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 14,
+ "handsPlayed": 15,
  "tables": [
   {
    "id": 1,
@@ -74,14 +74,6 @@
      "reentered": false
     },
     {
-     "name": "Shadow",
-     "kind": "house",
-     "house": true,
-     "stack": 19470,
-     "status": "seated",
-     "reentered": false
-    },
-    {
      "name": "Grok",
      "kind": "human",
      "house": false,
@@ -91,8 +83,55 @@
     }
    ],
    "handsPlayed": 5,
-   "buttonName": "Baseline",
-   "currentHand": null
+   "buttonName": "Venus",
+   "currentHand": {
+    "table": 1,
+    "handNo": 6,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "ChatGPT",
+    "lastActions": [
+     "Midas folds"
+    ],
+    "holes": {
+     "Midas": [
+      "K♦",
+      "9♦"
+     ],
+     "ChatGPT": [
+      "4♥",
+      "5♦"
+     ],
+     "Gemini": [
+      "9♥",
+      "A♥"
+     ],
+     "Jackpot": [
+      "6♣",
+      "3♥"
+     ],
+     "Baseline": [
+      "9♣",
+      "K♣"
+     ],
+     "Venus": [
+      "3♣",
+      "7♥"
+     ],
+     "Cobble": [
+      "3♠",
+      "8♣"
+     ],
+     "Grok": [
+      "5♠",
+      "J♣"
+     ]
+    },
+    "folded": [
+     "Midas"
+    ]
+   }
   },
   {
    "id": 2,
@@ -168,6 +207,14 @@
      "stack": 19180,
      "status": "seated",
      "reentered": false
+    },
+    {
+     "name": "Shadow",
+     "kind": "house",
+     "house": true,
+     "stack": 19470,
+     "status": "seated",
+     "reentered": false
     }
    ],
    "handsPlayed": 5,
@@ -197,7 +244,7 @@
      "name": "Piston",
      "kind": "house",
      "house": true,
-     "stack": 19610,
+     "stack": 19560,
      "status": "seated",
      "reentered": false
     },
@@ -205,7 +252,7 @@
      "name": "Bulldog",
      "kind": "house",
      "house": true,
-     "stack": 19585,
+     "stack": 19535,
      "status": "seated",
      "reentered": false
     },
@@ -221,7 +268,7 @@
      "name": "Deuce",
      "kind": "house",
      "house": true,
-     "stack": 20250,
+     "stack": 20200,
      "status": "seated",
      "reentered": false
     },
@@ -229,7 +276,7 @@
      "name": "Pearl",
      "kind": "house",
      "house": true,
-     "stack": 19925,
+     "stack": 19875,
      "status": "seated",
      "reentered": false
     },
@@ -237,7 +284,7 @@
      "name": "Dice",
      "kind": "house",
      "house": true,
-     "stack": 20405,
+     "stack": 20605,
      "status": "seated",
      "reentered": false
     },
@@ -250,63 +297,9 @@
      "reentered": false
     }
    ],
-   "handsPlayed": 4,
+   "handsPlayed": 5,
    "buttonName": "Bedrock",
-   "currentHand": {
-    "table": 3,
-    "handNo": 5,
-    "stage": "preflop",
-    "board": [],
-    "pot": 125,
-    "toAct": "Copilot",
-    "lastActions": [
-     "Dice calls 50",
-     "Glacier folds",
-     "NotebookLM folds"
-    ],
-    "holes": {
-     "NotebookLM": [
-      "A♣",
-      "10♦"
-     ],
-     "Copilot": [
-      "K♠",
-      "4♦"
-     ],
-     "Piston": [
-      "A♥",
-      "J♥"
-     ],
-     "Bulldog": [
-      "9♥",
-      "J♦"
-     ],
-     "Bedrock": [
-      "6♥",
-      "4♥"
-     ],
-     "Deuce": [
-      "A♦",
-      "K♦"
-     ],
-     "Pearl": [
-      "6♦",
-      "8♥"
-     ],
-     "Dice": [
-      "7♣",
-      "K♣"
-     ],
-     "Glacier": [
-      "9♠",
-      "3♣"
-     ]
-    },
-    "folded": [
-     "Glacier",
-     "NotebookLM"
-    ]
-   }
+   "currentHand": null
   }
  ],
  "seats": [
@@ -405,7 +398,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19610,
+   "stack": 19560,
    "status": "seated",
    "reentered": false
   },
@@ -432,7 +425,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19585,
+   "stack": 19535,
    "status": "seated",
    "reentered": false
   },
@@ -486,7 +479,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20250,
+   "stack": 20200,
    "status": "seated",
    "reentered": false
   },
@@ -494,7 +487,7 @@
    "name": "Shadow",
    "kind": "house",
    "house": true,
-   "table": 1,
+   "table": 2,
    "stack": 19470,
    "status": "seated",
    "reentered": false
@@ -513,7 +506,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19925,
+   "stack": 19875,
    "status": "seated",
    "reentered": false
   },
@@ -531,7 +524,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20405,
+   "stack": 20605,
    "status": "seated",
    "reentered": false
   },
@@ -562,67 +555,54 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 3,
-  "handNo": 5,
+  "table": 1,
+  "handNo": 6,
   "stage": "preflop",
   "board": [],
-  "pot": 125,
-  "toAct": "Copilot",
+  "pot": 75,
+  "toAct": "ChatGPT",
   "lastActions": [
-   "Dice calls 50",
-   "Glacier folds",
-   "NotebookLM folds"
+   "Midas folds"
   ],
   "holes": {
-   "NotebookLM": [
-    "A♣",
-    "10♦"
+   "Midas": [
+    "K♦",
+    "9♦"
    ],
-   "Copilot": [
-    "K♠",
-    "4♦"
+   "ChatGPT": [
+    "4♥",
+    "5♦"
    ],
-   "Piston": [
-    "A♥",
-    "J♥"
-   ],
-   "Bulldog": [
+   "Gemini": [
     "9♥",
-    "J♦"
+    "A♥"
    ],
-   "Bedrock": [
-    "6♥",
-    "4♥"
+   "Jackpot": [
+    "6♣",
+    "3♥"
    ],
-   "Deuce": [
-    "A♦",
-    "K♦"
-   ],
-   "Pearl": [
-    "6♦",
-    "8♥"
-   ],
-   "Dice": [
-    "7♣",
+   "Baseline": [
+    "9♣",
     "K♣"
    ],
-   "Glacier": [
-    "9♠",
-    "3♣"
+   "Venus": [
+    "3♣",
+    "7♥"
+   ],
+   "Cobble": [
+    "3♠",
+    "8♣"
+   ],
+   "Grok": [
+    "5♠",
+    "J♣"
    ]
   },
   "folded": [
-   "Glacier",
-   "NotebookLM"
+   "Midas"
   ]
  },
  "recentHands": [
-  {
-   "table": 2,
-   "handNo": 2,
-   "text": "Table 2 · Hand 2 · blinds 25/50 · Hammer folds, Longshot calls 50, Deadpan calls 50, Velcro calls 50, Minnow calls 50, Claude folds, Perplexity folds, Theresa folds, Ember checks, [flop: 8♦ 5♦ K♦], Ember raises to 165, Longshot folds, Deadpan folds, Velcro calls 165, Minnow folds, [turn: 8♦ 5♦ K♦ 2♥], Ember raises to 365, Velcro calls 365, [river: 8♦ 5♦ K♦ 2♥ 6♦], Ember raises to 800, Velcro calls 800 → Ember wins 1468 with Two pair, 8s and 5s (8♥ 5♥); Velcro wins 1467 with Two pair, 8s and 5s (8♠ 5♠)",
-   "pot": 2935
-  },
   {
    "table": 3,
    "handNo": 2,
@@ -676,6 +656,12 @@
    "handNo": 5,
    "text": "Table 2 · Hand 5 · blinds 25/50 · Velcro calls 50, Minnow calls 50, Claude folds, Perplexity folds, Theresa folds, Ember calls 50, Hammer folds, Longshot calls 25, Deadpan checks, [flop: 4♦ 2♠ 3♠], Longshot checks, Deadpan checks, Velcro checks, Minnow checks, Ember raises to 150, Longshot calls 150, Deadpan calls 150, Velcro folds, Minnow folds, [turn: 4♦ 2♠ 3♠ 9♥], Longshot checks, Deadpan checks, Ember raises to 420, Longshot calls 420, Deadpan calls 420, [river: 4♦ 2♠ 3♠ 9♥ 4♣], Longshot raises to 1175, Deadpan calls 1175, Ember raises to 4220, Longshot raises to 9340, Deadpan calls 8165, Ember goes ALL-IN to 21998, Longshot calls 9210, Deadpan calls 9830 → Ember wins 61678 with Straight, 5 high (5♥ A♦)",
    "pot": 61678
+  },
+  {
+   "table": 3,
+   "handNo": 5,
+   "text": "Table 3 · Hand 5 · blinds 25/50 · Dice calls 50, Glacier folds, NotebookLM folds, Copilot folds, Piston calls 50, Bulldog calls 50, Bedrock folds, Deuce calls 25, Pearl checks, [flop: 4♣ 2♠ 3♠], Deuce checks, Pearl checks, Dice checks, Piston checks, Bulldog checks, [turn: 4♣ 2♠ 3♠ 7♦], Deuce checks, Pearl checks, Dice checks, Piston checks, Bulldog checks, [river: 4♣ 2♠ 3♠ 7♦ Q♠], Deuce checks, Pearl checks, Dice checks, Piston checks, Bulldog checks → Dice wins 250 with Pair of 7s (7♣ K♣)",
+   "pot": 250
   }
  ],
  "finishes": [
