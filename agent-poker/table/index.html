@@ -14,7 +14,7 @@
   *{box-sizing:border-box}
   html,body{width:100%;height:100%;margin:0;background:#000;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow:hidden}
   body{display:flex;align-items:center;justify-content:center}
-  #stage{position:relative;width:min(100vw,177.777vh);height:min(100vh,56.25vw);min-height:0;background:#000;overflow:hidden;padding:18px 24px 16px;display:grid;grid-template-rows:58px 1fr 83px;gap:10px}
+  #stage{position:relative;width:min(100vw,177.777vh);height:min(100vh,56.25vw);min-height:0;background:#000;overflow:hidden;padding:18px 24px 16px;display:grid;grid-template-rows:58px 1fr 46px 83px;gap:10px}
   header{display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:2px solid var(--line);padding-bottom:10px}
   .brand{display:flex;align-items:center;gap:16px;min-width:0}
   .jmark{width:48px;height:48px;flex:0 0 48px;border:2px solid #cfd8e3;border-radius:10px;background:linear-gradient(145deg,#f8fbff 0%,#8d9aa8 38%,#eef4fa 55%,#687583 100%);color:#111820;font-size:35px;font-weight:950;line-height:44px;text-align:center;box-shadow:inset 0 -7px 0 var(--steel-dark);text-shadow:0 1px 0 #fff}
@@ -113,7 +113,7 @@
      equally and grow to absorb a departed mini's share; below a readable width
      they wrap to a second row instead of shrinking further. */
   #minis{display:none}
-  #stage.hasMinis{grid-template-rows:58px 1fr auto 83px}
+  #stage.hasMinis{grid-template-rows:58px 1fr auto 46px 83px}
   #stage.hasMinis #minis{display:flex;flex-direction:column;gap:8px;padding:2px}
   .minisBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px}
   .minisBarLabel{font-size:12px;font-weight:950;letter-spacing:.16em;color:var(--steel);text-transform:uppercase;white-space:nowrap}
@@ -162,9 +162,49 @@
   .mini .rchipcol{position:relative;width:17px;flex:0 0 17px}
   .mini .rchip{position:absolute;left:0;width:17px;height:7px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 55%),radial-gradient(ellipse at center,#16406b 0 50%,rgba(0,0,0,0) 53%),conic-gradient(from 8deg,#d7e1ec 0deg 15deg,#0e2c49 15deg 45deg,#d7e1ec 45deg 60deg,#0e2c49 60deg 90deg,#d7e1ec 90deg 105deg,#0e2c49 105deg 135deg,#d7e1ec 135deg 150deg,#0e2c49 150deg 180deg,#d7e1ec 180deg 195deg,#0e2c49 195deg 225deg,#d7e1ec 225deg 240deg,#0e2c49 240deg 270deg,#d7e1ec 270deg 285deg,#0e2c49 285deg 315deg,#d7e1ec 315deg 330deg,#0e2c49 330deg 360deg);border:1px solid #aebdd0;box-shadow:inset 0 -2px 3px rgba(0,0,0,.55),inset 0 1px 1px rgba(255,255,255,.35),0 1px 1px rgba(0,0,0,.6)}
   .mini .rchip .cj{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-weight:800;font-size:5.5px;line-height:1;background:linear-gradient(165deg,#ffffff 0%,#c2cfdd 30%,#f4f8fc 52%,#8799ae 75%,#e3ebf3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* SPONSOR ADS (Joshua 2026-12-05 18:38 CT): advertisements all over the
+     tables and background — a sponsor watermark wallpaper across the table
+     background, billboard panels in the four corners around the felt, a
+     house billboard over the top rail, and a sponsor ticker row under the
+     table. Static HTML/CSS only: no JS, no state impact. Seats (z-index 5)
+     and the board (z-index 3) paint over the signage, like players in
+     front of arena boards, so the table stays the star. */
+  #tableWrap{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260"><g font-family="Arial,Helvetica,sans-serif" font-weight="700" fill="%237cc7ff" fill-opacity="0.08" letter-spacing="2"><text x="8" y="55" font-size="22">J-DAWGS INDUSTRIES LLC - BIG DREAMS FOR A SMALL WORLD -</text><text x="8" y="115" font-size="22">CROSS-PLATFORM AI PROMPT GENERATOR - $29.99 -</text><text x="8" y="175" font-size="22">10-QUESTION PROMPT BUILDER - $19.99 -</text><text x="8" y="235" font-size="22">J-DAWGS INDUSTRIES LLC - BIG DREAMS FOR A SMALL WORLD -</text></g></svg>');background-repeat:repeat;background-position:center}
+  .railAd{position:absolute;z-index:2;width:252px;padding:7px 11px 8px;background:#000;border:1px solid var(--line);border-radius:9px;box-shadow:inset 0 1px 0 rgba(232,244,255,.16),0 8px 18px rgba(0,0,0,.55);color:var(--ink);text-decoration:none}
+  .railAd .adName{display:block;font-size:13.5px;font-weight:950;letter-spacing:.05em;line-height:1.18;color:#fff}
+  .railAd .adPrice{display:block;margin-top:3px;font-size:16px;font-weight:950;color:var(--steel);line-height:1.1}
+  .railAd .adUrl{display:block;margin-top:1px;font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .railAd.tl{top:8px;left:8px}
+  .railAd.tr{top:8px;right:8px;text-align:right}
+  .railAd.bl{bottom:8px;left:8px}
+  .railAd.br{bottom:8px;right:8px;text-align:right}
+  .houseRail{position:absolute;z-index:2;top:8px;left:50%;transform:translateX(-50%);width:400px;padding:7px 12px 8px;background:#000;border:1px solid var(--line);border-radius:9px;box-shadow:inset 0 1px 0 rgba(232,244,255,.16),0 8px 18px rgba(0,0,0,.55);text-align:center}
+  .houseRail .adName{display:block;font-size:16px;font-weight:950;letter-spacing:.12em;color:#fff;line-height:1.15}
+  .houseRail .adLine{display:block;margin-top:2px;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--steel);text-transform:uppercase}
+  #adTicker{border:1px solid #46617e;background:linear-gradient(170deg,rgba(0,0,0,.92),rgba(0,0,0,.97));border-radius:11px;padding:5px 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;overflow:hidden;box-shadow:inset 0 1px 0 rgba(232,244,255,.18),0 8px 20px rgba(0,0,0,.5)}
+  #adTicker a{color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:0;min-width:0}
+  #adTicker a:last-child{align-items:flex-end;text-align:right}
+  #adTicker .tName{font-size:13.5px;font-weight:900;letter-spacing:.03em;color:#fff;white-space:nowrap}
+  #adTicker .tName .adPrice{color:var(--steel);font-weight:950}
+  #adTicker .tUrl{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+  #adTicker .houseAd{text-align:center}
+  #adTicker .houseAd b{display:block;font-size:13.5px;font-weight:950;letter-spacing:.12em;color:#fff;white-space:nowrap}
+  #adTicker .houseAd span{display:block;font-size:10px;font-weight:700;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;margin-top:1px;white-space:nowrap}
   @media (max-aspect-ratio:4/3){
-    #stage{width:100vw;height:100vh;grid-template-rows:52px 1fr 77px;padding:12px}
-    #stage.hasMinis{grid-template-rows:52px 1fr auto 77px}
+    #stage{width:100vw;height:100vh;grid-template-rows:52px 1fr 42px 77px;padding:12px}
+    #stage.hasMinis{grid-template-rows:52px 1fr auto 42px 77px}
+    .railAd{width:196px;padding:6px 9px}
+    .railAd .adName{font-size:11.5px}
+    .railAd .adPrice{font-size:13px}
+    .railAd .adUrl{font-size:8.5px}
+    .houseRail{width:320px;padding:6px 10px}
+    .houseRail .adName{font-size:13px}
+    .houseRail .adLine{font-size:10px}
+    #adTicker{padding:4px 10px;gap:10px}
+    #adTicker .tName{font-size:11px}
+    #adTicker .tUrl{font-size:9px}
+    #adTicker .houseAd b{font-size:11px}
+    #adTicker .houseAd span{font-size:8.5px}
     .mini{flex:1 1 240px;min-width:min(240px,100%)}
     h1{font-size:27px}.sub{display:none}.stat{min-width:92px}.stat b{font-size:19px}
     #felt{width:86%;height:72%}#felt:before{inset:18px}.card{width:76px;height:108px}.card .corner{width:24px}.card .corner .r{font-size:21px}.card .corner .s{font-size:16px}.card .pip{font-size:46px}.card .pipRank{font-size:68px}.card.back .backJ{font-size:46px}.card.back:before{inset:5px}
@@ -207,6 +247,30 @@
   </header>
 
   <section id="tableWrap">
+    <a class="railAd tl" href="https://jdawgsindustries.com/universal-generator/">
+      <span class="adName">CROSS-PLATFORM AI PROMPT GENERATOR</span>
+      <span class="adPrice">$29.99</span>
+      <span class="adUrl">jdawgsindustries.com/universal-generator/</span>
+    </a>
+    <a class="railAd tr" href="https://jdawgsindustries.com/realism-generator/">
+      <span class="adName">10-QUESTION PROMPT BUILDER</span>
+      <span class="adPrice">$19.99</span>
+      <span class="adUrl">jdawgsindustries.com/realism-generator/</span>
+    </a>
+    <div class="houseRail">
+      <span class="adName">J-DAWGS INDUSTRIES LLC</span>
+      <span class="adLine">Big dreams for a small world.</span>
+    </div>
+    <a class="railAd bl" href="https://jdawgsindustries.com/realism-generator/">
+      <span class="adName">10-QUESTION PROMPT BUILDER</span>
+      <span class="adPrice">$19.99</span>
+      <span class="adUrl">jdawgsindustries.com/realism-generator/</span>
+    </a>
+    <a class="railAd br" href="https://jdawgsindustries.com/universal-generator/">
+      <span class="adName">CROSS-PLATFORM AI PROMPT GENERATOR</span>
+      <span class="adPrice">$29.99</span>
+      <span class="adUrl">jdawgsindustries.com/universal-generator/</span>
+    </a>
     <div id="felt"><svg id="feltWords" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false">
     <defs>
       <path id="arcL" fill="none"></path>
@@ -234,6 +298,18 @@
   </section>
 
   <div id="minis" aria-label="Other tables, live"></div>
+
+  <div id="adTicker" aria-label="Tonight's sponsors">
+    <a href="https://jdawgsindustries.com/realism-generator/">
+      <span class="tName">10-QUESTION PROMPT BUILDER — <span class="adPrice">$19.99</span></span>
+      <span class="tUrl">jdawgsindustries.com/realism-generator/</span>
+    </a>
+    <div class="houseAd"><b>J-DAWGS INDUSTRIES LLC</b><span>Big dreams for a small world.</span></div>
+    <a href="https://jdawgsindustries.com/universal-generator/">
+      <span class="tName">CROSS-PLATFORM AI PROMPT GENERATOR — <span class="adPrice">$29.99</span></span>
+      <span class="tUrl">jdawgsindustries.com/universal-generator/</span>
+    </a>
+  </div>
 
   <footer>
     <div>
