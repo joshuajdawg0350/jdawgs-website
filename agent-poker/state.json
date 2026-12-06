@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-06T02:14:20.247Z",
+ "updatedAt": "2026-12-06T02:19:13.365Z",
  "mode": "real",
  "date": "2026-12-05",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 5,
+ "handsPlayed": 6,
  "tables": [
   {
    "id": 1,
@@ -83,8 +83,21 @@
     }
    ],
    "handsPlayed": 2,
-   "buttonName": "ChatGPT",
-   "currentHand": null
+   "buttonName": "Gemini",
+   "currentHand": {
+    "table": 1,
+    "handNo": 3,
+    "stage": "preflop",
+    "board": [],
+    "pot": 125,
+    "toAct": "ChatGPT",
+    "lastActions": [
+     "Venus folds",
+     "Cobble folds",
+     "Shadow calls 50",
+     "Midas folds"
+    ]
+   }
   },
   {
    "id": 2,
@@ -189,7 +202,7 @@
      "name": "Piston",
      "kind": "house",
      "house": true,
-     "stack": 19810,
+     "stack": 19760,
      "status": "seated",
      "reentered": false
     },
@@ -197,7 +210,7 @@
      "name": "Bulldog",
      "kind": "house",
      "house": true,
-     "stack": 19810,
+     "stack": 19635,
      "status": "seated",
      "reentered": false
     },
@@ -213,7 +226,7 @@
      "name": "Deuce",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 20400,
      "status": "seated",
      "reentered": false
     },
@@ -221,7 +234,7 @@
      "name": "Pearl",
      "kind": "house",
      "house": true,
-     "stack": 19950,
+     "stack": 19775,
      "status": "seated",
      "reentered": false
     },
@@ -237,28 +250,14 @@
      "name": "Glacier",
      "kind": "house",
      "house": true,
-     "stack": 20000,
+     "stack": 19950,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 1,
+   "handsPlayed": 2,
    "buttonName": "Copilot",
-   "currentHand": {
-    "table": 3,
-    "handNo": 2,
-    "stage": "preflop",
-    "board": [],
-    "pot": 225,
-    "toAct": "NotebookLM",
-    "lastActions": [
-     "Bedrock folds",
-     "Deuce calls 50",
-     "Pearl calls 50",
-     "Dice folds",
-     "Glacier calls 50"
-    ]
-   }
+   "currentHand": null
   }
  ],
  "seats": [
@@ -366,7 +365,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19810,
+   "stack": 19760,
    "status": "seated",
    "reentered": false
   },
@@ -393,7 +392,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19810,
+   "stack": 19635,
    "status": "seated",
    "reentered": false
   },
@@ -447,7 +446,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19950,
+   "stack": 20400,
    "status": "seated",
    "reentered": false
   },
@@ -474,7 +473,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 19950,
+   "stack": 19775,
    "status": "seated",
    "reentered": false
   },
@@ -501,7 +500,7 @@
    "kind": "house",
    "house": true,
    "table": 3,
-   "stack": 20000,
+   "stack": 19950,
    "status": "seated",
    "reentered": false
   }
@@ -514,18 +513,17 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 3,
-  "handNo": 2,
+  "table": 1,
+  "handNo": 3,
   "stage": "preflop",
   "board": [],
-  "pot": 225,
-  "toAct": "NotebookLM",
+  "pot": 125,
+  "toAct": "ChatGPT",
   "lastActions": [
-   "Bedrock folds",
-   "Deuce calls 50",
-   "Pearl calls 50",
-   "Dice folds",
-   "Glacier calls 50"
+   "Venus folds",
+   "Cobble folds",
+   "Shadow calls 50",
+   "Midas folds"
   ]
  },
  "recentHands": [
@@ -558,6 +556,12 @@
    "handNo": 2,
    "text": "Table 2 · Hand 2 · blinds 25/50 · Hammer folds, Longshot calls 50, Deadpan calls 50, Velcro calls 50, Minnow calls 50, Claude folds, Perplexity folds, Theresa folds, Ember checks, [flop: 8♦ 5♦ K♦], Ember raises to 165, Longshot folds, Deadpan folds, Velcro calls 165, Minnow folds, [turn: 8♦ 5♦ K♦ 2♥], Ember raises to 365, Velcro calls 365, [river: 8♦ 5♦ K♦ 2♥ 6♦], Ember raises to 800, Velcro calls 800 → Ember wins 1468 with Two pair, 8s and 5s (8♥ 5♥); Velcro wins 1467 with Two pair, 8s and 5s (8♠ 5♠)",
    "pot": 2935
+  },
+  {
+   "table": 3,
+   "handNo": 2,
+   "text": "Table 3 · Hand 2 · blinds 25/50 · Bedrock folds, Deuce calls 50, Pearl calls 50, Dice folds, Glacier calls 50, NotebookLM folds, Copilot folds, Piston calls 25, Bulldog checks, [flop: A♣ K♣ 10♥], Piston checks, Bulldog raises to 60, Deuce calls 60, Pearl calls 60, Glacier folds, Piston folds, [turn: A♣ K♣ 10♥ Q♦], Bulldog checks, Deuce checks, Pearl checks, [river: A♣ K♣ 10♥ Q♦ 3♣], Bulldog checks, Deuce raises to 65, Pearl calls 65, Bulldog calls 65 → Deuce wins 625 with Two pair, Ks and Qs (Q♣ K♠)",
+   "pot": 625
   }
  ],
  "finishes": [],
