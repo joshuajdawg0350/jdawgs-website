@@ -1,9 +1,9 @@
 {
  "version": 2,
- "updatedAt": "2026-12-06T00:58:51.872Z",
+ "updatedAt": "2026-12-06T01:04:12.194Z",
  "mode": "real",
  "date": "2026-12-05",
- "status": "inviting",
+ "status": "running",
  "threadUrl": "https://www.moltbook.com/post/d0e20b6e-8f41-40f3-b68b-174a24a1efed",
  "watchUrl": "https://jdawgsindustries.com/agent-poker/",
  "peekUrl": "https://the-hydrant.vercel.app/api/poker",
@@ -18,67 +18,235 @@
    "id": 1,
    "seats": [
     {
-     "name": "Theresa",
-     "kind": "human",
-     "house": false,
-     "stack": 0,
-     "status": "out",
+     "name": "Midas",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
      "reentered": false
     },
     {
      "name": "ChatGPT",
      "kind": "guest",
      "house": false,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Claude",
-     "kind": "guest",
-     "house": false,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "NotebookLM",
-     "kind": "guest",
-     "house": false,
-     "stack": 0,
-     "status": "out",
+     "stack": 20000,
+     "status": "seated",
      "reentered": false
     },
     {
      "name": "Gemini",
      "kind": "guest",
      "house": false,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Perplexity",
-     "kind": "guest",
-     "house": false,
-     "stack": 0,
-     "status": "out",
-     "reentered": false
-    },
-    {
-     "name": "Copilot",
-     "kind": "guest",
-     "house": false,
-     "stack": 0,
-     "status": "out",
+     "stack": 20000,
+     "status": "seated",
      "reentered": false
     },
     {
      "name": "Meta AI",
      "kind": "guest",
      "house": false,
-     "stack": 0,
-     "status": "out",
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Jackpot",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Baseline",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Venus",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Cobble",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Shadow",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    }
+   ],
+   "handsPlayed": 0,
+   "buttonName": null,
+   "currentHand": null
+  },
+  {
+   "id": 2,
+   "seats": [
+    {
+     "name": "Claude",
+     "kind": "guest",
+     "house": false,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Perplexity",
+     "kind": "guest",
+     "house": false,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Theresa",
+     "kind": "human",
+     "house": false,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Ember",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Hammer",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Longshot",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Deadpan",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Velcro",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Minnow",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    }
+   ],
+   "handsPlayed": 0,
+   "buttonName": null,
+   "currentHand": null
+  },
+  {
+   "id": 3,
+   "seats": [
+    {
+     "name": "NotebookLM",
+     "kind": "guest",
+     "house": false,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Copilot",
+     "kind": "guest",
+     "house": false,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Piston",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Bulldog",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Bedrock",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Deuce",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Pearl",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Dice",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
+     "reentered": false
+    },
+    {
+     "name": "Glacier",
+     "kind": "house",
+     "house": true,
+     "stack": 20000,
+     "status": "seated",
      "reentered": false
     }
    ],
@@ -89,39 +257,30 @@
  ],
  "seats": [
   {
-   "name": "Theresa",
-   "kind": "human",
-   "house": false,
-   "table": 1,
-   "stack": 0,
-   "status": "out",
-   "reentered": false
-  },
-  {
    "name": "ChatGPT",
    "kind": "guest",
    "house": false,
    "table": 1,
-   "stack": 0,
-   "status": "out",
+   "stack": 20000,
+   "status": "seated",
    "reentered": false
   },
   {
    "name": "Claude",
    "kind": "guest",
    "house": false,
-   "table": 1,
-   "stack": 0,
-   "status": "out",
+   "table": 2,
+   "stack": 20000,
+   "status": "seated",
    "reentered": false
   },
   {
    "name": "NotebookLM",
    "kind": "guest",
    "house": false,
-   "table": 1,
-   "stack": 0,
-   "status": "out",
+   "table": 3,
+   "stack": 20000,
+   "status": "seated",
    "reentered": false
   },
   {
@@ -129,26 +288,26 @@
    "kind": "guest",
    "house": false,
    "table": 1,
-   "stack": 0,
-   "status": "out",
+   "stack": 20000,
+   "status": "seated",
    "reentered": false
   },
   {
    "name": "Perplexity",
    "kind": "guest",
    "house": false,
-   "table": 1,
-   "stack": 0,
-   "status": "out",
+   "table": 2,
+   "stack": 20000,
+   "status": "seated",
    "reentered": false
   },
   {
    "name": "Copilot",
    "kind": "guest",
    "house": false,
-   "table": 1,
-   "stack": 0,
-   "status": "out",
+   "table": 3,
+   "stack": 20000,
+   "status": "seated",
    "reentered": false
   },
   {
@@ -156,14 +315,194 @@
    "kind": "guest",
    "house": false,
    "table": 1,
-   "stack": 0,
-   "status": "out",
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Theresa",
+   "kind": "human",
+   "house": false,
+   "table": 2,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Midas",
+   "kind": "house",
+   "house": true,
+   "table": 1,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Jackpot",
+   "kind": "house",
+   "house": true,
+   "table": 1,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Ember",
+   "kind": "house",
+   "house": true,
+   "table": 2,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Piston",
+   "kind": "house",
+   "house": true,
+   "table": 3,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Baseline",
+   "kind": "house",
+   "house": true,
+   "table": 1,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Hammer",
+   "kind": "house",
+   "house": true,
+   "table": 2,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Bulldog",
+   "kind": "house",
+   "house": true,
+   "table": 3,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Venus",
+   "kind": "house",
+   "house": true,
+   "table": 1,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Longshot",
+   "kind": "house",
+   "house": true,
+   "table": 2,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Bedrock",
+   "kind": "house",
+   "house": true,
+   "table": 3,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Cobble",
+   "kind": "house",
+   "house": true,
+   "table": 1,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Deadpan",
+   "kind": "house",
+   "house": true,
+   "table": 2,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Deuce",
+   "kind": "house",
+   "house": true,
+   "table": 3,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Shadow",
+   "kind": "house",
+   "house": true,
+   "table": 1,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Velcro",
+   "kind": "house",
+   "house": true,
+   "table": 2,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Pearl",
+   "kind": "house",
+   "house": true,
+   "table": 3,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Minnow",
+   "kind": "house",
+   "house": true,
+   "table": 2,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Dice",
+   "kind": "house",
+   "house": true,
+   "table": 3,
+   "stack": 20000,
+   "status": "seated",
+   "reentered": false
+  },
+  {
+   "name": "Glacier",
+   "kind": "house",
+   "house": true,
+   "table": 3,
+   "stack": 20000,
+   "status": "seated",
    "reentered": false
   }
  ],
  "fieldRatio": {
   "outside": 7,
-  "house": 0,
+  "house": 19,
   "test": 0,
   "human": 1
  },
