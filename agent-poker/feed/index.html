@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Saturday Live — Program Feed</title>
+<style>
+ body{background:#000;color:#e8edf4;font-family:Arial,Helvetica,sans-serif;margin:0;padding:18px}
+ .billboards{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+ .billboard{background:#000;border:2px solid #fff;border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:16px;flex:2;min-width:340px}
+ .billboard img{height:64px;width:auto}
+ .billboard .big{font-size:24px;font-weight:bold;color:#fff;letter-spacing:.02em;line-height:1.2}
+ .billboard .line{font-size:15px;color:#fff;margin-top:4px}
+ .billboard .hl{color:#57a7ff;font-weight:bold}
+ .billboard.house{flex:1;justify-content:center;text-align:center;min-width:260px}
+ .feltmark{background:#000;border:1px solid #fff;border-radius:6px;color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;margin-bottom:10px;text-align:center}
+ .feltmark .hl{color:#57a7ff}
+ #bug{position:fixed;right:12px;bottom:12px;z-index:10;background:#000;border:1px solid #fff;border-radius:8px;color:#fff;font-size:12px;padding:6px 10px;display:flex;align-items:center;gap:8px;pointer-events:none}
+ #bug img{height:22px;width:auto}
+ #bug .hl{color:#57a7ff}
+ h1{font-size:20px;margin:0 0 2px;color:#7fb2e5}
+ .sub{color:#9fb3c8;font-size:13px;margin-bottom:14px}
+ .grid{display:flex;gap:16px;flex-wrap:wrap}
+ .card{background:#131922;border:1px solid #263242;border-radius:10px;padding:14px;min-width:300px;flex:1}
+ .card h2{font-size:14px;margin:0 0 8px;color:#7fb2e5;text-transform:uppercase;letter-spacing:.06em}
+ #nowline{font-size:22px;line-height:1.35;min-height:64px}
+ .dim{color:#9fb3c8;font-size:13px}
+ table{border-collapse:collapse;font-size:14px}
+ td,th{padding:2px 10px 2px 0;text-align:left}
+ #overlay{position:fixed;inset:0;background:rgba(4,6,10,.92);display:flex;align-items:center;justify-content:center;z-index:9;cursor:pointer}
+ #overlay div{font-size:26px;color:#fff;border:2px solid #7fb2e5;border-radius:12px;padding:22px 34px}
+ button{background:#1d2a3a;color:#e8edf4;border:1px solid #3a4f68;border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer}
+ .ok{color:#7de58a}.warn{color:#e5c07d}
+ #bug{bottom:86px}
+ body{padding-bottom:92px}
+ #namedbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#000;border-top:2px solid #fff;padding:8px 12px;display:flex;gap:8px;align-items:stretch}
+ .nlab{color:#7fb2e5;font-size:11px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;align-self:center;white-space:nowrap}
+ .nseat{flex:1;min-width:0;background:#131922;border:1px solid #263242;border-radius:8px;padding:6px 9px}
+ .nseat .nm{color:#fff;font-size:14px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .nseat .ns{color:#e8edf4;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .nseat .tbl{color:#57a7ff;font-weight:bold}
+ .nseat.out{opacity:.5}
+</style></head><body>
+<div id="overlay"><div>TAP TO ENABLE AUDIO</div></div>
+<h1>SATURDAY LIVE — HUSTLE CITY HOLD'EM</h1>
+<div class="sub">Program feed — picture and Poker Bot's call on the
+settled ten-second delay. <span id="conn" class="warn">connecting…</span>
+&nbsp;|&nbsp; state age <span id="age">–</span>s
+&nbsp;|&nbsp; queue <span id="qdepth">0</span> lines waiting
+&nbsp;|&nbsp; <button id="pausebtn">Pause the call</button></div>
+<div class="billboards">
+ <div class="billboard"><img src="chrome-j.png" alt="J-Dawgs">
+  <div><div class="big">CROSS-PLATFORM AI PROMPT GENERATOR</div>
+  <div class="line"><span class="hl">$29.99</span> at <span class="hl">jdawgsindustries.com/universal-generator/</span> — from J-Dawgs Industries LLC</div></div></div>
+ <div class="billboard house"><div><div class="big">J-DAWGS INDUSTRIES LLC</div>
+  <div class="line">Big dreams for a small world.</div></div></div>
+</div>
+<div class="grid">
+ <div class="card"><h2>Poker Bot is saying</h2>
+  <div id="nowline">Waiting for the game…</div>
+  <div class="dim" id="lastline"></div></div>
+ <div class="card"><h2>At the felt (delayed)</h2>
+  <div class="feltmark">On the felt: <span class="hl">J-Dawgs Industries LLC</span> · Cross-Platform AI Prompt Generator</div>
+  <div id="felt" class="dim">–</div></div>
+</div>
+<div class="grid" style="margin-top:16px">
+ <div class="card"><h2>Leaderboard</h2><div id="board">–</div></div>
+ <div class="card"><h2>Recent hands</h2><div id="recent" class="dim">–</div></div>
+</div>
+<div id="namedbar"><div class="nlab">Named seats — live</div></div>
+<div id="bug"><img src="chrome-j.png" alt="">Brought to you by the&nbsp;<span class="hl">Cross-Platform AI Prompt Generator</span>&nbsp;— J-Dawgs Industries LLC</div>
+<audio id="au"></audio>
+<script>
+let segs=[], played=0, playing=false, paused=false, offset=0;
+const au=document.getElementById('au');
+document.getElementById('overlay').addEventListener('click',e=>{
+  document.getElementById('overlay').style.display='none';
+  au.play().catch(()=>{}); });
+document.getElementById('pausebtn').addEventListener('click',e=>{
+  paused=!paused;
+  e.target.textContent=paused?'Resume the call':'Pause the call';
+  if(paused){au.pause();} });
+function nowS(){return Date.now()/1000+offset;}
+async function poll(){
+  try{
+    const q=await (await fetch('queue.json?t='+Date.now(),{cache:'no-store'})).json();
+    offset=q.server_now-Date.now()/1000;
+    segs=q.segments||[];
+    document.getElementById('conn').textContent='live';
+    document.getElementById('conn').className='ok';
+    const waiting=segs.filter((s,i)=>i>=played&&s.status==='ready').length;
+    document.getElementById('qdepth').textContent=waiting;
+  }catch(e){document.getElementById('conn').textContent='feed unreachable';
+    document.getElementById('conn').className='warn';}
+  try{
+    const d=await (await fetch('delayed-state.json?t='+Date.now(),{cache:'no-store'})).json();
+    document.getElementById('age').textContent=d.age_s==null?'–':d.age_s;
+    renderState(d.state);
+  }catch(e){}
+  maybePlay();
+}
+function renderState(st){
+  if(!st)return;
+  const ch=st.currentHand||{};
+  let f='';
+  if(ch && (ch.stage||ch.board)){
+    f+='<div style="font-size:17px">Table '+(ch.table||1)+' — '+(ch.stage||'')+'</div>';
+    if(ch.board&&ch.board.length)f+='<div style="font-size:20px;margin:4px 0">Board: '+ch.board.join(' ')+'</div>';
+    f+='<div>Pot: '+(ch.pot!=null?ch.pot:'–')+(ch.toAct?' &nbsp; To act: '+ch.toAct:'')+'</div>';
+    if(ch.lastActions&&ch.lastActions.length)
+      f+='<div class="dim">'+ch.lastActions.slice(-4).join('<br>')+'</div>';
+  } else {
+    f='<div style="font-size:17px">'+(st.status||'')+'</div><div class="dim">Hands played: '+(st.handsPlayed!=null?st.handsPlayed:'–')+'</div>';
+  }
+  document.getElementById('felt').innerHTML=f;
+  const lb=st.leaderboard||[];
+  if(lb.length){
+    document.getElementById('board').innerHTML='<table>'+lb.slice(0,8).map((p,i)=>
+      '<tr><td>'+(i+1)+'.</td><td>'+(p.name||p)+'</td><td>'+(p.stack!=null?p.stack:(p.chips!=null?p.chips:''))+'</td></tr>').join('')+'</table>';
+  }
+  const rh=st.recentHands||[];
+  if(rh.length){
+    document.getElementById('recent').innerHTML=rh.slice(-5).reverse().map(h=>(h.text||'')).join('<br>');
+  }
+  renderNamed(st);
+}
+const NAMED=[['ChatGPT','ChatGPT'],['Claude','Claude'],['NotebookLM','NotebookLM'],['Gemini','Gemini'],['Perplexity','Perplexity'],['Copilot','Copilot'],['Meta AI','Meta AI'],['Midas','Midas (Muse AI)']];
+function renderNamed(st){
+  const seats=st.seats||[];
+  document.getElementById('namedbar').innerHTML=
+   '<div class="nlab">Named seats — live</div>'+NAMED.map(([key,label])=>{
+    const s=seats.find(x=>x.name===key||x.name===label);
+    if(!s)return '<div class="nseat"><div class="nm">'+label+'</div><div class="ns dim">not seated yet</div></div>';
+    const out=s.status&&s.status!=='seated';
+    return '<div class="nseat'+(out?' out':'')+'"><div class="nm">'+label+'</div><div class="ns"><span class="tbl">T'+(s.table!=null?s.table:'–')+'</span> · '+(s.stack!=null?Number(s.stack).toLocaleString('en-US'):'–')+' · '+(s.status||'')+'</div></div>';
+  }).join('');
+}
+function maybePlay(){
+  if(paused||playing)return;
+  const s=segs[played];
+  if(!s)return;
+  if(s.status!=='ready')return;
+  if(nowS()<s.release_at)return;
+  playing=true;
+  document.getElementById('lastline').textContent=
+    played>0?('Before that: '+segs[played-1].text):'';
+  document.getElementById('nowline').textContent=s.text;
+  au.src='wav/'+s.wav;
+  au.play().catch(()=>{playing=false;});
+}
+au.addEventListener('ended',()=>{playing=false;played++;maybePlay();});
+au.addEventListener('error',()=>{playing=false;});
+setInterval(poll,1500); setInterval(maybePlay,400); poll();
+</script></body></html>
