@@ -50,7 +50,13 @@
   .card.back .backJ{font-family:Georgia,'Times New Roman',serif;font-weight:800;font-size:64px;line-height:1;background:linear-gradient(165deg,#ffffff 0%,#c2cfdd 28%,#f4f8fc 50%,#8799ae 72%,#e3ebf3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 5px rgba(0,0,0,.55));position:relative;z-index:2}
   #potLine{margin-top:12px;font-size:26px;font-weight:950;letter-spacing:.03em;text-shadow:0 2px 10px #000,0 0 22px rgba(124,199,255,.25)}
   #potLine span{color:var(--steel)}
-  .seat{position:absolute;width:196px;min-height:80px;transform:translate(-50%,-50%);background:#000;border:1px solid #4a6884;border-radius:14px;padding:9px 12px 8px;text-align:center;box-shadow:0 16px 32px rgba(0,0,0,.68),0 4px 9px rgba(0,0,0,.5);z-index:5;overflow:hidden}
+  .seat{position:absolute;width:224px;min-height:112px;transform:translate(-50%,-50%);background:#000;border:1px solid #4a6884;border-radius:14px;padding:10px 12px 9px;text-align:center;box-shadow:0 16px 32px rgba(0,0,0,.68),0 4px 9px rgba(0,0,0,.5);z-index:5;overflow:hidden}
+  .seat .holecards{display:flex;justify-content:center;gap:6px;margin-top:6px;position:relative;z-index:1}
+  .seat .hcard{width:37px;height:51px;border-radius:5px;background:linear-gradient(155deg,#ffffff 0%,#f4f5f2 55%,#e7e9e4 100%);color:var(--black);border:1px solid #aeb9c6;box-shadow:0 3px 7px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .seat .hcard .hr{font-size:20px;font-weight:950;letter-spacing:-.02em}
+  .seat .hcard .hs{font-size:17px;margin-top:1px}
+  .seat .hcard.red{color:var(--red)}
+  .seat.folded .holecards{opacity:.35;filter:grayscale(.8)}
   .seat .name{font-size:23px;font-weight:950;line-height:1.02;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 7px rgba(0,0,0,.75);position:relative;z-index:1}
   /* SEAT-BOX LOGOS (Joshua 2026-12-05 18:50-18:52 CT): each named AI's real
      brand mark sits inside its seat box beside the name; Midas gets the
@@ -320,20 +326,39 @@
     for(var i = 0; i < tables.length; i++){
       if(Number(tables[i].id) === 1){ table1 = tables[i]; break; }
     }
+    // FEATURED TABLE (2026-12-05): the felt follows the table with the
+    // live hand, so the stream always shows the hand being played;
+    // Table 1 stays the fallback when no hand is live.
+    var featured = null;
+    if(raw.currentHand && raw.currentHand.table != null){
+      for(var fi = 0; fi < tables.length; fi++){
+        if(Number(tables[fi].id) === Number(raw.currentHand.table)){ featured = tables[fi]; break; }
+      }
+    }
+    if(!featured) featured = table1;
+    var featuredId = featured ? Number(featured.id) : 1;
     var seats = [];
-    if(table1 && Array.isArray(table1.seats) && table1.seats.length){
-      seats = table1.seats;
+    if(featured && Array.isArray(featured.seats) && featured.seats.length){
+      seats = featured.seats;
     } else if(Array.isArray(raw.seats)){
-      seats = raw.seats.filter(function(s){ return !s.table || Number(s.table) === 1; });
-      if(table1 && Array.isArray(table1.seatNames)){
+      seats = raw.seats.filter(function(s){ return !s.table || Number(s.table) === featuredId; });
+      if(featured && Array.isArray(featured.seatNames)){
         var byName = {};
         seats.forEach(function(s){ byName[s.name] = s; });
-        seats = table1.seatNames.map(function(n){ return byName[n]; }).filter(Boolean);
+        seats = featured.seatNames.map(function(n){ return byName[n]; }).filter(Boolean);
       }
+    }
+    var allSeats = [];
+    tables.forEach(function(t){
+      var ts = Array.isArray(t.seats) ? t.seats : [];
+      ts.forEach(function(s){ allSeats.push({ name: s.name, table: Number(t.id), stack: s.stack, status: s.status }); });
+    });
+    if(!allSeats.length && Array.isArray(raw.seats)){
+      raw.seats.forEach(function(s){ allSeats.push({ name: s.name, table: Number(s.table || 1), stack: s.stack, status: s.status }); });
     }
     var others = [];
     tables.forEach(function(t){
-      if(Number(t.id) === 1) return;
+      if(Number(t.id) === featuredId) return;
       var tseats = Array.isArray(t.seats) ? t.seats : [];
       if(!tseats.length && Array.isArray(t.seatNames) && Array.isArray(raw.seats)){
         var byName2 = {};
@@ -361,14 +386,14 @@
         seats: tseats
       });
     });
-    var tableHands = table1 ? (table1.handsPlayed != null ? table1.handsPlayed : table1.handNo) : null;
+    var tableHands = featured ? (featured.handsPlayed != null ? featured.handsPlayed : featured.handNo) : null;
     var totalHands = raw.handsPlayed;
     if(totalHands == null){
       if(tables.length) totalHands = tables.reduce(function(sum,t){ return sum + Number(t.handsPlayed || t.handNo || 0); }, 0);
       else totalHands = raw.handNo;
     }
-    var buttonName = (table1 && table1.buttonName) || raw.buttonName || null;
-    if(!buttonName && raw.currentHand && Number(raw.currentHand.table) === 1 && raw.currentHand.buttonName) buttonName = raw.currentHand.buttonName;
+    var buttonName = (featured && featured.buttonName) || raw.buttonName || null;
+    if(!buttonName && raw.currentHand && Number(raw.currentHand.table) === featuredId && raw.currentHand.buttonName) buttonName = raw.currentHand.buttonName;
     return {
       status: raw.status || "—",
       updatedAt: raw.updatedAt || null,
@@ -377,15 +402,17 @@
       level: raw.level || null,
       tableHands: tableHands,
       seats: seats,
+      featuredId: featuredId,
+      allSeats: allSeats,
       buttonName: buttonName,
       others: others,
-      currentHand: raw.currentHand && Number(raw.currentHand.table) === 1 ? raw.currentHand : null,
+      currentHand: (featured && featured.currentHand) || (raw.currentHand && Number(raw.currentHand.table) === featuredId ? raw.currentHand : null),
       recentHands: Array.isArray(raw.recentHands) ? raw.recentHands : []
     };
   }
   function latestTable1Hand(state){
     for(var i = state.recentHands.length - 1; i >= 0; i--){
-      if(Number(state.recentHands[i].table) === 1) return state.recentHands[i];
+      if(Number(state.recentHands[i].table) === Number(state.featuredId || 1)) return state.recentHands[i];
     }
     return null;
   }
@@ -418,6 +445,31 @@
   }
   function emptyCard(label){
     return '<div class="card back" role="img" aria-label="' + esc(label) + ' — not yet dealt"><span class="backJ">J</span></div>';
+  }
+  // SHOW STATE (2026-12-05, Joshua: "see everybody's hands live"): the
+  // show publisher merges the current hand's hole cards into
+  // agent-poker/show-state.json in the same GitHub store as state.json.
+  // Cards render only when the show state matches the hand on screen
+  // (same table + hand number) and is fresh (<=30s old); anything else
+  // falls back to the plain public-state rendering.
+  var lastShow = null;
+  function miniCardHtml(token){
+    var m = String(token || "").match(/^(10|[2-9JQKA])([♠♥♦♣])$/);
+    if(!m) return "";
+    var red = (m[2] === "♥" || m[2] === "♦");
+    return '<div class="hcard' + (red ? " red" : "") + '"><span class="hr">' + esc(m[1]) + '</span><span class="hs">' + esc(m[2]) + '</span></div>';
+  }
+  function showCardsFor(name, current){
+    if(!lastShow || !current) return null;
+    var sh = lastShow.currentHand;
+    if(!sh || !sh.holes) return null;
+    if(Number(sh.table) !== Number(current.table) || Number(sh.handNo) !== Number(current.handNo)) return null;
+    var age = Date.now() - Date.parse(lastShow.updatedAt || "");
+    if(isNaN(age) || age > 30000 || age < -15000) return null;
+    var cards = sh.holes[name];
+    if(!cards || !cards.length) return null;
+    var folded = Array.isArray(sh.folded) && sh.folded.indexOf(name) >= 0;
+    return { cards: cards, folded: folded };
   }
   function chipColHtml(n){
     var s = '<span class="chipcol" style="height:' + (13 + (n - 1) * 4.5) + 'px">';
@@ -464,15 +516,15 @@
     var boardHandNo = showingLiveBoard ? current.handNo : (latest ? latest.handNo : (current ? current.handNo : null));
     var boardLabel = document.getElementById("boardLabel");
     if(showingLiveBoard){
-      boardLabel.textContent = "Live board · Table 1 · Hand " + boardHandNo;
+      boardLabel.textContent = "Live board · Table " + state.featuredId + " · Hand " + boardHandNo;
     } else if(board.length){
-      boardLabel.textContent = "Last Table 1 board · Hand " + boardHandNo;
+      boardLabel.textContent = "Last Table " + state.featuredId + " board · Hand " + boardHandNo;
     } else if(current){
-      boardLabel.textContent = "Table 1 · Hand " + current.handNo + " · " + titleCase(current.stage);
+      boardLabel.textContent = "Table " + state.featuredId + " · Hand " + current.handNo + " · " + titleCase(current.stage);
     } else if(latest){
-      boardLabel.textContent = "Table 1 · Latest hand " + latest.handNo;
+      boardLabel.textContent = "Table " + state.featuredId + " · Latest hand " + latest.handNo;
     } else {
-      boardLabel.textContent = "Table 1 · Waiting for the first hand";
+      boardLabel.textContent = "Table " + state.featuredId + " · Waiting for the first hand";
     }
 
     var boardHtml = "";
@@ -510,10 +562,18 @@
       if(isOut) cls += " out";
       var logoHtml = seatLogoHtml(s.name, false);
       if(logoHtml) cls += " withlogo";
+      // SHOW THE CARDS (2026-12-05): the chip stacks and stack number are
+      // out of the seat square; the player's two hole cards are in,
+      // dimmed when folded, absent when the player is not in this hand.
+      var showCards = showCardsFor(s.name, current);
+      if(showCards && showCards.folded) cls += " folded";
+      var cardsHtml = "";
+      if(showCards && showCards.cards && showCards.cards.length){
+        cardsHtml = '<div class="holecards">' + showCards.cards.map(miniCardHtml).join("") + '</div>';
+      }
       seatHtml += '<div class="' + cls + '" style="left:' + pos.x + '%;top:' + pos.y + '%">' +
         '<div class="name">' + logoHtml + '<span class="nm">' + esc(s.name) + '</span></div>' +
-        '<div class="stackrow">' + stacksHtml(s.stack) +
-        '<div class="stack"><small>Chips</small>' + fmt(s.stack) + '</div></div>' +
+        cardsHtml +
         '<div class="status">' + esc(displayStatus) + '</div></div>';
       if(state.buttonName && s.name === state.buttonName){
         var bx = pos.x + (50 - pos.x) * 0.17;
@@ -521,7 +581,7 @@
         seatHtml += '<div class="dbtn" style="left:' + bx + '%;top:' + by + '%" title="Dealer button" aria-label="Dealer button">D</div>';
       }
     });
-    document.getElementById("seats").innerHTML = seatHtml || '<div class="waiting">Table 1 seats appear here when the dealer seats the game.</div>';
+    document.getElementById("seats").innerHTML = seatHtml || '<div class="waiting">Table ' + state.featuredId + ' seats appear here when the dealer seats the game.</div>';
 
     paintFooter(false);
   }
@@ -574,10 +634,14 @@
   var NAMED_STRIP = ["Midas", "ChatGPT", "Claude", "NotebookLM", "Gemini", "Perplexity", "Copilot", "Meta AI", "Theresa"];
   function namedSeatInfo(name){
     if(!lastState) return null;
-    var i, j, s;
+    var i, j;
+    var all = lastState.allSeats || [];
+    for(i = 0; i < all.length; i++){
+      if(all[i].name === name) return { table: all[i].table, stack: all[i].stack, status: all[i].status };
+    }
     var t1 = lastState.seats || [];
     for(i = 0; i < t1.length; i++){
-      if(t1[i].name === name) return { table: 1, stack: t1[i].stack, status: t1[i].status };
+      if(t1[i].name === name) return { table: lastState.featuredId || 1, stack: t1[i].stack, status: t1[i].status };
     }
     var others = lastState.others || [];
     for(i = 0; i < others.length; i++){
@@ -622,13 +686,30 @@
       return r.json();
     }).catch(function(){ return fetchSource(idx + 1); });
   }
+  var showSources = params.get("show")
+    ? [params.get("show")]
+    : ["https://raw.githubusercontent.com/joshuajdawg0350/jdawgs-website/main/agent-poker/show-state.json", "../show-state.json"];
+  var lastShowSig = "";
+  function fetchShowFrom(idx){
+    if(idx >= showSources.length) return Promise.resolve(null);
+    var src = showSources[idx];
+    var url = src + (src.indexOf("?") >= 0 ? "&" : "?") + "ts=" + Date.now();
+    return fetch(url, {cache:"no-store", headers:{"Cache-Control":"no-cache", "Pragma":"no-cache"}}).then(function(r){
+      if(!r.ok) throw new Error("show " + r.status);
+      return r.json();
+    }).catch(function(){ return fetchShowFrom(idx + 1); });
+  }
   function load(){
     fetchSource(0).then(function(data){
       var sig = JSON.stringify([data.updatedAt, data.handsPlayed, data.handNo, data.currentHand, data.recentHands && data.recentHands.length]);
-      if(sig !== lastSignature){
-        lastSignature = sig;
-        render(data);
-      }
+      var changed = sig !== lastSignature;
+      if(changed) lastSignature = sig;
+      fetchShowFrom(0).then(function(sd){
+        var ssig = sd ? JSON.stringify([sd.updatedAt, sd.currentHand]) : "";
+        var showChanged = ssig !== lastShowSig;
+        if(showChanged){ lastShowSig = ssig; lastShow = sd; }
+        if(changed || showChanged) render(data);
+      });
     }).catch(function(){
       // Keep the last good table on screen. No error card, no blank screen.
       if(!lastState){
