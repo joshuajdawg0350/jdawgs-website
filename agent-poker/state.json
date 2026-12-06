@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-06T03:36:23.633Z",
+ "updatedAt": "2026-12-06T03:38:45.993Z",
  "mode": "real",
  "date": "2026-12-05",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 16,
+ "handsPlayed": 17,
  "tables": [
   {
    "id": 1,
@@ -117,7 +117,7 @@
      "name": "Ember",
      "kind": "house",
      "house": true,
-     "stack": 61678,
+     "stack": 61458,
      "status": "seated",
      "reentered": false
     },
@@ -125,7 +125,7 @@
      "name": "Hammer",
      "kind": "house",
      "house": true,
-     "stack": 19280,
+     "stack": 19990,
      "status": "seated",
      "reentered": false
     },
@@ -149,7 +149,7 @@
      "name": "Velcro",
      "kind": "house",
      "house": true,
-     "stack": 19987,
+     "stack": 19767,
      "status": "seated",
      "reentered": false
     },
@@ -157,7 +157,7 @@
      "name": "Minnow",
      "kind": "house",
      "house": true,
-     "stack": 19180,
+     "stack": 18960,
      "status": "seated",
      "reentered": false
     },
@@ -165,63 +165,14 @@
      "name": "Shadow",
      "kind": "house",
      "house": true,
-     "stack": 19470,
+     "stack": 19420,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 5,
+   "handsPlayed": 6,
    "buttonName": "Velcro",
-   "currentHand": {
-    "table": 2,
-    "handNo": 6,
-    "stage": "preflop",
-    "board": [],
-    "pot": 75,
-    "toAct": "Theresa",
-    "lastActions": [
-     "Claude folds",
-     "Perplexity folds"
-    ],
-    "holes": {
-     "Claude": [
-      "4♥",
-      "J♣"
-     ],
-     "Perplexity": [
-      "K♥",
-      "9♠"
-     ],
-     "Theresa": [
-      "A♠",
-      "7♠"
-     ],
-     "Ember": [
-      "5♣",
-      "J♦"
-     ],
-     "Hammer": [
-      "K♦",
-      "K♣"
-     ],
-     "Velcro": [
-      "2♠",
-      "10♥"
-     ],
-     "Minnow": [
-      "5♥",
-      "J♥"
-     ],
-     "Shadow": [
-      "6♣",
-      "7♣"
-     ]
-    },
-    "folded": [
-     "Claude",
-     "Perplexity"
-    ]
-   }
+   "currentHand": null
   },
   {
    "id": 3,
@@ -300,8 +251,57 @@
     }
    ],
    "handsPlayed": 5,
-   "buttonName": "Bedrock",
-   "currentHand": null
+   "buttonName": "Deuce",
+   "currentHand": {
+    "table": 3,
+    "handNo": 6,
+    "stage": "preflop",
+    "board": [],
+    "pot": 125,
+    "toAct": "NotebookLM",
+    "lastActions": [
+     "Glacier calls 50"
+    ],
+    "holes": {
+     "NotebookLM": [
+      "5♠",
+      "J♠"
+     ],
+     "Copilot": [
+      "Q♣",
+      "5♦"
+     ],
+     "Piston": [
+      "7♦",
+      "2♣"
+     ],
+     "Bulldog": [
+      "4♣",
+      "J♦"
+     ],
+     "Bedrock": [
+      "J♣",
+      "3♥"
+     ],
+     "Deuce": [
+      "A♠",
+      "8♥"
+     ],
+     "Pearl": [
+      "3♣",
+      "10♠"
+     ],
+     "Dice": [
+      "K♥",
+      "K♠"
+     ],
+     "Glacier": [
+      "A♥",
+      "7♣"
+     ]
+    },
+    "folded": []
+   }
   }
  ],
  "seats": [
@@ -391,7 +391,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 61678,
+   "stack": 61458,
    "status": "seated",
    "reentered": false
   },
@@ -418,7 +418,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19280,
+   "stack": 19990,
    "status": "seated",
    "reentered": false
   },
@@ -490,7 +490,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19470,
+   "stack": 19420,
    "status": "seated",
    "reentered": false
   },
@@ -499,7 +499,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19987,
+   "stack": 19767,
    "status": "seated",
    "reentered": false
   },
@@ -517,7 +517,7 @@
    "kind": "house",
    "house": true,
    "table": 2,
-   "stack": 19180,
+   "stack": 18960,
    "status": "seated",
    "reentered": false
   },
@@ -557,62 +557,56 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 2,
+  "table": 3,
   "handNo": 6,
   "stage": "preflop",
   "board": [],
-  "pot": 75,
-  "toAct": "Theresa",
+  "pot": 125,
+  "toAct": "NotebookLM",
   "lastActions": [
-   "Claude folds",
-   "Perplexity folds"
+   "Glacier calls 50"
   ],
   "holes": {
-   "Claude": [
-    "4♥",
-    "J♣"
+   "NotebookLM": [
+    "5♠",
+    "J♠"
    ],
-   "Perplexity": [
-    "K♥",
-    "9♠"
+   "Copilot": [
+    "Q♣",
+    "5♦"
    ],
-   "Theresa": [
-    "A♠",
-    "7♠"
+   "Piston": [
+    "7♦",
+    "2♣"
    ],
-   "Ember": [
-    "5♣",
+   "Bulldog": [
+    "4♣",
     "J♦"
    ],
-   "Hammer": [
-    "K♦",
-    "K♣"
+   "Bedrock": [
+    "J♣",
+    "3♥"
    ],
-   "Velcro": [
-    "2♠",
-    "10♥"
+   "Deuce": [
+    "A♠",
+    "8♥"
    ],
-   "Minnow": [
-    "5♥",
-    "J♥"
+   "Pearl": [
+    "3♣",
+    "10♠"
    ],
-   "Shadow": [
-    "6♣",
+   "Dice": [
+    "K♥",
+    "K♠"
+   ],
+   "Glacier": [
+    "A♥",
     "7♣"
    ]
   },
-  "folded": [
-   "Claude",
-   "Perplexity"
-  ]
+  "folded": []
  },
  "recentHands": [
-  {
-   "table": 1,
-   "handNo": 3,
-   "text": "Table 1 · Hand 3 · blinds 25/50 · Venus folds, Cobble folds, Shadow calls 50, Grok folds, Midas folds, ChatGPT folds, Gemini folds, Jackpot calls 25, Baseline checks, [flop: Q♥ J♥ J♦], Jackpot checks, Baseline checks, Shadow checks, [turn: Q♥ J♥ J♦ 4♠], Jackpot checks, Baseline checks, Shadow checks, [river: Q♥ J♥ J♦ 4♠ 8♥], Jackpot raises to 70, Baseline calls 70, Shadow calls 70 → Baseline wins 360 with Two pair, Qs and Js (Q♣ 7♣)",
-   "pot": 360
-  },
   {
    "table": 2,
    "handNo": 3,
@@ -666,6 +660,12 @@
    "handNo": 6,
    "text": "Table 1 · Hand 6 · blinds 25/50 · Midas folds, ChatGPT folds, Gemini folds, Jackpot raises to 115, Baseline calls 115, Venus folds, Cobble folds, Grok folds, [flop: J♦ 8♠ 6♦], Jackpot checks, Baseline checks, [turn: J♦ 8♠ 6♦ 2♦], Jackpot checks, Baseline checks, [river: J♦ 8♠ 6♦ 2♦ K♥], Jackpot checks, Baseline checks → Baseline wins 305 with Pair of Ks (9♣ K♣)",
    "pot": 305
+  },
+  {
+   "table": 2,
+   "handNo": 6,
+   "text": "Table 2 · Hand 6 · blinds 25/50 · Claude folds, Perplexity folds, Theresa folds, Ember calls 50, Hammer raises to 155, Velcro calls 155, Minnow calls 130, Shadow folds, Ember calls 105, [flop: Q♣ 3♠ Q♦], Minnow checks, Ember checks, Hammer checks, Velcro checks, [turn: Q♣ 3♠ Q♦ 10♦], Minnow checks, Ember checks, Hammer checks, Velcro checks, [river: Q♣ 3♠ Q♦ 10♦ 2♦], Minnow checks, Ember checks, Hammer raises to 65, Velcro calls 65, Minnow calls 65, Ember calls 65 → Hammer wins 930 with Two pair, Ks and Qs (K♦ K♣)",
+   "pot": 930
   }
  ],
  "finishes": [
