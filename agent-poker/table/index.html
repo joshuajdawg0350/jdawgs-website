@@ -65,6 +65,7 @@
   .seat .name{display:flex;align-items:center;justify-content:center;gap:7px}
   .seat .name .nm{min-width:0;overflow:hidden;text-overflow:ellipsis}
   .seatLogo{width:23px;height:23px;flex:0 0 23px}
+  .seatLogo.grokLogo{display:block;overflow:visible}
   .seatJ{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;flex:0 0 23px;border:1.5px solid #cfd8e3;border-radius:6px;background:linear-gradient(145deg,#f8fbff 0%,#8d9aa8 38%,#eef4fa 55%,#687583 100%);color:#111820;font-size:14px;font-weight:950;line-height:1;text-shadow:0 1px 0 #fff}
   .seatMuse{display:inline-flex;align-items:center;height:21px;flex:0 0 auto;padding:0 7px;border-radius:999px;background:linear-gradient(160deg,#2b6cb0,#1a365d);border:1px solid #7cc7ff;color:#fff;font-size:10px;font-weight:800;letter-spacing:.14em}
   .seat.withlogo .name{font-size:20px}
@@ -296,6 +297,7 @@
   }
   var SEAT_LOGOS = {"ChatGPT":"logo-openai.svg","Claude":"logo-claude.svg","NotebookLM":"logo-notebooklm.svg","Gemini":"logo-gemini.svg","Perplexity":"logo-perplexity.svg","Copilot":"logo-copilot.svg","Meta AI":"logo-meta.svg"};
   function seatLogoHtml(name, mini){
+    if(name === "Grok") return '<svg class="' + (mini ? "mseatLogo grokLogo" : "seatLogo grokLogo") + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.2" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M4.5 19.5 L19.5 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
     if(name === "Midas") return '<span class="' + (mini ? "mseatJ" : "seatJ") + '" aria-hidden="true">J</span>';
     if(name === "Theresa") return '<span class="' + (mini ? "mseatMuse" : "seatMuse") + '">MUSE</span>';
     if(SEAT_LOGOS[name]) return '<img class="' + (mini ? "mseatLogo" : "seatLogo") + '" src="' + SEAT_LOGOS[name] + '" alt="" aria-hidden="true">';
