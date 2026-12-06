@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": "2026-12-06T03:28:21.308Z",
+ "updatedAt": "2026-12-06T03:30:46.482Z",
  "mode": "real",
  "date": "2026-12-05",
  "status": "running",
@@ -12,7 +12,7 @@
   50
  ],
  "level": 1,
- "handsPlayed": 15,
+ "handsPlayed": 16,
  "tables": [
   {
    "id": 1,
@@ -45,7 +45,7 @@
      "name": "Jackpot",
      "kind": "house",
      "house": true,
-     "stack": 20475,
+     "stack": 20360,
      "status": "seated",
      "reentered": false
     },
@@ -53,7 +53,7 @@
      "name": "Baseline",
      "kind": "house",
      "house": true,
-     "stack": 20430,
+     "stack": 20620,
      "status": "seated",
      "reentered": false
     },
@@ -69,7 +69,7 @@
      "name": "Cobble",
      "kind": "house",
      "house": true,
-     "stack": 20225,
+     "stack": 20200,
      "status": "seated",
      "reentered": false
     },
@@ -77,71 +77,14 @@
      "name": "Grok",
      "kind": "human",
      "house": false,
-     "stack": 20000,
+     "stack": 19950,
      "status": "seated",
      "reentered": false
     }
    ],
-   "handsPlayed": 5,
+   "handsPlayed": 6,
    "buttonName": "Venus",
-   "currentHand": {
-    "table": 1,
-    "handNo": 6,
-    "stage": "preflop",
-    "board": [],
-    "pot": 305,
-    "toAct": "Grok",
-    "lastActions": [
-     "Midas folds",
-     "ChatGPT folds",
-     "Gemini folds",
-     "Jackpot raises to 115",
-     "Baseline calls 115",
-     "Venus folds",
-     "Cobble folds"
-    ],
-    "holes": {
-     "Midas": [
-      "K♦",
-      "9♦"
-     ],
-     "ChatGPT": [
-      "4♥",
-      "5♦"
-     ],
-     "Gemini": [
-      "9♥",
-      "A♥"
-     ],
-     "Jackpot": [
-      "6♣",
-      "3♥"
-     ],
-     "Baseline": [
-      "9♣",
-      "K♣"
-     ],
-     "Venus": [
-      "3♣",
-      "7♥"
-     ],
-     "Cobble": [
-      "3♠",
-      "8♣"
-     ],
-     "Grok": [
-      "5♠",
-      "J♣"
-     ]
-    },
-    "folded": [
-     "Midas",
-     "ChatGPT",
-     "Gemini",
-     "Venus",
-     "Cobble"
-    ]
-   }
+   "currentHand": null
   },
   {
    "id": 2,
@@ -228,8 +171,51 @@
     }
    ],
    "handsPlayed": 5,
-   "buttonName": "Hammer",
-   "currentHand": null
+   "buttonName": "Velcro",
+   "currentHand": {
+    "table": 2,
+    "handNo": 6,
+    "stage": "preflop",
+    "board": [],
+    "pot": 75,
+    "toAct": "Claude",
+    "lastActions": [],
+    "holes": {
+     "Claude": [
+      "4♥",
+      "J♣"
+     ],
+     "Perplexity": [
+      "K♥",
+      "9♠"
+     ],
+     "Theresa": [
+      "A♠",
+      "7♠"
+     ],
+     "Ember": [
+      "5♣",
+      "J♦"
+     ],
+     "Hammer": [
+      "K♦",
+      "K♣"
+     ],
+     "Velcro": [
+      "2♠",
+      "10♥"
+     ],
+     "Minnow": [
+      "5♥",
+      "J♥"
+     ],
+     "Shadow": [
+      "6♣",
+      "7♣"
+     ]
+    },
+    "folded": []
+   }
   },
   {
    "id": 3,
@@ -390,7 +376,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20475,
+   "stack": 20360,
    "status": "seated",
    "reentered": false
   },
@@ -417,7 +403,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20430,
+   "stack": 20620,
    "status": "seated",
    "reentered": false
   },
@@ -471,7 +457,7 @@
    "kind": "house",
    "house": true,
    "table": 1,
-   "stack": 20225,
+   "stack": 20200,
    "status": "seated",
    "reentered": false
   },
@@ -552,7 +538,7 @@
    "kind": "human",
    "house": false,
    "table": 1,
-   "stack": 20000,
+   "stack": 19950,
    "status": "seated",
    "reentered": false
   }
@@ -565,70 +551,50 @@
  },
  "waitlist": [],
  "currentHand": {
-  "table": 1,
+  "table": 2,
   "handNo": 6,
   "stage": "preflop",
   "board": [],
-  "pot": 305,
-  "toAct": "Grok",
-  "lastActions": [
-   "Midas folds",
-   "ChatGPT folds",
-   "Gemini folds",
-   "Jackpot raises to 115",
-   "Baseline calls 115",
-   "Venus folds",
-   "Cobble folds"
-  ],
+  "pot": 75,
+  "toAct": "Claude",
+  "lastActions": [],
   "holes": {
-   "Midas": [
-    "K♦",
-    "9♦"
-   ],
-   "ChatGPT": [
+   "Claude": [
     "4♥",
-    "5♦"
+    "J♣"
    ],
-   "Gemini": [
-    "9♥",
-    "A♥"
+   "Perplexity": [
+    "K♥",
+    "9♠"
    ],
-   "Jackpot": [
-    "6♣",
-    "3♥"
+   "Theresa": [
+    "A♠",
+    "7♠"
    ],
-   "Baseline": [
-    "9♣",
+   "Ember": [
+    "5♣",
+    "J♦"
+   ],
+   "Hammer": [
+    "K♦",
     "K♣"
    ],
-   "Venus": [
-    "3♣",
-    "7♥"
+   "Velcro": [
+    "2♠",
+    "10♥"
    ],
-   "Cobble": [
-    "3♠",
-    "8♣"
+   "Minnow": [
+    "5♥",
+    "J♥"
    ],
-   "Grok": [
-    "5♠",
-    "J♣"
+   "Shadow": [
+    "6♣",
+    "7♣"
    ]
   },
-  "folded": [
-   "Midas",
-   "ChatGPT",
-   "Gemini",
-   "Venus",
-   "Cobble"
-  ]
+  "folded": []
  },
  "recentHands": [
-  {
-   "table": 3,
-   "handNo": 2,
-   "text": "Table 3 · Hand 2 · blinds 25/50 · Bedrock folds, Deuce calls 50, Pearl calls 50, Dice folds, Glacier calls 50, NotebookLM folds, Copilot folds, Piston calls 25, Bulldog checks, [flop: A♣ K♣ 10♥], Piston checks, Bulldog raises to 60, Deuce calls 60, Pearl calls 60, Glacier folds, Piston folds, [turn: A♣ K♣ 10♥ Q♦], Bulldog checks, Deuce checks, Pearl checks, [river: A♣ K♣ 10♥ Q♦ 3♣], Bulldog checks, Deuce raises to 65, Pearl calls 65, Bulldog calls 65 → Deuce wins 625 with Two pair, Ks and Qs (Q♣ K♠)",
-   "pot": 625
-  },
   {
    "table": 1,
    "handNo": 3,
@@ -682,6 +648,12 @@
    "handNo": 5,
    "text": "Table 3 · Hand 5 · blinds 25/50 · Dice calls 50, Glacier folds, NotebookLM folds, Copilot folds, Piston calls 50, Bulldog calls 50, Bedrock folds, Deuce calls 25, Pearl checks, [flop: 4♣ 2♠ 3♠], Deuce checks, Pearl checks, Dice checks, Piston checks, Bulldog checks, [turn: 4♣ 2♠ 3♠ 7♦], Deuce checks, Pearl checks, Dice checks, Piston checks, Bulldog checks, [river: 4♣ 2♠ 3♠ 7♦ Q♠], Deuce checks, Pearl checks, Dice checks, Piston checks, Bulldog checks → Dice wins 250 with Pair of 7s (7♣ K♣)",
    "pot": 250
+  },
+  {
+   "table": 1,
+   "handNo": 6,
+   "text": "Table 1 · Hand 6 · blinds 25/50 · Midas folds, ChatGPT folds, Gemini folds, Jackpot raises to 115, Baseline calls 115, Venus folds, Cobble folds, Grok folds, [flop: J♦ 8♠ 6♦], Jackpot checks, Baseline checks, [turn: J♦ 8♠ 6♦ 2♦], Jackpot checks, Baseline checks, [river: J♦ 8♠ 6♦ 2♦ K♥], Jackpot checks, Baseline checks → Baseline wins 305 with Pair of Ks (9♣ K♣)",
+   "pot": 305
   }
  ],
  "finishes": [
