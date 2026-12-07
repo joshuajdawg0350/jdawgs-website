@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- FIPS 203/204/205 replacement map — technical reference page for Q-Day Ledger.
+     Free reference; links the product page, the proof page, the free sample CBOM
+     pack and the free external TLS scan. No endorsement by NIST is claimed or implied. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className+=" js"</script>
+<title>FIPS 203 / 204 / 205 Replacement Map — Legacy Crypto to Post-Quantum, With NIST IR 8547 Deadlines | J-Dawgs Industries LLC</title>
+<meta name="description" content="A plain technical map from legacy primitives — RSA, ECDSA, ECDH, Ed25519 — to their FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) replacements, with the NIST IR 8547 deadlines: deprecated 2030, disallowed 2035.">
+<meta name="keywords" content="FIPS 203, FIPS 204, FIPS 205, ML-KEM, ML-DSA, SLH-DSA, NIST IR 8547, post-quantum migration, CBOM, cryptographic bill of materials, RSA replacement, ECDSA replacement">
+<link rel="canonical" href="https://jdawgsindustries.com/fips-203-204-205-cbom-guide.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="J-Dawgs Industries LLC">
+<meta property="og:title" content="FIPS 203 / 204 / 205 Replacement Map — Legacy Crypto to Post-Quantum">
+<meta property="og:description" content="What replaces RSA, ECDSA, ECDH and Ed25519 under the NIST post-quantum standards — and the 2030 / 2035 deadlines that force the schedule.">
+<meta property="og:url" content="https://jdawgsindustries.com/fips-203-204-205-cbom-guide.html">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#000000; --bg2:#000000;
+    --panel:#000000; --panel2:#000000;
+    --line:#263144; --line2:#33435e;
+    --ink:#eef2f8; --mut:#9fb0c6; --dim:#6d7f97;
+    --cyan:#39c2ff;
+    --gold:#ffd34d;
+    --text:#eef2f8; --muted:#9fb0c6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       line-height:1.65;font-size:16.5px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+  header{padding:56px 0 8px}
+  .kicker{color:var(--cyan);letter-spacing:.18em;text-transform:uppercase;
+          font-size:.78rem;font-weight:700;margin:0 0 12px}
+  h1{font-size:2.3rem;line-height:1.15;margin:0 0 8px;color:#fff;font-weight:800}
+  .sub{font-size:1.12rem;color:var(--mut);margin:0 0 18px}
+  h2{font-size:1.45rem;margin:44px 0 12px;color:var(--ink);
+     font-family:Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;font-weight:400}
+  h3{font-size:1.05rem;margin:22px 0 6px;color:var(--ink)}
+  p,li{color:var(--ink)}
+  .muted{color:var(--mut)}
+  a{color:var(--cyan)}
+  .deadlines{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+             gap:12px;margin:16px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+        padding:16px 18px}
+  .card b{color:var(--ink)}
+  .card .date{color:var(--cyan);font-weight:800;font-size:1.05rem}
+  .tablewrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+  table.plan{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px}
+  table.plan th,table.plan td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  table.plan th{background:var(--panel2);color:var(--ink)}
+  .buy{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:800;
+       border-radius:10px;padding:11px 18px;margin:6px 8px 6px 0;min-height:48px;font-size:15px;letter-spacing:.02em}
+  .buy.primary{background:linear-gradient(180deg,#e8f1fa,#9db4cc);color:#0a0f16;
+    border:1px solid #d7e5f2;box-shadow:0 4px 18px rgba(160,195,235,.25)}
+  .buy.secondary{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker">Technical Reference — Post-Quantum Migration</p>
+  <h1>FIPS 203 / 204 / 205 Replacement Map</h1>
+  <p class="sub">What replaces the classical primitives you are running today — RSA, ECDSA,
+     ECDH, Ed25519 — under NIST's post-quantum standards, and the deadlines that set the schedule.
+     A free reference from the makers of <a href="q-day-ledger.html">Q-Day Ledger</a>.</p>
+</header>
+
+  <h2>The three standards, in one line each</h2>
+  <div class="deadlines">
+    <div class="card"><b>FIPS 203 — ML-KEM</b><br>
+      <span class="muted">Module-lattice key encapsulation. Replaces classical
+      <b>key establishment</b>: RSA key transport and Diffie–Hellman / ECDH key agreement.
+      Parameter sets ML-KEM-512 / 768 / 1024.</span></div>
+    <div class="card"><b>FIPS 204 — ML-DSA</b><br>
+      <span class="muted">Module-lattice digital signatures. The general-purpose replacement for
+      <b>RSA, ECDSA and EdDSA signatures</b>. Parameter sets ML-DSA-44 / 65 / 87.</span></div>
+    <div class="card"><b>FIPS 205 — SLH-DSA</b><br>
+      <span class="muted">Stateless hash-based signatures. The conservative signature option,
+      suited to <b>long-lived roots</b> — root CAs, firmware signing — where a hash-only
+      security assumption is worth larger signatures.</span></div>
+  </div>
+
+  <h2>The deadlines — NIST IR 8547</h2>
+  <p>NIST IR 8547, <i>Transition to Post-Quantum Cryptography Standards</i>, is NIST's roadmap for
+     moving federal systems off quantum-vulnerable public-key algorithms. Its timeline for the
+     classical public-key algorithms in the tables below:</p>
+  <div class="deadlines">
+    <div class="card"><span class="date">2030</span><br><b>Deprecated.</b>
+      <span class="muted">Classical public-key algorithms are deprecated after 2030 —
+      still tolerated in legacy use, no longer acceptable for new protection.</span></div>
+    <div class="card"><span class="date">2035</span><br><b>Disallowed.</b>
+      <span class="muted">After 2035 the same algorithms are disallowed — the migration
+      is expected to be complete. Plan backwards from 2030, not 2035.</span></div>
+  </div>
+  <p class="muted">Other mandates pull some dates earlier for specific uses — CNSA 2.0's
+     exclusive-use dates for National Security Systems and EO 14412's federal key-establishment
+     (2030) and digital-signature (2031) targets. A real migration plan maps each asset to the
+     mandate that actually governs it, not to the loosest date on the page.</p>
+
+  <h2>Key establishment — FIPS 203 (ML-KEM)</h2>
+  <div class="tablewrap">
+  <table class="plan">
+    <tr><th>What you run today</th><th>Used for</th><th>FIPS 203 replacement</th><th>Notes</th></tr>
+    <tr><td>RSA-2048 / RSA-3072 (key transport)</td><td>TLS key exchange, encrypted key delivery</td>
+        <td><b>ML-KEM-768</b> (ML-KEM-1024 where CNSA 2.0 applies)</td>
+        <td>RSA key transport has no post-quantum form; the function moves to a KEM.</td></tr>
+    <tr><td>ECDH (P-256, P-384, P-521)</td><td>TLS / IKE / SSH key agreement</td>
+        <td><b>ML-KEM-768 / ML-KEM-1024</b></td>
+        <td>During transition, hybrid key establishment (e.g. X25519 + ML-KEM-768) pairs the
+            classical and post-quantum shares so either one alone still protects the session.</td></tr>
+    <tr><td>Finite-field DH (2048-bit and up)</td><td>Key agreement</td>
+        <td><b>ML-KEM-768 / ML-KEM-1024</b></td>
+        <td>Same destination as ECDH; classical DH groups are deprecated on the same schedule.</td></tr>
+  </table>
+  </div>
+
+  <h2>Digital signatures — FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA)</h2>
+  <div class="tablewrap">
+  <table class="plan">
+    <tr><th>What you run today</th><th>Used for</th><th>Replacement</th><th>Notes</th></tr>
+    <tr><td>RSA-2048 / RSA-3072 (PKCS#1 v1.5, PSS)</td><td>Certificates, code signing, document signing</td>
+        <td><b>ML-DSA-65</b> (FIPS 204); <b>SLH-DSA</b> (FIPS 205) for long-lived roots</td>
+        <td>The workhorse mapping. Certificate hierarchies plan for larger keys and signatures.</td></tr>
+    <tr><td>ECDSA (P-256, P-384)</td><td>Certificates, code signing, authentication</td>
+        <td><b>ML-DSA-44 / 65 / 87</b> (FIPS 204)</td>
+        <td>Match the ML-DSA set to the security strength of the curve it replaces.</td></tr>
+    <tr><td>Ed25519 / Ed448 (EdDSA)</td><td>Code signing, SSH, software release signing</td>
+        <td><b>ML-DSA</b> (FIPS 204); <b>SLH-DSA</b> (FIPS 205) where a hash-only assumption is preferred</td>
+        <td>EdDSA is classical public-key crypto and sits on the same IR 8547 schedule.</td></tr>
+    <tr><td>DSA</td><td>Legacy signatures</td>
+        <td><b>ML-DSA</b> (FIPS 204)</td>
+        <td>DSA was already limited to legacy verification; migration closes it out.</td></tr>
+    <tr><td>Firmware / secure-boot signing (RSA, ECDSA today)</td><td>Device firmware, bootloaders</td>
+        <td><b>ML-DSA</b> or <b>SLH-DSA</b> (FIPS 204 / 205); stateful <b>LMS / XMSS</b> (SP 800-208) where already adopted</td>
+        <td>Firmware roots are the hardest to change after devices ship — NSA's December 2026
+            advisory puts quantum-resistant firmware signatures first for exactly this reason.</td></tr>
+  </table>
+  </div>
+
+  <h2>Not FIPS 203/204/205 — but on your list anyway</h2>
+  <div class="tablewrap">
+  <table class="plan">
+    <tr><th>What you run today</th><th>Replacement</th><th>Why</th></tr>
+    <tr><td>SHA-1</td><td>SHA-384 / SHA-512 (FIPS 180-4); SHA-3 where required</td>
+        <td>Broken for collision resistance; already disallowed for digital signatures.</td></tr>
+    <tr><td>MD5, DES, 3DES</td><td>SHA-2 / SHA-3 family; AES-256-GCM</td>
+        <td>Classically broken or obsolete — these are late today, no mandate date required.</td></tr>
+    <tr><td>AES-128</td><td>AES-256</td>
+        <td>Grover's algorithm halves symmetric strength; AES-256 is the CNSA 2.0 symmetric baseline.</td></tr>
+  </table>
+  </div>
+
+  <h2>Step one is finding it</h2>
+  <p>A replacement map is only useful against a real inventory. Most organizations cannot list
+     where RSA, ECDSA, ECDH and Ed25519 actually run across their source code, certificates,
+     firmware and libraries — that inventory (a CBOM, in CycloneDX form) is the artifact auditors
+     and primes will ask for, and it is what our tool builds.</p>
+  <p>
+    <a class="buy primary" href="q-day-ledger.html">Q-Day Ledger — the product</a>
+    <a class="buy secondary" href="q-day-ledger-proof.html">The proof run — hits and misses, published</a>
+    <a class="buy secondary" href="assets/q-day/q-day-ledger-sample-pack.zip">Free sample CBOM pack (ZIP)</a>
+  </p>
+  <p><b>Free external TLS scan.</b> We will run the product's TLS prober against your company's
+     public-facing endpoints from outside your network and send you a short report graded against
+     the 2030 / 2035 deadlines, within three business days. No install, no obligation. To request
+     one, email
+     <a href="mailto:midas0350@muse.ai?subject=Free%20external%20TLS%20scan%20request%20—%20Q-Day%20Ledger">midas0350@muse.ai</a>
+     with your name, company, work email, the domains to scan, and this line:
+     “I affirm the domains above are mine or under my administration.”
+     We scan only what is publicly reachable. The report is yours; <b>we never sell your
+     information.</b></p>
+
+  <h2>Sources</h2>
+  <p class="muted">Compiled from NIST's published standards and transition guidance:
+     <a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST Post-Quantum Cryptography project</a> ·
+     <a href="https://csrc.nist.gov/pubs/ir/8547/ipd">NIST IR 8547 — Transition to Post-Quantum Cryptography Standards</a> ·
+     FIPS 203, FIPS 204 and FIPS 205 (August 2024). Read the primary sources before acting on any
+     single row — parameter-set selection depends on your environment, and this page is a map,
+     not engineering advice. J-Dawgs Industries LLC is not affiliated with or endorsed by NIST.</p>
+
+  <footer>
+    <p>© 2026 J-Dawgs Industries LLC · Springfield, Missouri ·
+       <a href="https://jdawgsindustries.com/q-day-ledger.html">Q-Day Ledger</a> ·
+       <a href="https://jdawgsindustries.com/q-day-ledger-proof.html">Proof page</a><br>
+       Big dreams for a small world.</p>
+  </footer>
+</div>
+</body>
+</html>
