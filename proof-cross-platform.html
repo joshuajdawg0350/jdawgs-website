@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<!-- © 2026 Joshua Dawson — J-Dawgs Industries LLC. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className+=" js"</script>
+<title>Proof — Cross-Platform AI Prompt Generator, Real Runs | J-Dawgs Industries LLC</title>
+<meta name="description" content="Real runs of the Cross-Platform AI Prompt Generator: the same goal framed for ChatGPT, Claude, Gemini, Copilot, Perplexity and Grok — hits and misses, published unedited. Run December 6, 2026.">
+<link rel="canonical" href="https://jdawgsindustries.com/proof-cross-platform.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000000;--bg2:#000000;--panel:#000000;--panel2:#000000;--line:#263144;--line2:#33435e;--ink:#eef2f8;--mut:#9fb0c6;--dim:#6d7f97;--cyan:#39c2ff;--green:#3ddc84;--red:#ff5d5d;--orange:#ff7847;--fd:"Archivo",system-ui,sans-serif;--fb:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--fm:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.55;background-image:radial-gradient(ellipse 90% 340px at 50% -80px,rgba(255,255,255,.05),transparent 70%)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 14px 3rem}
+.chrome{font-family:var(--fd);font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:.98;background:linear-gradient(180deg,#fdfeff 0%,#e6eef7 30%,#8fa5bd 49%,#eef4fb 52%,#aebfd4 72%,#f4f8fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1.chrome{font-size:clamp(2rem,8vw,3.2rem);margin:.2rem 0 .4rem}
+h2{font-family:var(--fd);font-weight:700;font-size:1.35rem;margin:0 0 .6rem;color:var(--ink)}
+h3{font-size:1.05rem;margin:.2rem 0 .35rem}
+p{margin:.55rem 0}.mini{font-size:.9rem;color:var(--mut)}
+.tagline{font-family:var(--fd);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-size:.72rem}
+header.top{padding:1.4rem 0 .6rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+a{color:var(--cyan)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.tblwrap{overflow-x:auto}
+pre.out{background:#000000;border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;font-family:var(--fm);font-size:.85rem;line-height:1.5;white-space:pre-wrap;margin:.6rem 0}
+details{margin:.4rem 0}summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:32px}
+.btn{display:inline-block;border:1px solid #d7e5f2;border-radius:10px;background:linear-gradient(180deg,#e8f1fa,#9db4cc);color:#0a0f16;font-weight:700;font-size:1rem;padding:12px 20px;min-height:48px;text-decoration:none}
+.miss{border-left:3px solid var(--orange);padding:2px 0 2px 12px;margin:.8rem 0}
+.miss b{color:var(--orange)}
+.hit{border-left:3px solid var(--green);padding:2px 0 2px 12px;margin:.8rem 0}
+.hit b{color:var(--green)}
+footer{border-top:1px solid var(--line2);padding:14px 0 0;font-size:.9rem;color:var(--mut)}
+.qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.qrbox img{width:132px;height:132px;background:#fff;border-radius:10px;padding:6px}
+.dsheet{--dsBar:#000000;--dsBg:#000000;--dsLine:#0096ff;--dsInk:#93a1b5;--dsChev:#6fc3ff}
+/* ============================================================
+   DRAG SHEET KIT — the Funny Maps pattern for document pages
+   (Joshua's order, 2026-11-20). Mobile only (<900px): the long
+   content lives in a fixed bottom sheet with a chrome drag
+   handle and three snap stops — full 72% / half 42% / collapsed
+   (handle only). Drag, flick, or tap the handle. Desktop and
+   no-JS: the sheet is plain document flow, identical to before.
+   Per-surface colors come from CSS vars set in the page:
+     --dsBar  handle bar background      --dsBg   sheet body background
+     --dsLine top border / accent color  --dsInk  hint text color
+     --dsChev chevron color
+   ============================================================ */
+.dsheet-handle{display:none}
+@media (max-width:899px){
+  html.js .dsheet{position:fixed;left:0;right:0;bottom:0;z-index:900;
+    height:var(--dsH,38px);max-height:100dvh;display:flex;flex-direction:column;
+    background:var(--dsBg,#000000);border-top:2px solid var(--dsLine,#0096ff);
+    border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.55);
+    transition:height .3s ease;overflow:hidden}
+  html.js .dsheet.dragging{transition:none}
+  html.js .dsheet-handle{flex:0 0 auto;height:36px;display:flex;align-items:center;justify-content:center;
+    position:relative;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;
+    background:var(--dsBar,#000000)}
+  html.js .dsheet-handle:active{cursor:grabbing}
+  html.js .dsheet-grip{width:58px;height:6px;border-radius:3px;
+    background:linear-gradient(180deg,#fdfefe,#a9c4de 50%,#63798f);
+    box-shadow:0 0 9px rgba(0,150,255,.55),0 1px 2px rgba(0,0,0,.6)}
+  html.js .dsheet-hint{position:absolute;left:14px;top:50%;margin-top:-8px;font-size:10.5px;
+    letter-spacing:1.6px;color:var(--dsInk,#8fa3ba);font-weight:800}
+  html.js .dsheet-chev{position:absolute;right:14px;top:50%;margin-top:-11px;font-size:15px;line-height:1;
+    color:var(--dsChev,#6fc3ff);transition:transform .3s ease}
+  html.js .dsheet.collapsed .dsheet-chev{transform:rotate(180deg)}
+  html.js .dsheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain}
+  html.js body{padding-bottom:38px}
+}
+@media (min-width:900px){
+  .dsheet-handle{display:none!important}
+}
+@media (max-width:899px){html.js .dsheet-body{padding:0 14px}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proof — Cross-Platform AI Prompt Generator, Real Runs | J-Dawgs Industries LLC">
+<meta property="og:description" content="Real per-platform runs of the Cross-Platform AI Prompt Generator — hits and misses, unedited. Run December 6, 2026.">
+<meta property="og:url" content="https://jdawgsindustries.com/proof-cross-platform.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Proof — Cross-Platform AI Prompt Generator, Real Runs | J-Dawgs Industries LLC">
+<meta name="twitter:description" content="Real per-platform runs of the Cross-Platform AI Prompt Generator — hits and misses, unedited. Run December 6, 2026.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Proof \u2014 Cross-Platform AI Prompt Generator, Real Runs | J-Dawgs Industries LLC", "description": "Real per-platform runs of the Cross-Platform AI Prompt Generator \u2014 hits and misses, published unedited. Run December 6, 2026.", "url": "https://jdawgsindustries.com/proof-cross-platform.html", "publisher": {"@type": "Organization", "name": "J-Dawgs Industries LLC"}}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<p class="tagline">J-Dawgs Industries LLC — Proof Page</p>
+<h1 class="chrome">Cross-Platform AI Prompt Generator: Real Runs</h1>
+<p style="margin:.2rem 0">The <b>Cross-Platform AI Prompt Generator</b> — one plain-words box, and every prompt framed for the AI you pick: ChatGPT, Claude, Gemini, Copilot, Perplexity, Meta AI, NotebookLM, Grok, and more. This is that product's own proof page — it used to point at the Prompt Builder's proof, which proved a different product. That was wrong, and this page replaces it.</p>
+</header>
+
+<section class="panel">
+<p style="margin:.1rem 0 .5rem"><span style="font-family:var(--fd);font-weight:800;font-size:1.15rem">$29.99</span> <span class="mini">one-time — the full Master (30 engines, translator, chain builder, library), unlocked by the code in your delivery email, plus the Master Edition package to keep.</span></p>
+<p style="margin:.3rem 0"><a class="btn" href="https://buy.stripe.com/9B6aEX1hT0jO9Wdcdn3ku2J">Get the Cross-Platform AI Prompt Generator — $29.99</a></p>
+<p class="mini">Run December 6, 2026, in a real browser against the shipped page code. Inputs and outputs are verbatim and unedited. Nothing here was run against the live AI services — this proves what our tool produces, not what any AI does with it.</p>
+</section>
+
+<section class="panel">
+<h2>The scoreboard</h2>
+<div class="tblwrap"><table>
+<tr><th>Run</th><th>What we asked</th><th>Result</th></tr>
+<tr><td>1–6</td><td>Same goal, framed for ChatGPT, Claude, Gemini, Copilot, Perplexity, Grok</td><td>6 different frames, facts carried through in all 6</td></tr>
+<tr><td>7</td><td>Same goal, no kind picked — the tool guesses</td><td>MISS — guessed a code persona for a writing job</td></tr>
+<tr><td>8–9</td><td>“a lighthouse at dawn in thick fog”, picture kind, Claude + ChatGPT</td><td>Split — one shot prompt, one writer persona</td></tr>
+<tr><td>10</td><td>“something good” — a goal with nothing in it</td><td>MISS — the tool guessed a whole format</td></tr>
+</table></div>
+</section>
+
+<section class="panel">
+<h2>What it does well — the hits</h2>
+<div class="hit"><b>HIT — the frames are genuinely different.</b> Same goal, six targets, six different working frames: ChatGPT gets “a work order”, Claude gets “reason carefully… say so rather than smoothing over the gap”, Gemini gets “a creative brief”, Perplexity gets “a research brief”. Full text below.</div>
+<div class="hit"><b>HIT — your facts survive the frame.</b> The $45 price in the test goal appears in all six platform outputs. The frame wraps your prompt; it does not rewrite it.</div>
+<div class="hit"><b>HIT — Copilot is real, as of tonight.</b> Our catalog promised a Copilot frame the picker did not have. On December 6, 2026 we added the frame and ran it the same night — run 4 below is that frame, produced by the shipped code.</div>
+</section>
+
+<section class="panel">
+<h2>What it does badly — the misses, with evidence</h2>
+<div class="miss"><b>MISS — the persona pick can be wrong for the job.</b> With the Writing kind selected, the Claude, Copilot and Grok runs still opened the Direct variant with “You are a senior software engineer”. The frame was right; the persona was not. (Runs 2, 4, 6 below.)</div>
+<div class="miss"><b>MISS — left to guess, it guesses code.</b> With no kind picked, the product-description goal came back wearing a software-engineer persona (run 7). Picking the kind chips avoids this; the auto-guess is the weak path.</div>
+<div class="miss"><b>MISS — a picture goal can come back as a writing prompt.</b> The ChatGPT picture run opened with a writer-and-editor persona (run 9); the Claude picture run produced an actual shot prompt — of a portrait, for a lighthouse (run 8).</div>
+<div class="miss"><b>MISS — a vague goal gets a confident guess.</b> “something good” returned a social-media-post prompt. The tool does not stop and ask what you meant; it builds something. Thin input, thin output — run 10 is the evidence.</div>
+<p class="mini">Known scope, stated plainly: the tailoring is a per-platform frame around a shared core prompt — the frame changes, your words do not. It is not a separately written prompt per platform.</p>
+</section>
+
+<section class="panel">
+<h2>The full runs — inputs and outputs, verbatim</h2>
+<h3>Runs 1–6 — “Write a product description for a handmade cedar birdhouse my shop sells for $45” (kind: Writing), framed six ways</h3>
+<details><summary>Run 1 — for Chatgpt — 3 variants, first variant 1336 characters</summary><pre class="out">DIRECT
+FRAME - FOR CHATGPT
+For ChatGPT - a work order. Treat the prompt between the markers as the whole job: produce the finished piece it asks for, in full.
+
+You are an expert writer and editor — a sharp ear for voice and zero tolerance for filler.
+Your task: Write a product description for a handmade cedar birdhouse my shop sells for $45, delivered as social media post (standard — a full, standard-length treatment).
+Context: Tone: Plain and direct.
+Key details: none supplied — do not invent specifics.
+Hard limits — never break these: none supplied — never invent rules the user didn&#x27;t state.
+Non-negotiables: Write in the stated tone from the first line — no warm-up throat-clearing. Show, don&#x27;t tell: concrete details, moments, and scenes over summaries and adjectives. Every sentence must earn its place — cut filler, clichés, and generic AI phrasing. Stay true to the key details — invent nothing that contradicts them.
+Deliver only the finished social media post — no preamble, no explanation of what you are about to do.
+
+Copy Direct
+Edit the parts
+FRAME - HOW CHATGPT SHOULD ANSWER
+When you answer: give the finished piece first, then a short flags section - anything you could not do exactly as written, anything you assumed, anything that looks wrong. If a fact is uncertain, mark it as open instead of filling the gap.</pre></details>
+<details><summary>Run 2 — for Claude — 3 variants, first variant 1574 characters</summary><pre class="out">DIRECT
+FRAME - FOR CLAUDE
+For Claude - a work order. Reason carefully about the prompt between the markers before you write; where it is silent, say so rather than smoothing over the gap.
+
+You are a senior software engineer — you ship clean, working code and explain your decisions in plain language.
+Your task: Write a product description for a handmade cedar birdhouse my shop sells for $45, delivered as build it — full code (standard — a full, standard-length treatment).
+Context: Code style: Clean and commented.
+Key details: none supplied — do not invent specifics.
+Hard limits — never break these: none supplied — never invent rules the user didn&#x27;t state.
+Non-negotiables: Deliver complete, runnable code — no placeholders, no &#x27;the rest follows the same pattern&#x27;. Follow the stated stack and constraints exactly; prefer standard libraries over exotic dependencies. Handle the obvious edge cases (empty input, bad input, small screens) and say which ones you handled. After the code, give a short plain-language rundown: how to run it and how each part works. If a stated constraint truly cannot be met, say so in one line — never silently break it or ship code that ignores it.
+Deliver only the finished build it — full code — no preamble, no explanation of what you are about to do.
+
+Copy Direct
+Edit the parts
+FRAME - HOW CLAUDE SHOULD ANSWER
+When you answer: the deliverable, complete, then short lists of what you made, what you verified, and what is still open or uncertain. Flag any conflict you spot at the top - never quietly rewrite the words you were given.</pre></details>
+<details><summary>Run 3 — for Gemini — 3 variants, first variant 1339 characters</summary><pre class="out">DIRECT
+FRAME - FOR GEMINI
+For Gemini - a creative brief. The prompt between the markers is the whole brief: the facts and decisions in it are fixed, and the craft inside those lines is yours.
+
+You are an expert writer and editor — a sharp ear for voice and zero tolerance for filler.
+Your task: Write a product description for a handmade cedar birdhouse my shop sells for $45, delivered as social media post (standard — a full, standard-length treatment).
+Context: Tone: Plain and direct.
+Key details: none supplied — do not invent specifics.
+Hard limits — never break these: none supplied — never invent rules the user didn&#x27;t state.
+Non-negotiables: Write in the stated tone from the first line — no warm-up throat-clearing. Show, don&#x27;t tell: concrete details, moments, and scenes over summaries and adjectives. Every sentence must earn its place — cut filler, clichés, and generic AI phrasing. Stay true to the key details — invent nothing that contradicts them.
+Deliver only the finished social media post — no preamble, no explanation of what you are about to do.
+
+Copy Direct
+Edit the parts
+FRAME - HOW GEMINI SHOULD ANSWER
+When you answer: deliver in full, in a single piece. End with short lists of what you made, what you verified, and what is still open. Flag anything you need from the sender with NEED: at the start of the line.</pre></details>
+<details><summary>Run 4 — for Copilot — 3 variants, first variant 1567 characters</summary><pre class="out">DIRECT
+FRAME - FOR COPILOT
+For Copilot - a clear assignment. The prompt between the markers is the whole task: read it end to end before you start, then produce exactly what it asks for.
+
+You are a senior software engineer — you ship clean, working code and explain your decisions in plain language.
+Your task: Write a product description for a handmade cedar birdhouse my shop sells for $45, delivered as build it — full code (standard — a full, standard-length treatment).
+Context: Code style: Clean and commented.
+Key details: none supplied — do not invent specifics.
+Hard limits — never break these: none supplied — never invent rules the user didn&#x27;t state.
+Non-negotiables: Deliver complete, runnable code — no placeholders, no &#x27;the rest follows the same pattern&#x27;. Follow the stated stack and constraints exactly; prefer standard libraries over exotic dependencies. Handle the obvious edge cases (empty input, bad input, small screens) and say which ones you handled. After the code, give a short plain-language rundown: how to run it and how each part works. If a stated constraint truly cannot be met, say so in one line — never silently break it or ship code that ignores it.
+Deliver only the finished build it — full code — no preamble, no explanation of what you are about to do.
+
+Copy Direct
+Edit the parts
+FRAME - HOW COPILOT SHOULD ANSWER
+When you answer: give the finished work first, in full. Then a short note of anything you assumed, anything you could not do exactly as written, and anything you are unsure of - flagged plainly, never smoothed over.</pre></details>
+<details><summary>Run 5 — for Perplexity — 3 variants, first variant 1385 characters</summary><pre class="out">DIRECT
+FRAME - FOR PERPLEXITY
+For Perplexity - a research brief. The prompt between the markers defines the question. Lead with the finding, support it with real sources, and separate what the sources prove from what they merely suggest.
+
+You are an expert writer and editor — a sharp ear for voice and zero tolerance for filler.
+Your task: Write a product description for a handmade cedar birdhouse my shop sells for $45, delivered as social media post (standard — a full, standard-length treatment).
+Context: Tone: Plain and direct.
+Key details: none supplied — do not invent specifics.
+Hard limits — never break these: none supplied — never invent rules the user didn&#x27;t state.
+Non-negotiables: Write in the stated tone from the first line — no warm-up throat-clearing. Show, don&#x27;t tell: concrete details, moments, and scenes over summaries and adjectives. Every sentence must earn its place — cut filler, clichés, and generic AI phrasing. Stay true to the key details — invent nothing that contradicts them.
+Deliver only the finished social media post — no preamble, no explanation of what you are about to do.
+
+Copy Direct
+Edit the parts
+FRAME - HOW PERPLEXITY SHOULD ANSWER
+When you answer: findings first, each with its source named. Anything you could not verify gets marked UNCHECKED. Never present an unsourced claim as fact, and never invent a number, a rating, or a feature.</pre></details>
+<details><summary>Run 6 — for Grok — 3 variants, first variant 1569 characters</summary><pre class="out">DIRECT
+FRAME - FOR GROK
+For Grok - a watch order. The prompt between the markers says what to look for. Report what is actually out there, with the receipts attached.
+
+You are a senior software engineer — you ship clean, working code and explain your decisions in plain language.
+Your task: Write a product description for a handmade cedar birdhouse my shop sells for $45, delivered as build it — full code (standard — a full, standard-length treatment).
+Context: Code style: Clean and commented.
+Key details: none supplied — do not invent specifics.
+Hard limits — never break these: none supplied — never invent rules the user didn&#x27;t state.
+Non-negotiables: Deliver complete, runnable code — no placeholders, no &#x27;the rest follows the same pattern&#x27;. Follow the stated stack and constraints exactly; prefer standard libraries over exotic dependencies. Handle the obvious edge cases (empty input, bad input, small screens) and say which ones you handled. After the code, give a short plain-language rundown: how to run it and how each part works. If a stated constraint truly cannot be met, say so in one line — never silently break it or ship code that ignores it.
+Deliver only the finished build it — full code — no preamble, no explanation of what you are about to do.
+
+Copy Direct
+Edit the parts
+FRAME - HOW GROK SHOULD ANSWER
+When you answer: each find with the account or handle, what was actually said or posted, and when. No motive-guessing - if all you have is a vibe, label it a vibe. A quiet surface is a real report too: name the surface and say it was quiet.</pre></details>
+
+<h3>Run 7 — same goal, no kind picked (the tool guesses)</h3>
+<details><summary>Run 7 — for ChatGPT, auto-guess — 3 variants, first variant 1563 characters</summary><pre class="out">DIRECT
+FRAME - FOR CHATGPT
+For ChatGPT - a work order. Treat the prompt between the markers as the whole job: produce the finished piece it asks for, in full.
+
+You are a senior software engineer — you ship clean, working code and explain your decisions in plain language.
+Your task: Write a product description for a handmade cedar birdhouse my shop sells for $45, delivered as build it — full code (standard — a full, standard-length treatment).
+Context: Code style: Clean and commented.
+Key details: none supplied — do not invent specifics.
+Hard limits — never break these: none supplied — never invent rules the user didn&#x27;t state.
+Non-negotiables: Deliver complete, runnable code — no placeholders, no &#x27;the rest follows the same pattern&#x27;. Follow the stated stack and constraints exactly; prefer standard libraries over exotic dependencies. Handle the obvious edge cases (empty input, bad input, small screens) and say which ones you handled. After the code, give a short plain-language rundown: how to run it and how each part works. If a stated constraint truly cannot be met, say so in one line — never silently break it or ship code that ignores it.
+Deliver only the finished build it — full code — no preamble, no explanation of what you are about to do.
+
+Copy Direct
+Edit the parts
+FRAME - HOW CHATGPT SHOULD ANSWER
+When you answer: give the finished piece first, then a short flags section - anything you could not do exactly as written, anything you assumed, anything that looks wrong. If a fact is uncertain, mark it as open instead of filling the gap.</pre></details>
+
+<h3>Runs 8–9 — “a lighthouse at dawn in thick fog” (kind: Picture)</h3>
+<details><summary>Run 8 — for Claude, picture — 3 variants, first variant 1142 characters</summary><pre class="out">CLEAN
+FRAME - FOR CLAUDE
+For Claude - a work order. Reason carefully about the prompt between the markers before you write; where it is silent, say so rather than smoothing over the gap.
+
+Portrait, head and shoulders of a lighthouse at dawn in thick fog, warm golden-hour sunlight, long soft shadows, clean composition, balanced, honest framing, photorealistic, documentary honesty — unposed, caught mid-action, imperfect honest framing, a hint of natural motion blur, real-world clutter left in the frame, nothing retouched, lifelike detail throughout — visible pores, fine lines and stubble, natural imperfections and blemishes, flyaway hairs, worn fabric, realistic catchlights in the eyes, physically accurate light and shadow, true-to-life color, ultra-detailed, 8K, shot on a full-frame DSLR with an 85mm f/1.4 lens, shallow depth of field, creamy bokeh
+
+Copy Clean
+Edit the parts
+FRAME - HOW CLAUDE SHOULD ANSWER
+When you answer: the deliverable, complete, then short lists of what you made, what you verified, and what is still open or uncertain. Flag any conflict you spot at the top - never quietly rewrite the words you were given.</pre></details>
+<details><summary>Run 9 — for Chatgpt, picture — 3 variants, first variant 1289 characters</summary><pre class="out">DIRECT
+FRAME - FOR CHATGPT
+For ChatGPT - a work order. Treat the prompt between the markers as the whole job: produce the finished piece it asks for, in full.
+
+You are an expert writer and editor — a sharp ear for voice and zero tolerance for filler.
+Your task: a lighthouse at dawn in thick fog, delivered as social media post (standard — a full, standard-length treatment).
+Context: Tone: Plain and direct.
+Key details: none supplied — do not invent specifics.
+Hard limits — never break these: none supplied — never invent rules the user didn&#x27;t state.
+Non-negotiables: Write in the stated tone from the first line — no warm-up throat-clearing. Show, don&#x27;t tell: concrete details, moments, and scenes over summaries and adjectives. Every sentence must earn its place — cut filler, clichés, and generic AI phrasing. Stay true to the key details — invent nothing that contradicts them.
+Deliver only the finished social media post — no preamble, no explanation of what you are about to do.
+
+Copy Direct
+Edit the parts
+FRAME - HOW CHATGPT SHOULD ANSWER
+When you answer: give the finished piece first, then a short flags section - anything you could not do exactly as written, anything you assumed, anything that looks wrong. If a fact is uncertain, mark it as open instead of filling the gap.</pre></details>
+
+<h3>Run 10 — “something good” (no kind picked)</h3>
+<details><summary>Run 10 — for ChatGPT, vague goal — 3 variants, first variant 1270 characters</summary><pre class="out">DIRECT
+FRAME - FOR CHATGPT
+For ChatGPT - a work order. Treat the prompt between the markers as the whole job: produce the finished piece it asks for, in full.
+
+You are an expert writer and editor — a sharp ear for voice and zero tolerance for filler.
+Your task: something good, delivered as social media post (standard — a full, standard-length treatment).
+Context: Tone: Plain and direct.
+Key details: none supplied — do not invent specifics.
+Hard limits — never break these: none supplied — never invent rules the user didn&#x27;t state.
+Non-negotiables: Write in the stated tone from the first line — no warm-up throat-clearing. Show, don&#x27;t tell: concrete details, moments, and scenes over summaries and adjectives. Every sentence must earn its place — cut filler, clichés, and generic AI phrasing. Stay true to the key details — invent nothing that contradicts them.
+Deliver only the finished social media post — no preamble, no explanation of what you are about to do.
+
+Copy Direct
+Edit the parts
+FRAME - HOW CHATGPT SHOULD ANSWER
+When you answer: give the finished piece first, then a short flags section - anything you could not do exactly as written, anything you assumed, anything that looks wrong. If a fact is uncertain, mark it as open instead of filling the gap.</pre></details>
+
+</section>
+
+<section class="panel">
+<h2>Try it, then decide</h2>
+<p>The free door on the product page runs this same engine — frame a goal for your AI there first. The $29.99 tier unlocks the Master features on the page and arrives as the Master Edition package, yours to keep.</p>
+<p><a class="btn" href="https://jdawgsindustries.com/universal-generator/">Open the Cross-Platform AI Prompt Generator</a></p>
+<p style="margin-top:.8rem"><a href="https://buy.stripe.com/9B6aEX1hT0jO9Wdcdn3ku2J"><b>Get the Cross-Platform AI Prompt Generator — $29.99, one-time</b></a></p>
+</section>
+
+<footer>
+<p><strong>The J-Dawgs Fix-It Guarantee:</strong> if anything we sold or gave you doesn't work, tell us once — we fix it free. If we can't fix it, we will refund you. <a href="https://jdawgsindustries.com/support.html">Report a problem</a></p>
+<p><strong>No fancy logos. Just quality products.</strong> · No ads. · We never sell your information.</p>
+<p>© 2026 J-Dawgs Industries LLC, Springfield, Missouri.</p>
+</footer>
+</div>
+</body>
+</html>
