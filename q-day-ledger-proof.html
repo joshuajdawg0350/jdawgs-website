@@ -152,9 +152,10 @@
         37 components, every one typed <code>cryptographic-asset</code> with full
         <code>cryptoProperties</code> and per-asset location, scanner, and risk-score properties.
         <a href="assets/q-day/proof/cbom.cdx.json">Download this run's actual CBOM</a> and open it in any CycloneDX tool.</li>
-    <li><b>The migration plan</b> — every asset mapped to its governing mandate (CNSA 2.0, EO 14412,
+    <li><b>The migration plan</b> — every identified asset mapped to its governing mandate (CNSA 2.0, EO 14412,
         NIST IR 8547 final, NSM-10), its NIST replacement (ML-KEM / ML-DSA / SLH-DSA), and its deadline,
-        sequenced into four phases. <a href="assets/q-day/proof/migration-plan.md">Read this run's full plan</a>.</li>
+        sequenced into four phases; the assets it couldn't identify are carried as flagged lines —
+        identify first, then re-score. <a href="assets/q-day/proof/migration-plan.md">Read this run's full plan</a>.</li>
     <li><b>The auditor evidence pack</b> — a ZIP of 8 files: the CBOM, inventory CSV, risk register CSV,
         migration plan, a procurement questionnaire answered from the inventory itself, a summary, a README,
         and a SHA-256 manifest. <a href="assets/q-day/proof/evidence-pack.zip">Download this run's evidence pack</a>.</li>
@@ -164,8 +165,9 @@
   </ul>
 
   <h2>The full inventory from this run</h2>
-  <p>Every asset the demo found, with its score (0–100), harvest-now-decrypt-later (HNDL) class,
-     mandated replacement, and deadline — exactly as the migration plan printed it.</p>
+  <p>Every asset the demo found, with its score (0–100) and harvest-now-decrypt-later (HNDL) class;
+     identified assets show their mandated replacement and deadline, and the ones it couldn't
+     identify say so — exactly as the migration plan printed it.</p>
   <div class="tablewrap"><table class="plan">
     <tr><th>Asset</th><th>Algorithm</th><th>Location</th><th>Risk</th><th>HNDL</th><th>Replacement</th><th>Mandate</th><th>Deadline</th></tr>
     <tr><td>Signature container firmware-v3.p7s</td><td>RSA</td><td>firmware/firmware-v3.p7s</td><td class="crit">100 CRITICAL</td><td>HIGH</td><td>ML-KEM-768 / ML-DSA-65 (FIPS 203/204)</td><td>CNSA2-SIGNING</td><td>2030-12-31</td></tr>
