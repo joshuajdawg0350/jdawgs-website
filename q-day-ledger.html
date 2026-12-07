@@ -213,7 +213,9 @@
         plus a harvest-now-decrypt-later class. No unexplained numbers.</li>
     <li><b>Writes the plan.</b> Each asset mapped to its governing mandate
         (CNSA 2.0 · EO 14412 · NIST IR 8547 · NSM-10), sequenced into four phases,
-        every line carrying its FIPS 203/204/205 replacement and its deadline.</li>
+        every identified line carrying its FIPS 203/204/205 replacement and its deadline —
+        any asset the scan can't identify is flagged in the plan for identification first,
+        then re-scored.</li>
     <li><b>Packs the proof.</b> One command exports a CycloneDX 1.6 CBOM and an auditor
         evidence pack, including a procurement questionnaire answered from your own inventory.</li>
   </ol>
@@ -368,7 +370,8 @@
   </div>
   <p class="muted">Delivery: <code>q-day-ledger-v1.zip</code> — the complete tool, quickstart,
      license, bundled sample target with demo outputs, and the research dossier.
-     Card purchases are delivered by email immediately after payment;
+     Card purchases are delivered by email the same business day — our target is
+     within 4 working hours (Central) of payment;
      Gumroad purchases download directly from Gumroad.</p>
 
   <div class="guarantee">
