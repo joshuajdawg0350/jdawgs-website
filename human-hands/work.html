@@ -250,7 +250,7 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
       <p style="margin:0"><a class="btn btn-primary" href="#hh-signup-manual" data-hh-fallback-focus>Use the email form instead</a></p>
     </div>
     <div class="hh-confirm" id="hh-confirm" hidden>
-      <p class="hh-confirm-title">You're in.</p>
+      <p class="hh-confirm-title" data-hh-confirm-title>You're in.</p>
       <p class="hh-confirm-body" data-hh-confirm-body></p>
       <div class="hh-appstep" id="hh-app-step">
         <h3>Next step — get live job alerts</h3>
@@ -281,6 +281,7 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
         <p style="margin-top:.9rem;font-size:.95rem">Button not responding? <a href="work.html?fresh=2026-11-23-2">Tap here to load the newest version</a>.</p>
         <p class="small muted" style="margin-top:.3rem">App version: 2026-11-23-2</p>
       </div>
+      <p style="margin-top:1.2rem"><button type="button" class="btn btn-ghost" data-hh-confirm-dismiss>Got it — close this message</button></p>
     </div>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#hh-signup-manual">Sign up free</a>
@@ -381,6 +382,82 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
 // plain DOM only — no storage — so it shows even in restricted webviews.
 // (Supersedes the 2026-11-11 redirect-to-the-form rule at the owner's
 // explicit 2026-11-13 order.)
+//
+// PERSISTENT CONFIRMATION (fix, 2026-12-07): the confirmation used to be
+// a one-shot DOM change in the single page instance that made the
+// request. On a phone the Google account chooser opens over — or
+// instead of — that page; if the page reloads, or is discarded and
+// restored while the chooser is open, the server's answer still lands
+// (the attempt log proved exactly that, twice, for the owner on
+// 2026-12-07) but the rendered confirmation dies with the old page
+// instance, and the visitor returns to a plain form believing nothing
+// happened. The outcome is therefore written to storage the moment it
+// is known and re-rendered on every load until the visitor dismisses
+// it — the confirmation now survives the page, not just the moment.
+// Storage is best-effort (try/catch): where it is unavailable the
+// in-page render still happens exactly as before.
+var HH_OUTCOME_KEY = 'hh-signup-outcome';
+var HH_OUTCOME_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+function hhPersistOutcome(outcome) {
+  var rec = { duplicate: outcome.duplicate === true, email: outcome.email || '', ts: Date.now() };
+  try { window.localStorage.setItem(HH_OUTCOME_KEY, JSON.stringify(rec)); } catch (e) { /* storage off */ }
+  try { window.sessionStorage.setItem(HH_OUTCOME_KEY, JSON.stringify(rec)); } catch (e) { /* storage off */ }
+}
+function hhClearOutcome() {
+  try { window.localStorage.removeItem(HH_OUTCOME_KEY); } catch (e) { /* storage off */ }
+  try { window.sessionStorage.removeItem(HH_OUTCOME_KEY); } catch (e) { /* storage off */ }
+}
+function hhReadOutcome() {
+  var raw = null;
+  try { raw = window.localStorage.getItem(HH_OUTCOME_KEY); } catch (e) { /* storage off */ }
+  if (!raw) { try { raw = window.sessionStorage.getItem(HH_OUTCOME_KEY); } catch (e) { /* storage off */ } }
+  if (!raw) return null;
+  try {
+    var rec = JSON.parse(raw);
+    if (!rec || !rec.email || !rec.ts) return null;
+    if (Date.now() - rec.ts > HH_OUTCOME_MAX_AGE_MS) { hhClearOutcome(); return null; }
+    return { duplicate: rec.duplicate === true, email: rec.email };
+  } catch (e) { return null; }
+}
+function hhRenderSignupConfirmation(outcome, opts) {
+  opts = opts || {};
+  var panel = document.getElementById('hh-google-fallback');
+  if (panel) panel.hidden = true;
+  var block = document.querySelector('[data-hh-google-block]');
+  if (block) block.hidden = true;
+  var confirmBox = document.getElementById('hh-confirm');
+  var title = document.querySelector('[data-hh-confirm-title]');
+  if (title) title.textContent = outcome.duplicate ? "You're already on the list." : "You're in.";
+  var body = document.querySelector('[data-hh-confirm-body]');
+  if (body) {
+    body.textContent = (outcome.duplicate
+      ? 'Good news — ' + outcome.email + ' is already on the Human Hands founding roster — no need to sign up again. '
+      : 'Your signup is recorded for ' + outcome.email + '. ') +
+      'Watch your email: one short message from Human Hands asks which tiers and which work you want, ' +
+      'your area, and how you want to be paid. Just reply to that email — one reply finishes your signup. ' +
+      'No more forms, nothing else to fill in.';
+  }
+  if (confirmBox) {
+    confirmBox.hidden = false;
+    if (!opts.restored) confirmBox.scrollIntoView({ block: 'center' });
+  }
+  if (window.HHApp) window.HHApp.afterSignup(outcome.email);
+}
+window.__hhPersistOutcome = hhPersistOutcome;
+(function () {
+  var dismiss = document.querySelector('[data-hh-confirm-dismiss]');
+  if (dismiss) {
+    dismiss.addEventListener('click', function () {
+      hhClearOutcome();
+      var confirmBox = document.getElementById('hh-confirm');
+      if (confirmBox) confirmBox.hidden = true;
+      var block = document.querySelector('[data-hh-google-block]');
+      if (block && window.HHGoogle && window.HHGoogle.enabled) block.hidden = false;
+    });
+  }
+  var saved = hhReadOutcome();
+  if (saved) hhRenderSignupConfirmation(saved, { restored: true });
+})();
 if (window.HHGoogle) {
   // NO DEAD ENDS (fix, 2026-12-07): any one-tap failure — the Google
   // widget never rendering, verification failing, the save failing —
@@ -419,25 +496,12 @@ if (window.HHGoogle) {
   window.HHGoogle.onVerified(function (p) {
     var status = document.querySelector('[data-hh-google-status]');
     function showConfirmation(r) {
-      var panel = document.getElementById('hh-google-fallback');
-      if (panel) panel.hidden = true;
-      var block = document.querySelector('[data-hh-google-block]');
-      if (block) block.hidden = true;
-      var confirmBox = document.getElementById('hh-confirm');
-      var body = document.querySelector('[data-hh-confirm-body]');
-      if (body) {
-        body.textContent = (r.duplicate
-          ? 'Good news — ' + (r.email || p.email) + ' is already on the Human Hands founding roster. '
-          : 'Your signup is recorded for ' + (r.email || p.email) + '. ') +
-          'Watch your email: one short message from Human Hands asks which tiers and which work you want, ' +
-          'your area, and how you want to be paid. Just reply to that email — one reply finishes your signup. ' +
-          'No more forms, nothing else to fill in.';
-      }
-      if (confirmBox) {
-        confirmBox.hidden = false;
-        confirmBox.scrollIntoView({ block: 'center' });
-      }
-      if (window.HHApp) window.HHApp.afterSignup(r.email || p.email);
+      // Persist FIRST, then render (2026-12-07 persistent-confirmation
+      // fix): the stored outcome is what lets a reloaded or restored
+      // page show this same panel again instead of a plain form.
+      var outcome = { duplicate: r.duplicate === true, email: r.email || p.email || '' };
+      hhPersistOutcome(outcome);
+      hhRenderSignupConfirmation(outcome);
     }
     // One-step mode (hh-google.js, 2026-12-07): the signup already
     // happened inside the single /api/signup call and its result rides
@@ -510,10 +574,17 @@ if (window.HHGoogle) {
       var gblock = document.querySelector('[data-hh-google-block]');
       if (gblock) gblock.hidden = true;
       var confirmBox = document.getElementById('hh-confirm');
+      var titleEl = document.querySelector('[data-hh-confirm-title]');
+      if (titleEl) titleEl.textContent = out.body.duplicate ? "You're already on the list." : "You're in.";
+      // Same persistence as the one-tap path (2026-12-07): a reload
+      // after a manual signup re-renders this panel instead of the form.
+      if (window.__hhPersistOutcome) {
+        window.__hhPersistOutcome({ duplicate: !!out.body.duplicate, email: out.body.email || data.email });
+      }
       var body = document.querySelector('[data-hh-confirm-body]');
       if (body) {
         body.textContent = (out.body.duplicate
-          ? 'Good news — ' + (out.body.email || data.email) + ' is already on the Human Hands founding roster. '
+          ? 'Good news — ' + (out.body.email || data.email) + ' is already on the Human Hands founding roster — no need to sign up again. '
           : 'Your signup is recorded for ' + (out.body.email || data.email) + '. ') +
           'Watch your email: one short message from Human Hands asks which tiers and which work you want, ' +
           'your area, and how you want to be paid. Just reply to that email — one reply finishes your signup. ' +
