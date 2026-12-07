@@ -477,7 +477,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="10-Question Prompt Builder | J-Dawgs Industries LLC">
 <meta name="twitter:description" content="The 10-Question Prompt Builder by J-Dawgs Industries LLC: answer plain questions about any goal — image & video, writing, business, coding, research, or agent instructions — and get an expert-grade prompt formatted for the AI that does the work, then keep building on it round after round. No ads. We never sell your information.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "10-Question Prompt Builder \u2014 Universal Autoprompt Engine | J-Dawgs Industries LLC", "description": "The 10-Question Prompt Builder by J-Dawgs Industries LLC: answer plain questions about any goal \u2014 image & video, writing, business, coding, research, or agent instructions \u2014 and get an expert-grade prompt formatted for the AI that does the work, then keep building on it round after round. No ads. We never sell your information.", "url": "https://jdawgsindustries.com/realism-generator/", "publisher": {"@type": "Organization", "name": "J-Dawgs Industries LLC", "address": {"@type": "PostalAddress", "addressLocality": "Springfield", "addressRegion": "MO", "addressCountry": "US"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "10-Question Prompt Builder | J-Dawgs Industries LLC", "description": "The 10-Question Prompt Builder by J-Dawgs Industries LLC: answer plain questions about any goal \u2014 image & video, writing, business, coding, research, or agent instructions \u2014 and get an expert-grade prompt formatted for the AI that does the work, then keep building on it round after round. No ads. We never sell your information.", "url": "https://jdawgsindustries.com/realism-generator/", "publisher": {"@type": "Organization", "name": "J-Dawgs Industries LLC", "address": {"@type": "PostalAddress", "addressLocality": "Springfield", "addressRegion": "MO", "addressCountry": "US"}}}</script>
 </head>
   <body>
     <div class="wrap">
@@ -691,7 +691,7 @@
       <section class="plate" id="plateOffer" aria-label="Free versus the full Master, and questions">
         <div class="plate-head"><h2>Free to try — the full Master is $19.99, once</h2></div>
         <p><b>Free, right here:</b> type what you want to make, tap “Make my prompts,” and get <b>three ready-to-copy prompts</b> — no account, no install, nothing leaves your device.</p>
-        <p><b>The full Master — $19.99 one-time (not a subscription):</b> everything on this page, opened up — the <b>30-engine Master Workbench</b>, the Prompt Translator, the Chain Builder, Critique &amp; Upgrade, the <b>Build-On Studio</b> — keep adding rounds to one prompt until it's one big prompt that's exactly right — and Library 2.0 for saving your best prompts. One payment via Stripe; tap to pay with Apple Pay, Google Pay, or Link — whichever your phone offers.</p>
+        <p><b>The full Master — $19.99 one-time (not a subscription):</b> the <b>30-engine Master Workbench</b>, the Prompt Translator, the Chain Builder, Critique &amp; Upgrade, the <b>Build-On Studio</b> — keep adding rounds to one prompt until it's one big prompt that's exactly right — and Library 2.0 for saving your best prompts. Those features sit lower on this page, locked. After you pay, we email you an <b>unlock code</b> that opens them here, plus the <b>Master Edition package</b> — the full tool, already unlocked, to keep on your own device. One payment via Stripe; tap to pay with Apple Pay, Google Pay, or Link — whichever your phone offers.</p>
         <p><a href="https://buy.stripe.com/9B6fZh8Kl6Ic0lDfpz3ku2L" target="_blank" rel="noopener"><b>Get the full Master — $19.99</b></a></p>
         <p><a href="../proof-prompt-generator.html"><b>See it run first — real inputs, real outputs, misses included (proof page)</b></a></p>
         <p><b>Questions, answered straight:</b></p>
@@ -923,7 +923,24 @@
           <a href="https://jdawgsindustries.com/ai-tool-store.html" target="_blank" rel="noopener">More tools for agents — AI Tool Store</a>
         </div>
 
-      <!-- ============ MASTER WORKBENCH ============ -->
+            <!-- ============ MASTER LOCK (paid tier, 2026-12-06) ============ -->
+      <div id="masterLock">
+      <section class="plate" aria-label="Unlock the Master features">
+        <div class="plate-head"><h2>The Master Features — $19.99, once</h2></div>
+        <p>The free door above stays free, exactly as it is. The Master features below — the <b>30-engine Master Workbench</b>, the Prompt Translator, the Chain Builder, Critique &amp; Upgrade, the <b>Build-On Studio</b>, and Library 2.0 — are the paid tier, and they stay locked until you unlock them.</p>
+        <p><b>What paying gets you, delivered by email:</b> (1) an <b>unlock code</b> that opens the Master features on this page, on this device; and (2) the <b>Master Edition package</b> — the full tool, already unlocked, as files you keep on your own device. License: yours to use for your own work, on your own devices.</p>
+        <p><a href="https://buy.stripe.com/9B6fZh8Kl6Ic0lDfpz3ku2L" target="_blank" rel="noopener"><b>Buy — $19.99 one-time</b></a></p>
+        <div class="field">
+          <label class="field-label" for="unlockCode">Already bought it? Enter the unlock code from your delivery email</label>
+          <input type="text" id="unlockCode" autocomplete="off" placeholder="JD-__-____-____" />
+        </div>
+        <p><button type="button" class="btn-ghost" id="unlockBtn">Unlock the Master features</button> <span id="unlockMsg" role="status"></span></p>
+        <p>Code lost or not working? Write to <a href="mailto:midas0350@muse.ai">midas0350@muse.ai</a> — the J-Dawgs Fix-It Guarantee covers it: if we can't fix it, we will refund you.</p>
+      </section>
+      </div>
+
+      <div id="masterWrap" hidden>
+<!-- ============ MASTER WORKBENCH ============ -->
       <section class="plate" id="plateMaster" aria-label="Master workbench">
         <div class="plate-head"><h2>Master Workbench — Master Edition</h2></div>
         <p class="master-note">One workbench, <b>30 engines</b>. Everything here renders from the shot or goal you've built above — pick any engine and the Master re-renders it in that engine's <b>real format</b>. Type <b>{{slots}}</b> like {{hero}} or {{price}} anywhere in your goal or facts and they carry through, ready to fill as a template.</p>
@@ -1099,9 +1116,11 @@
         <div id="libList"></div>
       </section>
 
+      </div><!-- /#masterWrap -->
+
       </div><!-- /#moreWrap -->
 
-      <p class="engine-line">Now a <b>universal autoprompt engine</b>: state <b>any goal</b> in plain words — a realism shot, a post, an ad, an app, a deep-dive, instructions for an agent — and get an <b>expert-grade prompt</b>, formatted for the AI that does the work. Add it to your home screen and it's always one tap away.</p>
+      <p class="engine-line">The <b>10-Question Prompt Builder</b>: state <b>any goal</b> in plain words — a realism shot, a post, an ad, an app, a deep-dive, instructions for an agent — and get an <b>expert-grade prompt</b>, formatted for the AI that does the work. Add it to your home screen and it's always one tap away.</p>
 
       <footer>
         <div class="foot-brand">J-Dawgs Industries LLC</div>
@@ -4435,6 +4454,90 @@ if(b&&e.target&&b.contains&&b.contains(e.target)&&b.scrollTop<=0&&e.touches[0].c
     $("boOpen").addEventListener("focus", function () { refreshOpenSelect($("boOpen").value); });
     refreshOpenSelect();
   })();
+</script>
+<script>
+/* Master unlock gate (2026-12-06): the paid Master features stay hidden
+   until a buyer enters the unlock code from their delivery email. The free
+   door and everything above this gate are untouched. Codes are checked
+   against SHA-256 hashes — the codes themselves never appear on the page. */
+(function () {
+  var HASHES = ["cb6f23397f66cbbd5a0bf63a96177a137ced28f05fa4bc9e7f27bc0496cd3b6c", "b22aadda6a0bc347391eb19e2ae0702db6548a1ee206ea6b9f46bb05079a99b5", "ad599ee655224606d41b062647c3de507b9deadf858d4b405c440afa89708988", "8046aa414cf1a655e92c7e915d360af1fc45b41ffe8b66795a44a0305835da23", "262cd24d25940f11c659600d3c93ba7a0e8f80c460736767ab9d3bcbe15aaf74", "d5b7cff6059bde2cddf2d23f177129226fa60893ec136c3fdfdc4a6dcf0e3bf6", "d85e86a4871dee707ead3bbd9ebf1e2d57677c0fff5fe37c7260140b72844bce", "ae82683b87e298c0b8bea2b788079eaec11a62360081b0d3ae843a9d424ebe9a", "f15b5c366bf8f6f2d7ba8027f214c631cb37db73b2332d2f22ba5635471dca1d", "9227e79456fbb05d88d1a10ef58130792beca3ed9e59361369d7a9e5e59dc02d", "8986e7b0ff894b0a0efea0101e1e8ba6ba3ba3460b8d22c6017b7552023edf61", "34b969c57bdedf8fd1ebda8bf5a5bf3b9b5b6b698649b1b9d055beb069a36264", "b20ac30eea958b540013ef675e61d09c397b261ad696dd934beeb28e17afb0ea", "eae96e7bfdcf54d3d3d13c5fdfc8ea7d54ebedf8a659ec780f2fe1eda9ebce8f", "d0e31e848d400d6717a9b1e4a43800225e0aa66a9312a004856d6bcfb10dcd31", "6cea1b4101e2a9f869293786af4f1ac9ec7303fff2cf7f1de32829b39ef0b4ea", "f17b8d9a4dd02f926187983722587d99c56ad15596f1ae3c1761160a2e3310d2", "192bedfbf35a489605c89bc7b0418f9439e88de1796bcd10196f5b0277670776", "ad6a43797b5f11f53b10afa174efba5a49d63ce623307c18548bff3390fec9ba", "69aa4a4e5c6aa9646012df92250ab922068c4f5853a14b9080add4e9fe57ec42", "ba4663a8008334704769ac0c5bb35d71a641916de2177b8c3fafa051a603823b", "7b66c500ef6a22bef4c3abd37f3fb712c2cec5fc177328a8b4df660e6906bcaf", "98239217421debade9063ee8042ab20ed92606dbec7f9cf293478075ba646a33", "5d80f5d7000ecc9046ceca7f4f79dec26e9829632e3b5336ce5e894ba6ade9e9"];
+  var KEY = "jdMaster.builder";
+  var lock = document.getElementById("masterLock");
+  var wrap = document.getElementById("masterWrap");
+  if (!lock || !wrap) return;
+  function sha256(ascii) {
+    function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+    var mathPow = Math.pow, maxWord = mathPow(2, 32), i, j, result = "";
+    var words = [], asciiBitLength = ascii.length * 8;
+    var hash = sha256.h = sha256.h || [], k = sha256.k = sha256.k || [];
+    var primeCounter = k.length, isComposite = {};
+    for (var candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += "\x80";
+    while ((ascii.length % 64) - 56) ascii += "\x00";
+    for (i = 0; i < ascii.length; i++) {
+      j = ascii.charCodeAt(i);
+      if (j >> 8) return "";
+      words[i >> 2] |= j << (((3 - i) % 4) * 8);
+    }
+    words[words.length] = (asciiBitLength / maxWord) | 0;
+    words[words.length] = asciiBitLength;
+    for (j = 0; j < words.length;) {
+      var w = words.slice(j, (j += 16)), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2];
+        var a = hash[0], e = hash[4];
+        var temp1 = hash[7]
+          + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+          + ((e & hash[5]) ^ (~e & hash[6]))
+          + k[i]
+          + (w[i] = i < 16 ? w[i] : (w[i - 16]
+            + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7]
+            + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+          + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += (b < 16 ? "0" : "") + b.toString(16);
+      }
+    }
+    return result;
+  }
+  function show() { lock.hidden = true; wrap.hidden = false; }
+  function unlocked() {
+    try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+  }
+  if (unlocked()) { show(); return; }
+  var btn = document.getElementById("unlockBtn");
+  var input = document.getElementById("unlockCode");
+  var msg = document.getElementById("unlockMsg");
+  function tryUnlock() {
+    var code = (input.value || "").trim().toUpperCase();
+    if (!code) { msg.textContent = "Type the code from your delivery email."; return; }
+    if (HASHES.indexOf(sha256(code)) >= 0) {
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      show();
+    } else {
+      msg.textContent = "That code doesn't match. Check the delivery email and try again — or write to midas0350@muse.ai and we'll sort it out.";
+    }
+  }
+  if (btn) btn.addEventListener("click", tryUnlock);
+  if (input) input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); tryUnlock(); } });
+})();
 </script>
 </body>
 </html>
