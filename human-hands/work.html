@@ -244,6 +244,11 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
       <div data-hh-google-btn></div>
       <p class="hh-google-status" data-hh-google-status role="status"></p>
     </div>
+    <div class="hh-google-block" id="hh-google-fallback" hidden role="alert">
+      <p class="gg-label">The Google button didn't finish</p>
+      <p class="gg-sub">Your Google sign-in didn't complete, so <strong>nothing was recorded</strong> — you're not on the roster yet. No problem: use the short email form instead. It takes 20 seconds, works on every phone, and lands in exactly the same place.</p>
+      <p style="margin:0"><a class="btn btn-primary" href="#hh-signup-manual" data-hh-fallback-focus>Use the email form instead</a></p>
+    </div>
     <div class="hh-confirm" id="hh-confirm" hidden>
       <p class="hh-confirm-title">You're in.</p>
       <p class="hh-confirm-body" data-hh-confirm-body></p>
@@ -364,6 +369,7 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
 </div>
 
 <script src="hh-config.js"></script>
+<script>window.HH_GOOGLE_MODE = 'signup';</script>
 <script src="hh-google.js"></script>
 <script>
 // ONE-TAP SIGNUP (owner order, 2026-11-13): a verified Google sign-in IS
@@ -376,17 +382,45 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
 // (Supersedes the 2026-11-11 redirect-to-the-form rule at the owner's
 // explicit 2026-11-13 order.)
 if (window.HHGoogle) {
+  // NO DEAD ENDS (fix, 2026-12-07): any one-tap failure — the Google
+  // widget never rendering, verification failing, the save failing —
+  // shows a clear panel and hands the person the email form, pre-filled
+  // with whatever name/email the attempt already gave us. A failed
+  // Google attempt becomes a form signup offer, never a lost person.
+  function showGoogleFallback(claims) {
+    var panel = document.getElementById('hh-google-fallback');
+    if (panel) {
+      panel.hidden = false;
+      panel.scrollIntoView({ block: 'center' });
+    }
+    var form = document.getElementById('hh-manual-form');
+    if (form && claims) {
+      var nameEl = form.elements.namedItem('name');
+      var emailEl = form.elements.namedItem('email');
+      if (nameEl && !nameEl.value && claims.name) nameEl.value = claims.name;
+      if (emailEl && !emailEl.value && claims.email) emailEl.value = claims.email;
+    }
+  }
+  window.HHGoogle.showFallback = showGoogleFallback;
+  window.HHGoogle.onSignupFailed(function (info) {
+    showGoogleFallback(info && info.claims);
+  });
+  var fallbackLink = document.querySelector('[data-hh-fallback-focus]');
+  if (fallbackLink) {
+    fallbackLink.addEventListener('click', function () {
+      var form = document.getElementById('hh-manual-form');
+      if (!form) return;
+      var cityEl = form.elements.namedItem('city');
+      var target = (cityEl && !cityEl.value) ? cityEl : form.elements.namedItem('name');
+      if (target) target.focus({ preventScroll: true });
+    });
+  }
+
   window.HHGoogle.onVerified(function (p) {
     var status = document.querySelector('[data-hh-google-status]');
-    if (status) status.textContent = 'Signed in as ' + (p.name || p.email) + ' (' + p.email + ') — finishing your signup…';
-    window.HHGoogle.completeSignup().then(function (r) {
-      if (!r.ok) {
-        if (status) {
-          status.textContent = 'Your Google sign-in worked, but we could not record your signup just now. ' +
-            'Please tap the button once more in a moment — if it still fails, email joshuajdawg0350@gmail.com and we will sign you up by hand.';
-        }
-        return;
-      }
+    function showConfirmation(r) {
+      var panel = document.getElementById('hh-google-fallback');
+      if (panel) panel.hidden = true;
       var block = document.querySelector('[data-hh-google-block]');
       if (block) block.hidden = true;
       var confirmBox = document.getElementById('hh-confirm');
@@ -404,6 +438,23 @@ if (window.HHGoogle) {
         confirmBox.scrollIntoView({ block: 'center' });
       }
       if (window.HHApp) window.HHApp.afterSignup(r.email || p.email);
+    }
+    // One-step mode (hh-google.js, 2026-12-07): the signup already
+    // happened inside the single /api/signup call and its result rides
+    // on the profile — show the confirmation straight from it.
+    if (p.signup) {
+      showConfirmation({ ok: true, duplicate: p.signup.duplicate === true, name: p.name || '', email: p.email || '' });
+      return;
+    }
+    // Defensive fallback if an older cached hh-google.js is running:
+    // the previous two-step path, with the same no-dead-end ending.
+    if (status) status.textContent = 'Signed in as ' + (p.name || p.email) + ' (' + p.email + ') — finishing your signup…';
+    window.HHGoogle.completeSignup().then(function (r) {
+      if (!r.ok) {
+        showGoogleFallback({ name: p.name || '', email: p.email || '' });
+        return;
+      }
+      showConfirmation(r);
     });
   });
 }
