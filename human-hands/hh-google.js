@@ -42,6 +42,55 @@
 
   var lastCredential = null;
 
+  // TAP BEACON (safeguard, 2026-12-07): the server attempt log only
+  // hears about a signup once a request REACHES the API. The original
+  // silent-loss failure included deaths so early the server never heard
+  // anything — the GIS widget never rendering in a blocked webview, the
+  // page dying around the account chooser. In signup mode this page
+  // therefore fires a best-effort beacon (POST /api/attempt-beacon) at
+  // each client-side step: button rendered, button tapped, widget
+  // failed, credential callback. The beacon carries no email and no
+  // credential — only the event, the page, a per-page-load correlation
+  // id (cid, also sent with the /api/signup POST so the daily
+  // reconciliation can match a callback to the server attempt it should
+  // have produced), and a test flag (set when the page URL carries
+  // ?hhtest=1, used by the proof rigs). The beacon NEVER blocks, delays
+  // or breaks the page: every send is fire-and-forget inside try/catch.
+  var beaconCid = null;
+  try {
+    beaconCid = 'cid_' + Date.now().toString(36) + '_' +
+      Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+  } catch (e) { beaconCid = null; }
+  var beaconTest = /[?&]hhtest=1(&|$)/.test(window.location.search || '');
+  var beaconWidgetFailedSent = false;
+
+  function hhBeacon(event) {
+    if (!signupMode || !beaconCid) return;
+    try {
+      var payload = JSON.stringify({
+        event: event,
+        page: window.location.pathname || '',
+        cid: beaconCid,
+        test: beaconTest
+      });
+      var url = apiBase + '/api/attempt-beacon';
+      var sent = false;
+      try {
+        if (window.navigator && typeof window.navigator.sendBeacon === 'function') {
+          sent = window.navigator.sendBeacon(url, new window.Blob([payload], { type: 'text/plain' }));
+        }
+      } catch (e) { sent = false; }
+      if (!sent && typeof window.fetch === 'function') {
+        window.fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain' },
+          body: payload,
+          keepalive: true
+        }).then(function () { /* fire-and-forget */ }, function () { /* best-effort */ });
+      }
+    } catch (e) { /* the beacon must never break the page */ }
+  }
+
   // Decode (NOT verify) the credential's claims. Used ONLY to pre-fill
   // the manual form after a failed one-tap attempt — the form's own
   // server-side validation is what counts; nothing here is trusted.
@@ -61,6 +110,7 @@
 
   var HHGoogle = {
     enabled: !!clientId,
+    beaconCid: beaconCid,
     profile: null,
     prefillClaims: null,
     _callbacks: [],
@@ -112,6 +162,12 @@
   }
 
   function gracefulFail() {
+    // Beacon: the widget failed to render or the flow died before a
+    // credential existed — exactly the silent-loss case. Once per load.
+    if (!beaconWidgetFailedSent) {
+      beaconWidgetFailedSent = true;
+      hhBeacon('widget_failed');
+    }
     setStatus('Google sign-in is unavailable right now — please try again in a moment. If it keeps failing, email joshuajdawg0350@gmail.com and we will sign you up by hand.');
     if (signupMode) fireSignupFailed('unavailable');
   }
@@ -125,7 +181,7 @@
     fetch(apiBase + '/api/signup', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id_token: response.credential })
+      body: JSON.stringify({ id_token: response.credential, beacon_cid: beaconCid, test: beaconTest })
     }).then(function (res) {
       return res.json().then(function (data) { return { ok: res.ok, data: data }; });
     }).then(function (r) {
@@ -154,6 +210,10 @@
 
   function onCredential(response) {
     if (!response || !response.credential) { gracefulFail(); return; }
+    // Beacon: Google handed us a credential — from here a server
+    // attempt MUST follow. The daily reconciliation flags any callback
+    // beacon whose cid has no matching server attempt.
+    hhBeacon('callback');
     if (signupMode) { onCredentialSignup(response); return; }
     lastCredential = response.credential;
     setStatus('Checking your sign-in with Google…');
@@ -215,6 +275,32 @@
             width: 300
           });
         }
+        // Beacons: the button rendered, and watch for taps. GIS draws
+        // the real button inside a cross-origin iframe, so a press is
+        // observed two ways: a pointerdown landing on the mount, and
+        // the window losing focus to the mount's iframe (the account
+        // chooser opening). Deduped so one press counts once.
+        hhBeacon('rendered');
+        var lastTapAt = 0;
+        function noteTap() {
+          var now = Date.now();
+          if (now - lastTapAt < 1500) return;
+          lastTapAt = now;
+          hhBeacon('tapped');
+        }
+        for (var k = 0; k < mounts.length; k++) {
+          mounts[k].addEventListener('pointerdown', noteTap, true);
+        }
+        window.addEventListener('blur', function () {
+          try {
+            var el = document.activeElement;
+            if (el && el.tagName === 'IFRAME') {
+              for (var m = 0; m < mounts.length; m++) {
+                if (mounts[m].contains(el)) { noteTap(); break; }
+              }
+            }
+          } catch (e) { /* best-effort */ }
+        });
       } catch (e) {
         // GIS present but refusing to run (common in embedded webviews):
         // same visible fallback as a blocked script, never a dead page.
