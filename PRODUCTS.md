@@ -28,7 +28,8 @@ catalogs, llms files, social posts, video descriptions). If a surface says
   (filename keeps the old words — renaming it would break every link to it;
   the page's title/headings say 10-Question Prompt Builder)
 - Gumroad: https://jdawgs.gumroad.com/l/kzrtgn — title "10-Question Prompt Builder",
-  Builder cover, $2.99
+  Builder cover, $19.99 (live price verified 2026-12-06 via the Gumroad API;
+  the $2.99 figure that used to stand here was stale)
 - Digital Dollar Store card (index + catalog): "10-Question Prompt Builder", $19.99
   (price text swept from $2.99 on 2026-12-05 per Joshua's order below)
 - Product Hunt: https://www.producthunt.com/products/hustle-city-prompt-generator
@@ -50,8 +51,31 @@ catalogs, llms files, social posts, video descriptions). If a surface says
   The old link https://buy.stripe.com/cNi9AT8Kl0jO2tL5OZ3kt0N is DEACTIVATED
   and accepts no payment; the proof page's older second Master link
   (00waEX3q1d6A1pH7X73kt0W) was retired onto the new link in the same sweep.
-  Gumroad stays $2.99 (settled, separate ruling — not a website surface).
+  Gumroad: the live listing is $19.99 (verified 2026-12-06 via the Gumroad
+  API). The older note here ("Gumroad stays $2.99") was stale and is struck.
 - Cross-Platform: $29.99 one time, live and verified.
+- Cross-Platform sales surfaces: product page
+  https://jdawgsindustries.com/universal-generator/ · its own proof page
+  https://jdawgsindustries.com/proof-cross-platform.html (built 2026-12-06;
+  before that its proof link borrowed the Builder's proof page — fixed) ·
+  Stripe https://buy.stripe.com/9B6aEX1hT0jO9Wdcdn3ku2J · Digital Dollar
+  Store cards (index + catalog, added 2026-12-06) · llms.txt / llms-full.txt
+  entries (added 2026-12-06) · Gumroad DRAFT
+  https://jdawgs.gumroad.com/l/fwlvil at $29.99 (created 2026-12-06,
+  unpublished — publishing waits on attaching the deliverable file, which
+  the Gumroad connector cannot do; it needs a signed-in browser step).
+
+## Paid-tier delivery (both products, from 2026-12-06)
+
+- The Master features on both product pages are gated: hidden until the
+  buyer enters the unlock code from their delivery email (checked against
+  a SHA-256 hash on the page). The free door is unchanged and free.
+- What a buyer receives: the unlock code + the Master Edition package zip
+  (full tool, package copy pre-unlocked, LICENSE.txt, START-HERE.txt).
+- Fulfillment: `~/workspace/prompt-tools-delivery/DELIVERY-RUNBOOK.md`;
+  packages, hashes and the (private) code list live in that folder.
+- Copilot frame: PRODUCTS.md promised it and the picker lacked it; the
+  frame was ADDED to the tool on 2026-12-06 (the promise stands).
 - Prompt Generator (the Space): no storefront price on the websites.
 
 ## Known non-surfaces
