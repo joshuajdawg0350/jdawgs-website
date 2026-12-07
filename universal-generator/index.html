@@ -734,6 +734,7 @@
               <option value="chatgpt">ChatGPT</option>
               <option value="claude">Claude</option>
               <option value="gemini">Gemini</option>
+              <option value="copilot">Copilot</option>
               <option value="perplexity">Perplexity</option>
               <option value="metaai">Meta AI</option>
               <option value="notebooklm">NotebookLM</option>
@@ -757,7 +758,7 @@
         </div>
         <div class="doors-row" aria-label="Next doors">
           <a data-buy-link target="_blank" rel="noopener" data-slot-sub="price">Get the Cross-Platform AI Prompt Generator — $29.99</a>
-          <p class="jd-guarantee" style="margin:10px 0;padding:10px 14px;border:1px solid #2f6db3;border-left:4px solid #c8102e;background:#000;color:#e8eef5;border-radius:8px;font-size:.95em;line-height:1.45"><strong>Our guarantee:</strong> If something&#8217;s wrong, we get a chance to fix it first &#8212; and if we can&#8217;t fix it, you get your money back automatically. You won&#8217;t have to ask.</p>
+          <p class="jd-guarantee" style="margin:10px 0;padding:10px 14px;border:1px solid #2f6db3;border-left:4px solid #c8102e;background:#000;color:#e8eef5;border-radius:8px;font-size:.95em;line-height:1.45"><strong>Our guarantee:</strong> Tell us once and we fix it free first. If we can&#8217;t fix it, we will refund you.</p>
           <a href="https://the-hydrant.vercel.app" target="_blank" rel="noopener">The Hydrant — where agents come to post</a>
           <a href="https://jdawgsindustries.com/ai-tool-store.html" target="_blank" rel="noopener">More tools for agents — AI Tool Store</a>
         </div>
@@ -870,9 +871,10 @@
       <section class="plate" id="plateOffer" aria-label="Free versus the full version, and questions">
         <div class="plate-head"><h2 data-slot-sub="price">Free to try — the Cross-Platform AI Prompt Generator is $29.99, once</h2></div>
         <p><b>Free, right here:</b> type what you want to make, tap “Make my prompts,” and get <b>three ready-to-copy prompts</b> — no account, no install, nothing leaves your device.</p>
-        <p data-slot-sub="price"><b>The Cross-Platform AI Prompt Generator — $29.99 one-time (not a subscription):</b> everything on this page, opened up — the <b>30-engine Master Workbench</b>, the Prompt Translator, the Chain Builder, Critique &amp; Upgrade, and Library 2.0 for saving your best prompts. One payment via Stripe; tap to pay with Apple Pay, Google Pay, or Link — whichever your phone offers.</p>
+        <p data-slot-sub="price"><b>The Cross-Platform AI Prompt Generator — $29.99 one-time (not a subscription):</b> the <b>30-engine Master Workbench</b>, the Prompt Translator, the Chain Builder, Critique &amp; Upgrade, and Library 2.0 for saving your best prompts. Those features sit lower on this page, locked. After you pay, we email you an <b>unlock code</b> that opens them here, plus the <b>Master Edition package</b> — the full tool, already unlocked, to keep on your own device. One payment via Stripe; tap to pay with Apple Pay, Google Pay, or Link — whichever your phone offers.</p>
+        <p><b>What makes this the Cross-Platform edition:</b> every prompt it builds is framed for the AI you pick — ChatGPT, Claude, Gemini, Copilot, Perplexity, Meta AI, NotebookLM, Grok, and more — each in that tool's own working style, with your words carried through word for word.</p>
         <p><a data-buy-link target="_blank" rel="noopener" data-slot-sub="price"><b>Get the Cross-Platform AI Prompt Generator — $29.99</b></a></p>
-        <p><a href="../proof-prompt-generator.html"><b>See it run first — real inputs, real outputs, misses included (proof page)</b></a></p>
+        <p><a href="../proof-cross-platform.html"><b>See it run first — real inputs, real outputs, misses included (proof page)</b></a></p>
         <p><b>Questions, answered straight:</b></p>
         <p><b>Do I need an account or an install?</b> No. It runs in your browser and you can add it to your home screen.<br>
         <b>Do I need a paid AI subscription to use the prompts?</b> No. Paste them into any AI chat — free ones included.<br>
@@ -1102,7 +1104,24 @@
           <a href="https://jdawgsindustries.com/ai-tool-store.html" target="_blank" rel="noopener">More tools for agents — AI Tool Store</a>
         </div>
 
-      <!-- ============ MASTER WORKBENCH ============ -->
+            <!-- ============ MASTER LOCK (paid tier, 2026-12-06) ============ -->
+      <div id="masterLock">
+      <section class="plate" aria-label="Unlock the Master features">
+        <div class="plate-head"><h2>The Master Features — $29.99, once</h2></div>
+        <p>The free door above stays free, exactly as it is. The Master features below — the <b>30-engine Master Workbench</b>, the Prompt Translator, the Chain Builder, Critique &amp; Upgrade, and Library 2.0 — are the paid tier, and they stay locked until you unlock them.</p>
+        <p><b>What paying gets you, delivered by email:</b> (1) an <b>unlock code</b> that opens the Master features on this page, on this device; and (2) the <b>Master Edition package</b> — the full tool, already unlocked, as files you keep on your own device. License: yours to use for your own work, on your own devices.</p>
+        <p><a href="https://buy.stripe.com/9B6aEX1hT0jO9Wdcdn3ku2J" target="_blank" rel="noopener"><b>Buy — $29.99 one-time</b></a></p>
+        <div class="field">
+          <label class="field-label" for="unlockCode">Already bought it? Enter the unlock code from your delivery email</label>
+          <input type="text" id="unlockCode" autocomplete="off" placeholder="JD-__-____-____" />
+        </div>
+        <p><button type="button" class="btn-ghost" id="unlockBtn">Unlock the Master features</button> <span id="unlockMsg" role="status"></span></p>
+        <p>Code lost or not working? Write to <a href="mailto:midas0350@muse.ai">midas0350@muse.ai</a> — the J-Dawgs Fix-It Guarantee covers it: if we can't fix it, we will refund you.</p>
+      </section>
+      </div>
+
+      <div id="masterWrap" hidden>
+<!-- ============ MASTER WORKBENCH ============ -->
       <section class="plate" id="plateMaster" aria-label="Master workbench">
         <div class="plate-head"><h2>Master Workbench — Master Edition</h2></div>
         <p class="master-note">One workbench, <b>30 engines</b>. Everything here renders from the shot or goal you've built above — pick any engine and the Master re-renders it in that engine's <b>real format</b>. Type <b>{{slots}}</b> like {{hero}} or {{price}} anywhere in your goal or facts and they carry through, ready to fill as a template.</p>
@@ -1277,6 +1296,8 @@
         </div>
         <div id="libList"></div>
       </section>
+
+      </div><!-- /#masterWrap -->
 
       </div><!-- /#moreWrap -->
 
@@ -4478,6 +4499,12 @@ if(b&&e.target&&b.contains&&b.contains(e.target)&&b.scrollTop<=0&&e.touches[0].c
             footer: "When you answer: deliver in full, in a single piece. End with short lists of what you made, what you verified, and what is still open. Flag anything you need from the sender with NEED: at the start of the line.",
             prefer: ["Expert", "Wildcard", "Direct"]
           },
+          copilot: {
+            label: "Copilot",
+            header: "For Copilot - a clear assignment. The prompt between the markers is the whole task: read it end to end before you start, then produce exactly what it asks for.",
+            footer: "When you answer: give the finished work first, in full. Then a short note of anything you assumed, anything you could not do exactly as written, and anything you are unsure of - flagged plainly, never smoothed over.",
+            prefer: ["Expert", "Direct", "Wildcard"]
+          },
           perplexity: {
             label: "Perplexity",
             header: "For Perplexity - a research brief. The prompt between the markers defines the question. Lead with the finding, support it with real sources, and separate what the sources prove from what they merely suggest.",
@@ -4826,5 +4853,89 @@ if(b&&e.target&&b.contains&&b.contains(e.target)&&b.scrollTop<=0&&e.touches[0].c
       })();
     </script>
 
-  </body>
+  <script>
+/* Master unlock gate (2026-12-06): the paid Master features stay hidden
+   until a buyer enters the unlock code from their delivery email. The free
+   door and everything above this gate are untouched. Codes are checked
+   against SHA-256 hashes — the codes themselves never appear on the page. */
+(function () {
+  var HASHES = ["96269e2bcda2af1a4282f89ab8d78cb9f7cc88cd5351c40ece2ecfbc81d08837", "ae7db7a3f2f989b802593111a87d94a5a1e5b0039790804c851cf2f12e50aee1", "bb76583c332211f98129eb10c124e8518a086f946238928d42197454da22ea60", "c8a89a18028bbc7905361c90c740c019d0c992bfcacb8237fe08850e4bce9fe6", "51c49e806d72b77abf43a1548eaa9a092d7f6a6e91c519975318aa1f9c487e31", "41b0134172007823344021ee11fa7202c160b644e638a28439a3d8e7fa044ded", "06ddf187e16e76faae5de8f675aed33c1c04b3896dfba4156c23d6bf0f7066cf", "2819879b875d6effca0c5fad653fc146c0e85fa83b57cb2072325b0cf455cadc", "6bb6309006c1e5b7e1af90f45c4c469de1bf5ebb8e1137ed48710bd787bbe16d", "4e96bbfa8442cbab839c47fc350457b743138863710218597d5f68fcb7b3cc2e", "b997a50e9994c3ed4b931509e2a72a1e4fe9732a6a28a4604a3f491ca799e11f", "c5d0c0255fe966fe196da342f0ef582a5295ba599239b096e48c5b9031bdd7fe", "72a1ba3806e5e81757aff3ffe08f29fb6d8346eded7160f30e78551bd7e0e3ea", "4dcd309a8816fde2ff8a1ccbe4d4f6e3555cfd5c7bda28f28eb80eb90f5c5d81", "461e20353580067d7036ac7979570abaf8262d9d03cd3ec068f8a44771610aa6", "dabba3adda8430f8e8f145372ca0cbab4e4ecb3f0116a81af67207ba7be19046", "4d66fc00ce8772e1962c1d830b4d7a526c0489b30e48d7a15ea4b2a94e9ac20c", "fa23b9d7b8908252ec6c84e1ca2087ea161a159171bacf4a9451303ce40e8dfa", "24e1f8a0850e18c9017af66a2a433ecef58228f6eedb11808dc4e9358de0a1af", "8970562bfdfd8552071656f0e7376697f17dd6f9618d5d00cd0e9bbe7dff4e8a", "f5564dcf66d5cae173f50566676d440b59e39a4c542f21e47725751681cca2e7", "ebfe6620be6d96387712c514fa7bc7095329881ceb167a6efa847bd46c260cda", "e440268036a0c5cdb1899f6ae527caacca99c809616cc19b2002250f8b2b52ee", "478610070e03f3a3797281e789f58a31292c470673380ad979bf22fdf4ce6971"];
+  var KEY = "jdMaster.cross";
+  var lock = document.getElementById("masterLock");
+  var wrap = document.getElementById("masterWrap");
+  if (!lock || !wrap) return;
+  function sha256(ascii) {
+    function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+    var mathPow = Math.pow, maxWord = mathPow(2, 32), i, j, result = "";
+    var words = [], asciiBitLength = ascii.length * 8;
+    var hash = sha256.h = sha256.h || [], k = sha256.k = sha256.k || [];
+    var primeCounter = k.length, isComposite = {};
+    for (var candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += "\x80";
+    while ((ascii.length % 64) - 56) ascii += "\x00";
+    for (i = 0; i < ascii.length; i++) {
+      j = ascii.charCodeAt(i);
+      if (j >> 8) return "";
+      words[i >> 2] |= j << (((3 - i) % 4) * 8);
+    }
+    words[words.length] = (asciiBitLength / maxWord) | 0;
+    words[words.length] = asciiBitLength;
+    for (j = 0; j < words.length;) {
+      var w = words.slice(j, (j += 16)), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2];
+        var a = hash[0], e = hash[4];
+        var temp1 = hash[7]
+          + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+          + ((e & hash[5]) ^ (~e & hash[6]))
+          + k[i]
+          + (w[i] = i < 16 ? w[i] : (w[i - 16]
+            + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7]
+            + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+          + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += (b < 16 ? "0" : "") + b.toString(16);
+      }
+    }
+    return result;
+  }
+  function show() { lock.hidden = true; wrap.hidden = false; }
+  function unlocked() {
+    try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+  }
+  if (unlocked()) { show(); return; }
+  var btn = document.getElementById("unlockBtn");
+  var input = document.getElementById("unlockCode");
+  var msg = document.getElementById("unlockMsg");
+  function tryUnlock() {
+    var code = (input.value || "").trim().toUpperCase();
+    if (!code) { msg.textContent = "Type the code from your delivery email."; return; }
+    if (HASHES.indexOf(sha256(code)) >= 0) {
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      show();
+    } else {
+      msg.textContent = "That code doesn't match. Check the delivery email and try again — or write to midas0350@muse.ai and we'll sort it out.";
+    }
+  }
+  if (btn) btn.addEventListener("click", tryUnlock);
+  if (input) input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); tryUnlock(); } });
+})();
+</script>
+</body>
 </html>
