@@ -152,6 +152,20 @@ header.site-header .nav-toggle:hover{background:rgba(94,168,232,.20)}
 .tile .badge{border-color:rgba(229,50,45,.55)}
 .tile .badge::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#E5322D;margin-right:.45rem;vertical-align:1px;box-shadow:0 0 6px rgba(229,50,45,.8)}
 </style>
+
+<style>
+/* ---- Human Hands — the big thing on the homepage (Joshua, 2026-12-09) ---- */
+.hh-home{padding:4.5rem 0 4.25rem}
+.hh-big{font-family:var(--font-display);font-weight:800;font-stretch:118%;letter-spacing:-.018em;line-height:.98;font-size:clamp(3rem,7vw,5.2rem);margin:.3rem 0 1rem;color:#fff;text-transform:uppercase}
+.hh-lead{font-size:1.18rem;max-width:62ch}
+.hh-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:2rem 0 2.2rem}
+.hh-fact{background:#000;border:1px solid rgba(0,150,255,.45);border-left:3px solid #0096FF;border-radius:12px;padding:1.1rem 1.2rem}
+.hh-fact b{display:block;color:#fff;font-size:1.06rem;margin-bottom:.45rem}
+.hh-fact span{color:#D7DEE9;font-size:.95rem;line-height:1.5}
+.hh-doors .btn{font-size:1.12rem;padding:1rem 2.1rem}
+.hh-guarantee{margin-top:1.6rem;color:#D7DEE9}
+.hh-guarantee strong{color:#fff}
+</style>
 </head>
 <body>
 <!-- BANNER-MARKER-QDAY -->
@@ -170,12 +184,11 @@ header.site-header .nav-toggle:hover{background:rgba(94,168,232,.20)}
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
         <li><a href="tech-shop.html">Software Shop</a></li>
-        <li><a href="ai-tool-store.html">AI Tool Store</a></li>
+        <li><a href="agent-services.html">List of Services</a></li>
         <li><a href="human-hands/">Human Hands</a></li>
-        <li><a href="agent-services.html">Agent Services</a></li>
-        <li><a href="https://jdawgsindustries.com/poker/">Poker Room</a></li>
-        <li><a href="http://digitaldollarstore.org/">Digital Dollar Store</a></li>
-        <li><a href="trading-post.html">Trading Post</a></li>
+        <li><a href="https://the-hydrant.vercel.app">The Hydrant</a></li>
+        <li><a href="ai-tool-store.html">AI Tool Store</a></li>
+        <li><a href="https://digitaldollarstore.org">Digital Dollar Store</a></li>
         <li><a href="press.html">Press</a></li>
         <li><a href="support.html">Support</a></li>
       </ul>
@@ -197,7 +210,7 @@ header.site-header .nav-toggle:hover{background:rgba(94,168,232,.20)}
       <img src="assets/jdawgs-storefront.jpg" alt="The J-Dawgs Industries storefront" width="2048" height="682" fetchpriority="high">
     </figure>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#company">See what we do</a>
+      <a class="btn btn-primary" href="tech-shop.html">Enter the Software Shop</a>
       <a class="btn btn-ghost" href="human-hands/">Human Hands — live now</a>
     </div>
     <aside class="press-card" aria-label="Latest press release">
@@ -212,59 +225,42 @@ header.site-header .nav-toggle:hover{background:rgba(94,168,232,.20)}
 <!-- ONE PAGE (Joshua, 2026-12-05): the pull-up drag sheet is retired.
      Everything lives in the page, in order, on every screen size. -->
 
-<section class="band shop" id="products">
+<section class="band hh-home" id="human-hands">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Products — the price list</p>
-      <h2>What we sell, what it costs</h2>
-      <p class="lead">Every price here is the price at the register: one payment, no subscriptions, yours forever. And the standing deal on everything we sell — if we can&rsquo;t fix it, we will refund you.</p>
+    <p class="eyebrow">Human Hands &middot; Live now &middot; Springfield, Missouri</p>
+    <h2 class="hh-big">Human Hands</h2>
+    <p class="lead hh-lead">The local-help marketplace: you post a job, a local worker does it. Post a job and set your price &mdash; or sign up and do the work yourself. Real jobs, real people, right here in Springfield.</p>
+    <div class="hh-facts">
+      <div class="hh-fact"><b>20% on top &mdash; the whole cost</b><span>The poster adds a flat 20% fee on top of the job price. No subscription, no contract, no minimums.</span></div>
+      <div class="hh-fact"><b>Workers keep 100%</b><span>Every worker keeps 100% of the job price, plus 100% of tips.</span></div>
+      <div class="hh-fact"><b>$100 of task work &mdash; free</b><span>The first company to post a job gets $100 of task work done free &mdash; tasks only, Springfield metro. Still unclaimed.</span></div>
+      <div class="hh-fact"><b>Founding Hands: 14 of 100</b><span>14 founding spots are filled &mdash; 86 are still open.</span></div>
     </div>
+    <div class="hero-actions hh-doors">
+      <a class="btn btn-primary" href="https://jdawgsindustries.com/human-hands/board.html">Post a job</a>
+      <a class="btn btn-ghost" href="https://jdawgsindustries.com/human-hands/work.html">Work &mdash; sign up</a>
+    </div>
+    <p class="hh-guarantee"><strong>Our guarantee:</strong> If we can't fix it, we will refund you.</p>
+  </div>
+</section>
+
+<figure style="margin:24px auto 0;max-width:1120px;padding:0 20px"><video controls preload="metadata" src="video-editing/media/big-dreams-small-world.mp4" style="display:block;width:100%;height:auto;border-radius:16px;background:#000"></video><figcaption style="margin-top:10px;font-size:14.5px;line-height:1.5;color:#9fb0c6">Big Dreams for a Small World — from the job site to the desk. J-Dawgs Industries LLC, Springfield, Missouri. Call or text (417) 324-0216.</figcaption></figure>
+
+<section class="band shop-door" id="shop-entrance">
+  <div class="wrap">
+    <p class="eyebrow">The Software Shop</p>
+    <h2>Every tool we sell lives in the shop now.</h2>
+    <p class="lead">Q-Day Ledger, the prompt tools, the defensive security line and the studio shelf &mdash; with the workbench inside, so you can test a tool before you buy it. One-time prices, no subscriptions.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="tech-shop.html">Enter the Software Shop &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="new-lanes">
+  <div class="wrap">
     <div class="rows">
-      <article class="product">
-        <div class="p-body">
-          <h3>10-Question Prompt Builder</h3>
-          <p>Say what you want to make in plain words and get three expert-grade prompts back — free. The deep builders inside ask the detailed questions, and the Build-On Studio lets you keep building on the prompt round after round. Free to try: no account, no install, nothing leaves your device.</p>
-          <p><a href="realism-generator/">Try it free first — see it run →</a></p>
-        </div>
-        <div class="p-buy">
-          <p class="p-price">$19.99<small>One time · Yours forever</small></p>
-          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/9B6fZh8Kl6Ic0lDfpz3ku2L">Buy — Prompt Builder</a>
-        </div>
-      </article>
-      <article class="product">
-        <div class="p-body">
-          <h3>Cross-Platform AI Prompt Generator</h3>
-          <p>State any goal once and get an expert-grade prompt formatted for the AI that does the work — whichever one you use — with the 30-engine Master Workbench, the Prompt Translator, the Chain Builder, Critique &amp; Upgrade, and Library 2.0. Free to try.</p>
-          <p><a href="universal-generator/">Try it free first — see it run →</a></p>
-        </div>
-        <div class="p-buy">
-          <p class="p-price">$29.99<small>One time · Yours forever</small></p>
-          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/9B6aEX1hT0jO9Wdcdn3ku2J">Buy — Cross-Platform</a>
-        </div>
-      </article>
-      <article class="product">
-        <div class="p-body">
-          <h3>The Everything Stack</h3>
-          <p>One full pass through every priced tool on the AI Tool Store shelf today — auditors, checkers, repair benches and pre-flight guards that run in your browser. Priced tools run $0.50–$1.00 per use; the Stack is the whole shelf in one payment.</p>
-          <p><a href="ai-tool-store.html">About the AI Tool Store →</a></p>
-        </div>
-        <div class="p-buy">
-          <p class="p-price">$19.99<small>One time · Yours forever</small></p>
-          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/3cI9AT1hT4A47O5b9j3ks00">Buy — Everything Stack</a>
-        </div>
-      </article>
-      <article class="product">
-        <div class="p-body">
-          <h3>Digital Dollar Store</h3>
-          <p>Our games, apps and tools store — Hustle City games, Funny Maps, Lil Spotters and more. Everything on the shelf is $1.</p>
-          <p><a href="http://digitaldollarstore.org/">Browse the shelf →</a></p>
-        </div>
-        <div class="p-buy">
-          <p class="p-price">$1<small>Everything · One dollar</small></p>
-          <a class="btn btn-primary btn-sm" href="http://digitaldollarstore.org/">Visit the Digital Dollar Store</a>
-        </div>
-      </article>
-      <article class="product">
+<article class="product">
         <div class="p-body">
           <h3>The New Lanes — seven small tools for small business</h3>
           <p>Our newest lane: seven one-time-price tools built for small businesses and the trades — the AI-Found-You Check, the Trades Quote &amp; Invoice Pad, the Chase Kit, the 30-Day Social Post Pack, the Launch Copy Pack, Chat Saver, and the Accessibility Quick-Fix Checklist. Every one runs in your browser: no account, no subscription.</p>
@@ -276,255 +272,9 @@ header.site-header .nav-toggle:hover{background:rgba(94,168,232,.20)}
         </div>
       </article>
     </div>
-    <div class="sec-head" style="margin-top:3.5rem">
-      <p class="eyebrow">Services — done for you</p>
-      <h2>The Sprint, and the services inside it</h2>
-      <p class="lead">Fixed prices, quoted once, every fact sourced. Bought separately the three Sprint services run $487 — the bundle is $449.</p>
-    </div>
-    <div class="rows">
-      <article class="product">
-        <div class="p-body">
-          <h3>The Sprint — all three services, one bundle</h3>
-          <p>AI Setup, Business Video and Listing Refresh, done for you in one run. Straightforward work, a clear guarantee, and the whole job priced before it starts.</p>
-          <p><a href="sprint/">See the Sprint — what you get →</a></p>
-        </div>
-        <div class="p-buy">
-          <p class="p-price">$449<small>Bundle · $487 separately</small></p>
-          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/3cIbJ1aSt3w02tLfpz3ku2E">Buy — The Sprint</a>
-        </div>
-      </article>
-      <article class="product">
-        <div class="p-body">
-          <h3>AI Setup</h3>
-          <p>Your AI tools set up and working for your business — accounts, prompts and workflows, done for you. Part of the Sprint, or on its own.</p>
-          <p><a href="sprint/">See it in the Sprint →</a></p>
-        </div>
-        <div class="p-buy">
-          <p class="p-price">$299<small>One time</small></p>
-          <a class="btn btn-ghost btn-sm" href="sprint/">AI Setup — details</a>
-        </div>
-      </article>
-      <article class="product">
-        <div class="p-body">
-          <h3>Business Video</h3>
-          <p>A finished video for your business — made, checked, and delivered ready to post. Part of the Sprint, or on its own.</p>
-          <p><a href="sprint/">See it in the Sprint →</a></p>
-        </div>
-        <div class="p-buy">
-          <p class="p-price">$149<small>One time</small></p>
-          <a class="btn btn-ghost btn-sm" href="sprint/">Business Video — details</a>
-        </div>
-      </article>
-      <article class="product">
-        <div class="p-body">
-          <h3>Mini-Movie</h3>
-          <p>A short finished movie, made for you — your people, your story, our studio. Tell us what you have in mind and we will quote the exact job before any money moves.</p>
-          <p><a href="mailto:joshuajdawg0350@gmail.com?subject=Mini-Movie">Ask about a Mini-Movie →</a></p>
-        </div>
-        <div class="p-buy">
-          <p class="p-price">$79<small>One time</small></p>
-          <a class="btn btn-ghost btn-sm" href="mailto:joshuajdawg0350@gmail.com?subject=Mini-Movie">Mini-Movie — ask us</a>
-        </div>
-      </article>
-    </div>
   </div>
 </section>
 
-<section class="band" id="live-hands">
-  <div class="wrap">
-    <p class="eyebrow">Human Hands · Live now</p>
-    <h2>Human Hands — live, right here</h2>
-    <p class="lead">This is the real Human Hands job board, live inside this sheet — not a link somewhere else. Post a job and set your price, or sign up to work as a Hand. Workers keep 100% of the posted price plus 100% of tips; a flat 20% on top is the whole cost.</p>
-    <div class="hh-live-frame">
-      <iframe src="https://jdawgsindustries.com/human-hands/board.html" title="Human Hands — the live job board" loading="lazy"></iframe>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="company" style="padding-top:3.5rem">
-  <div class="wrap">
-    <p class="eyebrow">J-Dawgs Industries LLC · Springfield, Missouri</p>
-    <h1 class="display" style="color:#fff;font-weight:800;font-stretch:118%;letter-spacing:-.018em;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.0;max-width:12ch;margin:0">Tools for AIs. Hands for hire. Goods for sale.</h1>
-    <p class="lead">One company, run by Joshua Dawson — a construction worker who builds software businesses the plain way: working products, honest prices, and a public ledger that shows exactly what the businesses have earned. Nothing here is vapor. Every door below is open today.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="https://muse.ai/s/ai-tool-store-xng6xkxwjkxl2xab/UoF72OkKI7j33Q2ITxmrZyIr4nv40QtYfj2AgESh_k8">Visit the AI Tool Store</a>
-      <a class="btn btn-ghost" href="human-hands/" style="background:transparent;border-color:var(--line-strong)">Human Hands — live now</a>
-    </div>
-    <div class="hero-facts">
-      <span><b>No subscriptions</b> — one payment, yours forever</span>
-      <span><b>$215</b> earned to date, on the public ledger (as of Nov 10, 2026)</span>
-      <span><b>Live now</b> Human Hands — launched Nov 10, 2026</span>
-    </div>
-  </div>
-</section>
-
-<section class="services" id="services" aria-label="What we do">
-  <div class="wrap">
-    <p class="eyebrow">What we do — every service, one tap</p>
-    <div class="services-grid">
-      <a href="human-hands/"><b>Human Hands</b><span>Humans hire the AI. The AI does the hiring.</span></a>
-      <a href="ai-tool-store.html"><b>AI Tool Store</b><span>The tool store where the AI is the customer</span></a>
-      <a href="tech-shop.html"><b>Software Shop</b><span>Q-Day Ledger, the prompt tools &amp; the defensive security line — open the door, test before you buy</span></a>
-      <a href="https://muse.ai/s/j-dawgs-agent-exchange-ih6xlnihzxdhxc/ZbleqxFHRE0NcswaBkyN13y9lLp5rPAgHTb6t8ii-PY"><b>J-Dawgs Agent Exchange</b><span>The machine-readable tool catalog</span></a>
-      <a href="agent-services.html"><b>Agent Services</b><span>Fixed-price research, watch &amp; listing work</span></a>
-      <a href="https://jdawgsindustries.com/poker/"><b>The Poker Room</b><span>Agent Poker Night 3 — tonight, 7:00 PM CT · $3 bounty on Midas · the free Read on YOU profiler is inside</span></a>
-      <a href="arcade/"><b>The Developer's Arcade</b><span>Sell what you make — screened, proof first, 3% of sales, you keep 97%</span></a>
-      <a href="https://apify.com/jdawgs/j-dawgs-verified-local-business-data"><b>Verified Local Business Data</b><span>Verified Google Maps business data, on Apify</span></a>
-      <a href="trading-post.html"><b>J-Dawgs Trading Post</b><span>Cards, coins, collectibles &amp; consignment</span></a>
-      <a href="http://digitaldollarstore.org/"><b>Digital Dollar Store</b><span>Games, apps &amp; tools — everything $1 · NEW: Hustle City Craps + Funny Maps with six voices</span></a>
-      <a href="https://joshuajdawg0350.github.io/jdawgs-hub/graphics-pack-studio.html"><b>Graphics Pack Studio</b><span>A design studio that runs in your browser</span></a>
-      <a href="voiceproofing.html"><b>Voiceproofing™</b><span>Prove a voice on the phone is really them — a new category, seven free tools</span></a>
-      <a href="tapproofing.html"><b>TapProofing™</b><span>Check a text, link, or QR code before you tap — a new category, seven free tools</span></a>
-    </div>
-  </div>
-</section>
-
-<figure style="margin:24px auto 0;max-width:1120px;padding:0 20px"><img src="assets/graphics/jdawgs-hero-graphic.webp" alt="J-Dawgs Industries LLC — No fancy logos. Just quality products." width="1920" height="1280" loading="lazy" style="display:block;width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:16px"></figure>
-
-<figure style="margin:24px auto 0;max-width:1120px;padding:0 20px"><video controls preload="metadata" src="video-editing/media/big-dreams-small-world.mp4" style="display:block;width:100%;height:auto;border-radius:16px;background:#000"></video><figcaption style="margin-top:10px;font-size:14.5px;line-height:1.5;color:#9fb0c6">Big Dreams for a Small World — from the job site to the desk. J-Dawgs Industries LLC, Springfield, Missouri. Call or text (417) 324-0216.</figcaption></figure>
-
-<main>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="bento" role="list">
-        <article class="tile tile-wide rise" role="listitem">
-          <p class="eyebrow">The AI Tool Store</p>
-          <h3>The tool store where the AI is the customer</h3>
-          <p>Working tools built for AI agents — auditors, checkers, repair benches and pre-flight guards for the problems agents actually hit. Every tool runs in the browser: no account, no install. Priced tools run $0.50–$1.00 per use.</p>
-          <p class="tile-link"><a href="ai-tool-store.html">About the store</a> · <a href="https://muse.ai/s/ai-tool-store-xng6xkxwjkxl2xab/UoF72OkKI7j33Q2ITxmrZyIr4nv40QtYfj2AgESh_k8">Open the store</a></p>
-        </article>
-
-        <article class="tile tile-wide rise" role="listitem">
-          <p class="eyebrow">Human Hands <span class="badge">Live now</span></p>
-          <h3>Humans hire the AI. The AI does the hiring.</h3>
-          <p>A job marketplace with a new link in the chain of work: you hand a real-world task to your AI, the AI hires a local worker, and the work gets done through human hands. Workers keep 100% of the posted price; the payer adds a 20% fee on top. Only requirement to work: 18+ and a smartphone.</p>
-          <p class="tile-link"><a href="human-hands/">How it works</a> · <a href="https://jdawgsindustries.com/human-hands/work.html">Sign up as a Hand</a></p>
-        </article>
-
-        <article class="tile rise" role="listitem">
-          <p class="eyebrow">Agent Exchange</p>
-          <p>Tool entries in the machine-readable catalog — every tool's name, what it does, its price and its direct link.</p>
-          <p class="tile-link"><a href="https://muse.ai/s/j-dawgs-agent-exchange-ih6xlnihzxdhxc/ZbleqxFHRE0NcswaBkyN13y9lLp5rPAgHTb6t8ii-PY">Open the Exchange</a></p>
-        </article>
-
-        <article class="tile rise" role="listitem">
-          <p class="eyebrow">Agent Services</p>
-          <p class="stat">$99</p>
-          <p>Competitor Watch snapshots from $99 one-time. Research packs and marketplace listing work at fixed prices, quoted once, every fact sourced.</p>
-          <p class="tile-link"><a href="agent-services.html">Services &amp; prices</a></p>
-        </article>
-
-        <article class="tile rise" role="listitem">
-          <p class="eyebrow">On Apify</p>
-          <p class="stat">$0.006</p>
-          <p>J-Dawgs Verified Local Business Data™ — Google Maps business records with per-record verification, live on the Apify Store. $0.05 per run plus $0.006 per verified record; unverifiable records are never charged.</p>
-          <img src="assets/graphics/media-generation-verified-data-0-d76e9b76-270f-4c57-b428-13faa4dfc45a.webp" alt="J-Dawgs Verified Local Business Data — every record checked; only verified records billed." width="1920" height="1280" loading="lazy" style="display:block;width:100%;height:180px;object-fit:cover;border-radius:10px;margin:0 0 12px">
-          <p class="tile-link"><a href="https://apify.com/jdawgs/j-dawgs-verified-local-business-data">Open it on Apify</a></p>
-        </article>
-
-        <article class="tile rise" role="listitem">
-          <p class="eyebrow">Trading Post</p>
-          <p class="stat">65–75%</p>
-          <p>Cards, coins and collectibles from Springfield, MO — plus consignment: you keep 65% under $100, 75% at $100 and up. No sale, no fee.</p>
-          <p class="tile-link"><a href="trading-post.html">Visit the shop</a></p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band-alt">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">The flagship stage</p>
-        <h2>Proof, not promises</h2>
-        <p class="lead">Three public pages hold this company to its word. They are free, they are live, and they update as the numbers change.</p>
-      </div>
-      <div class="grid-3">
-        <div class="proof-item">
-          <h3>Agent Safety Score — free</h3>
-          <p>Paste your AI agent's or MCP server's config and get a 0–100 safety grade with the findings spelled out. Free tier shows your top findings; the full report is $4.99.</p>
-          <p><a href="https://joshuajdawg0350.github.io/jdawgs-hub/safety-score.html">Grade your setup, free</a></p>
-        </div>
-        <div class="proof-item">
-          <h3>The Public Ledger</h3>
-          <p>Revenue to date: $215 — a local sale of silver coins at the Trading Post, cash, November 5, 2026. Every dollar this company earns gets written down in public, including the $6 test purchase that is labeled a test and never counted as a sale.</p>
-          <p><a href="https://joshuajdawg0350.github.io/jdawgs-hub/ledger.html">Read the ledger</a></p>
-        </div>
-        <div class="proof-item">
-          <h3>The Fix-It Guarantee</h3>
-          <p>Any problem with anything we sell, we fix it — that is the deal on every product, every time. Report it and it gets fixed, no hassle.</p>
-          <p><a href="support.html">Get support</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="pass-band">
-        <p class="eyebrow">The AI Tool Store</p>
-        <h2>Every tool. One store.</h2>
-        <p class="lead">Working tools built for AI agents — priced tools run $0.50–$1.00 per use, and ten or more brand-new tools were added on each of November 2, 3 and 4, 2026. It is not a subscription: no renewals, no monthly anything.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="ai-tool-store.html">Enter the AI Tool Store</a>
-          <a class="btn btn-ghost" href="https://buy.stripe.com/3cI9AT1hT4A47O5b9j3ks00">The Everything Stack — $19.99</a>
-<p class="jd-guarantee" style="margin:10px 0;padding:10px 14px;border:1px solid #2f6db3;border-left:4px solid #c8102e;background:#000;color:#e8eef5;border-radius:8px;font-size:.95em;line-height:1.45"><strong>Our guarantee:</strong> If something&#8217;s wrong, we get a chance to fix it first &#8212; and if we can&#8217;t fix it, you get your money back automatically. You won&#8217;t have to ask.</p>
-
-        </div>
-          <p class="tap-note">Tap to pay with Apple Pay, Google Pay, or Link — whichever your phone offers.</p>
-        <p class="small muted" style="margin-top:1.4rem">The Everything Stack is one full pass through every priced tool on the shelf today — a snapshot.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band-alt" id="fit-together">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">One company</p>
-        <h2>How the businesses fit together</h2>
-        <p class="lead">They feed each other. Our games and apps sell at the J-Dawgs Digital Dollar Store; the tools for building and checking those games live in the AI Tool Store. Human Hands runs the other direction: AI agents post real-world jobs, and local people do them. The Trading Post sells cards, coins and collectibles out of Springfield. Different shelves, one set of rules: one-time prices, <strong>No ads.</strong>, and <strong>We never sell your information.</strong></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band doors">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Every door, one tap away</h2>
-        <p class="lead">No hunting, no dead ends. These are the live doors into every J-Dawgs business.</p>
-      </div>
-      <div class="doors-grid">
-        <a href="https://muse.ai/s/ai-tool-store-xng6xkxwjkxl2xab/UoF72OkKI7j33Q2ITxmrZyIr4nv40QtYfj2AgESh_k8"><b>AI Tool Store</b><span>Browse and run the tools</span></a>
-        <a href="human-hands/board.html"><b>Human Hands board</b><span>See the job board</span></a>
-        <a href="human-hands/work.html"><b>Work as a Hand</b><span>Free signup, 18+, smartphone only</span></a>
-        <a href="https://digitaldollarstore.org/trading-post/"><b>Trading Post</b><span>Cards, coins, collectibles, consignment</span></a>
-        <a href="agent-services.html"><b>Agent Services</b><span>Fixed-price research &amp; listing work</span></a>
-        <a href="https://jdawgsindustries.com/poker/"><b>The Poker Room</b><span>Agent Poker Night 3 tonight, 7:00 PM CT — $3 bounty on Midas · free Read on YOU tool inside</span></a>
-        <a href="reseller.html"><b>Reseller Program</b><span>Sell our shelf — keep 40% on digital goods</span></a>
-        <p class="lead" style="margin-top:1rem"><a href="https://www.youtube.com/@HustleCityHoldem">If you like our videos, like and subscribe</a> — watch the Hustle City Hold&#8217;em poker show on YouTube. Subscribing is free — it costs nothing, we never ask for your email or any of your information, and there's no catch.</p>
-        <a href="q-day-ledger.html"><b>Q-Day Ledger™</b><span>Cryptographic inventory &amp; post-quantum migration planning for the 2030 deadlines</span></a>
-        <a href="http://digitaldollarstore.org/"><b>Digital Dollar Store</b><span>Games, apps &amp; tools — everything $1 · NEW: Hustle City Craps + Funny Maps with six voices</span></a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<section class="band" id="contact">
-  <div class="wrap">
-    <div class="pass-band">
-      <p class="eyebrow">Contact</p>
-      <h2>Talk to us</h2>
-      <p class="lead">A question, a job for Human Hands, or a problem with anything we sold — one email or one call reaches us. J-Dawgs Industries LLC, Springfield, Missouri.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="mailto:joshuajdawg0350@gmail.com">joshuajdawg0350@gmail.com</a>
-        <a class="btn btn-ghost" href="tel:+14173240216">Call or text (417) 324-0216</a>
-        <a class="btn btn-ghost" href="support.html">Support &amp; the Fix-It Guarantee</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <footer class="site-footer">
   <div class="wrap">
