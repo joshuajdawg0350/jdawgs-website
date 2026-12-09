@@ -1,1 +1,88 @@
-<!DOCTYPE html><html><head><meta charset='utf-8'><title>Tool</title></head><body><p>Tool page.</p></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2FA Sweeper — J-Dawgs Industries LLC</title>
+<style>
+*{box-sizing:border-box}body{background:#000;color:#fff;font-family:system-ui,Arial,sans-serif;margin:0;padding:20px;max-width:1000px;margin-inline:auto}
+h1{margin:.2em 0}.accent{color:#2b7fff}a{color:#2b7fff}button{background:#111;color:#fff;border:1px solid #2b7fff;border-radius:6px;padding:8px 12px;cursor:pointer}button:hover{background:#2b7fff}
+input,select{background:#111;color:#fff;border:1px solid #555;border-radius:6px;padding:8px;margin:4px 0;width:100%}
+label{font-size:.85em;color:#ccc}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border-bottom:1px solid #333;padding:8px;text-align:left;font-size:.92em;vertical-align:top}
+.flag{display:inline-block;border:1px solid #2b7fff;border-radius:10px;padding:1px 7px;margin:2px;font-size:.78em}
+.red{color:#ff5c5c;font-weight:700}.card{border:1px solid #333;border-radius:10px;padding:14px;margin:14px 0}
+footer{margin-top:28px;color:#aaa;font-size:.85em}
+</style></head><body>
+<h1>2FA <span class="accent">Sweeper</span></h1>
+<p>One page for the accounts that can lock you out of your own business. Accounts with 2FA off or unknown float to the top. Deadlines within 30 days flag red. Everything stays in this browser — no account, no server, works offline.</p>
+<div class="card" id="summary" aria-live="polite"></div>
+<div class="card"><h2 id="formTitle">Add an account</h2>
+<form id="f">
+<div class="grid">
+<div><label>Service name *<input id="service" required></label></div>
+<div><label>Owner<input id="owner"></label></div>
+<div><label>2FA status<select id="status"><option value="on">on</option><option value="off">off</option><option value="unknown" selected>unknown</option></select></label></div>
+<div><label>Method<select id="method"><option value="app">app</option><option value="sms">SMS</option><option value="hardware">hardware key</option><option value="none" selected>none</option></select></label></div>
+<div><label>Deadline (if a provider forces one)<input id="deadline" type="date"></label></div>
+<div><label>Recovery route on file?<select id="recovery"><option value="yes">yes</option><option value="no" selected>no</option></select></label></div>
+</div>
+<p><button type="submit">Save account</button> <button type="button" id="cancelEdit" hidden>Cancel edit</button> <span id="msg" role="status"></span></p>
+</form></div>
+<p><input id="filter" type="search" placeholder="Filter by service or owner…" aria-label="Filter accounts">
+<button id="exportBtn" type="button">Export JSON</button> <label style="display:inline">Import JSON <input id="importFile" type="file" accept="application/json" style="width:auto"></label>
+<button id="resetBtn" type="button">Reset to starter list</button></p>
+<table><thead><tr><th>Service</th><th>Owner</th><th>2FA</th><th>Method</th><th>Deadline</th><th>Recovery on file</th><th>Flags</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty" hidden>No accounts match. Add one above, import JSON, or reset to the starter list.</p>
+<footer><p>2FA Sweeper™ — a product of J-Dawgs Industries LLC.</p><p>If we can't fix it, we will refund you.</p><p>© 2026 J-Dawgs Industries LLC. All rights reserved.</p></footer>
+<script>
+"use strict";
+/*CORE-START*/
+function parseDay(s){if(!s||typeof s!=="string")return null;const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());if(!m)return null;const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));if(d.getUTCFullYear()!==+m[1]||d.getUTCMonth()!==+m[2]-1||d.getUTCDate()!==+m[3])return null;return d;}
+function daysUntil(dateStr,now){const d=parseDay(dateStr);if(!d)return null;const n=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));return Math.round((d-n)/86400000);}
+function flagsFor(a,now){const f=[];if(a.status==="off")f.push("2FA_OFF");if(a.status==="unknown")f.push("2FA_UNKNOWN");if(a.recovery!=="yes")f.push("NO_RECOVERY");if(a.deadline){const du=daysUntil(a.deadline,now);if(du===null)f.push("BAD_DATE");else if(du<0)f.push("DEADLINE_PAST");else if(du<=30)f.push("DEADLINE_SOON");}return f;}
+function riskRank(a,now){const f=flagsFor(a,now);let r=0;if(f.includes("2FA_OFF"))r+=100;if(f.includes("DEADLINE_PAST"))r+=90;if(f.includes("2FA_UNKNOWN"))r+=60;if(f.includes("DEADLINE_SOON"))r+=40;if(f.includes("NO_RECOVERY"))r+=10;return r;}
+function sortAccounts(list,now){return [...list].sort((x,y)=>riskRank(y,now)-riskRank(x,now)||String(x.service).localeCompare(String(y.service)));}
+function isDuplicate(list,entry,ignoreId){const s=String(entry.service||"").trim().toLowerCase();if(!s)return false;return list.some(a=>a.id!==ignoreId&&String(a.service).trim().toLowerCase()===s);}
+function validateEntry(e){const errs=[];if(!e||!String(e.service||"").trim())errs.push("service required");if(!e||!["on","off","unknown"].includes(e.status))errs.push("bad status");if(!e||!["app","sms","hardware","none"].includes(e.method))errs.push("bad method");if(!e||!["yes","no"].includes(e.recovery))errs.push("bad recovery");if(e&&e.deadline&&!parseDay(e.deadline))errs.push("bad deadline");return errs;}
+/*CORE-END*/
+const STARTER=[
+{id:"a1",service:"Google / Gmail (master account)",owner:"Joshua",status:"unknown",method:"none",deadline:"",recovery:"yes"},
+{id:"a2",service:"GitHub",owner:"Joshua",status:"off",method:"none",deadline:"2026-12-22",recovery:"yes"},
+{id:"a3",service:"Google Play Console",owner:"Joshua",status:"unknown",method:"none",deadline:"2026-12-31",recovery:"no"},
+{id:"a4",service:"Stripe",owner:"Joshua",status:"unknown",method:"none",deadline:"",recovery:"no"},
+{id:"a5",service:"Gumroad",owner:"Joshua",status:"unknown",method:"none",deadline:"",recovery:"yes"},
+{id:"a6",service:"Vercel",owner:"Joshua",status:"unknown",method:"none",deadline:"",recovery:"no"},
+{id:"a7",service:"Spaceship (registrar / DNS)",owner:"Joshua",status:"unknown",method:"none",deadline:"",recovery:"no"},
+{id:"a8",service:"Porkbun (registrar)",owner:"Joshua",status:"unknown",method:"none",deadline:"",recovery:"no"},
+{id:"a9",service:"YouTube (3 channels)",owner:"Joshua",status:"unknown",method:"none",deadline:"",recovery:"yes"},
+{id:"a10",service:"Muse Mail",owner:"Midas",status:"unknown",method:"none",deadline:"",recovery:"no"},
+{id:"a11",service:"Instagram / Threads",owner:"Joshua",status:"unknown",method:"none",deadline:"",recovery:"no"},
+{id:"a12",service:"Facebook",owner:"Joshua",status:"unknown",method:"none",deadline:"",recovery:"no"},
+{id:"a13",service:"Bluesky",owner:"Joshua",status:"unknown",method:"none",deadline:"",recovery:"no"}];
+const KEY="2fa-sweeper-v1";let data;let editing=null;
+try{data=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){data=null;}
+if(!Array.isArray(data)){data=JSON.parse(JSON.stringify(STARTER));save();}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){const now=new Date();const q=document.getElementById("filter").value.trim().toLowerCase();
+const list=sortAccounts(data,now).filter(a=>!q||a.service.toLowerCase().includes(q)||String(a.owner).toLowerCase().includes(q));
+document.getElementById("rows").innerHTML=list.map(a=>{const f=flagsFor(a,now);const du=a.deadline?daysUntil(a.deadline,now):null;
+return "<tr><td>"+esc(a.service)+"</td><td>"+esc(a.owner)+"</td><td>"+esc(a.status)+"</td><td>"+esc(a.method)+"</td><td class=\""+(du!==null&&du<=30?"red":"")+"\">"+esc(a.deadline||"—")+(du!==null?" ("+du+"d)":"")+"</td><td>"+esc(a.recovery)+"</td><td>"+f.map(x=>'<span class="flag">'+esc(x)+"</span>").join("")+"</td><td><button data-edit=\""+esc(a.id)+"\">Edit</button> <button data-del=\""+esc(a.id)+"\">Delete</button></td></tr>";}).join("");
+document.getElementById("empty").hidden=list.length>0;
+const off=data.filter(a=>a.status==="off").length,unk=data.filter(a=>a.status==="unknown").length,soon=data.filter(a=>{const d=a.deadline?daysUntil(a.deadline,now):null;return d!==null&&d<=30;}).length;
+document.getElementById("summary").innerHTML="<strong>"+data.length+"</strong> accounts tracked · <strong class=\"red\">"+off+"</strong> with 2FA off · <strong>"+unk+"</strong> unknown · <strong class=\""+(soon?"red":"")+"\">"+soon+"</strong> deadline(s) within 30 days (or past). Fix the top of the list first.";
+document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>startEdit(b.dataset.edit));
+document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{data=data.filter(a=>a.id!==b.dataset.del);save();render();});}
+function startEdit(id){const a=data.find(x=>x.id===id);if(!a)return;editing=id;document.getElementById("formTitle").textContent="Edit account";
+for(const k of["service","owner","status","method","deadline","recovery"])document.getElementById(k).value=a[k]||"";
+document.getElementById("cancelEdit").hidden=false;}
+document.getElementById("cancelEdit").onclick=()=>{editing=null;document.getElementById("f").reset();document.getElementById("formTitle").textContent="Add an account";document.getElementById("cancelEdit").hidden=true;};
+document.getElementById("f").onsubmit=e=>{e.preventDefault();const entry={service:document.getElementById("service").value.trim(),owner:document.getElementById("owner").value.trim(),status:document.getElementById("status").value,method:document.getElementById("method").value,deadline:document.getElementById("deadline").value,recovery:document.getElementById("recovery").value};
+const msg=document.getElementById("msg");const errs=validateEntry(entry);if(errs.length){msg.textContent="Not saved: "+errs.join(", ");return;}
+if(isDuplicate(data,entry,editing)){msg.textContent="Not saved: that service is already on the list.";return;}
+if(editing){Object.assign(data.find(a=>a.id===editing),entry);}else{data.push({id:"a"+Date.now(),...entry});}
+editing=null;document.getElementById("f").reset();document.getElementById("formTitle").textContent="Add an account";document.getElementById("cancelEdit").hidden=true;msg.textContent="Saved.";save();render();};
+document.getElementById("filter").oninput=render;
+document.getElementById("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="2fa-sweeper-export.json";a.click();URL.revokeObjectURL(a.href);};
+document.getElementById("importFile").onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const parsed=JSON.parse(t);if(!Array.isArray(parsed))throw new Error("not a list");const clean=parsed.filter(x=>validateEntry(x).length===0).map((x,i)=>({id:String(x.id||"imp"+i),service:String(x.service),owner:String(x.owner||""),status:x.status,method:x.method,deadline:String(x.deadline||""),recovery:x.recovery}));data=clean;save();render();document.getElementById("msg").textContent="Imported "+clean.length+" account(s).";}catch(err){document.getElementById("msg").textContent="Import failed: file is not a valid 2FA Sweeper JSON list.";}});};
+document.getElementById("resetBtn").onclick=()=>{data=JSON.parse(JSON.stringify(STARTER));save();render();};
+render();
+</script></body></html>
