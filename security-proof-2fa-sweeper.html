@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2FA Sweeper — Proof of Work | J-Dawgs Industries LLC</title><style>body{background:#000;color:#fff;font-family:Georgia,serif;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto}h1{font-size:30px}h2{color:#2b7fff;font-size:20px;margin-top:28px}
+a{color:#2b7fff}table{border-collapse:collapse;width:100%}td,th{border:1px solid #333;padding:6px 9px;text-align:left}
+.pass{color:#7dff8a}.miss{color:#ffb3b3}.price{font-size:24px}.small{color:#bbb;font-size:14px}
+.btn{display:inline-block;background:#2b7fff;color:#fff;padding:10px 18px;text-decoration:none;border-radius:4px;margin:6px 8px 6px 0}</style></head>
+<body><main>
+<p class="small"><a href="https://jdawgsindustries.com/">J-Dawgs Industries LLC</a> · Defensive Security Line</p>
+<h1>2FA Sweeper — Proof</h1>
+<p class="small">Lane: Built from scratch. Tested on real inputs on December 9, 2026. Hits and misses both, in plain sight.</p>
+<h2>What it does</h2><p>A one-page tracker for every account that matters to you: its two-factor (2FA) status, how it's protected, when a deadline forces the issue, and whether your recovery route is on file. The accounts in danger float to the top as a worst-first fix-it list.</p>
+<h2>Why it does it</h2><p>Most break-ins aren't hacking — they're just logging in with a stolen password. An account with no second factor is one leaked password away from being someone else's. Big platforms are now forcing 2FA by deadline (GitHub requires enrollment by December 22, 2026), and missing one can lock you out of your own business.</p>
+<h2>How well it does it</h2><table><tr><th>Run</th><th>Result</th></tr><tr><td>Test suite (the tool&#x27;s own logic, run in Node against mixed real-shape data)</td><td class='pass'>16 of 16 checks passed — twice, in two full passes</td></tr>
+<tr><td>Risk ordering</td><td class='pass'>2FA-off accounts sort above past-deadline, unknown, and deadline-within-30-days accounts; near deadlines flagged red</td></tr>
+<tr><td>Edge cases</td><td class='pass'>Empty list, impossible dates (Feb 30), non-dates, and duplicate accounts all handled correctly</td></tr>
+<tr><td>Starter data</td><td class='pass'>Preloaded with a real 13-account inventory from an actual small-business security audit (Dec 9, 2026), including the GitHub Dec 22, 2026 deadline</td></tr></table>
+<p class="miss">Honest limit: it tracks what you enter — it cannot reach into an account and read its real 2FA state. Statuses start as 'unknown' until you confirm them, and the tool says so.</p>
+<h2>The honest comparison</h2><p>1Password Watchtower and Bitwarden Reports do similar checks, but only inside their paid vaults, and neither tracks a per-account enrollment deadline, an owner, or a recovery route. 2fa.directory is a reference list, not a tracker. Ours is standalone, local, and one-time priced.</p>
+<h2>Price &amp; guarantee</h2>
+<p class="price">$14.99 <span class="small">one time. No subscription, no account.</span></p>
+<p><strong>If we can't fix it, we will refund you.</strong></p>
+<p><a class="btn" href="https://jdawgsindustries.com/security-tools/2fa-sweeper.html">See the tool</a> <span id="buy"></span></p>
+<p class="small">© 2026 J-Dawgs Industries LLC. All rights reserved. 2FA Sweeper™ is a trademark of J-Dawgs Industries LLC.</p>
+</main></body></html>
