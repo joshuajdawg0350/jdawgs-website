@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login Tripwire — Proof of Work | J-Dawgs Industries LLC</title><style>body{background:#000;color:#fff;font-family:Georgia,serif;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto}h1{font-size:30px}h2{color:#2b7fff;font-size:20px;margin-top:28px}
+a{color:#2b7fff}table{border-collapse:collapse;width:100%}td,th{border:1px solid #333;padding:6px 9px;text-align:left}
+.pass{color:#7dff8a}.miss{color:#ffb3b3}.price{font-size:24px}.small{color:#bbb;font-size:14px}
+.btn{display:inline-block;background:#2b7fff;color:#fff;padding:10px 18px;text-decoration:none;border-radius:4px;margin:6px 8px 6px 0}</style></head>
+<body><main>
+<p class="small"><a href="https://jdawgsindustries.com/">J-Dawgs Industries LLC</a> · Defensive Security Line</p>
+<h1>Login Tripwire — Proof</h1>
+<p class="small">Lane: Built on existing services' behavior — original parser. Tested on real inputs on December 9, 2026. Hits and misses both, in plain sight.</p>
+<h2>What it does</h2><p>Paste your sign-in and security alert emails — Google, GitHub, Microsoft, Apple, Stripe, banks — and Tripwire parses them into one timeline: service, time, location, device, action. Set your known locations and devices once, and it flags unknown locations, unknown devices, impossible travel, and sensitive actions like password or 2FA changes.</p>
+<h2>Why it does it</h2><p>Providers already send these alerts — scattered across your inbox, where nobody reads them. The first sign of a stolen account is usually one of these emails. Together, in order, they tell a story no single alert does.</p>
+<h2>How well it does it</h2><table><tr><th>Run</th><th>Result</th></tr><tr><td>Test corpus (6 alerts in real formats)</td><td class='pass'>15 of 15 checks passed — twice, in two full passes</td></tr>
+<tr><td>Impossible travel</td><td class='pass'>A New York sign-in and a Tokyo sign-in 1 hour apart were flagged</td></tr>
+<tr><td>Unknown access</td><td class='pass'>A GitHub sign-in from an unlisted country was flagged; a home-city Google sign-in was not</td></tr>
+<tr><td>False-alarm check</td><td class='pass'>A benign newsletter was correctly NOT parsed as a security alert</td></tr></table>
+<p class="miss">Honest limit: locations are read from the alert's own Location line, and 'impossible travel' is a time-window + different-location test, not a distance calculation. Alerts written in formats it doesn't recognise are listed unparsed, not silently dropped.</p>
+<h2>The honest comparison</h2><p>Have I Been Pwned tells you about old breaches, after the fact. Provider activity pages are the truth but live in per-service silos with no shared timeline or travel check. Ours is the cross-provider digest — paste, no account, no API key, nothing leaves your browser.</p>
+<h2>Price &amp; guarantee</h2>
+<p class="price">$19.99 <span class="small">one time. No subscription, no account.</span></p>
+<p><strong>If we can't fix it, we will refund you.</strong></p>
+<p><a class="btn" href="https://jdawgsindustries.com/security-tools/login-tripwire.html">See the tool</a> <span id="buy"></span></p>
+<p class="small">© 2026 J-Dawgs Industries LLC. All rights reserved. Login Tripwire™ is a trademark of J-Dawgs Industries LLC.</p>
+</main></body></html>
