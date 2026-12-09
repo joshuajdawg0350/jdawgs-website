@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device Heartbeat — J-Dawgs Industries LLC</title><style>
+*{box-sizing:border-box}body{background:#000;color:#fff;font-family:system-ui,Arial,sans-serif;margin:0;padding:16px;max-width:980px;margin:auto}
+h1{font-size:26px}a,.accent{color:#2b7fff}button{background:#111;color:#fff;border:1px solid #2b7fff;border-radius:8px;padding:8px 12px;cursor:pointer;margin:2px}button.primary{background:#2b7fff;color:#fff}input,select{background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:8px;width:100%;margin:4px 0 10px}
+.card{border:1px solid #333;border-radius:10px;padding:14px;margin:10px 0}.ok{border-left:6px solid #2ecc71}.amber{border-left:6px solid #f5a623}.red{border-left:6px solid #e33}
+.ok-t{color:#2ecc71}.amber-t{color:#f5a623}.red-t{color:#ff5555}label{display:block;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}small{color:#bbb}footer{margin-top:32px;color:#bbb;font-size:13px}
+</style></head><body>
+<header><h1>Device <span class="accent">Heartbeat</span></h1><p>Register your devices, check in, and get flagged when one goes silent or a critical setting is off. Local-first: everything stays in this browser (localStorage). No account, no server.</p><p><small>By J-Dawgs Industries LLC</small></p></header>
+<section class="card"><h2>Dashboard</h2><div id="summary"></div><label>Silence threshold (hours) <input id="threshold" type="number" min="1" value="48"></label><button id="saveThreshold">Save threshold</button></section>
+<section><h2>Devices</h2><div id="devices"></div><p id="emptyMsg"></p></section>
+<section class="card"><h2>Add a device</h2><label>Name <input id="dName" placeholder="e.g. Pixel 11"></label><div class="row"><label>Type <input id="dType" placeholder="Phone / Laptop / Tablet"></label><label>Owner <input id="dOwner" placeholder="Owner name"></label></div><button class="primary" id="addDevice">Add device</button></section>
+<section class="card"><h2>Check in</h2><p><small>Pick a device, answer the checklist, tap Check in now. Or paste: <code>Pixel 11 | screenLock=yes, osUpdated=yes, diskEncryption=yes, appPermissions=yes</code></small></p><label>Device <select id="cDevice"></select></label><div id="checklistForm"></div><button class="primary" id="checkinBtn">Check in now</button><label>Paste status line <input id="statusLine" placeholder="Device name | screenLock=yes, osUpdated=no"></label><button id="pasteBtn">Log pasted status line</button></section>
+<section class="card"><h2>Custom checklist item</h2><label>Label <input id="customLabel" placeholder="e.g. VPN on"></label><label><input id="customCritical" type="checkbox" style="width:auto"> Critical (a no flags amber)</label><label>Apply to device <select id="customDevice"></select></label><button id="addCustom">Add checklist item</button></section>
+<section class="card"><h2>History &amp; export</h2><div id="history"></div><button id="exportBtn">Export JSON</button> <button id="importBtn">Import JSON</button> <input id="importFile" type="file" accept=".json,application/json" style="width:auto"><button id="resetBtn">Reset to starter devices</button> <button id="clearBtn">Clear all</button><pre id="exportOut" style="white-space:pre-wrap"></pre></section>
+<footer><p>If we can't fix it, we will refund you.</p><p>© 2026 J-Dawgs Industries LLC. Device Heartbeat™ — a trademark of J-Dawgs Industries LLC. This tool records what you attest at check-in; it does not remotely read, lock, or wipe any device.</p></footer>
+<script>
+// ===== Device Heartbeat core logic (also tested in test.mjs) =====
+const DEFAULT_THRESHOLD_HOURS = 48;
+const DEFAULT_CHECKLIST = [
+  {id:'screenLock', label:'Screen lock on', critical:true},
+  {id:'osUpdated', label:'OS updated', critical:true},
+  {id:'diskEncryption', label:'Disk encryption on', critical:true},
+  {id:'appPermissions', label:'Muse/app permissions as expected', critical:true},
+  {id:'backup', label:'Backup recent', critical:false}
+];
+function hoursSince(iso, now){ if(!iso) return Infinity; return (now - new Date(iso).getTime())/3600000; }
+function latestCheckin(device){ if(!device.checkins||!device.checkins.length) return null; return device.checkins.slice().sort((a,b)=>new Date(b.time)-new Date(a.time))[0]; }
+function deviceStatus(device, now, thresholdHours){
+  thresholdHours = (thresholdHours==null?DEFAULT_THRESHOLD_HOURS:thresholdHours);
+  const reasons=[]; const last=latestCheckin(device);
+  if(!last){ return {status:'red', reasons:['Never checked in'], hoursSince:Infinity, last:null}; }
+  const h=hoursSince(last.time, now);
+  if(h>thresholdHours) reasons.push('Silent '+Math.floor(h)+'h (threshold '+thresholdHours+'h)');
+  let criticalNo=false;
+  const items=DEFAULT_CHECKLIST.concat(device.customChecklist||[]);
+  if(last.checklist){ for(const item of items){ if(item.critical && last.checklist[item.id]===false){ criticalNo=true; reasons.push('Critical check failed: '+item.label); } } }
+  if(reasons.some(r=>r.startsWith('Silent'))) return {status:'red', reasons, hoursSince:h, last};
+  if(criticalNo) return {status:'amber', reasons, hoursSince:h, last};
+  return {status:'ok', reasons:[], hoursSince:h, last};
+}
+function summarize(devices, now, thresholdHours){
+  const s={total:devices.length, ok:0, amber:0, red:0};
+  for(const d of devices){ s[deviceStatus(d,now,thresholdHours).status]++; }
+  return s;
+}
+function parseStatusLine(line, now){
+  const parts=String(line||'').split('|'); const name=(parts[0]||'').trim(); const checklist={};
+  const rest=parts.slice(1).join('|');
+  rest.split(',').forEach(kv=>{ const m=kv.trim().match(/^([^=]+)=(.+)$/); if(m){ const key=m[1].trim(); const v=m[2].trim().toLowerCase(); checklist[key]=(v==='yes'||v==='y'||v==='true'||v==='on'||v==='1'); }});
+  return {name, checklist, time:new Date(now).toISOString()};
+}
+// ===== App =====
+const KEY='device-heartbeat-v1';
+const STARTER=[
+ {id:'pixel11',name:'Pixel 11',type:'Phone',owner:'Joshua',customChecklist:[],checkins:[]},
+ {id:'galaxy-a26',name:'Galaxy A26',type:'Phone',owner:'Joshua',customChecklist:[],checkins:[]},
+ {id:'acer-laptop',name:'Acer laptop',type:'Laptop',owner:'Joshua',customChecklist:[],checkins:[]}
+];
+let state=load();
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s&&Array.isArray(s.devices)) return s; }catch(e){} return {thresholdHours:48, devices:JSON.parse(JSON.stringify(STARTER))}; }
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+function checklistFor(d){ return DEFAULT_CHECKLIST.concat(d.customChecklist||[]); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function render(){
+ document.getElementById('threshold').value=state.thresholdHours;
+ const now=Date.now(); const sum=summarize(state.devices, now, state.thresholdHours);
+ document.getElementById('summary').innerHTML='<b>'+sum.total+'</b> devices · <span class="ok-t">'+sum.ok+' OK</span> · <span class="amber-t">'+sum.amber+' amber</span> · <span class="red-t">'+sum.red+' red</span>';
+ document.getElementById('emptyMsg').textContent = state.devices.length? '' : 'No devices yet. Add one below — an empty roster is fine, nothing to flag.';
+ document.getElementById('devices').innerHTML=state.devices.map(d=>{ const st=deviceStatus(d,now,state.thresholdHours); const hrs=isFinite(st.hoursSince)? Math.floor(st.hoursSince)+'h ago':'never';
+   return '<div class="card '+st.status+'"><b>'+esc(d.name)+'</b> — '+esc(d.type)+' · Owner: '+esc(d.owner)+' · Last check-in: '+hrs+' · <span class="'+st.status+'-t"><b>'+st.status.toUpperCase()+'</b></span>'+(st.reasons.length?'<br><small>'+esc(st.reasons.join('; '))+'</small>':'')+'<br><button data-del="'+d.id+'">Remove device</button></div>'; }).join('');
+ const opts=state.devices.map(d=>'<option value="'+d.id+'">'+esc(d.name)+'</option>').join('');
+ document.getElementById('cDevice').innerHTML=opts; document.getElementById('customDevice').innerHTML=opts;
+ renderChecklistForm(); renderHistory();
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ state.devices=state.devices.filter(d=>d.id!==b.dataset.del); save(); render(); });
+}
+function renderChecklistForm(){
+ const sel=document.getElementById('cDevice').value; const d=state.devices.find(x=>x.id===sel);
+ const host=document.getElementById('checklistForm'); if(!d){ host.innerHTML=''; return; }
+ host.innerHTML=checklistFor(d).map(i=>'<label><input type="checkbox" id="chk-'+i.id+'" checked style="width:auto"> '+esc(i.label)+(i.critical?' (critical)':'')+'</label>').join('');
+}
+function renderHistory(){
+ document.getElementById('history').innerHTML=state.devices.map(d=>'<h3>'+esc(d.name)+'</h3>'+(d.checkins.length? '<ul>'+d.checkins.slice().sort((a,b)=>new Date(b.time)-new Date(a.time)).map(c=>'<li>'+esc(c.time)+' — '+esc(Object.entries(c.checklist||{}).map(([k,v])=>k+'='+(v?'yes':'no')).join(', ')||'no checklist')+'</li>').join('')+'</ul>':'<p><small>No check-ins yet.</small></p>')).join('')||'<p><small>No history.</small></p>';
+}
+document.getElementById('cDevice').addEventListener('change', renderChecklistForm);
+document.getElementById('saveThreshold').onclick=()=>{ const v=parseFloat(document.getElementById('threshold').value); if(v>0){ state.thresholdHours=v; save(); render(); } };
+document.getElementById('addDevice').onclick=()=>{ const n=document.getElementById('dName').value.trim(); if(!n) return alert('Name required'); state.devices.push({id:'d'+Date.now(),name:n,type:document.getElementById('dType').value.trim()||'Device',owner:document.getElementById('dOwner').value.trim()||'',customChecklist:[],checkins:[]}); save(); render(); };
+document.getElementById('checkinBtn').onclick=()=>{ const d=state.devices.find(x=>x.id===document.getElementById('cDevice').value); if(!d) return alert('Add a device first'); const cl={}; checklistFor(d).forEach(i=>cl[i.id]=document.getElementById('chk-'+i.id).checked); d.checkins.push({time:new Date().toISOString(), checklist:cl}); save(); render(); };
+document.getElementById('pasteBtn').onclick=()=>{ const parsed=parseStatusLine(document.getElementById('statusLine').value, Date.now()); const d=state.devices.find(x=>x.name.toLowerCase()===parsed.name.toLowerCase()); if(!d) return alert('No device named "'+parsed.name+'"'); d.checkins.push({time:parsed.time, checklist:parsed.checklist}); save(); render(); };
+document.getElementById('addCustom').onclick=()=>{ const d=state.devices.find(x=>x.id===document.getElementById('customDevice').value); const label=document.getElementById('customLabel').value.trim(); if(!d||!label) return alert('Pick a device and label'); const id=label.toLowerCase().replace(/[^a-z0-9]+/g,'-'); d.customChecklist=d.customChecklist||[]; d.customChecklist.push({id,label,critical:document.getElementById('customCritical').checked}); save(); render(); };
+document.getElementById('exportBtn').onclick=()=>{ const out=JSON.stringify(state,null,2); document.getElementById('exportOut').textContent=out; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([out],{type:'application/json'})); a.download='device-heartbeat-export.json'; a.click(); };
+document.getElementById('importBtn').onclick=()=>{ const f=document.getElementById('importFile').files[0]; if(!f) return alert('Choose a JSON file first'); f.text().then(t=>{ try{ const s=JSON.parse(t); if(!Array.isArray(s.devices)) throw 0; state=s; save(); render(); }catch(e){ alert('Invalid JSON export'); } }); };
+document.getElementById('resetBtn').onclick=()=>{ state={thresholdHours:48,devices:JSON.parse(JSON.stringify(STARTER))}; save(); render(); };
+document.getElementById('clearBtn').onclick=()=>{ state={thresholdHours:48,devices:[]}; save(); render(); };
+save(); render();
+</script></body></html>
