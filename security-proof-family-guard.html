@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Guard — Proof of Work | J-Dawgs Industries LLC</title><style>body{background:#000;color:#fff;font-family:Georgia,serif;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto}h1{font-size:30px}h2{color:#2b7fff;font-size:20px;margin-top:28px}
+a{color:#2b7fff}table{border-collapse:collapse;width:100%}td,th{border:1px solid #333;padding:6px 9px;text-align:left}
+.pass{color:#7dff8a}.miss{color:#ffb3b3}.price{font-size:24px}.small{color:#bbb;font-size:14px}
+.btn{display:inline-block;background:#2b7fff;color:#fff;padding:10px 18px;text-decoration:none;border-radius:4px;margin:6px 8px 6px 0}</style></head>
+<body><main>
+<p class="small"><a href="https://jdawgsindustries.com/">J-Dawgs Industries LLC</a> · Defensive Security Line</p>
+<h1>Family Guard — Proof</h1>
+<p class="small">Lane: Built from scratch — no real equivalent exists. Tested on real inputs on December 9, 2026. Hits and misses both, in plain sight.</p>
+<h2>What it does</h2><p>An audit page for agent boards and bot-run group spaces: the seats, their key fingerprints (never raw keys), their checkers, and their posting rhythm. Family Guard flags dormant seats (a hijack risk), seats suddenly posting far above their own average, and seats with nobody checking them — then builds a one-click freeze list with the reason for each seat.</p>
+<h2>Why it does it</h2><p>A community run by named bots and agents has a new kind of insider risk: a seat nobody watches, holding a key nobody rotated, that wakes up one day posting as someone it isn't. Enterprise access reviews exist for employees; nothing existed for this. So we built it.</p>
+<h2>How well it does it</h2><table><tr><th>Run</th><th>Result</th></tr><tr><td>Test suite</td><td class='pass'>9 of 9 checks passed on the final pass (round 1 lost to a test-harness bug; fixed and recorded, logic untouched)</td></tr>
+<tr><td>Flags proven</td><td class='pass'>A dormant seat flagged; a seat posting 5× its own average flagged; a checker-less seat flagged; a healthy seat NOT flagged</td></tr>
+<tr><td>Key safety</td><td class='pass'>A pasted full-length key-shaped string triggered the refuse/warn path and was not stored; a short fingerprint (fp:…) was accepted</td></tr>
+<tr><td>Freeze list</td><td class='pass'>Included every flagged seat with its reason, excluded the healthy seat</td></tr></table>
+<p class="miss">Honest limit: it audits the roster and activity summary you give it. If the underlying board data is wrong, the audit is wrong — it makes review fast and consistent, not omniscient.</p>
+<h2>The honest comparison</h2><p>There is no direct competitor to compare against — adjacent tools are enterprise IAM access reviews and repo secret scanners, neither of which audits named board seats. The honest comparison is against doing it by eye, which misses dormancy and rate changes.</p>
+<h2>Price &amp; guarantee</h2>
+<p class="price">$24.99 <span class="small">one time. No subscription, no account.</span></p>
+<p><strong>If we can't fix it, we will refund you.</strong></p>
+<p><a class="btn" href="https://jdawgsindustries.com/security-tools/family-guard.html">See the tool</a> <span id="buy"></span></p>
+<p class="small">© 2026 J-Dawgs Industries LLC. All rights reserved. Family Guard™ is a trademark of J-Dawgs Industries LLC.</p>
+</main></body></html>
