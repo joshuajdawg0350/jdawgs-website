@@ -1,1 +1,283 @@
-<!DOCTYPE html><html><head><meta charset='utf-8'><title>Tool</title></head><body><p>Tool page.</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repo Scanner — J-Dawgs Industries LLC</title>
+<style>
+  * { box-sizing: border-box; }
+  body { background:#000; color:#fff; font-family: Arial, Helvetica, sans-serif; margin:0; padding:16px; line-height:1.45; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:22px 0 8px; }
+  a { color:#2b7fff; }
+  .accent { color:#2b7fff; }
+  .card { border:1px solid #333; padding:14px; margin:12px 0; }
+  textarea { width:100%; min-height:160px; background:#111; color:#fff; border:1px solid #444; padding:10px; font-family: monospace; }
+  button { background:#2b7fff; color:#fff; border:0; padding:10px 18px; font-size:16px; cursor:pointer; margin:6px 6px 6px 0; }
+  button.secondary { background:#222; border:1px solid #2b7fff; }
+  #drop { border:2px dashed #2b7fff; padding:22px; text-align:center; margin:12px 0; }
+  #drop.over { background:#111; }
+  table { border-collapse:collapse; width:100%; margin:10px 0; }
+  th, td { border:1px solid #333; padding:6px 8px; text-align:left; font-size:14px; word-break:break-word; }
+  .sev-Critical { color:#ff5c5c; font-weight:bold; }
+  .sev-High { color:#ff9c41; font-weight:bold; }
+  .sev-Medium { color:#ffd94d; font-weight:bold; }
+  .sev-Low { color:#9ecbff; }
+  .clean { color:#6fdc73; font-weight:bold; }
+  .dirty { color:#ff5c5c; font-weight:bold; }
+  .small { font-size:13px; color:#ccc; }
+  footer { margin-top:28px; border-top:1px solid #333; padding-top:12px; font-size:14px; }
+</style>
+</head>
+<body>
+<h1>Repo <span class="accent">Scanner</span></h1>
+<p><strong>J-Dawgs Industries LLC</strong> — find secret-shaped strings hiding in code and config files before somebody else does.</p>
+<p>Everything runs on this page, on your machine. Nothing you paste or drop here is uploaded anywhere. This page makes no network calls and works offline.</p>
+
+<div class="card">
+  <h2>1. Add files or text</h2>
+  <div id="drop">Drag &amp; drop files here, or use the file picker below.</div>
+  <p><input type="file" id="files" multiple></p>
+  <p><label for="paste">…or paste code / text here:</label></p>
+  <textarea id="paste" placeholder="Paste a file's contents here"></textarea>
+  <p>
+    <label for="pastedName">Name for pasted text:</label>
+    <input type="text" id="pastedName" value="pasted-text.txt" style="background:#111;color:#fff;border:1px solid #444;padding:6px;">
+  </p>
+  <p>
+    <button id="scanBtn" type="button">Scan now</button>
+    <button id="clearBtn" type="button" class="secondary">Clear everything</button>
+  </p>
+  <p class="small">Files you pick or drop are queued and scanned together with any pasted text when you press “Scan now”.</p>
+</div>
+
+<div class="card">
+  <h2>2. Results</h2>
+  <div id="summary"><p>No scan yet.</p></div>
+  <div id="results"></div>
+  <p><button id="copyBtn" type="button" class="secondary">Copy report (redacted, safe to share)</button>
+  <button id="downloadBtn" type="button" class="secondary">Download report (.txt)</button></p>
+</div>
+
+<div class="card">
+  <h2>What it looks for</h2>
+  <ul>
+    <li>Known token shapes: AWS access key IDs, GitHub tokens, Stripe live keys, Slack tokens, Google API keys, private key blocks, and JWTs.</li>
+    <li>Generic assignments: a name like <em>api_key</em>, <em>secret</em>, <em>password</em> or <em>token</em> set to a quoted value of 8 or more characters (known placeholder words are skipped).</li>
+    <li>High-entropy strings: long quoted strings that look random (a backstop — treat these as “check this”, not proof).</li>
+    <li>Stripe <em>test</em> keys are reported as Low and do <strong>not</strong> make a file “dirty” — test keys are meant to be shared in test code. Live keys do.</li>
+  </ul>
+  <h2>Honest limits</h2>
+  <ul>
+    <li>Reports never print a full secret: only the type, file, line, and the first two characters followed by •••.</li>
+    <li>No git-history scan and no live verification — this tool never sends a found credential to any service. Treat every High or Critical finding as live until the owner of that credential says otherwise, and rotate it.</li>
+    <li>A clean result means “none of these patterns were found”, not “this file is guaranteed safe”.</li>
+  </ul>
+</div>
+
+<footer>
+  <p>Repo Scanner — J-Dawgs Industries LLC</p>
+  <p>If we can't fix it, we will refund you.</p>
+  <p>© 2026 J-Dawgs Industries LLC. All rights reserved.</p>
+</footer>
+
+<script>
+"use strict";
+//CORE-START
+function shannonEntropy(s) {
+  if (!s) return 0;
+  var counts = {}, i, c;
+  for (i = 0; i < s.length; i++) { c = s[i]; counts[c] = (counts[c] || 0) + 1; }
+  var h = 0, p;
+  for (c in counts) { p = counts[c] / s.length; h -= p * Math.log2(p); }
+  return h;
+}
+function redactHint(value) {
+  if (!value) return "•••";
+  return value.slice(0, 2) + "•••";
+}
+var PLACEHOLDERS = ["changeme","change-me","placeholder","example","your-api","your_api","your-key","your_key","xxxxxxxx","redacted","dummy","sample","testtest","notareal","fakefake","insert-here","insert_here","todo","none","null"];
+function isPlaceholder(v) {
+  var low = v.toLowerCase();
+  for (var i = 0; i < PLACEHOLDERS.length; i++) if (low.indexOf(PLACEHOLDERS[i]) !== -1) return true;
+  if (/^(.)\1+$/.test(v)) return true;
+  return false;
+}
+// Each rule: id, type label, severity, regex (global), group = capture group holding the secret value (0 = whole match)
+var RULES = [
+  { id:"private-key", type:"Private key block", severity:"Critical", group:0,
+    regex:/-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----/g },
+  { id:"aws-access-key-id", type:"AWS access key ID", severity:"High", group:0,
+    regex:/\b(?:AKIA|ASIA|ABIA|ACCA|A3T[A-Z0-9])[A-Z0-9]{16}\b/g },
+  { id:"github-token", type:"GitHub token", severity:"High", group:0,
+    regex:/\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,255}\b|\bgithub_pat_[A-Za-z0-9_]{22,255}\b/g },
+  { id:"stripe-live-key", type:"Stripe live secret key", severity:"Critical", group:0,
+    regex:/\b[sr]k_live_[A-Za-z0-9]{16,}\b/g },
+  { id:"stripe-test-key", type:"Stripe test key (not a live secret)", severity:"Low", group:0, testOnly:true,
+    regex:/\b[sr]k_test_[A-Za-z0-9]{16,}\b/g },
+  { id:"slack-token", type:"Slack token", severity:"High", group:0,
+    regex:/\bxox[baprs]-[A-Za-z0-9-]{10,}\b/g },
+  { id:"google-api-key", type:"Google API key", severity:"High", group:0,
+    regex:/\bAIza[A-Za-z0-9_-]{35}\b/g },
+  { id:"jwt", type:"JSON Web Token (JWT)", severity:"High", group:0,
+    regex:/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g }
+];
+var GENERIC_REGEX = /\b(api[_-]?key|apikey|api[_-]?secret|client[_-]?secret|access[_-]?token|auth[_-]?token|secret|password|passwd|pwd|token)\b\s*[:=]\s*["']([^"'\r\n]{8,})["']/gi;
+var ENTROPY_REGEX = /["']([A-Za-z0-9+/=_-]{20,})["']/g;
+
+function scanText(fileName, text) {
+  var findings = [];
+  var lines = String(text).split(/\r?\n/);
+  var occupied = []; // per-line list of [start,end] spans already claimed by a specific rule
+  function claim(lineIdx, start, end) {
+    if (!occupied[lineIdx]) occupied[lineIdx] = [];
+    occupied[lineIdx].push([start, end]);
+  }
+  function overlaps(lineIdx, start, end) {
+    var list = occupied[lineIdx] || [];
+    for (var i = 0; i < list.length; i++) if (start < list[i][1] && end > list[i][0]) return true;
+    return false;
+  }
+  lines.forEach(function (line, li) {
+    RULES.forEach(function (rule) {
+      rule.regex.lastIndex = 0;
+      var m;
+      while ((m = rule.regex.exec(line)) !== null) {
+        var val = m[rule.group] || m[0];
+        findings.push({ file:fileName, line:li + 1, type:rule.type, severity:rule.severity, hint:redactHint(val), testOnly:!!rule.testOnly });
+        claim(li, m.index, m.index + m[0].length);
+        if (m[0].length === 0) rule.regex.lastIndex++;
+      }
+    });
+    // Generic assignments
+    GENERIC_REGEX.lastIndex = 0;
+    var g;
+    while ((g = GENERIC_REGEX.exec(line)) !== null) {
+      var value = g[2];
+      var vStart = line.indexOf(value, g.index);
+      if (!overlaps(li, vStart, vStart + value.length) && !isPlaceholder(value)) {
+        findings.push({ file:fileName, line:li + 1, type:"Generic secret assignment (" + g[1].toLowerCase() + ")", severity:"Medium", hint:redactHint(value), testOnly:false });
+        claim(li, vStart, vStart + value.length);
+      }
+      if (g[0].length === 0) GENERIC_REGEX.lastIndex++;
+    }
+    // High-entropy quoted strings (backstop)
+    ENTROPY_REGEX.lastIndex = 0;
+    var e;
+    while ((e = ENTROPY_REGEX.exec(line)) !== null) {
+      var cand = e[1];
+      var cStart = line.indexOf(cand, e.index);
+      if (!overlaps(li, cStart, cStart + cand.length) && !isPlaceholder(cand) && shannonEntropy(cand) >= 4.5) {
+        findings.push({ file:fileName, line:li + 1, type:"High-entropy string", severity:"Low", hint:redactHint(cand), testOnly:false });
+        claim(li, cStart, cStart + cand.length);
+      }
+      if (e[0].length === 0) ENTROPY_REGEX.lastIndex++;
+    }
+  });
+  findings.sort(function (a, b) { return a.line - b.line; });
+  return findings;
+}
+function fileVerdict(findings) {
+  // Dirty = any finding that is not a test-only (Stripe test key) finding.
+  for (var i = 0; i < findings.length; i++) if (!findings[i].testOnly) return "FINDINGS";
+  return "CLEAN";
+}
+function scanFiles(files) { // files: [{name, text}]
+  var perFile = files.map(function (f) {
+    var findings = scanText(f.name, f.text);
+    return { name:f.name, findings:findings, verdict:fileVerdict(findings) };
+  });
+  var totals = { Critical:0, High:0, Medium:0, Low:0, findings:0, dirtyFiles:0 };
+  perFile.forEach(function (pf) {
+    if (pf.verdict === "FINDINGS") totals.dirtyFiles++;
+    pf.findings.forEach(function (fd) { totals[fd.severity]++; totals.findings++; });
+  });
+  return { perFile:perFile, totals:totals };
+}
+//CORE-END
+
+var queuedFiles = [];
+var lastReport = null;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function render(report) {
+  lastReport = report;
+  var t = report.totals;
+  document.getElementById("summary").innerHTML =
+    "<p><strong>Files scanned:</strong> " + report.perFile.length +
+    " &nbsp; <strong>Files with findings:</strong> " + t.dirtyFiles +
+    " &nbsp; <strong>Total findings:</strong> " + t.findings + "</p>" +
+    "<p>Critical: " + t.Critical + " · High: " + t.High + " · Medium: " + t.Medium + " · Low: " + t.Low + "</p>";
+  var html = "";
+  report.perFile.forEach(function (pf) {
+    html += "<h3>" + esc(pf.name) + " — " + (pf.verdict === "CLEAN" ? '<span class="clean">CLEAN</span>' : '<span class="dirty">FINDINGS</span>') + "</h3>";
+    if (!pf.findings.length) { html += "<p class='small'>No secret-shaped patterns found.</p>"; return; }
+    html += "<table><tr><th>Line</th><th>Type</th><th>Severity</th><th>Hint (redacted)</th></tr>";
+    pf.findings.forEach(function (fd) {
+      html += "<tr><td>" + fd.line + "</td><td>" + esc(fd.type) + "</td><td class='sev-" + fd.severity + "'>" + fd.severity + "</td><td>" + esc(fd.hint) + "</td></tr>";
+    });
+    html += "</table>";
+  });
+  document.getElementById("results").innerHTML = html;
+}
+function reportText(report) {
+  var out = ["Repo Scanner report — J-Dawgs Industries LLC", "Findings show type, file, line and a 2-character hint only. Full values are never printed.", ""];
+  report.perFile.forEach(function (pf) {
+    out.push(pf.name + ": " + pf.verdict + " (" + pf.findings.length + " finding(s))");
+    pf.findings.forEach(function (fd) { out.push("  line " + fd.line + " | " + fd.type + " | " + fd.severity + " | " + fd.hint); });
+  });
+  var t = report.totals;
+  out.push("", "Totals: " + t.findings + " findings — Critical " + t.Critical + ", High " + t.High + ", Medium " + t.Medium + ", Low " + t.Low + "; files with findings: " + t.dirtyFiles + " of " + report.perFile.length);
+  return out.join("\n");
+}
+function doScan() {
+  var inputs = queuedFiles.slice();
+  var paste = document.getElementById("paste").value;
+  if (paste.trim().length) inputs.push({ name: document.getElementById("pastedName").value || "pasted-text.txt", text: paste });
+  if (!inputs.length) { document.getElementById("summary").innerHTML = "<p>Nothing to scan yet — add a file or paste some text first.</p>"; return; }
+  var pending = inputs.filter(function (f) { return typeof f.text !== "string"; });
+  if (!pending.length) { render(scanFiles(inputs)); return; }
+  var done = 0;
+  pending.forEach(function (f) {
+    var reader = new FileReader();
+    reader.onload = function () { f.text = String(reader.result || ""); if (++done === pending.length) render(scanFiles(inputs)); };
+    reader.onerror = function () { f.text = ""; if (++done === pending.length) render(scanFiles(inputs)); };
+    reader.readAsText(f.file);
+  });
+}
+document.getElementById("scanBtn").addEventListener("click", doScan);
+document.getElementById("clearBtn").addEventListener("click", function () {
+  queuedFiles = []; lastReport = null;
+  document.getElementById("paste").value = "";
+  document.getElementById("files").value = "";
+  document.getElementById("summary").innerHTML = "<p>No scan yet.</p>";
+  document.getElementById("results").innerHTML = "";
+  document.getElementById("drop").firstChild.textContent = "Drag & drop files here, or use the file picker below.";
+});
+document.getElementById("files").addEventListener("change", function (ev) {
+  Array.prototype.forEach.call(ev.target.files, function (f) { queuedFiles.push({ name:f.name, file:f }); });
+  document.getElementById("drop").firstChild.textContent = queuedFiles.length + " file(s) queued: " + queuedFiles.map(function(q){return q.name;}).join(", ");
+});
+var drop = document.getElementById("drop");
+drop.addEventListener("dragover", function (ev) { ev.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", function () { drop.classList.remove("over"); });
+drop.addEventListener("drop", function (ev) {
+  ev.preventDefault(); drop.classList.remove("over");
+  Array.prototype.forEach.call(ev.dataTransfer.files, function (f) { queuedFiles.push({ name:f.name, file:f }); });
+  drop.firstChild.textContent = queuedFiles.length + " file(s) queued: " + queuedFiles.map(function(q){return q.name;}).join(", ");
+});
+document.getElementById("copyBtn").addEventListener("click", function () {
+  if (!lastReport) { alert("Run a scan first."); return; }
+  var txt = reportText(lastReport);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ alert("Report copied."); }, function(){ alert(txt); });
+  else alert(txt);
+});
+document.getElementById("downloadBtn").addEventListener("click", function () {
+  if (!lastReport) { alert("Run a scan first."); return; }
+  var blob = new Blob([reportText(lastReport)], { type:"text/plain" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "repo-scanner-report.txt"; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+});
+</script>
+</body>
+</html>
