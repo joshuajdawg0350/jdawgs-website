@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Defacement Watch — Proof of Work | J-Dawgs Industries LLC</title><style>body{background:#000;color:#fff;font-family:Georgia,serif;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto}h1{font-size:30px}h2{color:#2b7fff;font-size:20px;margin-top:28px}
+a{color:#2b7fff}table{border-collapse:collapse;width:100%}td,th{border:1px solid #333;padding:6px 9px;text-align:left}
+.pass{color:#7dff8a}.miss{color:#ffb3b3}.price{font-size:24px}.small{color:#bbb;font-size:14px}
+.btn{display:inline-block;background:#2b7fff;color:#fff;padding:10px 18px;text-decoration:none;border-radius:4px;margin:6px 8px 6px 0}</style></head>
+<body><main>
+<p class="small"><a href="https://jdawgsindustries.com/">J-Dawgs Industries LLC</a> · Defensive Security Line</p>
+<h1>Defacement Watch — Proof</h1>
+<p class="small">Lane: Built on existing tools' approach — original code. Tested on real inputs on December 9, 2026. Hits and misses both, in plain sight.</p>
+<h2>What it does</h2><p>Register your pages once. Defacement Watch snapshots each page's content as a SHA-256 hash and, on every re-check, tells you SAME or CHANGED — with a plain diff summary. Log your own deploys, and a change that matches one reads EXPECTED; any other change reads ALERT. If a site blocks direct fetching, paste the page source — that path always works.</p>
+<h2>Why it does it</h2><p>A defaced homepage or an injected spam link can sit live for weeks before the owner hears about it — usually from a customer. Change monitors exist, but they charge monthly, cap your pages, and cry wolf on your own updates.</p>
+<h2>How well it does it</h2><table><tr><th>Run</th><th>Result</th></tr><tr><td>Live run on real pages (jdawgsindustries.com homepage + Human Hands page, Dec 9, 2026)</td><td class='pass'>Baselines recorded; unchanged re-fetch read SAME for both</td></tr>
+<tr><td>Change detection</td><td class='pass'>A one-line edit to a copy read CHANGED with an accurate diff summary (1 line added, first difference located)</td></tr>
+<tr><td>Deploy-log verdict</td><td class='pass'>The same change read ALERT unlogged and EXPECTED once the deploy was logged</td></tr>
+<tr><td>Round 1 miss, fixed</td><td class='pass'>First pass failed the whitespace-only test (11/12); the normalizer was strengthened and the full suite re-ran 12/12</td></tr></table>
+<p class="miss">Honest limit: it compares page content, not screenshots, and it doesn't run JavaScript — a change made only by a script after load won't show. Checks run when you run them; it is not a 24/7 hosted monitor.</p>
+<h2>The honest comparison</h2><p>Visualping starts at $14/month with page and check caps; changedetection.io is free only if you run a server. Ours is one-time, uncapped, and private — your page list never leaves your browser.</p>
+<h2>Price &amp; guarantee</h2>
+<p class="price">$24.99 <span class="small">one time. No subscription, no account.</span></p>
+<p><strong>If we can't fix it, we will refund you.</strong></p>
+<p><a class="btn" href="https://jdawgsindustries.com/security-tools/defacement-watch.html">See the tool</a> <span id="buy"></span></p>
+<p class="small">© 2026 J-Dawgs Industries LLC. All rights reserved. Defacement Watch™ is a trademark of J-Dawgs Industries LLC.</p>
+</main></body></html>
