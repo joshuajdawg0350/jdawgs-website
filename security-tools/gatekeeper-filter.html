@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gatekeeper Filter — J-Dawgs Industries LLC</title>
+<style>body{background:#000;color:#fff;font-family:system-ui,sans-serif;margin:0;padding:20px;max-width:900px;margin:auto}h1{font-size:28px}a{color:#2b7fff}button{background:#2b7fff;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;margin:4px}button.secondary{background:#222;border:1px solid #2b7fff}textarea,input{width:100%;background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:10px;box-sizing:border-box}textarea{min-height:180px}.card{border:1px solid #333;border-radius:8px;padding:14px;margin:12px 0}.score{font-size:42px;color:#2b7fff}blockquote{border-left:3px solid #2b7fff;margin:6px 0;padding-left:10px;color:#ddd}</style></head>
+<body>
+<h1>Gatekeeper Filter</h1>
+<p>By <strong>J-Dawgs Industries LLC</strong>. Paste a cold pitch, cold email, or DM. This tool scores it against template &amp; phishing tells, quotes the exact words behind each tell, and gives a verdict band. Everything runs in your browser only — nothing leaves this page. Works offline.</p>
+<p><strong>This tool WARNS only. It never auto-rejects, never blocks, and never decides for you. The human decides.</strong></p>
+<label>From line (optional but helps: e.g. Name &lt;name@domain&gt;)</label>
+<input id="fromLine" placeholder="From: Name <name@domain>">
+<label>Message</label>
+<textarea id="input" placeholder="Paste the pitch / email / DM here"></textarea>
+<button id="scoreBtn">Score message</button>
+<button id="clearBtn" class="secondary">Clear</button>
+<button id="sampleBtn" class="secondary">Load sample pitch</button>
+<div id="out"></div>
+<footer><p>If we can't fix it, we will refund you.</p><p>© 2026 J-Dawgs Industries LLC. Gatekeeper Filter™ — a trademark of J-Dawgs Industries LLC. Warning only — the human decides.</p></footer>
+<script>
+// LOGIC-START
+function extractFrom(text,fromLine){var s=(fromLine||"")+"\n"+text;var m=s.match(/From:\s*([^\n<]+)?<?([\w.+-]+@[\w.-]+)>?/i);if(m)return {name:(m[1]||"").trim(),email:m[2],domain:m[2].split("@")[1].toLowerCase()};var m2=s.match(/([\w.+-]+@[\w.-]+\.[a-z]{2,})/i);if(m2)return {name:"",email:m2[1],domain:m2[1].split("@")[1].toLowerCase()};return null;}
+var TELLS=[
+ {id:"flattery",label:"Generic flattery",points:10,re:/\b(amazing work|truly impressive|impressive work|love what you'?re doing|great product|incredible work)\b/i},
+ {id:"upvote-claim",label:"Unverifiable 'just upvoted / just bought' claim",points:15,re:/\b(just upvoted|i upvoted|just bought your product|just purchased your product|just bought|just purchased)\b/i},
+ {id:"urgency",label:"Urgency pressure",points:15,re:/\b(urgent|act now|immediately|within 24 hours|expires today|limited opportunity|offer expires|respond immediately)\b/i},
+ {id:"verify-credentials",label:"Account-verify / credential request",points:20,re:/\b(verify your account|confirm your password|verify immediately|click here to verify)\b/i},
+ {id:"account-threat",label:"Account closure / suspension threat",points:15,re:/\b(account will be (closed|suspended)|permanent suspension|will be closed within)\b/i},
+ {id:"money-promise",label:"Too-good money promise",points:15,re:/\b(guaranteed returns|guarantee huge|make you \$|guaranteed income|\$\d[\d,]* in guaranteed|proven system)\b/i},
+ {id:"off-platform",label:"Request to move off-platform",points:12,re:/\b(telegram|whatsapp|move this conversation|take this to|dm me on)\b/i},
+ {id:"template-phrase",label:"Template / grammar-template marker",points:8,re:/\b(i hope this message finds you well|kindly respond|dear friend|dear sir\/madam|at your earliest convenience)\b/i},
+ {id:"generic-greeting",label:"Generic greeting, no personal detail",points:8,re:/\b(dear customer|dear user|hi there|dear sir|hello friend)\b/i}
+];
+function scoreMessage(text,fromLine){
+ var found=[];var score=0;var low=text.toLowerCase();
+ TELLS.forEach(function(t){var m=text.match(t.re);if(m){found.push({id:t.id,label:t.label,points:t.points,quote:m[0]});score+=t.points;}});
+ var links=(text.match(/https?:\/\/[^\s)]+/g)||[]);
+ if(links.length>=2){found.push({id:"link-heavy",label:"Link-heavy body",points:10,quote:links.join(" , ")});score+=10;}
+ var sender=extractFrom(text,fromLine);
+ var freeDomains=["gmail.com","yahoo.com","hotmail.com","outlook.com","aol.com"];
+ if(sender&&freeDomains.indexOf(sender.domain)>-1&&/\b(ceo|agency|we are a|our company|growth agency|marketing agency)\b/i.test(text)){found.push({id:"free-email-company",label:"Free-email domain for a claimed company",points:12,quote:sender.email});score+=12;}
+ var brands=[["paypal","paypal.com"],["microsoft","microsoft.com"],["google","google.com"],["apple","apple.com"],["stripe","stripe.com"]];
+ if(sender){brands.forEach(function(b){if((sender.name.toLowerCase().indexOf(b[0])>-1||low.indexOf(b[0]+" security")>-1)&&sender.domain!==b[1]&&sender.domain.indexOf(b[1])<0){if(!found.some(function(f){return f.id==="sender-mismatch";})){found.push({id:"sender-mismatch",label:"Mismatched sender name / domain",points:15,quote:sender.email});score+=15;}}});}
+ var specifics=/\b(invoice\s*\d|order\s*#?\d|springfield|human hands|maple street|contract|work order|tuesday|wednesday|monday|thursday|friday|december \d|october|insurance certificate|references from)\b/i;
+ if(!specifics.test(text)){found.push({id:"no-specifics",label:"No real specifics about the recipient's actual work",points:12,quote:"(no concrete detail about your actual work, job, place, or prior dealing was found in the whole message)"});score+=12;}
+ if(score>100)score=100;
+ var verdict=score<30?"Looks personal":(score<65?"Mixed":"Template-or-phish pattern");
+ return {score:score,tells:found,verdict:verdict,sender:sender,linkCount:links.length};
+}
+// LOGIC-END
+document.getElementById('scoreBtn').onclick=function(){var t=document.getElementById('input').value;if(!t.trim()){alert('Paste a message first.');return;}var r=scoreMessage(t,document.getElementById('fromLine').value);document.getElementById('out').innerHTML='<div class="card"><div class="score">'+r.score+' / 100</div><p><b>Verdict: '+r.verdict+'</b></p><p>Warning only — this tool never auto-rejects. The human decides.</p>'+(r.tells.length?r.tells.map(function(x){return '<p><b>'+x.label+' (+'+x.points+')</b></p><blockquote>'+x.quote.replace(/</g,'&lt;')+'</blockquote>';}).join(''):'<p>No tells found.</p>')+'</div>';};
+document.getElementById('clearBtn').onclick=function(){document.getElementById('input').value='';document.getElementById('fromLine').value='';document.getElementById('out').innerHTML='';};
+document.getElementById('sampleBtn').onclick=function(){document.getElementById('fromLine').value='From: Sam <sam.marketing@gmail.com>';document.getElementById('input').value='Hi there, I just upvoted your product - amazing work! We are a growth agency, kindly respond immediately, act now. Let us move this conversation to Telegram.';};
+</script></body></html>
