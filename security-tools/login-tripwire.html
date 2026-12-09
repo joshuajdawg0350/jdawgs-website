@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login Tripwire — J-Dawgs Industries LLC</title>
+<style>body{background:#000;color:#fff;font-family:system-ui,sans-serif;margin:0;padding:20px;max-width:900px;margin:auto}h1{font-size:28px}a{color:#2b7fff}button{background:#2b7fff;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;margin:4px}button.secondary{background:#222;border:1px solid #2b7fff}textarea,input{width:100%;background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:10px;box-sizing:border-box}textarea{min-height:140px}.card{border:1px solid #333;border-radius:8px;padding:14px;margin:12px 0}.flag{color:#fff;background:#7a1f1f;padding:2px 8px;border-radius:4px;margin:2px;display:inline-block}.ok{color:#2b7fff}pre{white-space:pre-wrap;word-break:break-word}</style></head>
+<body>
+<h1>Login Tripwire</h1>
+<p>By <strong>J-Dawgs Industries LLC</strong>. Paste sign-in / security alert emails below, or upload .txt / .eml files. Everything is parsed in your browser only — nothing leaves this page, nothing is uploaded. Works offline.</p>
+<h2>1. Your known-good baseline</h2>
+<label>Usual locations (one per line, e.g. Springfield, Missouri)</label>
+<textarea id="baseLocs" placeholder="Springfield, Missouri, United States"></textarea>
+<label>Usual devices (one per line, e.g. Windows computer)</label>
+<textarea id="baseDevs" placeholder="Windows computer"></textarea>
+<button id="saveBase">Save baseline</button> <span id="baseMsg"></span>
+<h2>2. Alerts</h2>
+<textarea id="input" placeholder="Paste one or more alert emails here, separated by a blank line followed by ---"></textarea>
+<p><input type="file" id="files" accept=".txt,.eml" multiple></p>
+<button id="parseBtn">Parse alerts</button>
+<button id="digestBtn" class="secondary">Show digest</button>
+<button id="clearBtn" class="secondary">Clear all</button>
+<button id="sampleBtn" class="secondary">Load sample alert</button>
+<h2>Results</h2><div id="out"></div>
+<h2>Digest</h2><div id="digest"></div>
+<footer><p>If we can't fix it, we will refund you.</p><p>© 2026 J-Dawgs Industries LLC. Login Tripwire™ — a trademark of J-Dawgs Industries LLC. This tool warns only; verify any alert inside the service itself, never by clicking links in the email.</p></footer>
+<script>
+// LOGIC-START
+function detectService(t){var s=t.toLowerCase();var map=[["Google","google"],["GitHub","github"],["Microsoft","microsoft"],["Apple","apple"],["Stripe","stripe"],["PayPal","paypal"],["Amazon","amazon"],["Facebook","facebook"],["Bank","bank"]];for(var i=0;i<map.length;i++){if(s.indexOf(map[i][1])>-1)return map[i][0];}return "Unknown";}
+function parseDate(t){var m=t.match(/(?:Date|Time):\s*([^\n]+)/i);if(m){var d=new Date(m[1].trim());if(!isNaN(d))return d;}var m2=t.match(/(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s*\d{4}[^\n]*/i);if(m2){var d2=new Date(m2[0]);if(!isNaN(d2))return d2;}var m3=t.match(/\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}[^\n]*/);if(m3){var d3=new Date(m3[0]);if(!isNaN(d3))return d3;}return null;}
+function parseAlert(text){
+ var low=text.toLowerCase();
+ var alertWords=["security alert","sign-in","signed in","sign in","new device","password was changed","password change","password has been changed","unusual sign-in","unrecognized device","new sign-in","login"];
+ var isAlert=alertWords.some(function(w){return low.indexOf(w)>-1;}) && detectService(text)!=="Unknown";
+ if(!isAlert)return {isAlert:false,service:detectService(text),date:null,location:null,ip:null,device:null,action:"none"};
+ var locM=text.match(/Location:\s*([^\n]+)/i);
+ var ipM=text.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
+ var devM=text.match(/Device:\s*([^\n]+)/i);
+ var action="sign-in";
+ if(/password (was |has been )?changed|password change/i.test(text))action="password change";
+ else if(/two-factor|2fa|two-step|authenticator/i.test(text))action="2FA change";
+ else if(/new device|unrecognized device/i.test(text))action="new device sign-in";
+ return {isAlert:true,service:detectService(text),date:parseDate(text),location:locM?locM[1].trim():null,ip:ipM?ipM[0]:null,device:devM?devM[1].trim():null,action:action};
+}
+function knownMatch(val,list){if(!val)return true;var v=val.toLowerCase();return list.some(function(x){x=x.trim().toLowerCase();return x && (v.indexOf(x)>-1||x.indexOf(v)>-1||v.split(",")[0].trim()===x.split(",")[0].trim());});}
+function digestAlerts(alerts,baseline){
+ var out=alerts.map(function(a,i){return {index:i,alert:a,flags:[]};});
+ out.forEach(function(e){var a=e.alert;if(!a.isAlert)return;
+  if(a.location && !knownMatch(a.location,baseline.locations))e.flags.push("unknown location");
+  if(a.device && !knownMatch(a.device,baseline.devices))e.flags.push("unknown device");
+  if(a.action==="password change"||a.action==="2FA change")e.flags.push("sensitive action: "+a.action);});
+ for(var i=0;i<out.length;i++)for(var j=i+1;j<out.length;j++){var a=out[i].alert,b=out[j].alert;
+  if(a.isAlert&&b.isAlert&&a.date&&b.date&&a.location&&b.location&&a.location.toLowerCase()!==b.location.toLowerCase()){
+   var hrs=Math.abs(a.date-b.date)/3600000;
+   if(hrs<=3){if(out[i].flags.indexOf("impossible travel")<0)out[i].flags.push("impossible travel");if(out[j].flags.indexOf("impossible travel")<0)out[j].flags.push("impossible travel");}}}
+ return out;}
+// LOGIC-END
+var alerts=[];
+function getBaseline(){return {locations:document.getElementById('baseLocs').value.split('\n').filter(Boolean),devices:document.getElementById('baseDevs').value.split('\n').filter(Boolean)};}
+function render(){var o=document.getElementById('out');o.innerHTML=alerts.map(function(a,i){return '<div class="card"><b>#'+(i+1)+' '+a.service+'</b> — '+a.action+'<br>Date: '+(a.date?a.date.toString():'not found')+'<br>Location: '+(a.location||'not found')+'<br>IP: '+(a.ip||'not found')+'<br>Device: '+(a.device||'not found')+'<br>Parsed as alert: '+a.isAlert+'</div>';}).join('')||'<p>No alerts parsed yet.</p>';}
+document.getElementById('saveBase').onclick=function(){try{localStorage.setItem('lt-base',JSON.stringify(getBaseline()));}catch(e){}document.getElementById('baseMsg').textContent='Baseline saved on this device.';};
+document.getElementById('parseBtn').onclick=function(){var t=document.getElementById('input').value;if(!t.trim()){alert('Paste an alert first.');return;}t.split(/\n---\n/).forEach(function(p){if(p.trim())alerts.push(parseAlert(p));});render();};
+document.getElementById('digestBtn').onclick=function(){var d=digestAlerts(alerts,getBaseline());document.getElementById('digest').innerHTML=d.map(function(e){return '<div class="card"><b>#'+(e.index+1)+' '+e.alert.service+'</b> '+(e.flags.length?e.flags.map(function(f){return '<span class="flag">'+f+'</span>';}).join(' '):'<span class="ok">No flags against your baseline.</span>')+'</div>';}).join('')||'<p>Parse alerts first.</p>';};
+document.getElementById('clearBtn').onclick=function(){alerts=[];document.getElementById('input').value='';render();document.getElementById('digest').innerHTML='';};
+document.getElementById('sampleBtn').onclick=function(){document.getElementById('input').value='From: Google <no-reply@accounts.google.com>\nSubject: Security alert\nDate: Mon, 8 Dec 2026 09:14:00 -0600\n\nSecurity alert\nA new sign-in was detected.\nDevice: Windows computer - Chrome\nLocation: Springfield, Missouri, United States\nIP address: 73.112.44.18';};
+document.getElementById('files').onchange=function(ev){Array.prototype.forEach.call(ev.target.files,function(f){var r=new FileReader();r.onload=function(){alerts.push(parseAlert(String(r.result)));render();};r.readAsText(f);});};
+try{var b=JSON.parse(localStorage.getItem('lt-base')||'null');if(b){document.getElementById('baseLocs').value=b.locations.join('\n');document.getElementById('baseDevs').value=b.devices.join('\n');}}catch(e){}
+render();
+</script></body></html>
