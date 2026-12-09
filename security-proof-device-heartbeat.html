@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device Heartbeat — Proof of Work | J-Dawgs Industries LLC</title><style>body{background:#000;color:#fff;font-family:Georgia,serif;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto}h1{font-size:30px}h2{color:#2b7fff;font-size:20px;margin-top:28px}
+a{color:#2b7fff}table{border-collapse:collapse;width:100%}td,th{border:1px solid #333;padding:6px 9px;text-align:left}
+.pass{color:#7dff8a}.miss{color:#ffb3b3}.price{font-size:24px}.small{color:#bbb;font-size:14px}
+.btn{display:inline-block;background:#2b7fff;color:#fff;padding:10px 18px;text-decoration:none;border-radius:4px;margin:6px 8px 6px 0}</style></head>
+<body><main>
+<p class="small"><a href="https://jdawgsindustries.com/">J-Dawgs Industries LLC</a> · Defensive Security Line</p>
+<h1>Device Heartbeat — Proof</h1>
+<p class="small">Lane: Built on existing tools' pattern — deliberately simpler. Tested on real inputs on December 9, 2026. Hits and misses both, in plain sight.</p>
+<h2>What it does</h2><p>A check-in log for the devices your life runs on. Register each device, tap check-in (or paste a status line), and answer a short settings-intact checklist you define — screen lock on, system updated, encryption on. The dashboard shows time since each device last checked in; silence past your threshold (default 48 hours) turns it red, and a 'no' on a critical item turns it amber.</p>
+<h2>Why it does it</h2><p>A lost, stolen, or quietly compromised phone looks exactly like a quiet phone. Big companies solve this with device-management fleets; a household or tiny crew just needs to notice when a device goes dark or its protections get switched off.</p>
+<h2>How well it does it</h2><table><tr><th>Run</th><th>Result</th></tr><tr><td>Test suite</td><td class='pass'>7 of 7 checks passed on the final pass (round 1 was lost to a test-harness bug — the harness was fixed, the tool&#x27;s logic untouched, and both rounds recorded)</td></tr>
+<tr><td>Silence flag</td><td class='pass'>A 72-hour-old check-in flagged red at the 48-hour threshold; a fresh check-in read OK</td></tr>
+<tr><td>Settings flag</td><td class='pass'>A critical checklist &#x27;no&#x27; flagged amber; a non-critical &#x27;no&#x27; did not</td></tr>
+<tr><td>Starter data</td><td class='pass'>Preloaded with a real 3-device household set (two phones, one laptop)</td></tr></table>
+<p class="miss">Honest limit, stated in the tool: check-ins are self-reported, so they can be forgotten or faked. The silence flag is the mitigation — a device that stops reporting is itself the signal.</p>
+<h2>The honest comparison</h2><p>Real MDM (Intune, Jamf, and small-fleet tools at a few dollars per device per month) watches devices automatically and can lock or wipe them — and needs enrollment, accounts, and a subscription. Ours is the honest manual version: any brand, no server, no agent software, one-time price.</p>
+<h2>Price &amp; guarantee</h2>
+<p class="price">$14.99 <span class="small">one time. No subscription, no account.</span></p>
+<p><strong>If we can't fix it, we will refund you.</strong></p>
+<p><a class="btn" href="https://jdawgsindustries.com/security-tools/device-heartbeat.html">See the tool</a> <span id="buy"></span></p>
+<p class="small">© 2026 J-Dawgs Industries LLC. All rights reserved. Device Heartbeat™ is a trademark of J-Dawgs Industries LLC.</p>
+</main></body></html>
