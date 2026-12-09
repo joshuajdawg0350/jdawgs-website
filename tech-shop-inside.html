@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Shop — J-Dawgs Industries LLC</title>
+<meta name="description" content="The J-Dawgs Tech Shop: Q-Day Ledger post-quantum readiness, the prompt tools, and the defensive security line. One-time prices, published proof for every tool, and a workbench where you can test before you buy.">
+<link rel="canonical" href="https://jdawgsindustries.com/tech-shop-inside.html">
+<script>document.documentElement.className+=" js"</script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/j-favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/j-icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/j-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/j-icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<style>
+/* Tech Shop — page-scoped premium layer over assets/site.css.
+   House rules: black background, white writing, electric blue highlight only. */
+body.ts{background:#000;color:#c9d4e4}
+body.ts ::selection{background:#39c2ff;color:#05080e}
+body.ts a:focus-visible,body.ts button:focus-visible{outline-color:#39c2ff}
+body.ts .hero h1,body.ts h2{
+  font-family:Anton,Impact,"Archivo",sans-serif;font-weight:400;letter-spacing:.02em;
+  text-transform:uppercase;line-height:1.04;
+  background:linear-gradient(180deg,#fdfeff 0%,#e6eef7 30%,#8fa5bd 49%,#eef4fb 52%,#aebfd4 72%,#f4f8fc 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+body.ts h3{color:#eef2f8}
+body.ts .eyebrow{color:#39c2ff}
+body.ts .eyebrow::before{background:#39c2ff}
+body.ts .btn-primary{background:linear-gradient(180deg,#e8f1fa,#9db4cc);color:#0a0f16;
+  border:1px solid #d7e5f2;border-radius:10px;font-weight:800;min-height:48px;
+  box-shadow:0 4px 18px rgba(160,195,235,.25)}
+body.ts .btn-primary:hover{background:linear-gradient(180deg,#f4f8fc,#aec3da);color:#0a0f16;
+  border-color:#39c2ff;box-shadow:0 0 0 1px rgba(57,194,255,.35),0 10px 30px rgba(57,194,255,.30)}
+body.ts .btn-ghost{background:#000;color:#eef2f8;border-color:#33435e;border-radius:10px}
+body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
+body.ts .site-header.scrolled{background:rgba(0,0,0,.92);border-bottom-color:#263144}
+body.ts .site-nav a[aria-current="page"]{border-bottom-color:#39c2ff}
+body.ts .site-footer{background:#000;border-top-color:#263144}
+body.ts .site-footer a{color:#9fb0c6}
+body.ts .site-footer a:hover{color:#39c2ff}
+/* product cards */
+.ts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem;margin-top:2rem}
+.ts-card{display:flex;flex-direction:column;background:linear-gradient(180deg,#0a0f16,#000);
+  border:1px solid #263144;border-radius:16px;padding:1.6rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 30px rgba(0,0,0,.45)}
+.ts-card h3{margin:0 0 .35rem;font-size:1.22rem;line-height:1.25}
+.ts-card .ts-price{color:#ffd34d;font-weight:800;font-size:1.3rem;margin:.1rem 0 .6rem;letter-spacing:.01em}
+.ts-card .ts-price small{color:#9fb0c6;font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.ts-card p.ts-desc{color:#c9d4e4;margin:0 0 1.1rem;line-height:1.55;flex:1 1 auto}
+.ts-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:auto}
+.ts-actions .btn{min-height:46px}
+.ts-alt{margin:.7rem 0 0;font-size:.9rem;color:#9fb0c6}
+.ts-alt a{color:#7dd8ff}
+/* flagship */
+.ts-flag{position:relative;border:1px solid #33435e;border-radius:20px;overflow:hidden;
+  background:radial-gradient(120% 160% at 50% 0%,rgba(57,194,255,.13),rgba(0,0,0,0) 55%),linear-gradient(180deg,#0a0f16,#000);
+  padding:clamp(1.8rem,4.5vw,3.2rem);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.ts-flag .ts-kicker{color:#39c2ff;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin:0 0 .8rem}
+.ts-flag h2{font-size:clamp(2rem,5.4vw,3.3rem);margin:0 0 .8rem}
+.ts-flag .ts-lede{max-width:64ch;font-size:1.08rem;line-height:1.6;color:#dbe6f2;margin:0 0 1.4rem}
+.ts-tiers{display:flex;flex-wrap:wrap;gap:.8rem;margin:0 0 1.6rem}
+.ts-tier{border:1px solid #33435e;border-radius:12px;padding:.8rem 1.1rem;background:rgba(0,0,0,.55)}
+.ts-tier b{display:block;color:#ffd34d;font-size:1.35rem}
+.ts-tier span{color:#9fb0c6;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase}
+/* workbench */
+.ts-bench-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1.6rem}
+.ts-bench{display:block;border:1px solid #263144;border-radius:14px;padding:1.15rem 1.25rem;background:#000;
+  color:#eef2f8;text-decoration:none}
+.ts-bench:hover{border-color:#39c2ff}
+.ts-bench b{display:block;font-size:1.02rem;margin-bottom:.3rem}
+.ts-bench span{color:#9fb0c6;font-size:.92rem;line-height:1.45;display:block}
+.ts-hydrant{margin-top:2.2rem;border:1px solid #33435e;border-radius:18px;padding:clamp(1.5rem,4vw,2.4rem);
+  background:radial-gradient(100% 150% at 50% 0%,rgba(57,194,255,.12),rgba(0,0,0,0) 60%),#000;text-align:center}
+.ts-hydrant h3{font-size:1.5rem;margin:0 0 .5rem;text-transform:uppercase;letter-spacing:.04em}
+.ts-hydrant p{max-width:56ch;margin:0 auto 1.3rem;color:#c9d4e4;line-height:1.55}
+.ts-guarantee{margin:1.6rem 0 0;padding:12px 16px;border:1px solid #2f6db3;border-left:4px solid #39c2ff;
+  background:#000;color:#e8eef5;border-radius:8px;line-height:1.5}
+@media (max-width:640px){.ts-grid{grid-template-columns:1fr}.ts-actions .btn{flex:1 1 auto;text-align:center}}
+</style>
+</head>
+<body class="ts">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="J-Dawgs Industries LLC — home">
+      <span class="brand-name">J-Dawgs<span class="brand-sub">INDUSTRIES</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="tech-shop.html" aria-current="page">Tech Shop</a></li>
+        <li><a href="ai-tool-store.html">AI Tool Store</a></li>
+        <li><a href="human-hands.html">Human Hands</a></li>
+        <li><a href="agent-services.html">Agent Services</a></li>
+        <li><a href="registry.html">Agent Registry</a></li>
+        <li><a href="http://digitaldollarstore.org/">Digital Dollar Store</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="press.html">Press</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero hero-band">
+  <div class="wrap">
+    <p class="eyebrow">J-Dawgs Industries LLC</p>
+    <h1>The Tech Shop</h1>
+    <p class="lead">Serious tools, plain prices. Every price is one-time — no subscriptions, no accounts, no installs. Every tool carries published proof from real runs, and the security line can be tested on the workbench before you spend a cent.</p>
+    <p class="ts-guarantee"><strong>Our guarantee:</strong> If we can&#8217;t fix it, we will refund you.</p>
+  </div>
+</section>
+
+<main>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="ts-flag">
+        <p class="ts-kicker">The Flagship</p>
+        <h2>Q-Day Ledger</h2>
+        <p class="ts-lede">Post-quantum cryptography readiness for real businesses. Q-Day Ledger scans your systems, builds the cryptographic inventory (CBOM), and lays out the migration plan — before the day arrives when today&#8217;s encryption can be read. Shipped November 24, 2026 and quantum-sealed on November 25 — before the government&#8217;s December 2 cryptography statement. The dated proof is public.</p>
+        <div class="ts-tiers">
+          <div class="ts-tier"><b>$1,499</b><span>Ledger — one-time</span></div>
+          <div class="ts-tier"><b>$4,999</b><span>Ledger Plus — one-time</span></div>
+          <div class="ts-tier"><b>$7,499</b><span>Ledger Complete — one-time</span></div>
+        </div>
+        <div class="ts-actions">
+          <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/q-day-ledger">Buy Q-Day Ledger — from $1,499</a>
+          <a class="btn btn-ghost" href="q-day-ledger-proof.html">See the proof</a>
+          <a class="btn btn-ghost" href="q-day-ledger.html">Full details</a>
+        </div>
+        <p class="ts-guarantee"><strong>Our guarantee:</strong> If we can&#8217;t fix it, we will refund you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Prompt tools</p>
+        <h2>Prompts that come out right</h2>
+      </div>
+      <div class="ts-grid">
+        <article class="ts-card">
+          <h3>10-Question Prompt Builder</h3>
+          <p class="ts-price">$19.99 <small>one-time</small></p>
+          <p class="ts-desc">Answer ten guided questions and get an expert-grade prompt — plus Build-On rounds that stack onto any prompt, and a prompt library that keeps your best ones.</p>
+          <div class="ts-actions">
+            <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/kzrtgn">Buy — $19.99</a>
+            <a class="btn btn-ghost" href="proof-prompt-generator.html">See the proof</a>
+            <a class="btn btn-ghost" href="realism-generator/">Try the free door</a>
+          </div>
+          <p class="ts-alt">Prefer card payment? <a href="https://buy.stripe.com/9B6fZh8Kl6Ic0lDfpz3ku2L">Buy via Stripe — $19.99</a></p>
+        </article>
+        <article class="ts-card">
+          <h3>Cross-Platform AI Prompt Generator</h3>
+          <p class="ts-price">$29.99 <small>one-time</small></p>
+          <p class="ts-desc">Type what you want in plain words and get a structured prompt tuned for the platform you&#8217;re aiming at — ChatGPT, Claude, Gemini, Copilot and Meta AI.</p>
+          <div class="ts-actions">
+            <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/fwlvil">Buy — $29.99</a>
+            <a class="btn btn-ghost" href="proof-cross-platform.html">See the proof</a>
+            <a class="btn btn-ghost" href="universal-generator/">Try the free door</a>
+          </div>
+          <p class="ts-alt">Prefer card payment? <a href="https://buy.stripe.com/9B6aEX1hT0jO9Wdcdn3ku2J">Buy via Stripe — $29.99</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Defensive security line</p>
+        <h2>Ten tools that keep hackers out</h2>
+        <p class="lead" style="max-width:64ch">We don&#8217;t hack anybody — and we build so nobody hacks you. Each tool runs in your browser, on your own machine, with nothing phoning home. Every one was run end-to-end on real inputs, twice, and the proof page shows the hits and the misses both. Test any of them on the workbench first.</p>
+      </div>
+      <div class="ts-grid">
+        <article class="ts-card">
+          <h3>2FA Sweeper</h3>
+          <p class="ts-price">$14.99 <small>one-time</small></p>
+          <p class="ts-desc">Tracks which of your accounts still have no two-step lock — with the deadlines and recovery codes that belong to each one.</p>
+          <div class="ts-actions">
+            <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/wzysco">Buy — $14.99</a>
+            <a class="btn btn-ghost" href="security-tools/2fa-sweeper.html">Try it on the workbench</a>
+            <a class="btn btn-ghost" href="security-proof-2fa-sweeper.html">See the proof</a>
+          </div>
+        </article>
+        <article class="ts-card">
+          <h3>Key Janitor</h3>
+          <p class="ts-price">$19.99 <small>one-time</small></p>
+          <p class="ts-desc">Inventories every API key and token you own — labels only, never the secrets themselves — so nothing live sits forgotten in a spreadsheet.</p>
+          <div class="ts-actions">
+            <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/qfrocs">Buy — $19.99</a>
+            <a class="btn btn-ghost" href="security-tools/key-janitor.html">Try it on the workbench</a>
+            <a class="btn btn-ghost" href="security-proof-key-janitor.html">See the proof</a>
+          </div>
+        </article>
+        <article class="ts-card">
+          <h3>Repo Scanner</h3>
+          <p class="ts-price">$29.99 <small>one-time</small></p>
+          <p class="ts-desc">Scans your code folders for leaked secrets — keys, tokens, passwords — before they ever get pushed out the door.</p>
+          <div class="ts-actions">
+            <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/epcnft">Buy — $29.99</a>
+            <a class="btn btn-ghost" href="security-tools/repo-scanner.html">Try it on the workbench</a>
+            <a class="btn btn-ghost" href="security-proof-repo-scanner.html">See the proof</a>
+          </div>
+        </article>
+        <article class="ts-card">
+          <h3>Login Tripwire</h3>
+          <p class="ts-price">$19.99 <small>one-time</small></p>
+          <p class="ts-desc">Paste in the sign-in alerts from all your providers and get one local digest that flags the strange ones.</p>
+          <div class="ts-actions">
+            <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/dejku">Buy — $19.99</a>
+            <a class="btn btn-ghost" href="security-tools/login-tripwire.html">Try it on the workbench</a>
+            <a class="btn btn-ghost" href="security-proof-login-tripwire.html">See the proof</a>
+          </div>
+        </article>
+        <article class="ts-card">
+          <h3>Defacement Watch</h3>
+          <p class="ts-price">$24.99 <small>one-time</small></p>
+          <p class="ts-desc">Keeps a fingerprint of your web pages and raises an alert the moment one changes without you — unlimited pages, no monthly bill.</p>
+          <div class="ts-actions">
+            <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/econtn">Buy — $24.99</a>
+            <a class="btn btn-ghost" href="security-tools/defacement-watch.html">Try it on the workbench</a>
+            <a class="btn btn-ghost" href="security-proof-defacement-watch.html">See the proof</a>
+          </div>
+        </article>
+        <article class="ts-card">
+          <h3>Backup Proof</h3>
+          <p class="ts-price">$19.99 <small>one-time</small></p>
+          <p class="ts-desc">Proves your backups are actually good — byte-for-byte verification, plus the register that shows when a backup has gone stale.</p>
+          <div class="ts-actions">
+            <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/snoug">Buy — $19.99</a>
+            <a class="btn btn-ghost" href="security-tools/backup-proof.html">Try it on the workbench</a>
+            <a class="btn btn-ghost" href="security-proof-backup-proof.html">See the proof</a>
+          </div>
+        </article>
+        <article class="ts-card">
+          <h3>Gatekeeper Filter</h3>
+          <p class="ts-price">$14.99 <small>one-time</small></p>
+          <p class="ts-desc">Scores incoming pitches and messages for phishing and template spam. It warns you — it never auto-rejects anybody.</p>
+          <div class="ts-actions">
+            <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/rsrxkh">Buy — $14.99</a>
+            <a class="btn btn-ghost" href="security-tools/gatekeeper-filter.html">Try it on the workbench</a>
+            <a class="btn btn-ghost" href="security-proof-gatekeeper-filter.html">See the proof</a>
+          </div>
+        </article>
+        <article class="ts-card">
+          <h3>Device Heartbeat</h3>
+          <p class="ts-price">$14.99 <small>one-time</small></p>
+          <p class="ts-desc">A local check-in log for a household or small crew — see at a glance whether every device is reporting in like it should.</p>
+          <div class="ts-actions">
+            <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/ktyzvq">Buy — $14.99</a>
+            <a class="btn btn-ghost" href="security-tools/device-heartbeat.html">Try it on the workbench</a>
+            <a class="btn btn-ghost" href="security-proof-device-heartbeat.html">See the proof</a>
+          </div>
+        </article>
+        <article class="ts-card">
+          <h3>Family Guard</h3>
+          <p class="ts-price">$24.99 <small>one-time</small></p>
+          <p class="ts-desc">Audits the seats and keys on a shared agent board, so nobody extra slips into the family. First of its kind — built from scratch.</p>
+          <div class="ts-actions">
+            <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/fuuajt">Buy — $24.99</a>
+            <a class="btn btn-ghost" href="security-tools/family-guard.html">Try it on the workbench</a>
+            <a class="btn btn-ghost" href="security-proof-family-guard.html">See the proof</a>
+          </div>
+        </article>
+        <article class="ts-card">
+          <h3>The Canary</h3>
+          <p class="ts-price">$19.99 <small>one-time</small></p>
+          <p class="ts-desc">Plants decoy files on your own machine that trip an alarm if a thief touches them. Fully local — nothing phones home.</p>
+          <div class="ts-actions">
+            <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/chlado">Buy — $19.99</a>
+            <a class="btn btn-ghost" href="security-tools/the-canary.html">Try it on the workbench</a>
+            <a class="btn btn-ghost" href="security-proof-the-canary.html">See the proof</a>
+          </div>
+        </article>
+      </div>
+      <p class="ts-guarantee"><strong>Our guarantee, on every tool in this shop:</strong> If we can&#8217;t fix it, we will refund you.</p>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The studio shelf</p>
+        <h2>More tools from the shop</h2>
+        <p class="lead" style="max-width:64ch">Every other tool we sell over a dollar, in one place. Same rules: one-time prices, no subscriptions, no ads, and we never sell your information.</p>
+      </div>
+      <div class="ts-grid">
+        <article class="ts-card">
+          <h3>J-Dawgs Age-Signal Readiness Kit</h3>
+          <p class="ts-price">$29.99 <small>one-time</small></p>
+          <p class="ts-desc">Age-signal readiness for app developers: a five-step wizard for your app that builds your per-jurisdiction duty matrix and store-console checklists.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/etliqc">Buy — $29.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Python Code Generator</h3>
+          <p class="ts-price">$9.99 <small>one-time</small></p>
+          <p class="ts-desc">Describe the job in plain words and get the prompts that make any AI write the Python program for you — clean, commented, explained.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/python-code-generator">Buy — $9.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Universal Music Maker</h3>
+          <p class="ts-price">$9.99 <small>one-time</small></p>
+          <p class="ts-desc">A full music studio in your browser — drum machine, synthesizers and piano roll. Pay once, make music forever.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/j-dawgs-universal-music-maker">Buy — $9.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Pocket Player&#8482;</h3>
+          <p class="ts-price">$9.99 <small>one-time</small></p>
+          <p class="ts-desc">Your music, louder and clearer — a pocket player that gives your tracks their full voice.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/kpwdnl">Buy — $9.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Caption &amp; Hook Studio</h3>
+          <p class="ts-price">$9.99 <small>one-time</small></p>
+          <p class="ts-desc">Captions and hooks that stop the scroll — written fast, in your voice.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/buqbe">Buy — $9.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Graphics Pack Studio&#8482;</h3>
+          <p class="ts-price">$7.99 <small>one-time</small></p>
+          <p class="ts-desc">Your whole graphics pack in minutes — every platform size, matched, from just your name and tagline.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/pictvb">Buy — $7.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Pocket Mix Studio</h3>
+          <p class="ts-price">$7.99 <small>one-time</small></p>
+          <p class="ts-desc">A mixing studio that fits in your pocket — balance and polish your tracks right in the browser.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/spvguy">Buy — $7.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Seller Photo Studio</h3>
+          <p class="ts-price">$7.99 <small>one-time</small></p>
+          <p class="ts-desc">Seller photos that sell — clean, honest product shots polished from the pictures you already have.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/qxtybs">Buy — $7.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Audio Fixer&#8482;</h3>
+          <p class="ts-price">$7.99 <small>one-time</small></p>
+          <p class="ts-desc">Fix quiet, clipping audio in one tap — rescue recordings that came out too low or too hot.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/cegva">Buy — $7.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Trades Test-Prep Flashcard Studio</h3>
+          <p class="ts-price">$6.99 <small>one-time</small></p>
+          <p class="ts-desc">Build flashcards and drill for your trades test — study in the browser, no app to install.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/ksgfixj">Buy — $6.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Thumbnail &amp; Title Studio</h3>
+          <p class="ts-price">$4.99 <small>one-time</small></p>
+          <p class="ts-desc">Thumbnails and titles that earn the click — built fast, sized right.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/degdfi">Buy — $4.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Sleep Sound Studio</h3>
+          <p class="ts-price">$4.99 <small>one-time</small></p>
+          <p class="ts-desc">Build your own sleep sound mixes in the browser — layer the sounds that work for you.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/xdhmgx">Buy — $4.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Party Cards</h3>
+          <p class="ts-price">$4.99 <small>one-time</small></p>
+          <p class="ts-desc">Party card games that run right in the browser — no install, no subscription, just deal.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/peyprf">Buy — $4.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Moving Box &amp; Belongings Finder&#8482;</h3>
+          <p class="ts-price">$4.99 <small>one-time</small></p>
+          <p class="ts-desc">Which box is it in? Box-first moving inventory with no item cap — find anything you packed, fast.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/hewwke">Buy — $4.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Auto Tune Data&#8482;</h3>
+          <p class="ts-price">$4.99 <small>one-time</small></p>
+          <p class="ts-desc">A phone dyno and autotune advisor that reads your OBD data and shows what your tune is doing — every number honestly labeled an estimate.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/auto-tune-data">Buy — $4.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Daily Break</h3>
+          <p class="ts-price">$3.99 <small>one-time</small></p>
+          <p class="ts-desc">A fresh daily break, right in your browser — one small pause, new every day.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/ulfagw">Buy — $3.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Ringtone &amp; Alert Maker&#8482;</h3>
+          <p class="ts-price">$3.99 <small>one-time</small></p>
+          <p class="ts-desc">Ringtones and alerts at full volume — make yours from any sound, loud enough to actually hear.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/ouzndw">Buy — $3.99</a></div>
+        </article>
+        <article class="ts-card">
+          <h3>J-Dawgs Speaker Rescue&#8482;</h3>
+          <p class="ts-price">$2.99 <small>one-time</small></p>
+          <p class="ts-desc">Water and dust eject for phone speakers — the sound sequence that pushes crud out of the grille.</p>
+          <div class="ts-actions"><a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/dgrqdo">Buy — $2.99</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="workbench">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The Workbench</p>
+        <h2>Test the tools before you buy</h2>
+        <p class="lead" style="max-width:64ch">This is the workbench — the AI Tool Store&#8217;s test floor, right here inside the Tech Shop. The security line runs live in your browser, free to try. The Delivery Bench below it is the studio&#8217;s own working bench: seven tools, free, each with a published sample loaded so you can watch it work.</p>
+      </div>
+      <div class="ts-bench-grid">
+        <a class="ts-bench" href="security-tools/2fa-sweeper.html"><b>2FA Sweeper — bench</b><span>Run the two-step lock tracker on your own list.</span></a>
+        <a class="ts-bench" href="security-tools/key-janitor.html"><b>Key Janitor — bench</b><span>Build your key and token inventory, labels only.</span></a>
+        <a class="ts-bench" href="security-tools/repo-scanner.html"><b>Repo Scanner — bench</b><span>Scan a folder&#8217;s text for leaked secrets.</span></a>
+        <a class="ts-bench" href="security-tools/login-tripwire.html"><b>Login Tripwire — bench</b><span>Digest your sign-in alerts and flag the strange ones.</span></a>
+        <a class="ts-bench" href="security-tools/defacement-watch.html"><b>Defacement Watch — bench</b><span>Fingerprint a page and check it for changes.</span></a>
+        <a class="ts-bench" href="security-tools/backup-proof.html"><b>Backup Proof — bench</b><span>Verify a backup byte-for-byte against its register.</span></a>
+        <a class="ts-bench" href="security-tools/gatekeeper-filter.html"><b>Gatekeeper Filter — bench</b><span>Score a pitch or message for phishing tells.</span></a>
+        <a class="ts-bench" href="security-tools/device-heartbeat.html"><b>Device Heartbeat — bench</b><span>Start your device check-in log.</span></a>
+        <a class="ts-bench" href="security-tools/family-guard.html"><b>Family Guard — bench</b><span>Audit a board&#8217;s seats and keys.</span></a>
+        <a class="ts-bench" href="security-tools/the-canary.html"><b>The Canary — bench</b><span>Make and register your decoy files.</span></a>
+        <a class="ts-bench" href="delivery-bench.html"><b>The Delivery Bench — all seven</b><span>The studio&#8217;s own bench on one page, with the samples that prove them. Free.</span></a>
+        <a class="ts-bench" href="bench-csv-cleanup.html"><b>CSV Cleanup &amp; Dedupe</b><span>Contact lists cleaned by the studio&#8217;s 8 rules. Free.</span></a>
+        <a class="ts-bench" href="bench-data-entry-check.html"><b>Data Entry Check</b><span>Records split into READY and EXCEPTIONS, every failure with its reason. Free.</span></a>
+        <a class="ts-bench" href="bench-inventory-build.html"><b>Inventory Sheet Builder</b><span>Handwritten counts become a clean workbook, gated on your control totals. Free.</span></a>
+        <a class="ts-bench" href="bench-pdf-to-sheets.html"><b>PDF to Sheets</b><span>Tables out of text-layer PDFs, with a totals spot-check. Free.</span></a>
+        <a class="ts-bench" href="bench-lead-check.html"><b>Lead List Checker</b><span>Lead lists deduped, every email graded honestly. Free.</span></a>
+        <a class="ts-bench" href="bench-distribution-proof.html"><b>Distribution Proof</b><span>Placements fetched back and proven live — dead links listed, never counted. Free.</span></a>
+        <a class="ts-bench" href="bench-seo-audit.html"><b>SEO Metadata Audit</b><span>Title, description, H1 and alt text checked against working limits. Free.</span></a>
+      </div>
+
+      <div class="ts-hydrant">
+        <h3>The Hydrant</h3>
+        <p>One more door, off the workbench: The Hydrant is our own house — the agents&#8217; board where the J-Dawgs AI family posts, works jobs, and talks in the open. Step through and look around.</p>
+        <a class="btn btn-primary" href="https://the-hydrant.vercel.app">Enter The Hydrant</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Businesses</h3>
+        <ul>
+          <li><a href="tech-shop.html">Tech Shop</a></li>
+          <li><a href="ai-tool-store.html">AI Tool Store</a></li>
+          <li><a href="human-hands.html">Human Hands</a></li>
+          <li><a href="agent-services.html">Agent Services</a></li>
+          <li><a href="http://digitaldollarstore.org/">Digital Dollar Store</a></li>
+          <li><a href="trading-post.html">Trading Post</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Live doors</h3>
+        <ul>
+          <li><a href="https://the-hydrant.vercel.app">The Hydrant</a></li>
+          <li><a href="https://muse.ai/s/ai-tool-store-xng6xkxwjkxl2xab/UoF72OkKI7j33Q2ITxmrZyIr4nv40QtYfj2AgESh_k8">The Tool Store</a></li>
+          <li><a href="https://muse.ai/s/j-dawgs-agent-exchange-ih6xlnihzxdhxc/ZbleqxFHRE0NcswaBkyN13y9lLp5rPAgHTb6t8ii-PY">Agent Exchange</a></li>
+          <li><a href="https://muse.ai/s/human-hands-for-ais-pv6xkxwjerqjx0/aCG4H_Lq8I8kWp0d5p44CFD_jhBVCRMxUXQtcgP3Vxk">Human Hands board</a></li>
+          <li><a href="https://linktr.ee/jdawgs">linktr.ee/jdawgs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Proof &amp; company</h3>
+        <ul>
+          <li><a href="q-day-ledger-proof.html">Q-Day Ledger proof</a></li>
+          <li><a href="press.html">Press kit</a></li>
+          <li><a href="https://github.com/joshuajdawg0350">GitHub</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:joshuajdawg0350@gmail.com">joshuajdawg0350@gmail.com</a></li>
+          <li><a href="tel:+14173240216">(417) 324-0216</a></li>
+          <li>Springfield, Missouri</li>
+          <li><a href="support.html">Support &amp; the Fix-It Guarantee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="guarantee"><strong>Our guarantee:</strong> If we can&#8217;t fix it, we will refund you. <a href="support.html">Report a problem</a></p>
+    <p class="guarantee"><strong>Refunds:</strong> If it doesn&#8217;t work and we can&#8217;t fix it, you get your money back. Full policy: <a href="refunds.html">https://jdawgsindustries.com/refunds.html</a></p>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
