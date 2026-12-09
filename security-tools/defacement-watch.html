@@ -1,1 +1,143 @@
-<!DOCTYPE html><html><head><meta charset='utf-8'><title>Tool</title></head><body><p>Tool page.</p></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defacement Watch — J-Dawgs Industries LLC</title>
+<style>
+*{box-sizing:border-box}body{background:#000;color:#fff;font-family:system-ui,Arial,sans-serif;margin:0;padding:16px;max-width:900px;margin:0 auto}
+h1{font-size:1.6rem}h2{font-size:1.15rem;margin-top:28px}a{color:#2b7fff}
+button{background:#111;color:#fff;border:1px solid #2b7fff;padding:8px 14px;border-radius:6px;cursor:pointer;margin:4px 4px 4px 0}
+button:hover{background:#2b7fff;color:#fff}
+input,textarea,select{background:#111;color:#fff;border:1px solid #555;border-radius:6px;padding:8px;width:100%;margin:4px 0 10px}
+textarea{min-height:110px;font-family:monospace;font-size:.8rem}
+.card{border:1px solid #333;border-radius:8px;padding:14px;margin:12px 0;background:#0a0a0a}
+.hash{font-family:monospace;font-size:.72rem;word-break:break-all;color:#ccc}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:.8rem}
+.same{background:#14532d}.changed{background:#7c2d12}.alert{background:#7f1d1d}.expected{background:#1e3a5f}.none{background:#333}
+pre{background:#111;padding:10px;overflow:auto;font-size:.75rem;white-space:pre-wrap;word-break:break-word}
+.small{font-size:.85rem;color:#bbb}.warn{border:1px solid #2b7fff;padding:10px;border-radius:8px}
+label{font-size:.9rem}
+</style></head><body>
+<h1>Defacement Watch</h1>
+<p>By <strong>J-Dawgs Industries LLC</strong>. Register your pages, take a baseline, and check later whether they changed — and whether <em>you</em> were the one who changed them.</p>
+<div class="warn"><strong>Honest limits:</strong> Some sites block cross-origin fetches from a browser, so a live fetch can fail even when a page is fine. When that happens, use the <strong>paste-the-page-source fallback</strong> below — it always works. Live fetch checks need this tool served over http(s); the paste fallback works even opened as a local file (file://). This tool hashes page <em>source text</em>; it does not render JavaScript or take screenshots.</div>
+
+<h2>Register a page</h2>
+<label>Page URL <input id="url" placeholder="https://example.com/"></label>
+<label>Label <input id="label" placeholder="Homepage"></label>
+<label><input type="checkbox" id="norm" checked style="width:auto"> Normalizer ON — ignore whitespace-only differences and volatile timestamps</label>
+<button id="addBtn">Register page</button>
+<button id="exportBtn">Export JSON</button>
+<label>Import JSON <input type="file" id="importFile" accept=".json,application/json"></label>
+
+<h2>Your pages</h2>
+<div id="list"></div>
+
+<h2>Paste-the-source fallback (always works)</h2>
+<p class="small">Open the page, view its source, paste it here, pick which registered page it belongs to, and check it against that page's baseline.</p>
+<label>Page <select id="pastePage"></select></label>
+<label>Page source <textarea id="pasteText" placeholder="Paste full page source here"></textarea></label>
+<button id="pasteCheckBtn">Check pasted source</button>
+<button id="pasteBaseBtn">Set pasted source as baseline</button>
+<div id="pasteResult"></div>
+
+<p class="small">If we can't fix it, we will refund you.<br>© 2026 J-Dawgs Industries LLC. All rights reserved. Defacement Watch™ — a trademark of J-Dawgs Industries LLC.</p>
+
+<script>
+//CORE-START
+function normalizeContent(text, on){
+  if(!on) return String(text);
+  let t = String(text).replace(/\r\n/g,"\n");
+  // volatile timestamps -> placeholder
+  t = t.replace(/\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:?\d{2})?/g,"<TIME>");
+  t = t.replace(/\b\d{10,13}\b/g,"<TS>");
+  // strip whitespace-only differences: trim every line, drop blank lines entirely
+  t = t.split("\n").map(l=>l.trim()).filter(l=>l.length>0).join("\n");
+  return t.trim();
+}
+async function sha256Hex(text){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function diffSummary(oldText, newText){
+  const a = String(oldText).split("\n"), b = String(newText).split("\n");
+  const count = arr => { const m=new Map(); for(const l of arr) m.set(l,(m.get(l)||0)+1); return m; };
+  const ca = count(a), cb = count(b);
+  let removed=0, added=0;
+  for(const [l,n] of cb){ const d=n-(ca.get(l)||0); if(d>0) added+=d; }
+  for(const [l,n] of ca){ const d=n-(cb.get(l)||0); if(d>0) removed+=d; }
+  let first=-1; const max=Math.max(a.length,b.length);
+  for(let i=0;i<max;i++){ if(a[i]!==b[i]){ first=i; break; } }
+  return { added, removed, firstDiffLine: first,
+    oldLine: first>=0 ? (a[first]??"(end of file)") : "",
+    newLine: first>=0 ? (b[first]??"(end of file)") : "",
+    oldLines: a.length, newLines: b.length };
+}
+function verdictFor(changed, baselineAt, deployLog){
+  if(!changed) return "SAME";
+  const hit = (deployLog||[]).some(d => d.at > (baselineAt||0));
+  return hit ? "EXPECTED" : "ALERT";
+}
+//CORE-END
+
+const KEY="defacementWatch_v1";
+let pages=[]; try{ pages=JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ pages=[]; }
+const $=id=>document.getElementById(id);
+function save(){ localStorage.setItem(KEY, JSON.stringify(pages)); }
+function esc(s){ return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function render(){
+  const sel=$("pastePage"); sel.innerHTML = pages.map((p,i)=>`<option value="${i}">${esc(p.label)} — ${esc(p.url)}</option>`).join("");
+  $("list").innerHTML = pages.length ? "" : "<p class='small'>No pages registered yet.</p>";
+  pages.forEach((p,i)=>{
+    const div=document.createElement("div"); div.className="card";
+    const badge = !p.lastVerdict ? "none" : p.lastVerdict==="SAME" ? "same" : p.lastVerdict==="EXPECTED" ? "expected" : "alert";
+    div.innerHTML = `<strong>${esc(p.label)}</strong> — <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a>
+      ${p.lastVerdict?`<span class="badge ${badge}">${esc(p.lastVerdict)}</span>`:`<span class="badge none">NO BASELINE / UNCHECKED</span>`}
+      <div class="hash">Baseline: ${p.baselineHash?esc(p.baselineHash):"—"}<br>Last checked: ${p.lastChecked?new Date(p.lastChecked).toLocaleString():"never"} · Normalizer: ${p.normalize?"ON":"OFF"}</div>
+      <div>${p.lastDiff?`<pre>Added lines: ${p.lastDiff.added} · Removed lines: ${p.lastDiff.removed} · Lines ${p.lastDiff.oldLines} → ${p.lastDiff.newLines}\nFirst differing line ${p.lastDiff.firstDiffLine+1}:\n- ${esc(p.lastDiff.oldLine)}\n+ ${esc(p.lastDiff.newLine)}</pre>`:""}</div>
+      <button data-act="fetch" data-i="${i}">Fetch &amp; check</button>
+      <button data-act="base" data-i="${i}">Fetch &amp; set baseline</button>
+      <button data-act="del" data-i="${i}">Delete</button>
+      <h3 style="font-size:1rem">Deploy log — note when YOU changed this page</h3>
+      <input placeholder="Deploy note, e.g. Updated prices" id="dep-${i}">
+      <button data-act="deploy" data-i="${i}">Log deploy (now)</button>
+      <div class="small">${(p.deployLog||[]).map(d=>`${new Date(d.at).toLocaleString()} — ${esc(d.note)}`).join("<br>")||"No deploys logged."}</div>`;
+    $("list").appendChild(div);
+  });
+}
+async function checkContent(p, raw, setBaseline){
+  const norm = normalizeContent(raw, p.normalize);
+  const h = await sha256Hex(norm);
+  if(setBaseline || !p.baselineHash){
+    p.baselineHash=h; p.baselineContent=norm; p.baselineAt=Date.now(); p.lastVerdict=""; p.lastDiff=null; p.lastChecked=Date.now();
+    return {verdict:"BASELINE SET", hash:h};
+  }
+  const changed = h !== p.baselineHash;
+  const d = changed ? diffSummary(p.baselineContent, norm) : diffSummary(p.baselineContent, p.baselineContent);
+  p.lastDiff = changed ? d : null;
+  p.lastVerdict = verdictFor(changed, p.baselineAt, p.deployLog);
+  p.lastChecked = Date.now();
+  if(p.lastVerdict==="EXPECTED"){ p.baselineHash=h; p.baselineContent=norm; p.baselineAt=Date.now(); }
+  return {verdict:p.lastVerdict, hash:h, diff:d};
+}
+async function fetchPage(p){ const r=await fetch(p.url,{cache:"no-store"}); if(!r.ok) throw new Error("HTTP "+r.status); return await r.text(); }
+
+$("addBtn").onclick=()=>{ const u=$("url").value.trim(); if(!u){alert("Enter a URL.");return;}
+  pages.push({url:u,label:$("label").value.trim()||u,normalize:$("norm").checked,baselineHash:"",baselineContent:"",baselineAt:0,lastVerdict:"",lastDiff:null,lastChecked:0,deployLog:[]});
+  save(); render(); };
+$("list").onclick=async e=>{ const b=e.target.closest("button[data-act]"); if(!b) return; const i=+b.dataset.i, p=pages[i];
+  try{
+    if(b.dataset.act==="del"){ pages.splice(i,1); }
+    else if(b.dataset.act==="deploy"){ const note=document.getElementById("dep-"+i).value.trim()||"Deploy"; p.deployLog.push({at:Date.now(),note}); }
+    else if(b.dataset.act==="fetch"||b.dataset.act==="base"){ const raw=await fetchPage(p); const r=await checkContent(p,raw,b.dataset.act==="base"); alert(p.label+": "+r.verdict+"\nSHA-256: "+r.hash); }
+  }catch(err){ alert("Fetch failed for "+p.label+": "+err.message+"\nSome sites block cross-origin fetches. Use the paste-the-source fallback below — it always works."); }
+  save(); render(); };
+$("pasteCheckBtn").onclick=async()=>{ const p=pages[+$("pastePage").value]; if(!p){$("pasteResult").textContent="Register a page first.";return;}
+  const r=await checkContent(p,$("pasteText").value,false); save(); render();
+  $("pasteResult").innerHTML=`<p><strong>${esc(p.label)}: ${esc(r.verdict)}</strong></p><div class="hash">${esc(r.hash)}</div>`+(r.diff&&r.verdict!=="SAME"?`<pre>Added: ${r.diff.added} · Removed: ${r.diff.removed}\nFirst differing line ${r.diff.firstDiffLine+1}:\n- ${esc(r.diff.oldLine)}\n+ ${esc(r.diff.newLine)}</pre>`:""); };
+$("pasteBaseBtn").onclick=async()=>{ const p=pages[+$("pastePage").value]; if(!p) return;
+  const r=await checkContent(p,$("pasteText").value,true); save(); render(); $("pasteResult").innerHTML=`<p><strong>Baseline set for ${esc(p.label)}</strong></p><div class="hash">${esc(r.hash)}</div>`; };
+$("exportBtn").onclick=()=>{ const blob=new Blob([JSON.stringify(pages,null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="defacement-watch-export.json"; a.click(); };
+$("importFile").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ pages=JSON.parse(await f.text()); save(); render(); }catch(err){ alert("Import failed: "+err.message); } };
+render();
+</script></body></html>
