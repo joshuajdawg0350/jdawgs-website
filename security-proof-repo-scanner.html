@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repo Scanner — Proof of Work | J-Dawgs Industries LLC</title><style>body{background:#000;color:#fff;font-family:Georgia,serif;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto}h1{font-size:30px}h2{color:#2b7fff;font-size:20px;margin-top:28px}
+a{color:#2b7fff}table{border-collapse:collapse;width:100%}td,th{border:1px solid #333;padding:6px 9px;text-align:left}
+.pass{color:#7dff8a}.miss{color:#ffb3b3}.price{font-size:24px}.small{color:#bbb;font-size:14px}
+.btn{display:inline-block;background:#2b7fff;color:#fff;padding:10px 18px;text-decoration:none;border-radius:4px;margin:6px 8px 6px 0}</style></head>
+<body><main>
+<p class="small"><a href="https://jdawgsindustries.com/">J-Dawgs Industries LLC</a> · Defensive Security Line</p>
+<h1>Repo Scanner — Proof</h1>
+<p class="small">Lane: Built on existing tools' approach — all-original rules and code. Tested on real inputs on December 9, 2026. Hits and misses both, in plain sight.</p>
+<h2>What it does</h2><p>Paste code or drop in files, and Repo Scanner hunts for secret-shaped patterns — AWS keys, GitHub tokens, Stripe live keys, Slack tokens, Google API keys, private key blocks, JWTs, password assignments, and high-entropy strings. Every finding reports file, line, type, and severity, with only a 2-character hint: it never reproduces the secret it found.</p>
+<h2>Why it does it</h2><p>One API key committed to a public repo can drain an account in hours, and bots scan new commits within minutes. The professional scanners that catch this live in terminals and CI pipelines. This puts the same pattern approach in a browser page anyone can use before they share code.</p>
+<h2>How well it does it</h2><table><tr><th>Run</th><th>Result</th></tr><tr><td>Planted-secret corpus (known fake secrets of 8 types, exact lines/severities expected)</td><td class='pass'>26 of 26 checks passed — twice, in two full rounds</td></tr>
+<tr><td>Near-miss negatives</td><td class='pass'>Short toy passwords, placeholder tokens, and the word &#x27;token&#x27; in prose correctly NOT flagged; Stripe test keys report Low and don&#x27;t dirty a file</td></tr>
+<tr><td>Real-world run</td><td class='pass'>Scanned 4 real files from a live production stack (auth, validation, dev server, site tools page): all CLEAN, 0 findings — matching an independent audit&#x27;s result</td></tr>
+<tr><td>Misses, named</td><td class='pass'>An unquoted by-reference assignment (api_key: someVariable) is not flagged, by design; a camelCase compound name was caught by the entropy backstop at Low instead of the generic rule</td></tr></table>
+<p class="miss">Honest limit: pattern scanning can't prove a found string is a working key, and can't catch secrets in shapes it has no pattern for. It is a pre-share check, not a guarantee.</p>
+<h2>The honest comparison</h2><p>Gitleaks (MIT) and TruffleHog (AGPL-3.0) are broader — they scan git history and can verify a key is live — but they're command-line tools for developers. GitHub's own secret protection runs $19 per committer per month. Ours: nothing to install, nothing uploaded, one-time $29.99.</p>
+<h2>Price &amp; guarantee</h2>
+<p class="price">$29.99 <span class="small">one time. No subscription, no account.</span></p>
+<p><strong>If we can't fix it, we will refund you.</strong></p>
+<p><a class="btn" href="https://jdawgsindustries.com/security-tools/repo-scanner.html">See the tool</a> <span id="buy"></span></p>
+<p class="small">© 2026 J-Dawgs Industries LLC. All rights reserved. Repo Scanner™ is a trademark of J-Dawgs Industries LLC.</p>
+</main></body></html>
