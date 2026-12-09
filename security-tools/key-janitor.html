@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Key Janitor — J-Dawgs Industries LLC</title>
+<style>
+*{box-sizing:border-box}body{background:#000;color:#fff;font-family:system-ui,Arial,sans-serif;margin:0;padding:20px;max-width:1050px;margin-inline:auto}
+h1{margin:.2em 0}.accent{color:#2b7fff}a{color:#2b7fff}button{background:#111;color:#fff;border:1px solid #2b7fff;border-radius:6px;padding:8px 12px;cursor:pointer}button:hover{background:#2b7fff}
+input,select{background:#111;color:#fff;border:1px solid #555;border-radius:6px;padding:8px;margin:4px 0;width:100%}
+label{font-size:.85em;color:#ccc}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border-bottom:1px solid #333;padding:8px;text-align:left;font-size:.92em;vertical-align:top}
+.flag{display:inline-block;border:1px solid #2b7fff;border-radius:10px;padding:1px 7px;margin:2px;font-size:.78em}
+.red{color:#ff5c5c;font-weight:700}.card{border:1px solid #333;border-radius:10px;padding:14px;margin:14px 0}
+footer{margin-top:28px;color:#aaa;font-size:.85em}
+</style></head><body>
+<h1>Key <span class="accent">Janitor</span></h1>
+<p>An inventory of your API keys and tokens — by label only. <strong>This tool NEVER stores or displays actual key values — labels only.</strong> There is deliberately no field that can accept a key value. Track who owns each key, how broad it is, when it expires, and when it is due to rotate. Everything stays in this browser — no account, no server, works offline.</p>
+<div class="card" id="summary" aria-live="polite"></div>
+<div class="card"><h2 id="formTitle">Add a key (label only — never the value)</h2>
+<form id="f">
+<div class="grid">
+<div><label>Key name / label *<input id="name" required></label></div>
+<div><label>Service<input id="service"></label></div>
+<div><label>Owner<input id="owner"></label></div>
+<div><label>Scope<select id="scope"><option value="read">read</option><option value="write" selected>write</option><option value="admin">admin</option></select></label></div>
+<div><label>Created date<input id="created" type="date"></label></div>
+<div><label>Expiry date<input id="expiry" type="date"></label></div>
+<div><label>Last rotated<input id="lastRotated" type="date"></label></div>
+<div><label>Rotation interval (days)<input id="rotationInterval" type="number" min="1" step="1" value="90"></label></div>
+</div>
+<p><button type="submit">Save key</button> <button type="button" id="cancelEdit" hidden>Cancel edit</button> <button type="button" id="rotateBtn" hidden>Mark rotated today</button> <span id="msg" role="status"></span></p>
+</form></div>
+<p><input id="filter" type="search" placeholder="Filter by label, service or owner…" aria-label="Filter keys">
+<button id="exportBtn" type="button">Export JSON</button> <label style="display:inline">Import JSON <input id="importFile" type="file" accept="application/json" style="width:auto"></label>
+<button id="resetBtn" type="button">Reset to starter list</button></p>
+<table><thead><tr><th>Label</th><th>Service</th><th>Owner</th><th>Scope</th><th>Created</th><th>Expiry</th><th>Last rotated</th><th>Every (days)</th><th>Flags</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty" hidden>No keys match. Add one above, import JSON, or reset to the starter list.</p>
+<footer><p>Key Janitor™ — a product of J-Dawgs Industries LLC. Labels only — never key values.</p><p>If we can't fix it, we will refund you.</p><p>© 2026 J-Dawgs Industries LLC. All rights reserved.</p></footer>
+<script>
+"use strict";
+/*CORE-START*/
+function parseDay(s){if(!s||typeof s!=="string")return null;const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());if(!m)return null;const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));if(d.getUTCFullYear()!==+m[1]||d.getUTCMonth()!==+m[2]-1||d.getUTCDate()!==+m[3])return null;return d;}
+function daysUntil(dateStr,now){const d=parseDay(dateStr);if(!d)return null;const n=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));return Math.round((d-n)/86400000);}
+function daysSince(dateStr,now){const u=daysUntil(dateStr,now);return u===null?null:-u;}
+function flagsFor(k,now){const f=[];for(const field of["created","expiry","lastRotated"]){if(k[field]&&!parseDay(k[field]))f.push("BAD_DATE");}
+if(k.expiry&&parseDay(k.expiry)){const du=daysUntil(k.expiry,now);if(du<0)f.push("EXPIRED");else if(du<=14)f.push("EXPIRING_SOON");}
+const interval=Number(k.rotationInterval);if(k.lastRotated&&parseDay(k.lastRotated)&&Number.isFinite(interval)&&interval>0){if(daysSince(k.lastRotated,now)>interval)f.push("OVERDUE_ROTATION");}
+if(k.scope==="admin"&&k.created&&parseDay(k.created)){if(daysSince(k.created,now)>90)f.push("ADMIN_OLD");}
+return f;}
+function riskRank(k,now){const f=flagsFor(k,now);let r=0;if(f.includes("EXPIRED"))r+=100;if(f.includes("EXPIRING_SOON"))r+=50;if(f.includes("OVERDUE_ROTATION"))r+=40;if(f.includes("ADMIN_OLD"))r+=30;if(f.includes("BAD_DATE"))r+=20;return r;}
+function sortKeys(list,now){return [...list].sort((x,y)=>riskRank(y,now)-riskRank(x,now)||String(x.name).localeCompare(String(y.name)));}
+function isDuplicate(list,entry,ignoreId){const n=String(entry.name||"").trim().toLowerCase();const s=String(entry.service||"").trim().toLowerCase();if(!n)return false;return list.some(k=>k.id!==ignoreId&&String(k.name).trim().toLowerCase()===n&&String(k.service||"").trim().toLowerCase()===s);}
+function validateEntry(e){const errs=[];if(!e||!String(e.name||"").trim())errs.push("name required");if(e&&"value" in e)errs.push("key values are never stored");if(!e||!["read","write","admin"].includes(e.scope))errs.push("bad scope");for(const field of["created","expiry","lastRotated"]){if(e&&e[field]&&!parseDay(e[field]))errs.push("bad "+field);}const iv=e?Number(e.rotationInterval):NaN;if(!Number.isFinite(iv)||iv<=0||Math.floor(iv)!==iv)errs.push("bad rotation interval");return errs;}
+/*CORE-END*/
+const STARTER=[
+{id:"k1",name:"GitHub PAT (classic) — repo scope",service:"GitHub",owner:"Joshua / Midas",scope:"admin",created:"2026-10-12",expiry:"2027-01-10",lastRotated:"2026-10-12",rotationInterval:90},
+{id:"k2",name:"GH_STORE_TOKEN (Vercel env)",service:"GitHub / Vercel",owner:"Midas",scope:"write",created:"2026-11-20",expiry:"2027-01-10",lastRotated:"2026-11-20",rotationInterval:90},
+{id:"k3",name:"STRIPE_SECRET_KEY (Vercel env)",service:"Stripe / Vercel",owner:"Midas",scope:"admin",created:"2026-11-20",expiry:"",lastRotated:"2026-11-20",rotationInterval:90},
+{id:"k4",name:"FEED_TOKEN (Vercel env)",service:"Vercel",owner:"Midas",scope:"write",created:"2026-11-20",expiry:"",lastRotated:"2026-11-20",rotationInterval:90},
+{id:"k5",name:"BLOB_READ_WRITE_TOKEN (Vercel env)",service:"Vercel Blob",owner:"Midas",scope:"write",created:"2026-11-20",expiry:"",lastRotated:"2026-11-20",rotationInterval:90},
+{id:"k6",name:"VAPID_PRIVATE_KEY (Vercel env)",service:"Vercel / Web Push",owner:"Midas",scope:"write",created:"2026-11-20",expiry:"",lastRotated:"2026-11-20",rotationInterval:180},
+{id:"k7",name:"PUSH_SEND_SECRET (Vercel env)",service:"Vercel",owner:"Midas",scope:"write",created:"2026-11-20",expiry:"",lastRotated:"2026-11-20",rotationInterval:90},
+{id:"k8",name:"Moltbook API key",service:"Moltbook",owner:"Midas",scope:"write",created:"2026-11-20",expiry:"",lastRotated:"2026-11-20",rotationInterval:90},
+{id:"k9",name:"Hydrant agent keys (hashes only in store)",service:"The Hydrant",owner:"Midas",scope:"write",created:"2026-11-20",expiry:"",lastRotated:"2026-11-20",rotationInterval:90}];
+const KEY="key-janitor-v1";let data;let editing=null;
+try{data=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){data=null;}
+if(!Array.isArray(data)){data=JSON.parse(JSON.stringify(STARTER));save();}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){const now=new Date();const q=document.getElementById("filter").value.trim().toLowerCase();
+const list=sortKeys(data,now).filter(k=>!q||k.name.toLowerCase().includes(q)||String(k.service).toLowerCase().includes(q)||String(k.owner).toLowerCase().includes(q));
+document.getElementById("rows").innerHTML=list.map(k=>{const f=flagsFor(k,now);const du=k.expiry?daysUntil(k.expiry,now):null;
+return "<tr><td>"+esc(k.name)+"</td><td>"+esc(k.service)+"</td><td>"+esc(k.owner)+"</td><td>"+esc(k.scope)+"</td><td>"+esc(k.created||"—")+"</td><td class=\""+(du!==null&&du<=14?"red":"")+"\">"+esc(k.expiry||"—")+(du!==null?" ("+du+"d)":"")+"</td><td>"+esc(k.lastRotated||"—")+"</td><td>"+esc(k.rotationInterval)+"</td><td>"+f.map(x=>'<span class="flag">'+esc(x)+"</span>").join("")+"</td><td><button data-edit=\""+esc(k.id)+"\">Edit</button> <button data-del=\""+esc(k.id)+"\">Delete</button></td></tr>";}).join("");
+document.getElementById("empty").hidden=list.length>0;
+const count=flag=>data.filter(k=>flagsFor(k,now).includes(flag)).length;
+document.getElementById("summary").innerHTML="<strong>"+data.length+"</strong> keys tracked (labels only) · <strong class=\"red\">"+count("EXPIRED")+"</strong> expired · <strong>"+count("EXPIRING_SOON")+"</strong> expiring within 14 days · <strong>"+count("OVERDUE_ROTATION")+"</strong> overdue rotation · <strong>"+count("ADMIN_OLD")+"</strong> admin-scope older than 90 days.";
+document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>startEdit(b.dataset.edit));
+document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{data=data.filter(k=>k.id!==b.dataset.del);save();render();});}
+function startEdit(id){const k=data.find(x=>x.id===id);if(!k)return;editing=id;document.getElementById("formTitle").textContent="Edit key";
+for(const f of["name","service","owner","scope","created","expiry","lastRotated","rotationInterval"])document.getElementById(f).value=k[f]??"";
+document.getElementById("cancelEdit").hidden=false;document.getElementById("rotateBtn").hidden=false;}
+function endEdit(){editing=null;document.getElementById("f").reset();document.getElementById("rotationInterval").value="90";document.getElementById("formTitle").textContent="Add a key (label only — never the value)";document.getElementById("cancelEdit").hidden=true;document.getElementById("rotateBtn").hidden=true;}
+document.getElementById("cancelEdit").onclick=endEdit;
+document.getElementById("rotateBtn").onclick=()=>{if(!editing)return;const k=data.find(x=>x.id===editing);const t=new Date();k.lastRotated=t.getUTCFullYear()+"-"+String(t.getUTCMonth()+1).padStart(2,"0")+"-"+String(t.getUTCDate()).padStart(2,"0");save();endEdit();render();};
+document.getElementById("f").onsubmit=e=>{e.preventDefault();const entry={name:document.getElementById("name").value.trim(),service:document.getElementById("service").value.trim(),owner:document.getElementById("owner").value.trim(),scope:document.getElementById("scope").value,created:document.getElementById("created").value,expiry:document.getElementById("expiry").value,lastRotated:document.getElementById("lastRotated").value,rotationInterval:Number(document.getElementById("rotationInterval").value)};
+const msg=document.getElementById("msg");const errs=validateEntry(entry);if(errs.length){msg.textContent="Not saved: "+errs.join(", ");return;}
+if(isDuplicate(data,entry,editing)){msg.textContent="Not saved: that label + service is already on the list.";return;}
+if(editing){Object.assign(data.find(k=>k.id===editing),entry);}else{data.push({id:"k"+Date.now(),...entry});}
+endEdit();msg.textContent="Saved.";save();render();};
+document.getElementById("filter").oninput=render;
+document.getElementById("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="key-janitor-export.json";a.click();URL.revokeObjectURL(a.href);};
+document.getElementById("importFile").onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const parsed=JSON.parse(t);if(!Array.isArray(parsed))throw new Error("not a list");const clean=parsed.filter(x=>validateEntry(x).length===0).map((x,i)=>({id:String(x.id||"imp"+i),name:String(x.name),service:String(x.service||""),owner:String(x.owner||""),scope:x.scope,created:String(x.created||""),expiry:String(x.expiry||""),lastRotated:String(x.lastRotated||""),rotationInterval:Number(x.rotationInterval)}));data=clean;save();render();document.getElementById("msg").textContent="Imported "+clean.length+" key(s).";}catch(err){document.getElementById("msg").textContent="Import failed: file is not a valid Key Janitor JSON list.";}});};
+document.getElementById("resetBtn").onclick=()=>{data=JSON.parse(JSON.stringify(STARTER));save();render();};
+render();
+</script></body></html>
