@@ -175,7 +175,7 @@ Add-Web 'Security' 'windowsdefender:' $null
 Add-Web 'Settings' 'ms-settings:' $null
 Add-Web 'Stripe' 'https://dashboard.stripe.com/' 'stripe.ico'
 Add-Web 'The Hydrant' 'https://the-hydrant.vercel.app/' 'hydrant.ico'
-Add-Web 'Trading Post' 'https://jdawgsindustries.com/trading-post.html' 'trading-post.ico'
+Add-Web 'Trading Post' 'https://digitaldollarstore.org/trading-post/' 'trading-post.ico'
 Add-Web 'Upwork' 'https://www.upwork.com/' 'upwork.ico'
 Add-Web 'Venmo' 'https://venmo.com/' 'venmo.ico'
 Add-App 'Word' @('Word') 'word.ico'
