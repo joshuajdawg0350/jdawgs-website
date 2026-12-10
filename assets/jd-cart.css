@@ -1,0 +1,97 @@
+/* J-Dawgs Industries LLC — Software Shop cart (assets/jd-cart.js).
+   House design: black background, white writing, electric blue
+   highlight only, gold prices. The pill is fixed at the top right
+   under the site header (or sits in the shop floor's shop bar when
+   the page provides #jd-cart-slot); the drawer slides from the right.
+   Everything here is position:fixed or in-flow in the shop bar, so
+   the shop's one-screen desktop lock is untouched. */
+
+#jd-cart-pill{
+  position:fixed;top:84px;right:16px;z-index:950;
+  display:flex;align-items:center;gap:.6rem;
+  background:#000;border:1px solid #33435e;border-radius:999px;
+  padding:.38rem .5rem .38rem .9rem;color:#eef2f8;
+  box-shadow:0 10px 28px rgba(0,0,0,.55);
+  font-family:Archivo,Inter,system-ui,sans-serif;font-size:.85rem;
+}
+#jd-cart-pill.in-slot{position:static;box-shadow:none;flex:0 0 auto}
+#jd-cart-pill .jd-pill-label{font-weight:700;white-space:nowrap}
+#jd-cart-pill .jd-pill-total{color:#ffd34d;font-weight:800;white-space:nowrap}
+#jd-cart-pill button{
+  background:linear-gradient(180deg,#e8f1fa,#9db4cc);color:#0a0f16;
+  border:1px solid #d7e5f2;border-radius:999px;font:inherit;font-weight:800;
+  padding:.28rem .7rem;cursor:pointer;white-space:nowrap;
+}
+#jd-cart-pill button:hover{border-color:#39c2ff}
+#jd-cart-pill.empty{opacity:.75}
+
+#jd-cart-scrim{
+  position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.6);
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+#jd-cart-scrim.open{opacity:1;pointer-events:auto}
+
+#jd-cart-panel{
+  position:fixed;top:0;right:0;bottom:0;z-index:1200;
+  width:min(390px,94vw);background:#05080e;color:#eef2f8;
+  border-left:1px solid #33435e;box-shadow:-18px 0 44px rgba(0,0,0,.6);
+  transform:translateX(105%);transition:transform .3s ease;
+  display:flex;flex-direction:column;
+  font-family:Archivo,Inter,system-ui,sans-serif;
+}
+#jd-cart-panel.open{transform:translateX(0)}
+.jd-cart-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 1.1rem;border-bottom:1px solid #263144;flex:0 0 auto;
+}
+.jd-cart-head h2{margin:0;font-size:1.05rem;color:#fff;letter-spacing:.03em}
+#jd-cart-close{
+  background:#000;color:#eef2f8;border:1px solid #33435e;border-radius:8px;
+  width:38px;height:38px;font-size:1rem;cursor:pointer;
+}
+#jd-cart-close:hover{color:#39c2ff;border-color:#39c2ff}
+#jd-cart-items{flex:1 1 auto;overflow-y:auto;padding:.6rem 1.1rem}
+.jd-cart-empty{color:#9fb0c6;line-height:1.55;font-size:.92rem}
+.jd-cart-line{
+  display:flex;align-items:baseline;gap:.6rem;
+  padding:.55rem 0;border-bottom:1px solid #1b2637;
+}
+.jd-line-name{flex:1 1 auto;color:#eef2f8;text-decoration:none;font-weight:600;font-size:.93rem;line-height:1.3}
+.jd-line-name:hover{color:#7dd8ff}
+.jd-line-price{color:#ffd34d;font-weight:800;white-space:nowrap;font-size:.93rem}
+.jd-line-remove{
+  background:none;border:none;color:#7dd8ff;font:inherit;font-size:.8rem;
+  font-weight:700;cursor:pointer;padding:.2rem 0;white-space:nowrap;
+}
+.jd-line-remove:hover{color:#bfe9ff}
+#jd-cart-foot{flex:0 0 auto;border-top:1px solid #263144;padding:.9rem 1.1rem 1.1rem}
+.jd-cart-totalrow{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:.55rem}
+.jd-cart-totalrow .t{font-weight:700;color:#fff;font-size:1rem}
+.jd-cart-totalrow .v{color:#ffd34d;font-weight:800;font-size:1.25rem}
+.jd-cart-note{color:#9fb0c6;font-size:.78rem;line-height:1.5;margin:0 0 .8rem}
+#jd-checkout-btn{
+  display:block;width:100%;min-height:50px;border-radius:10px;cursor:pointer;
+  background:linear-gradient(180deg,#e8f1fa,#9db4cc);color:#0a0f16;
+  border:1px solid #d7e5f2;font:inherit;font-weight:800;font-size:1rem;
+  box-shadow:0 4px 18px rgba(160,195,235,.25);
+}
+#jd-checkout-btn:hover:not(:disabled){border-color:#39c2ff}
+#jd-checkout-btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+#jd-clear-btn{
+  display:block;margin:.55rem auto 0;background:none;border:none;cursor:pointer;
+  color:#9fb0c6;font:inherit;font-size:.8rem;font-weight:600;
+}
+#jd-clear-btn:hover{color:#7dd8ff}
+.jd-cart-guar{color:#9fb0c6;font-size:.78rem;text-align:center;margin:.7rem 0 0}
+.jd-cart-guar strong{color:#e8eef5}
+
+/* Add-to-cart buttons reuse each page's own button classes; the
+   in-cart state gets the blue edge. Buttons that replace text links
+   (studio shelf) need the link look reset. */
+button.jd-add{cursor:pointer;font:inherit}
+button.jd-add.in-cart{box-shadow:0 0 0 2px rgba(57,194,255,.65)}
+button.i-buy.jd-add{
+  background:none;border:none;padding:0;text-align:right;
+  font-size:.78rem;font-weight:700;color:#7dd8ff;white-space:nowrap;
+}
+button.i-buy.jd-add:hover{color:#bfe9ff}
