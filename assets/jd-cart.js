@@ -19,7 +19,7 @@
 
   // slug = the product's Gumroad permalink. cents = the listed price.
   var PRODUCTS = {
-    'q-day-ledger': { name: 'Q-Day Ledger', cents: 149900 },
+    'q-day-ledger': { name: 'Q-Day Ledger', cents: 149900, co: 'layniq' },
     'kzrtgn': { name: '10-Question Prompt Builder', cents: 1999 },
     'fwlvil': { name: 'Cross-Platform AI Prompt Generator', cents: 2999 },
     'wzysco': { name: '2FA Sweeper', cents: 1499 },
@@ -33,8 +33,8 @@
     'fuuajt': { name: 'Family Guard', cents: 2499 },
     'chlado': { name: 'The Canary', cents: 1999 },
     'etliqc': { name: 'J-Dawgs Age-Signal Readiness Kit', cents: 2999 },
-    'python-code-generator': { name: 'J-Dawgs Python Code Generator', cents: 999 },
-    'j-dawgs-universal-music-maker': { name: 'J-Dawgs Universal Music Maker', cents: 999 },
+    'python-code-generator': { name: 'J-Dawgs Python Code Generator', cents: 999, co: 'nhdhot' },
+    'j-dawgs-universal-music-maker': { name: 'J-Dawgs Universal Music Maker', cents: 999, co: 'aitqcp' },
     'kpwdnl': { name: 'J-Dawgs Pocket Player', cents: 999 },
     'buqbe': { name: 'J-Dawgs Caption & Hook Studio', cents: 999 },
     'pictvb': { name: 'J-Dawgs Graphics Pack Studio', cents: 799 },
@@ -46,7 +46,7 @@
     'xdhmgx': { name: 'J-Dawgs Sleep Sound Studio', cents: 499 },
     'peyprf': { name: 'J-Dawgs Party Cards', cents: 499 },
     'hewwke': { name: 'J-Dawgs Moving Box & Belongings Finder', cents: 499 },
-    'auto-tune-data': { name: 'J-Dawgs Auto Tune Data', cents: 499 },
+    'auto-tune-data': { name: 'J-Dawgs Auto Tune Data', cents: 499, co: 'yamzh' },
     'ulfagw': { name: 'J-Dawgs Daily Break', cents: 399 },
     'ouzndw': { name: 'J-Dawgs Ringtone & Alert Maker', cents: 399 },
     'dgrqdo': { name: 'J-Dawgs Speaker Rescue', cents: 299 }
@@ -74,8 +74,12 @@
     return cart.reduce(function (sum, slug) { return sum + PRODUCTS[slug].cents; }, 0);
   }
   function checkoutUrl() {
+    // Four products carry a custom /l/ alias (q-day-ledger and three
+    // studio tools): Gumroad's checkout only accepts their canonical
+    // permalinks, recorded per product as "co" and verified live
+    // against gumroad.com/checkout on 2026-12-09.
     return CHECKOUT_BASE + '?' + cart.map(function (slug) {
-      return 'product=' + encodeURIComponent(slug);
+      return 'product=' + encodeURIComponent(PRODUCTS[slug].co || slug);
     }).join('&');
   }
 
