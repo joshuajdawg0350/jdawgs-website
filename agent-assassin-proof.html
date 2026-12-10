@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Assassin — Proof of Work | J-Dawgs Industries LLC</title><style>body{background:#000;color:#fff;font-family:Georgia,serif;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto}h1{font-size:30px}h2{color:#2b7fff;font-size:20px;margin-top:28px}
+a{color:#2b7fff}table{border-collapse:collapse;width:100%}td,th{border:1px solid #333;padding:6px 9px;text-align:left}
+.pass{color:#7dff8a}.miss{color:#ffb3b3}.small{color:#bbb;font-size:14px}
+.btn{display:inline-block;background:#2b7fff;color:#fff;padding:10px 18px;text-decoration:none;border-radius:4px;margin:6px 8px 6px 0}</style></head>
+<body><main>
+<p class="small"><a href="https://jdawgsindustries.com/">J-Dawgs Industries LLC</a> · Agent Assassin™</p>
+<h1>Agent Assassin — Proof</h1>
+<p class="small">Every claim on this page comes from the tool's own automated test runs, executed December 9, 2026 and re-run and verified the same day. Hits and misses both, in plain sight.</p>
+<h2>What it does</h2><p>Agent Assassin inventories software agents on systems the owner controls, builds a complete sealed backup of a selected agent — configuration, prompts and instructions, memory and state, logs, and code — verifies that backup against a SHA-256 manifest, and then shuts the agent down in an orderly, logged sequence. It only works under a signed owner authorization, and only on systems the customer owns or administers.</p>
+<h2>How well it does it</h2><table><tr><th>Test run</th><th>Result</th></tr>
+<tr><td>Full automated test suite (6 tests, run twice — at build time and again at verification)</td><td class="pass">6 of 6 tests passed, both times</td></tr>
+<tr><td>Discovery from configured sources — the tool found the fixture agent in its manifest, with the correct name and status</td><td class="pass">Passed</td></tr>
+<tr><td>Authorization scope enforced — a backup requested under an authorization naming a different agent was refused</td><td class="pass">Passed — the backup did not run</td></tr>
+<tr><td>Sealed backup created and verified — manifest entries checked file by file, signed authorization included, archive produced</td><td class="pass">Passed — every manifest entry verified</td></tr>
+<tr><td>Tamper detection — one file inside a sealed backup was altered, then verification was run again</td><td class="pass">Passed — verification caught the change and refused the backup</td></tr>
+<tr><td>Dry-run shutdown — a shutdown plan was generated and the agent, job, and key files were hashed before and after</td><td class="pass">Passed — the plan changed nothing; all hashes identical</td></tr>
+<tr><td>Fixture shutdown, end to end — agent marked suspended, its scheduled job disabled, its local key record revoked with the stored secret removed, its registered process terminated, and a shutdown audit log written</td><td class="pass">Passed — all five steps completed and recorded in the audit log</td></tr>
+</table>
+<h2>What this proof does NOT cover</h2>
+<p class="miss">Honest limits, stated plainly:</p>
+<ul>
+<li>No real customer job has run yet. Every result above is from the tool's own test fixtures — a controlled stand-in agent built for exactly this purpose.</li>
+<li>The tool finds only agents exposed through configured records: local manifests, registries, job records, key records, and its own process registry. An agent that leaves no record in those sources is not found by this build.</li>
+<li>It cannot prove that no copy of an agent exists somewhere else. Nobody can prove that negative, and we do not claim it.</li>
+<li>It cannot terminate an agent controlled by a third-party service, or revoke a real provider key, except through that provider's own authorized owner process.</li>
+<li>Production execution is intentionally locked to the test fixtures in this build. A real engagement runs per-customer, after a discovery pass maps that customer's own systems.</li>
+</ul>
+<h2>The service</h2>
+<p><a class="btn" href="https://jdawgsindustries.com/agent-assassin.html">See the Agent Assassin service</a></p>
+<p><strong>If we can't fix it, we will refund you.</strong></p>
+<p class="small">© 2026 J-Dawgs Industries LLC. All rights reserved. Agent Assassin™ is a trademark claimed by J-Dawgs Industries LLC.</p>
+</main></body></html>
