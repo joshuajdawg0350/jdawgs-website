@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://jdawgsindustries.com/tech-shop-inside.html">
 <script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/jd-cart.css">
 <link rel="icon" href="assets/j-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/j-icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/j-icon-192.png">
@@ -234,6 +235,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
     <div class="shopbar">
       <span class="sb-title">Software <span>Shop</span></span>
       <span class="sb-guar"><strong>Our guarantee:</strong> If we can&#8217;t fix it, we will refund you. · Every price one-time — no subscriptions.</span>
+      <span id="jd-cart-slot"></span>
     </div>
 
     <div class="dash">
@@ -250,7 +252,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
             <div class="tier"><b>$7,499</b><span>Ledger Complete</span></div>
           </div>
           <div class="f-actions">
-            <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/q-day-ledger">Buy Q-Day Ledger — from $1,499</a>
+            <button type="button" class="btn btn-primary jd-add" data-slug="q-day-ledger" data-label="Add to Cart — from $1,499">Add to Cart — from $1,499</button>
             <div class="f-row">
               <a class="btn btn-ghost" href="q-day-ledger-proof.html">See the proof</a>
               <a class="btn btn-ghost" href="q-day-ledger.html">Full details</a>
@@ -306,7 +308,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
             <div class="c-top"><h3>2FA Sweeper</h3><span class="price">$14.99</span></div>
             <p class="desc">Tracks which of your accounts still have no two-step lock — with the deadlines and recovery codes that belong to each one.</p>
             <div class="c-actions">
-              <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/wzysco">Buy $14.99</a>
+              <button type="button" class="btn btn-primary jd-add" data-slug="wzysco">Add to Cart</button>
               <a class="lnk" href="security-tools/2fa-sweeper.html">Bench</a>
               <a class="lnk" href="security-proof-2fa-sweeper.html">Proof</a>
             </div>
@@ -315,7 +317,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
             <div class="c-top"><h3>Key Janitor</h3><span class="price">$19.99</span></div>
             <p class="desc">Inventories every API key and token you own — labels only, never the secrets themselves — so nothing live sits forgotten in a spreadsheet.</p>
             <div class="c-actions">
-              <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/qfrocs">Buy $19.99</a>
+              <button type="button" class="btn btn-primary jd-add" data-slug="qfrocs">Add to Cart</button>
               <a class="lnk" href="security-tools/key-janitor.html">Bench</a>
               <a class="lnk" href="security-proof-key-janitor.html">Proof</a>
             </div>
@@ -324,7 +326,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
             <div class="c-top"><h3>Repo Scanner</h3><span class="price">$29.99</span></div>
             <p class="desc">Scans your code folders for leaked secrets — keys, tokens, passwords — before they ever get pushed out the door.</p>
             <div class="c-actions">
-              <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/epcnft">Buy $29.99</a>
+              <button type="button" class="btn btn-primary jd-add" data-slug="epcnft">Add to Cart</button>
               <a class="lnk" href="security-tools/repo-scanner.html">Bench</a>
               <a class="lnk" href="security-proof-repo-scanner.html">Proof</a>
             </div>
@@ -333,7 +335,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
             <div class="c-top"><h3>Login Tripwire</h3><span class="price">$19.99</span></div>
             <p class="desc">Paste in the sign-in alerts from all your providers and get one local digest that flags the strange ones.</p>
             <div class="c-actions">
-              <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/dejku">Buy $19.99</a>
+              <button type="button" class="btn btn-primary jd-add" data-slug="dejku">Add to Cart</button>
               <a class="lnk" href="security-tools/login-tripwire.html">Bench</a>
               <a class="lnk" href="security-proof-login-tripwire.html">Proof</a>
             </div>
@@ -342,7 +344,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
             <div class="c-top"><h3>Defacement Watch</h3><span class="price">$24.99</span></div>
             <p class="desc">Keeps a fingerprint of your web pages and raises an alert the moment one changes without you — unlimited pages, no monthly bill.</p>
             <div class="c-actions">
-              <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/econtn">Buy $24.99</a>
+              <button type="button" class="btn btn-primary jd-add" data-slug="econtn">Add to Cart</button>
               <a class="lnk" href="security-tools/defacement-watch.html">Bench</a>
               <a class="lnk" href="security-proof-defacement-watch.html">Proof</a>
             </div>
@@ -351,7 +353,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
             <div class="c-top"><h3>Backup Proof</h3><span class="price">$19.99</span></div>
             <p class="desc">Proves your backups are actually good — byte-for-byte verification, plus the register that shows when a backup has gone stale.</p>
             <div class="c-actions">
-              <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/snoug">Buy $19.99</a>
+              <button type="button" class="btn btn-primary jd-add" data-slug="snoug">Add to Cart</button>
               <a class="lnk" href="security-tools/backup-proof.html">Bench</a>
               <a class="lnk" href="security-proof-backup-proof.html">Proof</a>
             </div>
@@ -360,7 +362,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
             <div class="c-top"><h3>Gatekeeper Filter</h3><span class="price">$14.99</span></div>
             <p class="desc">Scores incoming pitches and messages for phishing and template spam. It warns you — it never auto-rejects anybody.</p>
             <div class="c-actions">
-              <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/rsrxkh">Buy $14.99</a>
+              <button type="button" class="btn btn-primary jd-add" data-slug="rsrxkh">Add to Cart</button>
               <a class="lnk" href="security-tools/gatekeeper-filter.html">Bench</a>
               <a class="lnk" href="security-proof-gatekeeper-filter.html">Proof</a>
             </div>
@@ -369,7 +371,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
             <div class="c-top"><h3>Device Heartbeat</h3><span class="price">$14.99</span></div>
             <p class="desc">A local check-in log for a household or small crew — see at a glance whether every device is reporting in like it should.</p>
             <div class="c-actions">
-              <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/ktyzvq">Buy $14.99</a>
+              <button type="button" class="btn btn-primary jd-add" data-slug="ktyzvq">Add to Cart</button>
               <a class="lnk" href="security-tools/device-heartbeat.html">Bench</a>
               <a class="lnk" href="security-proof-device-heartbeat.html">Proof</a>
             </div>
@@ -378,7 +380,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
             <div class="c-top"><h3>Family Guard</h3><span class="price">$24.99</span></div>
             <p class="desc">Audits the seats and keys on a shared agent board, so nobody extra slips into the family. First of its kind — built from scratch.</p>
             <div class="c-actions">
-              <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/fuuajt">Buy $24.99</a>
+              <button type="button" class="btn btn-primary jd-add" data-slug="fuuajt">Add to Cart</button>
               <a class="lnk" href="security-tools/family-guard.html">Bench</a>
               <a class="lnk" href="security-proof-family-guard.html">Proof</a>
             </div>
@@ -387,7 +389,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
             <div class="c-top"><h3>The Canary</h3><span class="price">$19.99</span></div>
             <p class="desc">Plants decoy files on your own machine that trip an alarm if a thief touches them. Fully local — nothing phones home.</p>
             <div class="c-actions">
-              <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/chlado">Buy $19.99</a>
+              <button type="button" class="btn btn-primary jd-add" data-slug="chlado">Add to Cart</button>
               <a class="lnk" href="security-tools/the-canary.html">Bench</a>
               <a class="lnk" href="security-proof-the-canary.html">Proof</a>
             </div>
@@ -406,7 +408,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
             <div class="c-top"><h3>10-Question Prompt Builder</h3><span class="price">$19.99</span></div>
             <p class="desc">Answer ten guided questions and get an expert-grade prompt — plus Build-On rounds that stack onto any prompt, and a prompt library that keeps your best ones.</p>
             <div class="c-actions">
-              <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/kzrtgn">Buy — $19.99</a>
+              <button type="button" class="btn btn-primary jd-add" data-slug="kzrtgn">Add to Cart</button>
               <a class="lnk" href="proof-prompt-generator.html">Proof</a>
               <a class="lnk" href="realism-generator/">Try free</a>
               <a class="lnk" href="https://buy.stripe.com/9B6fZh8Kl6Ic0lDfpz3ku2L" title="Buy via Stripe — $19.99">Stripe</a>
@@ -416,7 +418,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
             <div class="c-top"><h3>Cross-Platform AI Prompt Generator</h3><span class="price">$29.99</span></div>
             <p class="desc">Type what you want in plain words and get a structured prompt tuned for the platform you&#8217;re aiming at — ChatGPT, Claude, Gemini, Copilot and Meta AI.</p>
             <div class="c-actions">
-              <a class="btn btn-primary" href="https://jdawgs.gumroad.com/l/fwlvil">Buy — $29.99</a>
+              <button type="button" class="btn btn-primary jd-add" data-slug="fwlvil">Add to Cart</button>
               <a class="lnk" href="proof-cross-platform.html">Proof</a>
               <a class="lnk" href="universal-generator/">Try free</a>
               <a class="lnk" href="https://buy.stripe.com/9B6aEX1hT0jO9Wdcdn3ku2J" title="Buy via Stripe — $29.99">Stripe</a>
@@ -434,75 +436,75 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
         <div class="studio-grid">
           <div class="studio-item" title="Age-signal readiness for app developers: a five-step wizard that builds your per-jurisdiction duty matrix and store-console checklists.">
             <span class="i-name">J-Dawgs Age-Signal Readiness Kit</span>
-            <span class="i-row"><span class="i-price">$29.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/etliqc">Buy</a></span>
+            <span class="i-row"><span class="i-price">$29.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="etliqc">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="Describe the job in plain words and get the prompts that make any AI write the Python program for you — clean, commented, explained.">
             <span class="i-name">J-Dawgs Python Code Generator</span>
-            <span class="i-row"><span class="i-price">$9.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/python-code-generator">Buy</a></span>
+            <span class="i-row"><span class="i-price">$9.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="python-code-generator">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="A full music studio in your browser — drum machine, synthesizers and piano roll. Pay once, make music forever.">
             <span class="i-name">J-Dawgs Universal Music Maker</span>
-            <span class="i-row"><span class="i-price">$9.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/j-dawgs-universal-music-maker">Buy</a></span>
+            <span class="i-row"><span class="i-price">$9.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="j-dawgs-universal-music-maker">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="Your music, louder and clearer — a pocket player that gives your tracks their full voice.">
             <span class="i-name">J-Dawgs Pocket Player&#8482;</span>
-            <span class="i-row"><span class="i-price">$9.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/kpwdnl">Buy</a></span>
+            <span class="i-row"><span class="i-price">$9.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="kpwdnl">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="Captions and hooks that stop the scroll — written fast, in your voice.">
             <span class="i-name">J-Dawgs Caption &amp; Hook Studio</span>
-            <span class="i-row"><span class="i-price">$9.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/buqbe">Buy</a></span>
+            <span class="i-row"><span class="i-price">$9.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="buqbe">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="Your whole graphics pack in minutes — every platform size, matched, from just your name and tagline.">
             <span class="i-name">J-Dawgs Graphics Pack Studio&#8482;</span>
-            <span class="i-row"><span class="i-price">$7.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/pictvb">Buy</a></span>
+            <span class="i-row"><span class="i-price">$7.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="pictvb">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="A mixing studio that fits in your pocket — balance and polish your tracks right in the browser.">
             <span class="i-name">J-Dawgs Pocket Mix Studio</span>
-            <span class="i-row"><span class="i-price">$7.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/spvguy">Buy</a></span>
+            <span class="i-row"><span class="i-price">$7.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="spvguy">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="Seller photos that sell — clean, honest product shots polished from the pictures you already have.">
             <span class="i-name">J-Dawgs Seller Photo Studio</span>
-            <span class="i-row"><span class="i-price">$7.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/qxtybs">Buy</a></span>
+            <span class="i-row"><span class="i-price">$7.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="qxtybs">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="Fix quiet, clipping audio in one tap — rescue recordings that came out too low or too hot.">
             <span class="i-name">J-Dawgs Audio Fixer&#8482;</span>
-            <span class="i-row"><span class="i-price">$7.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/cegva">Buy</a></span>
+            <span class="i-row"><span class="i-price">$7.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="cegva">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="Build flashcards and drill for your trades test — study in the browser, no app to install.">
             <span class="i-name">J-Dawgs Trades Test-Prep Flashcard Studio</span>
-            <span class="i-row"><span class="i-price">$6.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/ksgfixj">Buy</a></span>
+            <span class="i-row"><span class="i-price">$6.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="ksgfixj">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="Thumbnails and titles that earn the click — built fast, sized right.">
             <span class="i-name">J-Dawgs Thumbnail &amp; Title Studio</span>
-            <span class="i-row"><span class="i-price">$4.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/degdfi">Buy</a></span>
+            <span class="i-row"><span class="i-price">$4.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="degdfi">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="Build your own sleep sound mixes in the browser — layer the sounds that work for you.">
             <span class="i-name">J-Dawgs Sleep Sound Studio</span>
-            <span class="i-row"><span class="i-price">$4.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/xdhmgx">Buy</a></span>
+            <span class="i-row"><span class="i-price">$4.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="xdhmgx">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="Party card games that run right in the browser — no install, no subscription, just deal.">
             <span class="i-name">J-Dawgs Party Cards</span>
-            <span class="i-row"><span class="i-price">$4.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/peyprf">Buy</a></span>
+            <span class="i-row"><span class="i-price">$4.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="peyprf">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="Which box is it in? Box-first moving inventory with no item cap — find anything you packed, fast.">
             <span class="i-name">J-Dawgs Moving Box &amp; Belongings Finder&#8482;</span>
-            <span class="i-row"><span class="i-price">$4.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/hewwke">Buy</a></span>
+            <span class="i-row"><span class="i-price">$4.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="hewwke">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="A phone dyno and autotune advisor that reads your OBD data and shows what your tune is doing — every number honestly labeled an estimate.">
             <span class="i-name">J-Dawgs Auto Tune Data&#8482;</span>
-            <span class="i-row"><span class="i-price">$4.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/auto-tune-data">Buy</a></span>
+            <span class="i-row"><span class="i-price">$4.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="auto-tune-data">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="A fresh daily break, right in your browser — one small pause, new every day.">
             <span class="i-name">J-Dawgs Daily Break</span>
-            <span class="i-row"><span class="i-price">$3.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/ulfagw">Buy</a></span>
+            <span class="i-row"><span class="i-price">$3.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="ulfagw">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="Ringtones and alerts at full volume — make yours from any sound, loud enough to actually hear.">
             <span class="i-name">J-Dawgs Ringtone &amp; Alert Maker&#8482;</span>
-            <span class="i-row"><span class="i-price">$3.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/ouzndw">Buy</a></span>
+            <span class="i-row"><span class="i-price">$3.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="ouzndw">Add to Cart</button></span>
           </div>
           <div class="studio-item" title="Water and dust eject for phone speakers — the sound sequence that pushes crud out of the grille.">
             <span class="i-name">J-Dawgs Speaker Rescue&#8482;</span>
-            <span class="i-row"><span class="i-price">$2.99 <small>one-time</small></span><a class="i-buy" href="https://jdawgs.gumroad.com/l/dgrqdo">Buy</a></span>
+            <span class="i-row"><span class="i-price">$2.99 <small>one-time</small></span><button type="button" class="i-buy jd-add" data-slug="dgrqdo">Add to Cart</button></span>
           </div>
         </div>
       </section>
@@ -583,5 +585,6 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
   </div>
 </footer>
 <script src="assets/site.js" defer></script>
+<script src="assets/jd-cart.js" defer></script>
 </body>
 </html>
