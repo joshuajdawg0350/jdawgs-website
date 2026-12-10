@@ -140,9 +140,9 @@ main{display:block}
   background-size:cover;background-position:center;overflow:hidden;
   background-color:var(--jd-navy);
 }
-.hero-home{background-image:url("hero-home.jpg")}
-.hero-band{background-image:url("hero-band.jpg")}
-.hero-hands{background-image:url("hero-band.jpg")}
+.hero-home{background-image:none}
+.hero-band{background-image:none}
+.hero-hands{background-image:none}
 .hero::before{
   content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.05) 34%,rgba(0,0,0,.30) 66%,rgba(0,0,0,.88) 88%,var(--bg) 100%);
