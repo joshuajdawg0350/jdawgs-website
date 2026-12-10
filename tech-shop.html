@@ -22,9 +22,14 @@ body.tsf ::selection{background:#39c2ff;color:#05080e}
 body.tsf a:focus-visible{outline-color:#39c2ff}
 body.tsf .site-header.scrolled{background:rgba(0,0,0,.92);border-bottom-color:#263144}
 body.tsf .site-nav a[aria-current="page"]{border-bottom-color:#39c2ff}
-body.tsf .site-footer{background:#000;border-top-color:#263144}
-body.tsf .site-footer a{color:#9fb0c6}
-body.tsf .site-footer a:hover{color:#39c2ff}
+.ts-foot{border-top:1px solid #263144;background:#000;padding:.4rem 0}
+.ts-foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.ts-foot .tf-guar{font-size:.78rem;color:#c8d4e4}
+.ts-foot .tf-guar strong{color:#fff}
+.ts-foot .tf-nav{display:flex;gap:.9rem;font-size:.78rem}
+.ts-foot a{color:#7dd8ff}
+.ts-foot .tf-right{font-size:.78rem;color:#5f7089}
+}
 .chrome-text{
   background:linear-gradient(165deg,#ffffff 0%,#dfe9f4 28%,#7e93ac 50%,#f4f8fc 54%,#aebfd4 78%,#e8f1fa 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
@@ -134,6 +139,23 @@ a.tsf-door{position:absolute;inset:0;display:block;cursor:pointer;-webkit-tap-hi
   .tsf-planter{display:none}
 }
 @media (prefers-reduced-motion:reduce){.tsf-panel,.tsf-inside{transition:none}}
+/* Desktop one-screen lock: the whole storefront on one screen, no scrolling. */
+@media (min-width:1280px) and (min-height:800px){
+  body.tsf{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+  body.tsf main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .tsf-stage{flex:1 1 auto;min-height:0;padding:calc(72px + .8rem) 1rem .4rem;display:flex;flex-direction:column}
+  .tsf-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .tsf-facade{flex:1 1 auto;min-height:0}
+  .tsf-inner{height:100%;display:flex;flex-direction:column}
+  .tsf-upper{flex:.95 1 0;min-height:0}
+  .tsf-band{flex:none}
+  .tsf-lower{flex:1.05 1 0;min-height:0}
+  .tsf-glass,.tsf-bay{min-height:0}
+  .tsf-j{font-size:clamp(4.5rem,20vh,10rem)}
+  .tsf-walk{flex:none;height:30px}
+  .tsf-enter{flex:none;padding:.65rem 1rem .15rem;display:flex;align-items:center;justify-content:center;gap:1.4rem;text-align:left}
+  .tsf-enter p{margin:0;max-width:64ch;text-align:left}
+  .ts-foot .wrap{width:min(1400px,100% - 2rem)}
 </style>
 </head>
 <body class="tsf">
@@ -216,48 +238,18 @@ a.tsf-door{position:absolute;inset:0;display:block;cursor:pointer;-webkit-tap-hi
   </div>
 </main>
 
-<footer class="site-footer">
+<footer class="ts-foot">
   <div class="wrap">
-    <div class="cols">
-      <div>
-        <h3>Businesses</h3>
-        <ul>
-          <li><a href="tech-shop.html">Software Shop</a></li>
-          <li><a href="ai-tool-store.html">AI Tool Store</a></li>
-          <li><a href="human-hands.html">Human Hands</a></li>
-          <li><a href="agent-services.html">Agent Services</a></li>
-          <li><a href="trading-post.html">Trading Post</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Live doors</h3>
-        <ul>
-          <li><a href="https://the-hydrant.vercel.app">The Hydrant</a></li>
-          <li><a href="https://muse.ai/s/ai-tool-store-xng6xkxwjkxl2xab/UoF72OkKI7j33Q2ITxmrZyIr4nv40QtYfj2AgESh_k8">The Tool Store</a></li>
-          <li><a href="https://muse.ai/s/j-dawgs-agent-exchange-ih6xlnihzxdhxc/ZbleqxFHRE0NcswaBkyN13y9lLp5rPAgHTb6t8ii-PY">Agent Exchange</a></li>
-          <li><a href="https://linktr.ee/jdawgs">linktr.ee/jdawgs</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Proof &amp; company</h3>
-        <ul>
-          <li><a href="q-day-ledger-proof.html">Q-Day Ledger proof</a></li>
-          <li><a href="press.html">Press kit</a></li>
-          <li><a href="https://github.com/joshuajdawg0350">GitHub</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Contact</h3>
-        <ul>
-          <li><a href="mailto:joshuajdawg0350@gmail.com">joshuajdawg0350@gmail.com</a></li>
-          <li><a href="tel:+14173240216">(417) 324-0216</a></li>
-          <li>Springfield, Missouri</li>
-          <li><a href="support.html">Support &amp; the Fix-It Guarantee</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="guarantee"><strong>Our guarantee:</strong> If we can&#8217;t fix it, we will refund you. <a href="support.html">Report a problem</a></p>
-    <p style="margin:14px 0 0;font-size:.85rem;color:#5f7089">Also ours: <a href="https://digitaldollarstore.org">Digital Dollar Store</a></p>
+    <span class="tf-guar"><strong>Our guarantee:</strong> If we can&#8217;t fix it, we will refund you. <a href="support.html">Report a problem</a> · <a href="refunds.html">Refund policy</a></span>
+    <nav class="tf-nav" aria-label="Shop">
+      <a href="tech-shop.html" aria-current="page">Software Shop</a>
+      <a href="ai-tool-store.html">AI Tool Store</a>
+      <a href="human-hands.html">Human Hands</a>
+      <a href="agent-services.html">Agent Services</a>
+      <a href="support.html">Support</a>
+      <a href="press.html">Press</a>
+    </nav>
+    <span class="tf-right">Also ours: <a href="https://digitaldollarstore.org">Digital Dollar Store</a></span>
   </div>
 </footer>
 <script src="assets/site.js" defer></script>
