@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcade Storefront Samples — J-Dawgs Industries LLC</title>
+<meta name="description" content="Five Hustle City Arcade storefront samples with opening doors — pick the one that becomes the arcade entrance.">
+<script>document.documentElement.className+=" js"</script>
+<link rel="stylesheet" href="assets/site.css?v=20261210">
+<link rel="icon" href="assets/j-favicon.ico" sizes="any">
+<meta name="theme-color" content="#000000">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#000;color:#eef2f8;font-family:Archivo,Inter,system-ui,sans-serif}
+.wrap{max-width:1140px;margin:0 auto;padding:6rem 1rem 3rem}
+h1{font-size:1.6rem;letter-spacing:.04em;margin:0 0 .4rem}
+p.sub{color:#9fb0c6;margin:0 0 2rem;line-height:1.55;max-width:62ch}
+.card{margin:0 0 2.6rem}
+.card h2{font-size:1.05rem;margin:0 0 .6rem;color:#fff;letter-spacing:.05em}
+.facade{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:3/2;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px #263144;perspective:1600px}
+.facade img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.inside{position:absolute;background:#000;opacity:0;transition:opacity .35s ease .3s}
+.facade.open .inside{opacity:1}
+.panel{position:absolute;background-repeat:no-repeat;z-index:3;transition:transform 1.15s cubic-bezier(.72,0,.24,1),left 1.15s cubic-bezier(.72,0,.24,1)}
+.panel.l{transform-origin:left center}.panel.r{transform-origin:right center}
+.facade.open .panel.l.swing{transform:rotateY(-76deg)}
+.facade.open .panel.r.swing{transform:rotateY(76deg)}
+.facade.open .panel.l.slide{left:calc(var(--l) - var(--w))}
+.facade.open .panel.r.slide{left:calc(var(--l) + var(--w))}
+.panel.single{transform-origin:left center}
+.facade.open .panel.single{transform:rotateY(-72deg)}
+.clickzone{position:absolute;inset:0;z-index:5;cursor:pointer;background:none;border:none;padding:0}
+.enter-chip{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:4;background:#000;color:#7dd8ff;border:1px solid #39c2ff;border-radius:999px;padding:.55rem 1.1rem;font-weight:800;font-size:.95rem;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .4s ease .55s;white-space:nowrap}
+.facade.open .enter-chip{opacity:1;pointer-events:auto}
+.row{display:flex;align-items:center;gap:1rem;margin-top:.8rem;flex-wrap:wrap}
+button.enter{font:inherit;font-weight:800;font-size:1rem;color:#7dd8ff;padding:.65rem 1.15rem;border:1px solid #33435e;border-radius:10px;background:#000;cursor:pointer}
+button.enter:hover{border-color:#39c2ff;color:#bfe9ff}
+span.note{color:#9fb0c6;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.panel,.inside,.enter-chip{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Hustle City Arcade — five storefronts</h1>
+<p class="sub">Same as the shop and the Trading Post: tap <strong>Enter the Arcade</strong> (or tap the doors) and they open — solid black behind them. Every one has the classic stand-up cabinets and pinball machines showing through the glass, like you asked. Tell me the number and that front becomes the arcade entrance.</p>
+<section class="card">
+<h2>Arcade 1 — Classic Glass & Chrome</h2>
+<div class="facade" id="fac1">
+<img class="bg" src="assets/arcade-sample-1.jpg" alt="Arcade 1 — Classic Glass & Chrome storefront">
+<div class="inside" style="left:38.50%;top:32.50%;width:23.00%;height:47.00%"></div><div class="panel l swing" style="left:38.50%;top:32.50%;width:11.50%;height:47.00%;background-size:434.8% 212.8%;background-position:43.50% 61.32%;background-image:url('assets/arcade-sample-1.jpg')"></div><div class="panel r swing" style="left:50.00%;top:32.50%;width:11.50%;height:47.00%;background-size:434.8% 212.8%;background-position:56.50% 61.32%;background-image:url('assets/arcade-sample-1.jpg')"></div>
+<a class="enter-chip" href="https://digitaldollarstore.org/poker-room/">Enter the Arcade &#8594;</a>
+<button class="clickzone" data-fac="fac1" aria-label="Open the doors on Arcade 1 — Classic Glass & Chrome"></button>
+</div>
+<div class="row"><button class="enter" data-fac="fac1">Enter the Arcade</button><span class="note">Classic cabinets on the left, a full pinball row on the right.</span></div>
+</section>
+<section class="card">
+<h2>Arcade 2 — Sliding Glass</h2>
+<div class="facade" id="fac2">
+<img class="bg" src="assets/arcade-sample-2.jpg" alt="Arcade 2 — Sliding Glass storefront">
+<div class="inside" style="left:34.00%;top:29.00%;width:32.00%;height:55.00%"></div><div class="panel l slide" style="left:34.00%;top:29.00%;width:16.00%;height:55.00%;background-size:312.5% 181.8%;background-position:40.48% 64.44%;--l:34.00%;--w:16.00%;background-image:url('assets/arcade-sample-2.jpg')"></div><div class="panel r slide" style="left:50.00%;top:29.00%;width:16.00%;height:55.00%;background-size:312.5% 181.8%;background-position:59.52% 64.44%;--l:50.00%;--w:16.00%;background-image:url('assets/arcade-sample-2.jpg')"></div>
+<a class="enter-chip" href="https://digitaldollarstore.org/poker-room/">Enter the Arcade &#8594;</a>
+<button class="clickzone" data-fac="fac2" aria-label="Open the doors on Arcade 2 — Sliding Glass"></button>
+</div>
+<div class="row"><button class="enter" data-fac="fac2">Enter the Arcade</button><span class="note">Wide sliders — pinball down the left wall, cabinets down the right.</span></div>
+</section>
+<section class="card">
+<h2>Arcade 3 — The J Handles</h2>
+<div class="facade" id="fac3">
+<img class="bg" src="assets/arcade-sample-3.jpg" alt="Arcade 3 — The J Handles storefront">
+<div class="inside" style="left:32.00%;top:27.00%;width:36.50%;height:55.50%"></div><div class="panel l swing" style="left:32.00%;top:27.00%;width:18.25%;height:55.50%;background-size:274.0% 180.2%;background-position:39.14% 60.67%;background-image:url('assets/arcade-sample-3.jpg')"></div><div class="panel r swing" style="left:50.25%;top:27.00%;width:18.25%;height:55.50%;background-size:274.0% 180.2%;background-position:61.47% 60.67%;background-image:url('assets/arcade-sample-3.jpg')"></div>
+<a class="enter-chip" href="https://digitaldollarstore.org/poker-room/">Enter the Arcade &#8594;</a>
+<button class="clickzone" data-fac="fac3" aria-label="Open the doors on Arcade 3 — The J Handles"></button>
+</div>
+<div class="row"><button class="enter" data-fac="fac3">Enter the Arcade</button><span class="note">Giant chrome J handles with the frosted J on the glass.</span></div>
+</section>
+<section class="card">
+<h2>Arcade 4 — Showroom Glass</h2>
+<div class="facade" id="fac4">
+<img class="bg" src="assets/arcade-sample-4.jpg" alt="Arcade 4 — Showroom Glass storefront">
+<div class="inside" style="left:40.00%;top:35.00%;width:20.00%;height:39.50%"></div><div class="panel l swing" style="left:40.00%;top:35.00%;width:10.00%;height:39.50%;background-size:500.0% 253.2%;background-position:44.44% 57.85%;background-image:url('assets/arcade-sample-4.jpg')"></div><div class="panel r swing" style="left:50.00%;top:35.00%;width:10.00%;height:39.50%;background-size:500.0% 253.2%;background-position:55.56% 57.85%;background-image:url('assets/arcade-sample-4.jpg')"></div>
+<a class="enter-chip" href="https://digitaldollarstore.org/poker-room/">Enter the Arcade &#8594;</a>
+<button class="clickzone" data-fac="fac4" aria-label="Open the doors on Arcade 4 — Showroom Glass"></button>
+</div>
+<div class="row"><button class="enter" data-fac="fac4">Enter the Arcade</button><span class="note">Tall showroom glass — a featured pinball row right behind the doors.</span></div>
+</section>
+<section class="card">
+<h2>Arcade 5 — Flagship Columns</h2>
+<div class="facade" id="fac5">
+<img class="bg" src="assets/arcade-sample-5.jpg" alt="Arcade 5 — Flagship Columns storefront">
+<div class="inside" style="left:37.50%;top:29.50%;width:25.00%;height:52.00%"></div><div class="panel l slide" style="left:37.50%;top:29.50%;width:12.50%;height:52.00%;background-size:400.0% 192.3%;background-position:42.86% 61.46%;--l:37.50%;--w:12.50%;background-image:url('assets/arcade-sample-5.jpg')"></div><div class="panel r slide" style="left:50.00%;top:29.50%;width:12.50%;height:52.00%;background-size:400.0% 192.3%;background-position:57.14% 61.46%;--l:50.00%;--w:12.50%;background-image:url('assets/arcade-sample-5.jpg')"></div>
+<a class="enter-chip" href="https://digitaldollarstore.org/poker-room/">Enter the Arcade &#8594;</a>
+<button class="clickzone" data-fac="fac5" aria-label="Open the doors on Arcade 5 — Flagship Columns"></button>
+</div>
+<div class="row"><button class="enter" data-fac="fac5">Enter the Arcade</button><span class="note">Chrome columns on both sides, three hero cabinets behind the glass.</span></div>
+</section>
+
+</div>
+<script>
+document.querySelectorAll('[data-fac]').forEach(function(el){
+  el.addEventListener('click',function(){
+    var f=document.getElementById(el.getAttribute('data-fac'));
+    if(f) f.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
