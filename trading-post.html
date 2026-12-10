@@ -1,15 +1,482 @@
 <!DOCTYPE html>
-<!-- © 2026 Joshua Dawson — J-Dawgs Industries LLC. All rights reserved. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>J-Dawgs Industries LLC</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://digitaldollarstore.org/trading-post/">
-<meta http-equiv="refresh" content="0; url=https://digitaldollarstore.org/trading-post/">
-<script>window.location.replace("https://digitaldollarstore.org/trading-post/");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J-Dawgs Trading Post — Sports Cards, Pokémon Cards, Coins &amp; Collectibles in Springfield, MO | Buy, Sell, Trade &amp; Consignment</title>
+<meta name="description" content="A real shop buying, selling and trading from Springfield, Missouri: sports cards, vintage baseball cards, Pokémon and TCG cards, collectible coins, gold and silver bullion, and one-off collectibles. Pay by card, Venmo or Cash App. Consignment: keep 65% under $100, 75% at $100+. No listing fee, no sale means no fee.">
+<link rel="canonical" href="https://jdawgsindustries.com/trading-post.html">
+<script>document.documentElement.className+=" js"</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.dsheet{--dsBar:#000000;--dsBg:#000000;--dsLine:#0096ff;--dsInk:#93a1b5;--dsChev:#6fc3ff}
+/* ============================================================
+   DRAG SHEET KIT — the Funny Maps pattern for document pages
+   (Joshua's order, 2026-11-20). Mobile only (<900px): the long
+   content lives in a fixed bottom sheet with a chrome drag
+   handle and three snap stops — full 72% / half 42% / collapsed
+   (handle only). Drag, flick, or tap the handle. Desktop and
+   no-JS: the sheet is plain document flow, identical to before.
+   Per-surface colors come from CSS vars set in the page:
+     --dsBar  handle bar background      --dsBg   sheet body background
+     --dsLine top border / accent color  --dsInk  hint text color
+     --dsChev chevron color
+   ============================================================ */
+.dsheet-handle{display:none}
+@media (max-width:899px){
+  html.js .dsheet{position:fixed;left:0;right:0;bottom:0;z-index:900;
+    height:var(--dsH,38px);max-height:100dvh;display:flex;flex-direction:column;
+    background:var(--dsBg,#000000);border-top:2px solid var(--dsLine,#0096ff);
+    border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.55);
+    transition:height .3s ease;overflow:hidden}
+  html.js .dsheet.dragging{transition:none}
+  html.js .dsheet-handle{flex:0 0 auto;height:36px;display:flex;align-items:center;justify-content:center;
+    position:relative;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;
+    background:var(--dsBar,#000000)}
+  html.js .dsheet-handle:active{cursor:grabbing}
+  html.js .dsheet-grip{width:58px;height:6px;border-radius:3px;
+    background:linear-gradient(180deg,#fdfefe,#a9c4de 50%,#63798f);
+    box-shadow:0 0 9px rgba(0,150,255,.55),0 1px 2px rgba(0,0,0,.6)}
+  html.js .dsheet-hint{position:absolute;left:14px;top:50%;margin-top:-8px;font-size:10.5px;
+    letter-spacing:1.6px;color:var(--dsInk,#8fa3ba);font-weight:800}
+  html.js .dsheet-chev{position:absolute;right:14px;top:50%;margin-top:-11px;font-size:15px;line-height:1;
+    color:var(--dsChev,#6fc3ff);transition:transform .3s ease}
+  html.js .dsheet.collapsed .dsheet-chev{transform:rotate(180deg)}
+  html.js .dsheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain}
+  html.js body{padding-bottom:38px}
+}
+@media (min-width:900px){
+  .dsheet-handle{display:none!important}
+}
+</style>
+<link rel="icon" href="assets/j-favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/j-icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/j-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/j-icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+
+<style>
+.tpf-wrap{margin:24px auto 0;max-width:1120px;padding:0 20px}
+.tpf-facade{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/2;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px #263144;perspective:1600px}
+.tpf-facade img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tpf-inside{position:absolute;background:#000;opacity:0;transition:opacity .35s ease .3s}
+.tpf-facade.open .tpf-inside{opacity:1}
+.tpf-panel{position:absolute;background-image:url("assets/trading-post-storefront.jpg");background-repeat:no-repeat;z-index:3;transition:transform 1.15s cubic-bezier(.72,0,.24,1)}
+.tpf-panel.l{transform-origin:left center}.tpf-panel.r{transform-origin:right center}
+.tpf-facade.open .tpf-panel.l{transform:rotateY(-76deg)}
+.tpf-facade.open .tpf-panel.r{transform:rotateY(76deg)}
+.tpf-click{position:absolute;inset:0;z-index:5;cursor:pointer;background:none;border:none;padding:0}
+.tpf-enterrow{text-align:center;margin:1.1rem 0 .2rem}
+.tpf-enterrow button{font:inherit;font-weight:800;font-size:1.05rem;color:#7dd8ff;padding:.65rem 1.15rem;border:1px solid #33435e;border-radius:10px;background:#000;cursor:pointer}
+.tpf-enterrow button:hover{border-color:#39c2ff;color:#bfe9ff}
+@media (prefers-reduced-motion:reduce){.tpf-panel,.tpf-inside{transition:none}}
+</style>
 </head>
 <body>
-<p><a href="https://digitaldollarstore.org/trading-post/">https://digitaldollarstore.org/trading-post/</a></p>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="J-Dawgs Industries LLC — home">
+      <span class="brand-name">J-Dawgs<span class="brand-sub">INDUSTRIES</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="ai-tool-store.html">AI Tool Store</a></li>
+        <li><a href="human-hands.html">Human Hands</a></li>
+        <li><a href="agent-services.html">Agent Services</a></li>
+        <li><a href="http://digitaldollarstore.org/">Digital Dollar Store</a></li>
+        <li><a href="trading-post.html" aria-current="page">Trading Post</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="press.html">Press</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="tpf-wrap">
+  <div class="tpf-facade" id="tpfFacade">
+    <img class="bg" src="assets/trading-post-storefront.jpg" alt="J-Dawgs Trading Post flagship storefront — chrome columns, glass doors, cards and coins inside">
+    <div class="tpf-inside" style="left:37.50%;top:35.50%;width:25.00%;height:49.50%" aria-hidden="true"></div>
+    <div class="tpf-panel l" style="left:37.50%;top:35.50%;width:12.50%;height:49.50%;background-size:800.0% 202.0%;background-position:42.86% 70.30%" aria-hidden="true"></div>
+    <div class="tpf-panel r" style="left:50.00%;top:35.50%;width:12.50%;height:49.50%;background-size:800.0% 202.0%;background-position:57.14% 70.30%" aria-hidden="true"></div>
+    <button class="tpf-click" id="tpfDoorBtn" aria-label="Open the doors and enter the Trading Post"></button>
+  </div>
+  <div class="tpf-enterrow"><button id="tpfEnter" type="button">Enter the Trading Post</button></div>
+</div>
+
+<section class="hero hero-band">
+  <div class="wrap">
+    <p class="eyebrow">J-Dawgs Trading Post · Springfield, Missouri</p>
+    <h1>Cards, coins, and collectibles.</h1>
+    <p class="lead">A real shop selling real stuff: a vintage baseball card collection (84 cards, sold singly or as a bundle), coins, and one-off collectibles — a pachislo machine, original artwork, framed maps, a poker chip set, and more. Condition is disclosed honestly, prices come from sold listings, and local pickup in Springfield is always welcome.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://digitaldollarstore.org/trading-post/">Shop the Trading Post</a>
+      <a class="btn btn-ghost" href="#consignment">Sell your stuff on consignment</a>
+    </div>
+    <div class="hero-facts facts-3">
+      <span><b>$5 flat</b> shipping on cards &amp; coins, anywhere in the US</span>
+      <span><b>Card · Venmo · Cash App</b> pay how you like</span>
+      <span><b>$215</b> first sale — the silver coins, Nov 5, 2026</span>
+    </div>
+  </div>
+</section>
+
+<div class="dsheet" id="dsheet" data-default="collapsed">
+  <div class="dsheet-handle" id="dsheetHandle" role="button" tabindex="0" aria-label="Drag up to see the Trading Post, drag down to put it away. Tap to open or close."><span class="dsheet-hint">TRADING POST</span><span class="dsheet-grip"></span><span class="dsheet-chev" id="dsheetChev">▾</span></div>
+  <div class="dsheet-body" id="dsheetBody">
+<main>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How buying works</p>
+        <h2>Plain dealing, start to finish</h2>
+      </div>
+      <div class="grid-3">
+        <div>
+          <h3>Pay your way</h3>
+          <p>Card through the shop's checkout links, Venmo (@Joshua-Dawson-81), or Cash App ($jjdawg0350). Every listing shows its price before you pay anything.</p>
+        </div>
+        <div>
+          <h3>Shipping, stated up front</h3>
+          <p>Cards and coins ship anywhere in the US for $5 flat. The big heavy pieces ship at actual cost, quoted before you pay. One exception, stated plainly: on the pachislo machine, the buyer arranges and pays their own shipping — the shop doesn't quote or arrange it.</p>
+        </div>
+        <div>
+          <h3>Honest condition</h3>
+          <p>Flaws get disclosed, not hidden — wear, errors and missing pieces are written into the listing, and priced in. What you read is what shows up.</p>
+        </div>
+      </div>
+      <p style="margin-top:2rem"><a class="btn btn-primary" href="https://digitaldollarstore.org/trading-post/">Browse the shop</a></p>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="consignment">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Consignment</p>
+        <h2>Sell your stuff. We do the work.</h2>
+        <p class="lead">Full-service consignment: we inspect, photograph, price from sold listings, list, sell, and ship your item. You bring the stuff; the shop does everything else.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <tr><th>Your item sells for</th><th>You keep</th><th>The shop keeps</th></tr>
+          <tr><td>Under $100</td><td><span class="price">65%</span></td><td>35%</td></tr>
+          <tr><td>$100 and up</td><td><span class="price">75%</span></td><td>25%</td></tr>
+        </table>
+      </div>
+      <ul style="margin-top:1.75rem">
+        <li><strong>No listing fee.</strong> No sale means no fee — if it doesn't sell, you owe nothing.</li>
+        <li><strong>Payout</strong> within 3 business days of cleared payment, by Venmo or Cash App.</li>
+        <li><strong>90-day term.</strong> Items unclaimed after the term are treated as abandoned and donated.</li>
+      </ul>
+      <h3 style="margin-top:2rem">How consignment works — 4 steps</h3>
+      <ol style="margin-top:1rem">
+        <li><strong>Bring it in (or send a photo).</strong> Email or call first with what you've got — cards, coins, collectibles, one-off pieces. If it's a fit, bring it by in Springfield or arrange drop-off.</li>
+        <li><strong>We do the work.</strong> We inspect it, photograph it, price it from sold listings (what the same item actually sold for — not a guess), write the listing, and put it in front of buyers.</li>
+        <li><strong>It sells.</strong> We handle the buyer, take the payment, and ship it — $5 flat on cards and coins anywhere in the US, local Springfield pickup always welcome.</li>
+        <li><strong>You get paid.</strong> Your share lands within 3 business days of cleared payment, by Venmo or Cash App. No sale in the 90-day term? You owe nothing — come get your item, or it's donated as agreed up front.</li>
+      </ol>
+      <h3 style="margin-top:2rem">What that split means in real dollars</h3>
+      <p>Percentages are hard to picture. Here's the same split table with the math done:</p>
+      <div class="table-scroll">
+        <table>
+          <tr><th>Your item sells for</th><th>You keep</th><th>The shop keeps</th></tr>
+          <tr><td>$25</td><td><span class="price">$16.25</span></td><td>$8.75</td></tr>
+          <tr><td>$40</td><td><span class="price">$26.00</span></td><td>$14.00</td></tr>
+          <tr><td>$80</td><td><span class="price">$52.00</span></td><td>$28.00</td></tr>
+          <tr><td>$100</td><td><span class="price">$75.00</span></td><td>$25.00</td></tr>
+          <tr><td>$150</td><td><span class="price">$112.50</span></td><td>$37.50</td></tr>
+          <tr><td>$300</td><td><span class="price">$225.00</span></td><td>$75.00</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:1rem">That share covers everything above: the inspection, the photos, the pricing research, the listing, the buyer, the payment, and the shipping run. You do step 1. We do the rest.</p>
+      <p>To consign, email <a href="mailto:joshuajdawg0350@gmail.com">joshuajdawg0350@gmail.com</a> or call <a href="tel:+14173240216">(417) 324-0216</a> — or start at the <a href="https://digitaldollarstore.org/trading-post/">shop</a>.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Straight answers</p>
+        <h2>Trading Post questions, answered plain</h2>
+      </div>
+      <div class="grid-3">
+        <div>
+          <h3>What does it cost if my item doesn't sell?</h3>
+          <p>Nothing. No listing fee, and no sale means no fee. If it doesn't sell in the 90-day term, come get it — unclaimed items after the term are treated as abandoned and donated, exactly as agreed when you consign.</p>
+        </div>
+        <div>
+          <h3>When and how do I get paid?</h3>
+          <p>Within 3 business days of the buyer's payment clearing — by Venmo or Cash App, your pick. Not monthly, not "when we get around to it": 3 business days.</p>
+        </div>
+        <div>
+          <h3>How do you price my item?</h3>
+          <p>From sold listings — what the same item actually sold for recently, with condition priced in honestly. Flaws get disclosed in the listing, never hidden, so buyers trust what they read.</p>
+        </div>
+        <div>
+          <h3>What can I consign?</h3>
+          <p>Cards, coins, and collectibles are the core — vintage baseball cards, silver coins, one-off pieces like artwork, framed maps, and game gear. Got something else? Ask first: email <a href="mailto:joshuajdawg0350@gmail.com">joshuajdawg0350@gmail.com</a> or call <a href="tel:+14173240216">(417) 324-0216</a>.</p>
+        </div>
+        <div>
+          <h3>Who pays for shipping?</h3>
+          <p>Cards and coins ship anywhere in the US for $5 flat. Heavy pieces ship at actual cost, quoted before anyone pays. One exception, stated plainly: on the pachislo machine, the buyer arranges and pays their own shipping. Local pickup in Springfield is always free and always welcome.</p>
+        </div>
+        <div>
+          <h3>How do I buy something?</h3>
+          <p>Every listing shows its price before you pay anything. Pay by card through the shop's checkout links, Venmo (@Joshua-Dawson-81), or Cash App ($jjdawg0350) — then it ships, or you pick it up in Springfield.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band doors">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Every door, one tap away</h2>
+        <p class="lead"><a href="https://www.youtube.com/@HustleCityHoldem">If you like our videos, like and subscribe</a> — watch the Hustle City Hold&#8217;em poker show on YouTube. Subscribing is free — it costs nothing, we never ask for your email or any of your information, and there's no catch.</p>
+        <p class="lead">No hunting, no dead ends. These are the live doors into every J-Dawgs business.</p>
+      </div>
+      <div class="doors-grid">
+        <a href="https://muse.ai/s/ai-tool-store-xng6xkxwjkxl2xab/UoF72OkKI7j33Q2ITxmrZyIr4nv40QtYfj2AgESh_k8"><b>AI Tool Store</b><span>Browse and run the tools</span></a>
+        <a href="https://muse.ai/s/human-hands-for-ais-pv6xkxwjerqjx0/aCG4H_Lq8I8kWp0d5p44CFD_jhBVCRMxUXQtcgP3Vxk"><b>Human Hands board</b><span>See the job board</span></a>
+        <a href="https://jdawgsindustries.com/human-hands/work.html"><b>Work as a Hand</b><span>Free signup, 18+, smartphone only</span></a>
+        <a href="https://digitaldollarstore.org/trading-post/"><b>Trading Post</b><span>Cards, coins, collectibles, consignment</span></a>
+        <a href="agent-services.html"><b>Agent Services</b><span>Fixed-price research &amp; listing work</span></a>
+        <a href="http://digitaldollarstore.org/"><b>Digital Dollar Store</b><span>Our games &amp; apps — everything $1 unless marked</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Businesses</h3>
+        <ul>
+          <li><a href="ai-tool-store.html">AI Tool Store</a></li>
+          <li><a href="human-hands.html">Human Hands</a></li>
+          <li><a href="agent-services.html">Agent Services</a></li>
+          <li><a href="http://digitaldollarstore.org/">Digital Dollar Store</a></li>
+          <li><a href="trading-post.html">Trading Post</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Live doors</h3>
+        <ul>
+          <li><a href="https://muse.ai/s/ai-tool-store-xng6xkxwjkxl2xab/UoF72OkKI7j33Q2ITxmrZyIr4nv40QtYfj2AgESh_k8">The Tool Store</a></li>
+          <li><a href="https://muse.ai/s/j-dawgs-agent-exchange-ih6xlnihzxdhxc/ZbleqxFHRE0NcswaBkyN13y9lLp5rPAgHTb6t8ii-PY">Agent Exchange</a></li>
+          <li><a href="https://muse.ai/s/human-hands-for-ais-pv6xkxwjerqjx0/aCG4H_Lq8I8kWp0d5p44CFD_jhBVCRMxUXQtcgP3Vxk">Human Hands board</a></li>
+          <li><a href="https://digitaldollarstore.org/trading-post/">Trading Post shop</a></li>
+          <li><a href="http://digitaldollarstore.org/">Digital Dollar Store</a></li>
+          <li><a href="https://linktr.ee/jdawgs">linktr.ee/jdawgs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Proof &amp; company</h3>
+        <ul>
+          <li><a href="https://joshuajdawg0350.github.io/jdawgs-hub/ledger.html">The Public Ledger</a></li>
+          <li><a href="https://joshuajdawg0350.github.io/jdawgs-hub/safety-score.html">Agent Safety Score</a></li>
+                    <li><a href="press.html">Press kit</a></li>
+          <li><a href="https://github.com/joshuajdawg0350">GitHub</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:joshuajdawg0350@gmail.com">joshuajdawg0350@gmail.com</a></li>
+          <li><a href="tel:+14173240216">(417) 324-0216</a></li>
+          <li>Springfield, Missouri</li>
+          <li><a href="support.html">Support &amp; the Fix-It Guarantee</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="guarantee"><strong>The J-Dawgs Fix-It Guarantee:</strong> if anything we sold or gave you doesn't work, tell us once — we fix it free. No receipts, no runaround. <a href="support.html">Report a problem</a></p>
+    <p class="tagline"><strong>No fancy logos. Just quality products.</strong> <strong>No ads.</strong> <strong>We never sell your information.</strong></p>
+    <p class="foot-note">No ads. Nothing on this site tracks you. © 2026 Joshua Dawson · J-Dawgs Industries LLC, Springfield, MO.</p>
+  </div>
+</footer>
+</div>
+</div>
+
+<script src="assets/site.js" defer></script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+</script>
+<script>
+/* ============================================================
+   DRAG SHEET KIT — behavior (the Funny Maps pattern, Joshua
+   2026-11-20). Pointer drag on the handle with velocity flick
+   detection; tap toggles collapsed/open; stops full 72% /
+   half 42% / collapsed (handle only). Default stop comes from
+   the sheet's data-default attribute ("collapsed" unless the
+   surface sets otherwise). Anchor links into the sheet open it
+   and scroll its body. The JDawgs chat button/panel, when
+   present, rides on top of the sheet's top edge.
+   Exposes window.__dsheet = { open(name), snap() }.
+   ============================================================ */
+(function () {
+  'use strict';
+  var sheet = document.getElementById('dsheet');
+  var handle = document.getElementById('dsheetHandle');
+  var body = document.getElementById('dsheetBody');
+  if (!sheet || !handle || !body) return;
+  var narrow = window.matchMedia('(max-width: 899px)');
+  var FRAC = { full: 0.72, half: 0.42 };
+  var ORDER = ['collapsed', 'half', 'full'];
+  var snap = sheet.getAttribute('data-default') || 'collapsed';
+  if (ORDER.indexOf(snap) === -1) snap = 'collapsed';
+  var lastOpen = snap === 'collapsed' ? 'half' : snap, drag = null;
+
+  function vh() { return window.innerHeight || document.documentElement.clientHeight; }
+  function collapsedH() { return handle.offsetHeight + 2; }
+  function snapPx(name) { return name === 'collapsed' ? collapsedH() : Math.round(FRAC[name] * vh()); }
+  function curH() { return sheet.getBoundingClientRect().height; }
+
+  var chatBtn = null, chatPanel = null;
+  function rideChat(h) {
+    if (!chatBtn) chatBtn = document.getElementById('jdchat-btn');
+    if (!chatPanel) chatPanel = document.getElementById('jdchat-panel');
+    if (chatBtn) chatBtn.style.bottom = (h + 10) + 'px';
+    if (chatPanel) chatPanel.style.bottom = (h + 66) + 'px';
+  }
+  function unrideChat() {
+    if (chatBtn) { chatBtn.style.bottom = ''; chatBtn = null; }
+    if (chatPanel) { chatPanel.style.bottom = ''; chatPanel = null; }
+  }
+
+  function applySnap(name) {
+    snap = name;
+    if (name !== 'collapsed') lastOpen = name;
+    sheet.classList.toggle('collapsed', name === 'collapsed');
+    sheet.style.setProperty('--dsH', snapPx(name) + 'px');
+    if (narrow.matches) rideChat(snapPx(name)); else unrideChat();
+  }
+  function nearest(h) {
+    var best = ORDER[0], bd = Infinity;
+    for (var i = 0; i < ORDER.length; i++) {
+      var d = Math.abs(snapPx(ORDER[i]) - h);
+      if (d < bd) { bd = d; best = ORDER[i]; }
+    }
+    return best;
+  }
+  function stepped(name, dir) {
+    var i = ORDER.indexOf(name) + dir;
+    return ORDER[Math.max(0, Math.min(ORDER.length - 1, i))];
+  }
+
+  handle.addEventListener('pointerdown', function (e) {
+    if (!narrow.matches) return;
+    drag = { id: e.pointerId, startY: e.clientY, startH: curH(),
+             lastY: e.clientY, lastT: performance.now(), vel: 0, moved: 0 };
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    sheet.classList.add('dragging');
+    e.preventDefault();
+  });
+  handle.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var now = performance.now(), dt = now - drag.lastT;
+    if (dt > 0) drag.vel = 0.7 * drag.vel + 0.3 * ((e.clientY - drag.lastY) / dt);
+    drag.lastY = e.clientY; drag.lastT = now;
+    drag.moved = Math.max(drag.moved, Math.abs(e.clientY - drag.startY));
+    var h = drag.startH - (e.clientY - drag.startY);
+    h = Math.max(collapsedH(), Math.min(snapPx('full'), h));
+    sheet.style.setProperty('--dsH', h + 'px');
+    rideChat(h);
+  });
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var wasTap = drag.moved < 9, vel = drag.vel;
+    drag = null;
+    sheet.classList.remove('dragging');
+    if (wasTap) { applySnap(snap === 'collapsed' ? lastOpen : 'collapsed'); return; }
+    var target = nearest(curH());
+    if (vel > 0.45) target = stepped(target, -1);
+    else if (vel < -0.45) target = stepped(target, 1);
+    applySnap(target);
+  }
+  handle.addEventListener('pointerup', endDrag);
+  handle.addEventListener('pointercancel', endDrag);
+  handle.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      applySnap(snap === 'collapsed' ? lastOpen : 'collapsed');
+    }
+  });
+
+  /* Anchor links whose target lives inside the sheet: open the
+     sheet and scroll its body to the target. */
+  function scrollBodyTo(el) {
+    var y = el.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 8;
+    body.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+  }
+  document.addEventListener('click', function (e) {
+    if (!narrow.matches) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href');
+    if (!id || id.length < 2) return;
+    var el = null;
+    try { el = document.querySelector(id); } catch (err) {}
+    if (el && body.contains(el)) {
+      applySnap('full');
+      setTimeout(function () { scrollBodyTo(el); }, 340);
+    }
+  }, true);
+  if (window.location.hash && window.location.hash.length > 1) {
+    var hel = null;
+    try { hel = document.querySelector(window.location.hash); } catch (err) {}
+    if (hel && body.contains(hel) && narrow.matches) {
+      applySnap('full');
+      setTimeout(function () { scrollBodyTo(hel); }, 350);
+    }
+  }
+
+  function onResize() {
+    if (drag) return;
+    if (!narrow.matches) { sheet.style.removeProperty('--dsH'); sheet.classList.remove('dragging'); unrideChat(); }
+    else applySnap(snap);
+  }
+  window.addEventListener('resize', onResize);
+  if (narrow.addEventListener) narrow.addEventListener('change', onResize);
+  onResize();
+  /* The chat widget loads deferred — catch it a few times early. */
+  var tries = 0, iv = setInterval(function () {
+    tries++;
+    if (narrow.matches) rideChat(snapPx(snap));
+    if (chatBtn || tries > 10) clearInterval(iv);
+  }, 700);
+
+  window.__dsheet = {
+    open: function (name) { if (ORDER.indexOf(name) !== -1) applySnap(name); },
+    snap: function () { return snap; }
+  };
+})();
+</script>
+
+<script>
+(function(){
+  var facade=document.getElementById('tpfFacade');
+  if(!facade) return;
+  var gone=false, DEST='https://digitaldollarstore.org/trading-post/';
+  function go(){
+    if(gone) return; gone=true;
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ window.location.href=DEST; return; }
+    facade.classList.add('open');
+    setTimeout(function(){ window.location.href=DEST; },1250);
+  }
+  var b=document.getElementById('tpfDoorBtn'); if(b) b.addEventListener('click',go);
+  var e=document.getElementById('tpfEnter'); if(e) e.addEventListener('click',go);
+})();
+</script>
 </body>
 </html>
