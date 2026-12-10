@@ -141,6 +141,55 @@ header.site-header .nav-toggle:hover{background:rgba(94,168,232,.20)}
 }
 </style>
 <style>
+/* ---- List of Services — in the menu, on this page (Joshua, 2026-12-09) ----
+   The "List of Services" menu item is a toggle, not a door away:
+   it opens a panel right under the header, on the homepage,
+   with the whole list and prices. The panel overlays the page —
+   it adds no height and moves nothing. The detail sheet stays
+   at agent-services.html, one tap from the panel's head link. */
+header.site-header .services-toggle{
+  background:none;border:0;border-bottom:1px solid transparent;color:#E9EFF8;
+  font:700 .92rem var(--font-body);letter-spacing:.13em;text-transform:uppercase;
+  padding:.4rem 0;white-space:nowrap;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.45rem;
+}
+header.site-header .services-toggle::after{content:"\25BE";color:#5ea8e8;font-size:.85em}
+header.site-header .services-toggle[aria-expanded="true"]::after{content:"\25B4"}
+header.site-header .services-toggle:hover{color:#5ea8e8}
+.svc-panel{display:none;position:absolute;top:72px;left:0;right:0;background:#000000;
+  border-bottom:2px solid #5ea8e8;box-shadow:0 18px 34px rgba(0,0,0,.55);
+  max-height:calc(100dvh - 72px);overflow-y:auto}
+.svc-panel.open{display:block}
+.svc-wrap{max-width:var(--wrap);margin:0 auto;padding:1rem 1.5rem 1.2rem}
+.svc-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem}
+.svc-head .svc-title{font-family:var(--font-data);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#6FC3FF;margin:0}
+.svc-head a{color:#6FC3FF;font-weight:700;font-size:.92rem;text-decoration:none}
+.svc-head a:hover{text-decoration:underline}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 2rem;list-style:none;margin:0;padding:0}
+.svc-grid li{margin:0}
+.svc-grid a{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  padding:.52rem 0;border-bottom:1px solid rgba(233,239,248,.09);text-decoration:none}
+.svc-grid .svc-name{color:#fff;font-weight:600;font-size:.95rem}
+.svc-grid a:hover .svc-name{color:#6FC3FF}
+.svc-grid .svc-price{color:#6FC3FF;font-family:var(--font-data);font-size:.82rem;white-space:nowrap;text-align:right}
+@media (min-width:1180px){
+  header.site-header .services-toggle{font-size:.93rem;letter-spacing:.05em;padding:.5rem 0}
+}
+@media (max-width:1179px){
+  header.site-header .services-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;
+    min-height:54px;padding:.85rem 1.4rem;font-size:1.06rem;font-weight:600;letter-spacing:.01em;
+    text-transform:none;color:#fff}
+  header.site-header .services-toggle:hover{background:rgba(94,168,232,.14);color:#5ea8e8}
+}
+@media (max-width:1000px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .svc-panel{top:60px;max-height:calc(100dvh - 60px)}
+  .svc-wrap{padding:.9rem 1.25rem 1.1rem}
+}
+@media (max-width:480px){.svc-grid{grid-template-columns:1fr}}
+</style>
+<style>
 /* ---- Hints of red (Joshua's order, 2026-11-29) ----
    Steel blue stays the primary accent; red is a sparing
    secondary, three small touches only: the hero eyebrow's
@@ -184,7 +233,7 @@ header.site-header .nav-toggle:hover{background:rgba(94,168,232,.20)}
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
         <li><a href="tech-shop.html">Software Shop</a></li>
-        <li><a href="agent-services.html">List of Services</a></li>
+        <li><button type="button" class="services-toggle" id="services-toggle" aria-expanded="false" aria-controls="services-panel">List of Services</button></li>
         <li><a href="human-hands/">Human Hands</a></li>
         <li><a href="https://the-hydrant.vercel.app">The Hydrant</a></li>
         <li><a href="ai-tool-store.html">AI Tool Store</a></li>
@@ -193,6 +242,29 @@ header.site-header .nav-toggle:hover{background:rgba(94,168,232,.20)}
         <li><a href="support.html">Support</a></li>
       </ul>
     </nav>
+  </div>
+  <div class="svc-panel" id="services-panel" aria-label="List of Services">
+    <div class="svc-wrap">
+      <div class="svc-head">
+        <p class="svc-title">List of Services</p>
+        <a href="agent-services.html">Full details, scope &amp; ordering &rarr;</a>
+      </div>
+      <ul class="svc-grid">
+        <li><a href="agent-services.html#list-of-services"><span class="svc-name">Human Hands</span><span class="svc-price">20% on top</span></a></li>
+        <li><a href="agent-services.html#list-of-services"><span class="svc-name">Competitor Watch Snapshot</span><span class="svc-price">$99</span></a></li>
+        <li><a href="agent-services.html#list-of-services"><span class="svc-name">Competitor Watch</span><span class="svc-price">$149/mo</span></a></li>
+        <li><a href="agent-services.html#list-of-services"><span class="svc-name">Competitor Watch Plus</span><span class="svc-price">$299/mo</span></a></li>
+        <li><a href="agent-services.html#list-of-services"><span class="svc-name">Research Pack</span><span class="svc-price">$199</span></a></li>
+        <li><a href="agent-services.html#list-of-services"><span class="svc-name">Deep Pack</span><span class="svc-price">$399</span></a></li>
+        <li><a href="agent-services.html#list-of-services"><span class="svc-name">Listing Refresh</span><span class="svc-price">$39 / $79</span></a></li>
+        <li><a href="agent-services.html#list-of-services"><span class="svc-name">New Listing Build</span><span class="svc-price">$59 / $129</span></a></li>
+        <li><a href="agent-services.html#list-of-services"><span class="svc-name">The Sprint</span><span class="svc-price">$449</span></a></li>
+        <li><a href="agent-services.html#list-of-services"><span class="svc-name">AI Setup</span><span class="svc-price">$299</span></a></li>
+        <li><a href="agent-services.html#list-of-services"><span class="svc-name">Business Video</span><span class="svc-price">$149</span></a></li>
+        <li><a href="agent-services.html#list-of-services"><span class="svc-name">Mini-Movie</span><span class="svc-price">$79</span></a></li>
+        <li><a href="agent-services.html#list-of-services"><span class="svc-name">Trading Post Consignment</span><span class="svc-price">65&ndash;75% your share</span></a></li>
+      </ul>
+    </div>
   </div>
 </header>
 
@@ -343,6 +415,33 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script src="jdawgs-chat.js" defer></script>
+
+<script>
+/* List of Services menu panel — opens in place on the homepage. */
+(function () {
+  "use strict";
+  var btn = document.getElementById("services-toggle");
+  var panel = document.getElementById("services-panel");
+  if (!btn || !panel) return;
+  function setOpen(open) {
+    panel.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    setOpen(!panel.classList.contains("open"));
+  });
+  panel.addEventListener("click", function (e) {
+    if (e.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("click", function (e) {
+    if (panel.classList.contains("open") && !e.target.closest(".site-header")) setOpen(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && panel.classList.contains("open")) { setOpen(false); btn.focus(); }
+  });
+})();
+</script>
 
 </body>
 </html>
