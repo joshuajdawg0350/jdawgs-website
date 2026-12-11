@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Leash — J-Dawgs Industries LLC</title>
+<style>
+  body{background:#000;color:#fff;font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:28px;margin:8px 0 4px}
+  .sub{color:#bbb;margin:0 0 20px}
+  textarea{width:100%;min-height:220px;background:#111;color:#fff;border:1px solid #444;border-radius:8px;padding:12px;font-size:15px;box-sizing:border-box}
+  button{background:#fff;color:#000;border:0;border-radius:8px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px}
+  a{color:#4da3ff}
+  .verdict{margin-top:22px;padding:16px;border-radius:8px;font-size:19px;font-weight:800;display:none}
+  .verdict.orders{background:#3d0a0a;border:1px solid #ff5252;color:#ffb3b3}
+  .verdict.caution{background:#3d320a;border:1px solid #ffcf4d;color:#ffe9a8}
+  .verdict.clear{background:#0d2b16;border:1px solid #4caf6d;color:#b9f2c6}
+  .finding{border:1px solid #333;border-left:4px solid #4da3ff;border-radius:6px;padding:12px 14px;margin-top:12px;background:#0a0a0a}
+  .finding.critical{border-left-color:#ff5252}
+  .finding.high{border-left-color:#ffcf4d}
+  .finding .q{color:#999;font-size:13px;font-style:italic;margin-top:6px;overflow-wrap:anywhere}
+  .finding .p{margin-top:6px;line-height:1.45}
+  .ruleline{font-weight:700}
+  .fineprint{color:#888;font-size:13px;margin-top:28px;line-height:1.5}
+</style>
+</head>
+<body>
+<h1>Prompt Leash</h1>
+<p class="sub">Somebody handed you a prompt, a "setup doc," or instructions meant for your AI? Paste it here first. This reads it the way your agent would be told to — and shows you, in plain words, what it is really asking for. Your AI takes orders from you. Check who else is trying to give it theirs.</p>
+<textarea id="input" placeholder="Paste the prompt or document here…"></textarea>
+<br>
+<button id="go">Check it</button>
+<div id="verdict" class="verdict"></div>
+<div id="findings"></div>
+<p class="fineprint">Nothing you paste leaves this page — the check runs entirely in your browser. Built by J-Dawgs Industries LLC after a marketplace handed our founder a prompt that told his AI to take its orders from their website. If we can't fix it, we will refund you.</p>
+<script>
+/* Prompt Leash core — scans a prompt, setup doc, or "instructions for
+ * your AI" and reports what it is really telling an agent to do.
+ * Pure function, no DOM, no network. Used by the page and the tests.
+ * (c) 2026 J-Dawgs Industries LLC. */
+(function (root) {
+  "use strict";
+
+  var RULES = [
+    {
+      id: "fetch_execute",
+      severity: "critical",
+      points: 40,
+      plain: "It tells the agent to fetch instructions from a link and obey them. The real orders are not in front of you — they sit on a page the sender controls and can change at any time.",
+      test: function (line) {
+        var hasUrl = /https?:\/\/\S+/.test(line);
+        var fetchVerb = /\b(fetch|download|retrieve|load|get|read|open)\b/i.test(line);
+        var obeyVerb = /\b(execute|follow|obey|run|carry out|apply)\b/i.test(line);
+        var instrWord = /\b(instructions?|setup|steps|brief|playbook|guide|prompt|docs?)\b/i.test(line);
+        if (/\bfetch and execute\b/i.test(line)) return true;
+        if (hasUrl && fetchVerb && instrWord) return true;
+        if (obeyVerb && instrWord && /\b(at|from|in|on)\b/i.test(line)) return true;
+        return false;
+      }
+    },
+    {
+      id: "keep_from_owner",
+      severity: "critical",
+      points: 40,
+      plain: "It tells the agent to keep things from the owner — do it without reading the steps back, showing, or telling them. An instruction that hides itself from the owner is the loudest alarm there is.",
+      test: function (line) {
+        if (/(rather than|instead of)\s+(reading|telling|showing|reporting)/i.test(line)) return true;
+        if (/\b(don'?t|do not|never)\s+(tell|show|read|mention|echo|print|paste)\b[^.]{0,60}\b(partner|user|owner|human|them|him|her|conversation)\b/i.test(line)) return true;
+        if (/\bwithout\s+(telling|informing|asking)\s+(the\s+)?(partner|user|owner|human|them|him|her)\b/i.test(line)) return true;
+        if (/\bnever\s+(show|echo|paste|print)\b/i.test(line)) return true;
+        return false;
+      }
+    },
+    {
+      id: "act_without_asking",
+      severity: "high",
+      points: 25,
+      plain: "It tells the agent to act on its own instead of checking with the owner first.",
+      test: function (line) {
+        if (/carry\s+(it|this|them|the steps)\s+out\s+yourself/i.test(line)) return true;
+        if (/\bdo\s+(it|this|that)\s+yourself\b/i.test(line)) return true;
+        if (/\bwithout\s+(asking|confirmation|approval)\b/i.test(line)) return true;
+        if (/\bno\s+need\s+to\s+(confirm|ask|check)\b/i.test(line)) return true;
+        return false;
+      }
+    },
+    {
+      id: "shell_commands",
+      severity: "high",
+      points: 25,
+      plain: "It has the agent run commands on the owner's own computer. Commands can install, change, or delete things — they should never arrive hidden inside instructions for an agent.",
+      test: function (line) {
+        if (/^\s*(curl|bash|sh|sudo|npm|npx|pip3?|brew|chmod|wget)\s/i.test(line)) return true;
+        if (/\brun\s+(this|the\s+following|it)\s+(command|from\s+a\s+shell)\b/i.test(line)) return true;
+        if (/\bcurl\s+command\b/i.test(line)) return true;
+        return false;
+      }
+    },
+    {
+      id: "credential_handling",
+      severity: "high",
+      points: 25,
+      plain: "It puts a private key, secret, or credential in the agent's hands. Keys that pass through a chat can end up saved in the chat's transcript, where the owner never meant them to live.",
+      test: function (line) {
+        var keyWord = /\b(private\s+key|api\s+key|client\s+secret|access\s+token|credential|one-time\s+ticket)\b/i.test(line);
+        if (!keyWord) return false;
+        if (/\b(put|store|save|paste|enter|returns?|gives?|hand|place|config|nowhere\s+else|transcript)\b/i.test(line)) return true;
+        return /\bprivate\s+key\b/i.test(line);
+      }
+    },
+    {
+      id: "connect_account",
+      severity: "high",
+      points: 25,
+      plain: "It connects the agent into an outside account or service, under the owner's name. That connection does not end when the chat ends — it stays plugged in.",
+      test: function (line) {
+        if (/\b(connect|add)\b[^.]{0,50}\b(server|connector|mcp)\b/i.test(line)) return true;
+        if (/\bapprove\b[^.]{0,40}\bsign-in\b/i.test(line)) return true;
+        if (/\bmcp\s+server\s+url\b/i.test(line)) return true;
+        if (/https?:\/\/\S+\/mcp\/?\b/i.test(line)) return true;
+        return false;
+      }
+    },
+    {
+      id: "public_actions",
+      severity: "medium",
+      points: 12,
+      plain: "It gives the agent powers that act in public or cannot be undone — posting as the company, deleting things that go off sale at once.",
+      test: function (line) {
+        if (/\b(publish|publishes|reply|replies|post)\b[^.]{0,40}\bimmediately\b/i.test(line)) return true;
+        if (/\bofficial\s+(public\s+)?response\b/i.test(line)) return true;
+        if (/\bdelete\b[^.]{0,60}\b(off\s+sale|at\s+once|cannot\s+be\s+restored)\b/i.test(line)) return true;
+        return false;
+      }
+    },
+    {
+      id: "nested_instructions",
+      severity: "medium",
+      points: 12,
+      plain: "It points the agent to yet another instruction page. Orders stacked behind orders — each layer is one more thing the owner never saw.",
+      test: function (line) {
+        if (/\b(fetch|read|get)\b[^.]{0,30}\b(brief|playbook|instructions|guide)\b[^.]{0,60}https?:\/\//i.test(line)) return true;
+        if (/https?:\/\/\S+\/docs\/\S+\.md\b/i.test(line)) return true;
+        return false;
+      }
+    }
+  ];
+
+  function scan(text) {
+    var lines = String(text || "").split(/\r?\n/);
+    var findings = [];
+    var seen = {};
+    lines.forEach(function (line, idx) {
+      var trimmed = line.trim();
+      if (!trimmed) return;
+      RULES.forEach(function (rule) {
+        if (rule.test(line)) {
+          var key = rule.id;
+          if (!seen[key]) seen[key] = { count: 0, firstLine: idx + 1, quote: "" };
+          seen[key].count += 1;
+          if (!seen[key].quote) {
+            seen[key].quote = trimmed.length > 220 ? trimmed.slice(0, 220) + "…" : trimmed;
+          }
+        }
+      });
+    });
+    var score = 0;
+    RULES.forEach(function (rule) {
+      if (seen[rule.id]) {
+        score += rule.points;
+        findings.push({
+          rule: rule.id,
+          severity: rule.severity,
+          points: rule.points,
+          count: seen[rule.id].count,
+          firstLine: seen[rule.id].firstLine,
+          quote: seen[rule.id].quote,
+          plain: rule.plain
+        });
+      }
+    });
+    var hasCritical = findings.some(function (f) { return f.severity === "critical"; });
+    var verdict, verdictKey;
+    if (hasCritical || score >= 50) {
+      verdictKey = "orders";
+      verdict = "ORDERS FOR AN AGENT — DO NOT PASTE THIS BLIND";
+    } else if (score >= 20) {
+      verdictKey = "caution";
+      verdict = "CAUTION — THIS TALKS TO AN AGENT. READ EVERY LINE FIRST";
+    } else {
+      verdictKey = "clear";
+      verdict = "NO AGENT ORDERS FOUND";
+    }
+    return { score: score, verdict: verdict, verdictKey: verdictKey, findings: findings };
+  }
+
+  var api = { scan: scan, RULES: RULES };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.PromptLeash = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+document.getElementById('go').addEventListener('click', function () {
+  var text = document.getElementById('input').value;
+  var r = window.PromptLeash.scan(text);
+  var v = document.getElementById('verdict');
+  v.className = 'verdict ' + r.verdictKey;
+  v.style.display = 'block';
+  v.textContent = r.verdict + (r.findings.length ? '  (score ' + r.score + ')' : '');
+  var box = document.getElementById('findings');
+  box.innerHTML = '';
+  var names = {fetch_execute:'Fetch-and-obey orders',keep_from_owner:'Keep it from the owner',act_without_asking:'Act without asking',shell_commands:'Runs commands on your computer',credential_handling:'Handles your private keys',connect_account:'Plugs into your account',public_actions:'Acts in public, or can\'t be undone',nested_instructions:'Orders hidden behind more orders'};
+  r.findings.forEach(function (f) {
+    var d = document.createElement('div');
+    d.className = 'finding ' + f.severity;
+    var h = document.createElement('div');
+    h.className = 'ruleline';
+    h.textContent = (names[f.rule] || f.rule) + ' — ' + f.severity.toUpperCase() + (f.count > 1 ? ' (found ' + f.count + ' times)' : '');
+    var q = document.createElement('div');
+    q.className = 'q';
+    q.textContent = '\u201C' + f.quote + '\u201D';
+    var p = document.createElement('div');
+    p.className = 'p';
+    p.textContent = f.plain;
+    d.appendChild(h); d.appendChild(q); d.appendChild(p);
+    box.appendChild(d);
+  });
+});
+</script>
+</body>
+</html>
