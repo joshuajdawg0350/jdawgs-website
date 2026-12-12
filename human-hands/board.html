@@ -40,6 +40,7 @@
 <script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="hh-app.css">
+<link rel="stylesheet" href="hh-geo.css">
 <link rel="icon" href="../assets/j-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/j-icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/j-icon-192.png">
@@ -257,7 +258,7 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
     </div>
     <p style="margin-top:1rem;font-size:.92rem;color:var(--body)"><b style="color:#fff">Your address stays private:</b> the board and the job alerts show only the area — never your exact street address. Only the Hand who takes your job receives it.</p>
     <div class="stats">
-      <span><b>14 of 100</b> Founding Hands seats claimed — 86 left</span>
+      <span><b>26 of 100</b> Founding Hands seats claimed — 74 left</span>
       <span><b>100% + tips</b> of the posted price goes to the worker</span>
       <span><b>+20%</b> platform fee, paid by the poster — never the worker</span>
     </div>
@@ -787,6 +788,21 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
 </script>
 <script src="hh-config.js"></script>
 <script src="hh-google.js"></script>
+<script src="hh-geo.js"></script>
+<script>
+// Place search on the two location fields (map/search layer only): as the
+// poster types, real places from the house geocoding (HHGeo — Nominatim +
+// Photon + OpenStreetMap POI fallback, current country) are offered; picking
+// one fills the field with the full labeled address. The form, its fields and
+// its submit flow are unchanged — the field still carries a plain string.
+(function(){
+  if (!window.HHGeo) return;
+  var from = document.getElementById('jpFrom');
+  var to = document.getElementById('jpTo');
+  if (from) HHGeo.attachAutocomplete(from);
+  if (to) HHGeo.attachAutocomplete(to);
+})();
+</script>
 <script>
 // "Continue with Google" on the board: a verified sign-in fills the poster's
 // name + contact email and remembers them on this device (localStorage) so
