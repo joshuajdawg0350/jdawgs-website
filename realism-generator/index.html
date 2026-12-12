@@ -102,6 +102,18 @@
         font-size: 15px; font-weight: 600; color: var(--ink);
         max-width: 560px; margin: 12px auto 2px; line-height: 1.45;
       }
+      .start-here {
+        border: 1px solid var(--line); border-left: 4px solid var(--blue);
+        background: var(--blue-dim); border-radius: 8px;
+        padding: 12px 14px; margin: 0 0 14px; line-height: 1.5;
+      }
+      .start-here .sh-title {
+        display: block; font-weight: 800; color: var(--blue);
+        letter-spacing: 0.05em; font-size: 13px; text-transform: uppercase; margin-bottom: 5px;
+      }
+      .start-here p { margin: 0 0 6px; font-size: 15.5px; color: var(--ink); }
+      .start-here .sh-road { margin: 0; font-size: 13.5px; color: var(--muted); }
+      .start-here .sh-road b { color: var(--ink); }
 
       /* ---------- Panels ---------- */
       .plate {
@@ -495,6 +507,13 @@
 
       <!-- ============ SIMPLE FRONT DOOR ============ -->
       <section class="plate" id="plateSimple" aria-label="Make a prompt">
+        <div class="start-here">
+          <span class="sh-title">Start here</span>
+          <p><b>Step 1:</b> Say what you want to make in the box below, in your own words.<br />
+          <b>Step 2:</b> Tap the kind of thing it is — Picture, Video, Writing, Ad or Post, Code, or Agent Prompt.<br />
+          <b>Step 3:</b> Tap <b>Make my prompts</b> — you get three ready-to-copy prompts, right here. That's the whole start: one box, no long form to fill in, no account.</p>
+          <p class="sh-road">This page is long, so here is what is further down, in order: <b>Keep Building</b> (grow your prompt round after round) · <b>Ready-Made Library</b> · <b>Prompt Tune-Up</b> · <b>Side by Side</b> · <b>Free vs. the full Master</b> · then the Master engines. You only need the box below to start.</p>
+        </div>
         <label class="simple-q" for="sGoal">What do you want to make?</label>
         <textarea id="sGoal" rows="2" autocomplete="off" placeholder="Say it in your own words — an ad for my shop, a photo of a cowboy at sunset, a game idea, instructions for an AI…"></textarea>
         <div class="s-chips" id="sChips" role="group" aria-label="What kind of thing is it">
