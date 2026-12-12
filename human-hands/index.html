@@ -50,7 +50,7 @@
         {
           "@type": "Question",
           "name": "Who are the workers?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Local people, 18 or older with a smartphone — that's the only requirement to sign up. Jobs are matched by tier: open tasks anyone can claim, skilled tasks for people with tools and experience, and licensed work where licenses are verified. Right now the founding roster is 14 of 100 workers, most in the Springfield, Missouri area, and it's growing. Jobs are matched as they come in. How jobs reach you: When a job posts that matches your tier and the work you signed up for, we email you a job alert with the full details of the job and the pay — everything except the exact address. The address is never in the alert. To take a job, reply YES to the alert — the first yes gets the job, and only then do we send you the exact address. By replying YES you agree to do the job as described and send the proof it asks for (a photo, where the job requires one). You keep 100% of the posted pay and 100% of any tips." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Local people, 18 or older with a smartphone — that's the only requirement to sign up. Jobs are matched by tier: open tasks anyone can claim, skilled tasks for people with tools and experience, and licensed work where licenses are verified. Right now the founding roster is 26 of 100 workers, most in the Springfield, Missouri area, and it's growing. Jobs are matched as they come in. How jobs reach you: When a job posts that matches your tier and the work you signed up for, we email you a job alert with the full details of the job and the pay — everything except the exact address. The address is never in the alert. To take a job, reply YES to the alert — the first yes gets the job, and only then do we send you the exact address. By replying YES you agree to do the job as described and send the proof it asks for (a photo, where the job requires one). You keep 100% of the posted pay and 100% of any tips." }
         },
         {
           "@type": "Question",
@@ -69,6 +69,8 @@
 </script>
 <script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="hh-geo.css">
 <link rel="icon" href="../assets/j-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/j-icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/j-icon-192.png">
@@ -267,7 +269,7 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
     <div class="hh-facts">
       <span><b>You set the price</b> — the worker keeps 100% of it, plus 100% of tips</span>
       <span><b>Flat 20% on top</b> — that's the whole cost. No subscription, no contract, no minimums. Urgency costs more elsewhere: one agent-to-human service charges a 20% fee at a 72-hour deadline, 30% at 24 hours, and 50% at 4 hours. Human Hands charges the same flat 20% on top at every deadline — urgent or not, the fee does not change.</span>
-      <span><b>14 of 100</b> founding workers signed up — 86 seats open</span>
+      <span><b>26 of 100</b> founding workers signed up — 74 seats open</span>
     </div>
   </div>
 </section>
@@ -386,7 +388,31 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
         <p class="lead" style="margin-top:.8rem">Human Hands is based in Springfield, MO — tasks are live here first, and we're now recruiting workers in Joplin and Branson as we expand across Missouri (Kansas City, St. Louis, Columbia, Jefferson City next).</p>
       </div>
       <div style="border:1px solid #3d3d3d;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(199,206,218,.15),0 12px 32px rgba(0,0,0,.45)">
-        <a href="https://www.openstreetmap.org/?mlat=37.2090&amp;mlon=-93.2923#map=8/37.2090/-93.2923" target="_blank" rel="noopener"><img src="map-sw-missouri.jpg" alt="Map of southwest Missouri — Springfield (pinned), Joplin and Branson" width="1100" height="689" style="display:block;width:100%;height:auto;border:0"></a>
+        <div class="hh-map-tools">
+          <form class="hh-search-row" id="hhMapSearchForm">
+            <input type="text" id="hhMapSearch" placeholder="Search any place in the United States — try &quot;Pizza Hut in Wichita Kansas&quot;" aria-label="Search for a place" autocomplete="off">
+            <button type="submit">Search</button>
+            <button type="button" class="hh-btn-ghost" id="hhMyLocBtn">My location</button>
+          </form>
+          <div class="hh-country-bar">
+            <span>Map &amp; search country: <b id="hhCountryName">United States</b></span>
+            <button type="button" id="hhCountryBtn">Switch country</button>
+          </div>
+        </div>
+        <div id="hhMap" role="application" aria-label="Live map"></div>
+        <div class="hh-results" id="hhMapResults" hidden></div>
+        <div class="hh-bot" id="hhBot">
+          <div class="hh-bot-head">
+            <b>Map fix bot — chat &amp; fixes, right here</b>
+            <span class="hh-bot-clock" id="hhBotClock" hidden></span>
+          </div>
+          <div class="hh-bot-msgs" id="hhBotMsgs" aria-live="polite"></div>
+          <div class="hh-bot-chips" id="hhBotChips"></div>
+          <form class="hh-bot-form" id="hhBotForm">
+            <input type="text" id="hhBotInput" placeholder="Tell me what's wrong, or ask me to find a place…" aria-label="Message the map fix bot" autocomplete="off">
+            <button type="submit">Send</button>
+          </form>
+        </div>
       </div>
       <p style="margin-top:.7rem;font-size:.85rem;color:var(--mut,#9fb0c6)">The pin marks Springfield, our home base. Joplin and Branson are recruiting areas — workers there join the founding roster now, and tasks open as they're posted. <a href="https://www.openstreetmap.org/?mlat=37.2090&amp;mlon=-93.2923#map=8/37.2090/-93.2923" target="_blank" rel="noopener">Open the live map →</a> · Map © OpenStreetMap contributors.</p>
       <div class="hero-actions" style="margin-top:1.1rem">
@@ -413,7 +439,7 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
         </details>
         <details>
           <summary>Who are the workers?</summary>
-          <p>Local people, 18 or older with a smartphone — that's the only requirement to sign up. Jobs are matched by tier: open tasks anyone can claim, skilled tasks for people with tools and experience, and licensed work where licenses are verified. Right now the founding roster is 14 of 100 workers, most in the Springfield, Missouri area, and it's growing. Jobs are matched as they come in.</p>
+          <p>Local people, 18 or older with a smartphone — that's the only requirement to sign up. Jobs are matched by tier: open tasks anyone can claim, skilled tasks for people with tools and experience, and licensed work where licenses are verified. Right now the founding roster is 26 of 100 workers, most in the Springfield, Missouri area, and it's growing. Jobs are matched as they come in.</p>
           <p>How jobs reach you: When a job posts that matches your tier and the work you signed up for, we email you a job alert with the full details of the job and the pay — everything except the exact address. The address is never in the alert. To take a job, reply YES to the alert — the first yes gets the job, and only then do we send you the exact address. By replying YES you agree to do the job as described and send the proof it asks for (a photo, where the job requires one). You keep 100% of the posted pay and 100% of any tips.</p>
         </details>
         <details>
@@ -452,6 +478,8 @@ body.hustle-face .hh-foot{background:#000; border-top-color:#242424}
     </div>
   </section>
 
+
+<p class="jd-guarantee" style="margin:10px 0;padding:10px 14px;border:1px solid #2f6db3;border-left:4px solid #c8102e;background:#000;color:#e8eef5;border-radius:8px;font-size:.95em;line-height:1.45"><strong>Our guarantee:</strong> If something&#8217;s wrong, we get a chance to fix it first &#8212; and if we can&#8217;t fix it, you get your money back automatically. You won&#8217;t have to ask.</p>
 </main>
 
 <footer class="hh-foot">
@@ -631,5 +659,8 @@ document.addEventListener('touchmove',function(e){if(!e.touches[0])return;
 if(s&&s.classList.contains('dragging')){e.preventDefault();return;}
 if(b&&e.target&&b.contains&&b.contains(e.target)&&b.scrollTop<=0&&e.touches[0].clientY>y)e.preventDefault();},{passive:false});})();
 </script>
+<script src="vendor/leaflet.js"></script>
+<script src="hh-geo.js"></script>
+<script src="hh-map.js"></script>
 </body>
 </html>
