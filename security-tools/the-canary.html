@@ -43,8 +43,8 @@
   <p><button id="genBtn" type="button">Generate a new decoy file</button></p>
   <div id="genOut"><p class="small">Nothing generated yet.</p></div>
   <p>
-    <button id="downloadBtn" type="button" class="secondary">Download credentials.txt</button>
-    <button id="copyTokenBtn" type="button" class="secondary">Copy tripwire token</button>
+    <button id="downloadBtn" type="button" class="secondary" hidden>Download credentials.txt</button>
+    <button id="copyTokenBtn" type="button" class="secondary" hidden>Copy tripwire token</button>
   </p>
   <p class="small">Keep your own private note of the token if you want to check by token later. The watch record in step 2 needs only the fingerprint.</p>
 </div>
@@ -234,6 +234,9 @@ document.getElementById("genBtn").addEventListener("click", function () {
     "<p class='small'>The decoy file below contains the token. The file itself looks ordinary on purpose — the explanation lives here on this page, not in the file.</p>" +
     "<pre>" + esc(current.decoy) + "</pre>";
   document.getElementById("fp").value = current.fingerprint;
+  // Download/Copy stay hidden until a token actually exists to download/copy.
+  document.getElementById("downloadBtn").hidden = false;
+  document.getElementById("copyTokenBtn").hidden = false;
 });
 document.getElementById("downloadBtn").addEventListener("click", function () {
   if (!current) { alert("Generate a decoy first."); return; }
