@@ -170,6 +170,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
 .ts-foot .f-guar strong{color:#e8eef5}
 .ts-foot nav{display:flex;gap:1rem;flex-wrap:wrap}
 .ts-foot nav a{font-size:.78rem;font-weight:600}
+.ts-cart-row{display:flex;justify-content:center;padding:.35rem 1rem .65rem}
 /* ---------- the one-screen lock: desktop sizes ---------- */
 @media (min-width:1280px) and (min-height:800px){
   body.ts{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
@@ -242,7 +243,6 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
       <span class="sb-title">Software <span>Shop</span></span>
       <span class="sb-guar"><strong>Our guarantee:</strong> If we can&#8217;t fix it, we will refund you. · Every price one-time — no subscriptions.</span>
       <nav class="sb-menu" aria-label="Shop menu"><a href="https://the-hydrant.vercel.app">The Hydrant</a></nav>
-      <span id="jd-cart-slot"></span>
     </div>
 
     <div class="dash">
@@ -306,7 +306,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
       </div>
 
       <!-- ======= SECURITY LINE ======= -->
-      <section class="panel sec" aria-label="Defensive security line">
+      <section class="panel sec" id="security-tools" aria-label="Defensive security line">
         <div class="p-head">
           <h2>Defensive Security Line — Ten Tools That Keep Hackers Out</h2>
           <span class="p-note">Run in your browser · nothing phones home · proof shows hits and misses</span>
@@ -617,6 +617,7 @@ body.ts .btn-ghost:hover{background:#000;color:#39c2ff;border-color:#39c2ff}
     </nav>
     <p>Also ours: <a href="https://digitaldollarstore.org">Digital Dollar Store</a></p>
   </div>
+  <div class="ts-cart-row"><span id="jd-cart-slot"></span></div>
 </footer>
 <script src="assets/site.js" defer></script>
 <script src="assets/jd-cart.js" defer></script>
