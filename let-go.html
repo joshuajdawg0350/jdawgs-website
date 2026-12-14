@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let Go — One Email That Makes Them Delete Your Information — J-Dawgs Industries LLC</title>
+<style>
+  body { background:#000; color:#fff; font-family: Georgia, 'Times New Roman', serif; margin:0; padding:24px 18px 60px; line-height:1.55; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 2rem; line-height:1.2; margin: 0 0 6px; }
+  .sub { color:#9db8dd; margin: 0 0 24px; font-size: 1rem; }
+  h2 { color:#6ea8ff; font-size:1.2rem; margin: 30px 0 8px; }
+  p { margin: 0 0 12px; }
+  a { color:#6ea8ff; }
+  .back { display:inline-block; margin-bottom: 18px; font-size:.95rem; }
+  .bigline { font-size: 1.2rem; font-weight: bold; border:1px solid #6ea8ff; padding: 14px 16px; margin: 0 0 22px; }
+  .wall { border:1px solid #333; padding: 14px 16px; margin: 0 0 26px; }
+  .wall h2 { margin-top: 0; }
+  label { display:block; margin: 16px 0 6px; font-weight: bold; }
+  select, input[type="text"], textarea { width:100%; box-sizing:border-box; background:#111; color:#fff; border:1px solid #555; padding:12px; font-size:1rem; font-family: inherit; }
+  textarea { min-height: 90px; }
+  .btn { display:block; width:100%; box-sizing:border-box; text-align:center; background:#12283f; color:#fff; border:1px solid #6ea8ff; padding:14px 16px; font-size:1.05rem; font-family: inherit; cursor:pointer; margin: 12px 0; text-decoration:none; }
+  .btn.primary { background:#6ea8ff; color:#000; font-weight:bold; }
+  .btn:active { opacity:.85; }
+  #letterPreview, #petitionPreview { white-space: pre-wrap; word-wrap: break-word; background:#0a0a0a; border:1px solid #333; padding:16px; font-size:.92rem; line-height:1.5; }
+  .radio { display:block; margin: 8px 0; font-weight: normal; }
+  input[type="date"], input[type="number"] { width:100%; box-sizing:border-box; background:#111; color:#fff; border:1px solid #555; padding:12px; font-size:1rem; font-family: inherit; }
+  .integrity { border:1px solid #333; padding: 12px 16px; margin: 14px 0; font-size:.92rem; word-wrap: break-word; }
+  .integrity .hash { font-family: 'Courier New', monospace; font-size:.82rem; }
+  .note { color:#9db8dd; font-size:.92rem; }
+  .err { color:#ff9d9d; font-weight:bold; }
+  .ok { color:#9dddaa; font-weight:bold; }
+  .foot { margin-top: 44px; border-top: 1px solid #333; padding-top: 14px; color:#9db8dd; font-size: .92rem; }
+  .small-sec { border-top: 1px solid #333; margin-top: 34px; padding-top: 6px; }
+  /* ---------- print: only the document ---------- */
+  #printDoc, #printPetition { display: none; }
+  @media print {
+    body { background:#fff; padding:0; }
+    .ui { display: none !important; }
+    body.print-notice #printDoc, body.print-petition #printPetition { display: block; color:#000; background:#fff; font-family: Georgia, 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; }
+    .printdoc p { margin: 0 0 12pt; }
+    .printdoc .keep { page-break-inside: avoid; }
+    .printdoc .integrity { border:none; border-top: 1px solid #000; margin-top: 18pt; padding-top: 10pt; font-size: 10pt; }
+    .printdoc .integrity .hash { font-family: 'Courier New', monospace; font-size: 9pt; }
+    .printdoc .guide { page-break-before: always; }
+    .printdoc .guide h2 { color:#000; font-size: 14pt; }
+  }
+  @page { margin: 0.75in; }
+</style>
+</head>
+<body>
+<div class="wrap ui">
+<a class="back" href="https://jdawgsindustries.com/">&larr; Back to J-Dawgs Industries LLC</a>
+<h1>Let Go</h1>
+<p style="font-size:1.3rem; font-weight:bold; margin:0 0 6px;">One button. One app. Nightmare over.</p>
+<p class="sub">One email that makes a company delete your information. Free for everybody, from J-Dawgs Industries LLC.</p>
+
+<p>You tell us who's got your information. This page builds one email, written so plain a robot can't get it wrong. The email says: <em>You don't have my permission anymore. Find everything you have on me. Delete it. Write back within 30 days and say it's done.</em> If they answer with a form to fill out or a link to click, that's not an answer — that's a <strong>NO</strong>, and the no goes on the public record with their name and the date on it.</p>
+
+<p class="bigline">No sign-up. No subscription. No cost. Download it and it's yours.</p>
+
+<button class="btn primary" id="dlToolTop" type="button">Download this tool — free</button>
+<p class="note">The download is this whole tool as one file. Save it, keep it, run it from your own computer — it works offline, forever. No account, no strings.</p>
+
+<div class="wall">
+<h2>The wall around you</h2>
+<p>This page collects nothing, stores nothing, and sends nothing itself. The letter is built in your browser, on your device, and it leaves from <strong>your</strong> email — so there is nothing of yours here for anyone to hold. No analytics. No trackers. Nothing to sign up for, because there is nothing to sign up <em>to</em>.</p>
+</div>
+
+<p class="note">This is a free template for a notice you send yourself. It is not legal advice and J-Dawgs Industries LLC is not your lawyer.</p>
+
+<h2>Step 1 — Who's got your information?</h2>
+<label for="company">Pick the company</label>
+<select id="company"></select>
+<div id="customCo" style="display:none">
+  <label for="customName">Company name</label>
+  <input type="text" id="customName" autocomplete="off" placeholder="The company's name">
+  <label for="customEmail">Their privacy / contact email</label>
+  <input type="text" id="customEmail" autocomplete="off" placeholder="privacy@company.com">
+  <p class="note">Find it in the company's own privacy policy — look for the email they publish for privacy or data requests.</p>
+</div>
+
+<h2>Who are you?</h2>
+<p class="note">Only this. No account, no password, no ID, no date of birth — here or in the letter.</p>
+<label for="senderName">Your full name</label>
+<input type="text" id="senderName" autocomplete="name" placeholder="Your full name">
+<label for="senderCity">Your city</label>
+<input type="text" id="senderCity" autocomplete="address-level2" placeholder="Your city">
+<label for="senderState">Your state</label>
+<select id="senderState"></select>
+
+<h2>Your notice</h2>
+<button class="btn primary" id="buildBtn" type="button">Build my notice</button>
+<p class="err" id="formErr" style="display:none"></p>
+<div id="letterArea" style="display:none">
+  <p class="note">Read every word before you send it. This is the exact text — the same text that prints, downloads, and gets hashed below.</p>
+  <div id="letterPreview"></div>
+  <div class="integrity" id="integrityBox">
+    Prepared: <span id="prepWhen">—</span><br>
+    Response deadline: <span id="prepDeadline">—</span><br>
+    Document SHA-256: <span class="hash" id="prepHash">computing…</span><br>
+    <span class="note">Keep this copy with your proof of sending. The hash proves this is the exact text.</span>
+  </div>
+  <a class="btn primary" id="sendBtn" href="#">Send from my email</a>
+  <p class="note">This opens your own email app with the notice addressed and written. You press send there — it goes out under your name, from your mailbox. If your email app cuts the letter off (some do, on long messages), use Copy or Download below and paste it in instead.</p>
+  <button class="btn" id="copyBtn" type="button">Copy the letter</button>
+  <button class="btn" id="dlLetterBtn" type="button">Download the letter (.txt)</button>
+  <button class="btn" id="printBtn" type="button">Print this notice</button>
+  <p class="ok" id="copyOk" style="display:none">Copied — the full letter is on your clipboard.</p>
+</div>
+
+<div class="small-sec">
+<h2>STEP 2 — IF THEY SAID NO, OR SAID NOTHING</h2>
+<p>If the company refused, bounced you to a form, or never answered by the deadline, the record you just made is a court case. This builds a small-claims petition from the same facts — your name, city, state, and the company carry over from Step 1. You fill in what happened, print it, and file it yourself.</p>
+<p class="note">This is a free template, not legal advice and not a lawyer. Courts differ by state and county — the clerk's official form controls if your court has one.</p>
+<label for="sentDate">The date you sent the notice</label>
+<input type="date" id="sentDate">
+<label>What did the company do?</label>
+<label class="radio"><input type="radio" name="respType" value="refused"> Refused in writing</label>
+<label class="radio"><input type="radio" name="respType" value="bounced"> Bounced me to a form, portal, link, or phone call</label>
+<label class="radio"><input type="radio" name="respType" value="silent"> Never answered by the deadline</label>
+<label for="hoursSpent">Hours you spent on this (building, sending, following up)</label>
+<input type="number" id="hoursSpent" min="0" step="any" placeholder="e.g. 10">
+<label for="hourlyValue">What one of your hours is worth ($)</label>
+<input type="number" id="hourlyValue" min="0" step="any" placeholder="e.g. 50">
+<label for="oopCosts">Out-of-pocket costs ($ — mailing, printing, anything you paid)</label>
+<input type="number" id="oopCosts" min="0" step="any" value="0">
+<button class="btn primary" id="buildPetitionBtn" type="button">Build my petition</button>
+<p class="err" id="petitionErr" style="display:none"></p>
+<div id="petitionArea" style="display:none">
+  <p class="note">Read every word. The damages are your numbers only — nothing is added, nothing is invented. The filing guide prints after the petition; it is not part of the petition and not part of the hash.</p>
+  <div id="petitionPreview"></div>
+  <div class="integrity" id="petitionIntegrity">
+    Prepared: <span id="petPrepWhen">—</span><br>
+    Document SHA-256: <span class="hash" id="petHash">computing…</span><br>
+    <span class="note">Keep this copy with your proof of sending. The hash proves this is the exact text.</span>
+  </div>
+  <button class="btn" id="copyPetitionBtn" type="button">Copy the petition</button>
+  <button class="btn" id="dlPetitionBtn" type="button">Download the petition (.txt)</button>
+  <button class="btn primary" id="printPetitionBtn" type="button">Print the petition + filing guide</button>
+  <p class="ok" id="copyPetitionOk" style="display:none">Copied — the full petition is on your clipboard.</p>
+</div>
+</div>
+
+<div class="small-sec">
+<h2>Need something else built?</h2>
+<p>Tell us what tool you wish existed. If we can build it, we will — free, same as this one.</p>
+<textarea id="suggestText" placeholder="The tool I wish existed is…"></textarea>
+<button class="btn" id="suggestBtn" type="button">Send the suggestion</button>
+<p class="note">This opens your own email — the suggestion travels from your mailbox, same as the notice. This site stores nothing.</p>
+</div>
+
+<div class="small-sec">
+<h2>Thank-you &amp; the tip jar</h2>
+<p>No charge, ever. If this tool helped you, a thank-you is plenty:</p>
+<a class="btn" href="mailto:press@jdawgsindustries.com?subject=Thank%20you">Say thanks</a>
+<p><strong>Tip jar</strong> — the tool is free either way. Tips are voluntary and never required.</p>
+<a class="btn" href="https://cash.app/$jjdawg0350" target="_blank" rel="noopener">Leave a tip</a>
+</div>
+
+<p class="foot">Free for everybody. Built by J-Dawgs Industries LLC.<br>
+These are the terms this tool lives under: <a href="https://jdawgsindustries.com/my-terms.html">My Terms — Joshua Dawson, J-Dawgs Industries LLC</a>.</p>
+</div>
+
+<div id="printDoc" class="printdoc"></div>
+<div id="printPetition" class="printdoc"></div>
+
+<script>
+var TOOL_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+var COMPANIES = [
+  { name: "Whitepages", email: "privacyrequest@whitepages.com" },
+  { name: "Spokeo", email: "privacy@spokeo.com" },
+  { name: "BeenVerified", email: "privacy@beenverified.com" },
+  { name: "ThatsThem", email: "optout@thatsthem.com" },
+  { name: "PeopleConnect (TruthFinder, Instant Checkmate, Intelius, US Search)", letterName: "PeopleConnect -- TruthFinder, Instant Checkmate, Intelius, and US Search", email: "privacy@peopleconnect.us" },
+  { name: "Intelius (incl. ZabaSearch and Addresses.com)", letterName: "Intelius, including ZabaSearch and Addresses.com", email: "privacy@intelius.com" },
+  { name: "MyLife", email: "privacy@mylife.com" },
+  { name: "PeopleSmart", email: "privacy@peoplesmart.com" },
+  { name: "PeopleLooker", email: "privacy@peoplelooker.com" },
+  { name: "NeighborWho", email: "privacy@neighborwho.com" },
+  { name: "Ownerly", email: "privacy@ownerly.com" },
+  { name: "Classmates", email: "privacy@classmates.com" },
+  { name: "LexisNexis Risk Solutions", email: "privacy.information.mgr@lexisnexis.com" },
+  { name: "Acxiom", email: "AskPrivacy@acxiom.com" },
+  { name: "Epsilon", email: "privacy@epsilon.com" },
+  { name: "Oracle (Data Cloud)", letterName: "Oracle, including the former Oracle Data Cloud", email: "privacy_ww@oracle.com" },
+  { name: "AnyWho (a Spokeo company)", email: "privacy@spokeo.com" },
+  { name: "FastPeopleSearch", email: "support@fastpeoplesearch.com" },
+  { name: "Radaris", email: "customer-service@radaris.com" },
+  { name: "USPhonebook", email: "support@usphonebook.com" },
+  { name: "TruePeopleSearch", email: "support@truepeoplesearch.com" },
+  { name: "Nuwber", email: "support@nuwber.com" },
+  { name: "CocoFinder", email: "support@cocofinder.com" },
+  { name: "SearchPeopleFree", email: "support@searchpeoplefree.com" },
+  { name: "FamilyTreeNow", email: "support@familytreenow.com" },
+  { name: "AdvancedBackgroundChecks", email: "support@advancedbackgroundchecks.com" },
+  { name: "FastBackgroundCheck", email: "support@fastbackgroundcheck.com" },
+  { name: "TruePeopleSearch.net", email: "support@truepeoplesearch.net" }
+];
+
+var STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
+
+var current = null; // { letter, subject, toEmail, preparedStr, deadlineStr, hash }
+
+function el(id){ return document.getElementById(id); }
+function longDate(d){ return d.toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' }); }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function init(){
+  var sel = el('company');
+  var o0 = document.createElement('option');
+  o0.value = ''; o0.textContent = '— pick a company —';
+  sel.appendChild(o0);
+  COMPANIES.forEach(function(c, i){
+    var o = document.createElement('option');
+    o.value = String(i); o.textContent = c.name + ' — ' + c.email;
+    sel.appendChild(o);
+  });
+  var oo = document.createElement('option');
+  oo.value = 'other'; oo.textContent = 'Another company (type it in)';
+  sel.appendChild(oo);
+  sel.addEventListener('change', function(){
+    el('customCo').style.display = (sel.value === 'other') ? 'block' : 'none';
+  });
+
+  var st = el('senderState');
+  var so = document.createElement('option');
+  so.value = ''; so.textContent = '— pick your state —';
+  st.appendChild(so);
+  STATES.forEach(function(s){
+    var o = document.createElement('option');
+    o.value = s; o.textContent = s;
+    st.appendChild(o);
+  });
+
+  el('buildBtn').addEventListener('click', build);
+  el('copyBtn').addEventListener('click', copyLetter);
+  el('dlLetterBtn').addEventListener('click', downloadLetter);
+  el('printBtn').addEventListener('click', function(){ if (ensureBuilt()) { document.body.className = 'print-notice'; window.print(); } });
+  el('buildPetitionBtn').addEventListener('click', buildPetition);
+  el('copyPetitionBtn').addEventListener('click', copyPetition);
+  el('dlPetitionBtn').addEventListener('click', downloadPetition);
+  el('printPetitionBtn').addEventListener('click', function(){ if (petitionCurrent) { document.body.className = 'print-petition'; window.print(); } });
+  el('dlToolTop').addEventListener('click', downloadTool);
+  el('suggestBtn').addEventListener('click', sendSuggestion);
+}
+
+function pickCompany(){
+  var v = el('company').value;
+  if (v === 'other') {
+    var n = el('customName').value.trim();
+    var e = el('customEmail').value.trim();
+    if (!n || !e || e.indexOf('@') < 0) return null;
+    return { name: n, letterName: n, email: e };
+  }
+  if (v === '') return null;
+  var c = COMPANIES[parseInt(v, 10)];
+  return { name: c.name, letterName: c.letterName || c.name, email: c.email };
+}
+
+function buildText(name, city, state, co, today, deadline){
+  var T = longDate(today), D = longDate(deadline);
+  var stateLaw;
+  if (state === 'Missouri') {
+    stateLaw = "Where I live: I am in Missouri. Missouri's Merchandising Practices Act, Mo. Rev. Stat. Sections 407.020 and 407.025, makes deceptive and unfair trade practices unlawful; the Missouri Attorney General enforces that law, and Section 407.025 gives me a private action for my losses.";
+  } else {
+    stateLaw = "Where I live: I am in " + state + ". " + state + "'s consumer protection law makes deceptive and unfair trade practices unlawful, and the " + state + " Attorney General enforces that law.";
+  }
+  var lines = [
+    name,
+    city + ", " + state,
+    "",
+    T,
+    "",
+    "TO: " + co.letterName + " (" + co.email + ")",
+    "RE: Notice of revocation and demand for deletion -- " + name + " -- written confirmation due by " + D,
+    "",
+    co.letterName + " --",
+    "",
+    "My name is " + name + ". I live in " + city + ", " + state + ". You hold and sell personal information about me, and I am writing to take back any permission you may claim and to demand deletion.",
+    "",
+    "This letter is a notice, not a request form. I do exactly two things in it: I identify myself, once, and I revoke your permission. Everything after that -- finding every record, deleting it, suppressing it, and chasing the buyers you sold it to -- is your work, not mine. You built the database. You can search it.",
+    "",
+    "My identifiers, as you hold them:",
+    "Name: " + name,
+    "City and state: " + city + ", " + state,
+    "This letter is sent from my own email address. That is the authentication.",
+    "",
+    "I never sold you this information. I never gave you permission to have it, to sell it, or to share it.",
+    "",
+    "You have no permission to hold, sell, or share my information. That permission is revoked, permanently, as of this notice.",
+    "",
+    "This demand stands on its own, before any law is reached: you hold my information without my consent, and you are now on notice, in writing, with a date on it. I am not asking you to change any public record -- the courthouse keeps what the courthouse keeps. I am telling you to stop selling and publishing your copy of it.",
+    "",
+    "Finding the records is your job. This demand covers every record that matches the identifiers above -- every name variant, address, phone number, and email -- in every system you run: your websites, your sister sites and other brands, your cached pages and search products, and your files. I will not hunt down listing URLs for you, and I will not enumerate my records one by one. If you are not the team that handles deletion, forward this notice to the team that does -- forwarding it is your job too.",
+    "",
+    "Here is what I demand, all of it:",
+    "",
+    "1. Delete every piece of personal information you hold about me -- name, addresses, phone numbers, email addresses, relatives, associates, and anything attached to them.",
+    "2. Suppress every listing and profile of me, on every site and brand you operate, permanently -- including any listing that reappears when you refresh your data from your suppliers. A deletion that washes back in with the next data load is not a deletion.",
+    "3. Stop all sale, sharing, and disclosure of my information, to anyone, for any reason, from the date of this letter forward.",
+    "4. Tell your buyers and processors to delete it too. Every company, service provider, contractor, and downstream recipient you sold or shared my information with gets this same deletion instruction from you, and you confirm to me that you transmitted it. Your chain, your cleanup.",
+    "5. Confirm completion in writing by " + D + " -- to this email address -- stating what was found, what was deleted, what was suppressed, and who was instructed to delete.",
+    "",
+    "This notice is plain text and machine-readable. Run it through your systems, your AI, or your staff, as you choose -- the obligation is yours either way.",
+    "",
+    "One record you may keep: the minimum suppression record -- my identifiers on a do-not-sell list, used for nothing except keeping me deleted, and never sold, shared, or used for anything else. That is the only record I authorize. If a specific law requires you to keep a specific record, name the law and the record in your confirmation. A general claim of \"legal reasons\" is not an answer.",
+    "",
+    "What counts as an answer -- and what counts as a refusal. I will not upload a government ID. I will not create an account. I will not complete a phone-verification ritual. I will not fill out your form, and I will not click a confirmation link. A regulator has already fined a company in part for demanding excessive identification and verification from people exercising their privacy rights (California Privacy Protection Agency v. American Honda, March 12, 2025). Do not repeat that conduct here.",
+    "",
+    "So: any reply that sends me to a web form, a portal, an account creation, a phone call, a link to click, an ID upload, or a one-listing-at-a-time process is not an answer. It is a non-response, and I will log it and report it as a refusal. The only replies I accept are: (1) written confirmation stating what was found and deleted, as demanded above; or (2) a specific lawful reason for keeping a specific record, naming the law and the record. Reply to this email -- do not open a new channel. If you claim you cannot match this notice to a record, say so in writing and name the identifier you say is missing.",
+    "",
+    "SILENCE IS A NO. If no written confirmation arrives by " + D + ", the absence of an answer is itself recorded as a refusal -- dated, published, and reported with the rest of the record. There is no neutral outcome.",
+    "",
+    "\"WE DIDN'T GET IT\" IS NOT AN OUT. This notice is sent to the address you yourself publish for privacy and data-rights demands. Delivery to that address is recorded on my side (sent record and full headers preserved). What happens inside your company after delivery -- routing, ticketing, staffing -- is your responsibility. A claim of non-receipt does not extend the deadline, does not excuse silence, and will be answered with the delivery record.",
+    "",
+    "Why this is not a request you can file and forget:",
+    "",
+    "- You already run this exact machinery for other people. California law gives its residents the right to have their personal information deleted (Civil Code Section 1798.105 -- which also requires you to direct your service providers and the third parties you sold or shared the data with to delete it) and the right to direct you not to sell or share it (Section 1798.120). Colorado (Rev. Stat. Section 6-1-1306(1)(a) and (1)(d)), Connecticut (Gen. Stat. Section 42-518(a)(3) and (a)(5)), and Virginia (Code Section 59.1-577(A)(3) and (A)(5)) give their residents the same rights. Your systems already honor deletion. I am demanding the same deletion, and a refusal to extend to me what you already do for them becomes part of the record.",
+    "- " + stateLaw + " Trading in a person's information behind his back -- and burying that trade behind forms, accounts, and ID demands when he tells you to stop -- is the practice I will describe, with this letter attached, in a complaint to the " + state + " Attorney General.",
+    "- Section 5 of the Federal Trade Commission Act, 15 U.S.C. Section 45, declares unfair or deceptive acts or practices in or affecting commerce unlawful. I will file a report with the Federal Trade Commission.",
+    "- If any report you sell about me is used, or can be expected to be used, to decide my eligibility for credit, insurance, employment, or housing, that report is a \"consumer report\" under the Fair Credit Reporting Act, 15 U.S.C. Section 1681a(d), and you are acting as a consumer reporting agency under Section 1681a(f), with the duties and liability that status carries. If that is your business, say so in your confirmation and identify the file you hold on me.",
+    "",
+    "The deadline and what follows it:",
+    "",
+    "- " + D + " (30 days from " + T + "): written confirmation due, as above. If you need longer, write back before the deadline and say when -- a reply asking for time stops this ladder. Silence is the one answer I treat as refusal.",
+    "- Day 31: if I have no confirmation, you get one second notice, marked FINAL.",
+    "- Day 45: if I still have no confirmation, I file the complaints named above -- the " + state + " Attorney General and the Federal Trade Commission -- with this letter and your non-response attached. Your refusal or your silence, with dates, is also published on a public record page that names the companies that were told and did not let go.",
+    "",
+    "I am not threatening anything I am not prepared to do.",
+    "",
+    "Let go of my information.",
+    "",
+    name,
+    city + ", " + state,
+    "Sent: " + T
+  ];
+  return lines.join("\n");
+}
+
+function renderPrintDoc(letter, meta){
+  var blocks = letter.split("\n\n");
+  var html = "";
+  blocks.forEach(function(b, i){
+    var inner = esc(b).replace(/\n/g, "<br>");
+    if (i === blocks.length - 1) {
+      html += '<div class="keep"><p>' + inner + '</p>' +
+        '<div class="integrity">Prepared: ' + esc(meta.preparedStr) + '<br>' +
+        'Response deadline: ' + esc(meta.deadlineStr) + '<br>' +
+        'Document SHA-256: <span class="hash">' + esc(meta.hash || 'computing...') + '</span><br>' +
+        'Keep this copy with your proof of sending. The hash proves this is the exact text.</div></div>';
+    } else {
+      html += '<p>' + inner + '</p>';
+    }
+  });
+  el('printDoc').innerHTML = html;
+}
+
+function build(){
+  var err = el('formErr');
+  var name = el('senderName').value.trim();
+  var city = el('senderCity').value.trim();
+  var state = el('senderState').value;
+  var co = pickCompany();
+  if (!name || !city || !state || !co) {
+    err.textContent = "Fill in your name, your city, your state, and pick a company (with its privacy email, if you typed one in). That's all it needs.";
+    err.style.display = 'block';
+    return false;
+  }
+  err.style.display = 'none';
+  var now = new Date();
+  var dl = new Date(now.getTime());
+  dl.setDate(dl.getDate() + 30);
+  var letter = buildText(name, city, state, co, now, dl);
+  var subject = "NOTICE OF REVOCATION AND DEMAND FOR DELETION \u2014 " + name + " \u2014 Action Required";
+  var preparedStr = now.toLocaleString('en-US', { month:'long', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit', second:'2-digit', timeZoneName:'short' });
+  current = { letter: letter, subject: subject, toEmail: co.email, preparedStr: preparedStr, deadlineStr: longDate(dl), hash: null };
+  el('letterPreview').textContent = letter;
+  el('prepWhen').textContent = preparedStr;
+  el('prepDeadline').textContent = current.deadlineStr;
+  el('prepHash').textContent = 'computing...';
+  el('sendBtn').href = 'mailto:' + co.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(letter);
+  el('letterArea').style.display = 'block';
+  el('copyOk').style.display = 'none';
+  renderPrintDoc(letter, current);
+  if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(letter)).then(function(buf){
+      var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+      if (current && current.letter === letter) {
+        current.hash = hex;
+        el('prepHash').textContent = hex;
+        renderPrintDoc(letter, current);
+      }
+    });
+  } else {
+    el('prepHash').textContent = 'not available in this browser -- open this file in a current browser to generate the hash';
+  }
+  return true;
+}
+
+function ensureBuilt(){ return current ? true : build(); }
+
+function copyLetter(){
+  if (!ensureBuilt()) return;
+  var done = function(){ el('copyOk').style.display = 'block'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(current.letter).then(done, function(){ fallbackCopy(done); });
+  } else { fallbackCopy(done); }
+}
+function fallbackCopy(done){
+  var ta = document.createElement('textarea');
+  ta.value = current.letter;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+  done();
+}
+
+function download(filename, text, type){
+  var blob = new Blob([text], { type: type });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+}
+
+function downloadLetter(){
+  if (!ensureBuilt()) return;
+  var header = "Prepared: " + current.preparedStr + "\n" +
+    "Response deadline: " + current.deadlineStr + "\n" +
+    "Document SHA-256: " + (current.hash || 'not available in this browser') + "\n" +
+    "Keep this copy with your proof of sending. The hash proves this is the exact text.\n" +
+    "------------------------------------------------------------\n\n";
+  download('deletion-notice.txt', header + current.letter, 'text/plain');
+}
+
+function downloadTool(){
+  download('let-go.html', TOOL_SOURCE, 'text/html');
+}
+
+/* ---------------- STEP 2: the petition ---------------- */
+
+var LEGAL = {
+  "Whitepages": "Whitepages",
+  "Spokeo": "Spokeo, Inc.",
+  "BeenVerified": "The Lifetime Value Co. d/b/a BeenVerified",
+  "ThatsThem": "Spokeo, Inc. d/b/a ThatsThem",
+  "PeopleConnect (TruthFinder, Instant Checkmate, Intelius, US Search)": "PeopleConnect",
+  "Intelius (incl. ZabaSearch and Addresses.com)": "Intelius, LLC",
+  "MyLife": "MyLife.com, Inc.",
+  "PeopleSmart": "The Lifetime Value Co. d/b/a PeopleSmart",
+  "PeopleLooker": "PeopleLooker LLC",
+  "NeighborWho": "NeighborWho LLC",
+  "Ownerly": "Ownerly, LLC",
+  "Classmates": "Classmates",
+  "LexisNexis Risk Solutions": "LexisNexis Risk Solutions",
+  "Acxiom": "Acxiom LLC",
+  "Epsilon": "Epsilon Data Management, LLC",
+  "Oracle (Data Cloud)": "Oracle America, Inc.",
+  "AnyWho (a Spokeo company)": "Spokeo, Inc. d/b/a AnyWho",
+  "FastPeopleSearch": "Mississippi Tornado Alley, LLC d/b/a FastPeopleSearch",
+  "Radaris": "Radaris",
+  "USPhonebook": "Mississippi Tornado Alley, LLC d/b/a USPhonebook",
+  "TruePeopleSearch": "Free Data Services, LLC d/b/a TruePeopleSearch",
+  "Nuwber": "Nuwber, Inc.",
+  "CocoFinder": "CocoFinder",
+  "SearchPeopleFree": "Mississippi Tornado Alley, LLC d/b/a SearchPeopleFree",
+  "FamilyTreeNow": "Family Tree Now, LLC",
+  "AdvancedBackgroundChecks": "Mississippi Tornado Alley, LLC d/b/a AdvancedBackgroundChecks",
+  "FastBackgroundCheck": "Mississippi Tornado Alley, LLC d/b/a FastBackgroundCheck",
+  "TruePeopleSearch.net": "TruePeopleSearch.net"
+};
+
+var petitionCurrent = null; // { text, preparedStr, hash }
+
+function money(n){ return "$" + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function numStr(n){ return String(parseFloat(n.toFixed(4))); }
+
+function sha256Hex(text, cb){
+  if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function(buf){
+      cb(Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join(''));
+    });
+  } else { cb(null); }
+}
+
+function buildPetitionText(name, city, state, co, legal, sentD, respType, hours, rate, oop){
+  var dl = new Date(sentD.getTime()); dl.setDate(dl.getDate() + 30);
+  var S = longDate(sentD), D = longDate(dl), T = longDate(new Date());
+  var timeVal = hours * rate;
+  var total = timeVal + oop;
+  var resp;
+  if (respType === 'refused') {
+    resp = "The defendant answered in writing and refused to delete my information.";
+  } else if (respType === 'bounced') {
+    resp = "The defendant answered by directing me to a web form, a portal, a link, or a phone call instead of deleting my information. My notice stated in advance that such a reply is a non-response and a refusal, and I state it again here.";
+  } else {
+    resp = "The defendant never answered. The deadline passed in silence. My notice stated in advance that silence by the deadline is a refusal, and I state it again here.";
+  }
+  var claim;
+  if (state === 'Missouri') {
+    claim = "the Missouri Merchandising Practices Act, Mo. Rev. Stat. Sections 407.020 and 407.025";
+  } else {
+    claim = state + "'s consumer protection law, or the equivalent consumer-protection statute of " + state + ", which makes deceptive and unfair trade practices unlawful";
+  }
+  var lines = [
+    "IN THE SMALL CLAIMS COURT OF ____________ COUNTY, " + state.toUpperCase(),
+    "",
+    name + ", Plaintiff,",
+    "v.",
+    legal + ", Defendant.",
+    "",
+    "PETITION -- SMALL CLAIMS",
+    "(Template prepared by the plaintiff. Not legal advice.)",
+    "",
+    "STATEMENT OF FACTS",
+    "",
+    "1. I am " + name + ", of " + city + ", " + state + ". The defendant, " + legal + ", holds and sells personal information about me.",
+    "",
+    "2. On " + S + ", I sent the defendant a written notice by email to " + co.email + " -- the address the defendant itself publishes for privacy and data-rights demands. In that notice I identified myself, and I revoked, permanently, any permission to hold, sell, or share my information. The notice said, in these words: \"You have no permission to hold, sell, or share my information. That permission is revoked, permanently, as of this notice.\" I demanded deletion of every record the defendant holds about me, and written confirmation within 30 days.",
+    "",
+    "3. The deadline for written confirmation was " + D + " (30 days after the notice).",
+    "",
+    "4. " + resp,
+    "",
+    "5. The defendant continues to hold my personal information after my written revocation of consent.",
+    "",
+    "CLAIM",
+    "",
+    "6. The defendant's conduct -- taking and holding my personal information, continuing to hold and use it after I revoked consent in writing, and refusing to delete it -- is a violation of " + claim + ", and is an unlawful retention and use of personal information after revocation of consent.",
+    "",
+    "DAMAGES",
+    "",
+    "7. My actual damages, from my own records and my own numbers:",
+    "Time spent on this -- building, sending, and following up on my deletion demand, and dealing with the defendant's refusal: " + numStr(hours) + " hours at " + money(rate) + " per hour = " + money(timeVal) + ".",
+    "Out-of-pocket costs: " + money(oop) + ".",
+    "Total actual damages: " + money(total) + ".",
+    "",
+    "8. " + state + " law may allow multiplied damages, penalties, and attorney's fees in a case like this. Whether it does, and how much, is for the court to decide. I do not invent that number here.",
+    "",
+    "WHEREFORE, I ask the court for judgment against the defendant for my actual damages of " + money(total) + ", plus such multiplied damages, penalties, and fees as the law allows, plus the costs of this action, and an order that the defendant delete my personal information and confirm the deletion in writing.",
+    "",
+    name,
+    city + ", " + state,
+    "Date: " + T
+  ];
+  return lines.join("\n");
+}
+
+var FILING_GUIDE = [
+  "FILING GUIDE -- NOT PART OF THE PETITION",
+  "",
+  "1. Print two copies -- one for the court, one for you. Keep your printed notice, its hash page, and your proof of sending with your copy.",
+  "2. Take the petition to your county courthouse and ask for the small-claims court. Every state has one. Ask the clerk for their official form too -- this template prepares you and gives you the words; if your court requires its own form, copy your facts onto it.",
+  "3. If you cannot afford the filing fee, ask the clerk for the fee-waiver form. Courts have them. Asking costs nothing.",
+  "4. The court will ask where to serve the company. The company is served at its registered agent. Your Secretary of State's free business search (on its website) shows the registered agent and address for the company -- look it up and write it down for the clerk.",
+  "5. Bring to the hearing: your printed notice, the page with its SHA-256 hash, your proof of sending (the sent email), and anything the company sent back -- or your note that they never answered, with the dates."
+];
+
+function renderPrintPetition(text, meta){
+  var blocks = text.split("\n\n");
+  var html = "";
+  blocks.forEach(function(b, i){
+    var inner = esc(b).replace(/\n/g, "<br>");
+    if (i === blocks.length - 1) {
+      html += '<div class="keep"><p>' + inner + '</p>' +
+        '<div class="integrity">Prepared: ' + esc(meta.preparedStr) + '<br>' +
+        'Document SHA-256: <span class="hash">' + esc(meta.hash || 'computing...') + '</span><br>' +
+        'Keep this copy with your proof of sending. The hash proves this is the exact text.</div></div>';
+    } else {
+      html += '<p>' + inner + '</p>';
+    }
+  });
+  html += '<div class="guide"><h2>FILING GUIDE -- NOT PART OF THE PETITION</h2>';
+  FILING_GUIDE.slice(2).forEach(function(g){ html += '<p>' + esc(g) + '</p>'; });
+  html += '</div>';
+  el('printPetition').innerHTML = html;
+}
+
+function buildPetition(){
+  var err = el('petitionErr');
+  var name = el('senderName').value.trim();
+  var city = el('senderCity').value.trim();
+  var state = el('senderState').value;
+  var co = pickCompany();
+  var sd = el('sentDate').value;
+  var respEl = document.querySelector('input[name="respType"]:checked');
+  var hours = parseFloat(el('hoursSpent').value);
+  var rate = parseFloat(el('hourlyValue').value);
+  var oop = parseFloat(el('oopCosts').value);
+  if (isNaN(oop) || oop < 0) oop = 0;
+  if (!name || !city || !state || !co || !sd || !respEl || isNaN(hours) || hours < 0 || isNaN(rate) || rate < 0) {
+    err.textContent = "The petition needs everything from Step 1 (your name, city, state, and the company), plus the date you sent the notice, what the company did, your hours, and what your hour is worth. Out-of-pocket can be 0.";
+    err.style.display = 'block';
+    return false;
+  }
+  err.style.display = 'none';
+  var parts = sd.split('-');
+  var sentD = new Date(parseInt(parts[0],10), parseInt(parts[1],10) - 1, parseInt(parts[2],10));
+  var legal = (el('company').value === 'other') ? co.name : (LEGAL[co.name] || co.name);
+  var text = buildPetitionText(name, city, state, co, legal, sentD, respEl.value, hours, rate, oop);
+  var now = new Date();
+  var preparedStr = now.toLocaleString('en-US', { month:'long', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit', second:'2-digit', timeZoneName:'short' });
+  petitionCurrent = { text: text, preparedStr: preparedStr, hash: null };
+  el('petitionPreview').textContent = text;
+  el('petPrepWhen').textContent = preparedStr;
+  el('petHash').textContent = 'computing...';
+  el('petitionArea').style.display = 'block';
+  el('copyPetitionOk').style.display = 'none';
+  document.body.className = 'print-petition';
+  renderPrintPetition(text, petitionCurrent);
+  sha256Hex(text, function(hex){
+    if (petitionCurrent && petitionCurrent.text === text) {
+      petitionCurrent.hash = hex;
+      el('petHash').textContent = hex || 'not available in this browser -- open this file in a current browser to generate the hash';
+      renderPrintPetition(text, petitionCurrent);
+    }
+  });
+  return true;
+}
+
+function copyPetition(){
+  if (!petitionCurrent) { buildPetition(); if (!petitionCurrent) return; }
+  var done = function(){ el('copyPetitionOk').style.display = 'block'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(petitionCurrent.text).then(done, function(){ fallbackCopyText(petitionCurrent.text, done); });
+  } else { fallbackCopyText(petitionCurrent.text, done); }
+}
+function fallbackCopyText(text, done){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+  done();
+}
+
+function downloadPetition(){
+  if (!petitionCurrent) { buildPetition(); if (!petitionCurrent) return; }
+  var header = "Prepared: " + petitionCurrent.preparedStr + "\n" +
+    "Document SHA-256: " + (petitionCurrent.hash || 'not available in this browser') + "\n" +
+    "Keep this copy with your proof of sending. The hash proves this is the exact text.\n" +
+    "------------------------------------------------------------\n\n";
+  download('small-claims-petition.txt', header + petitionCurrent.text + "\n\n------------------------------------------------------------\n\n" + FILING_GUIDE.join("\n"), 'text/plain');
+}
+
+function sendSuggestion(){
+  var t = el('suggestText').value;
+  window.location.href = 'mailto:press@jdawgsindustries.com?subject=' + encodeURIComponent('Tool suggestion') + '&body=' + encodeURIComponent(t);
+}
+
+init();
+</script>
+</body>
+</html>
