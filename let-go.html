@@ -44,6 +44,7 @@
     .printdoc .integrity .hash { font-family: 'Courier New', monospace; font-size: 9pt; }
     .printdoc .guide { page-break-before: always; }
     .printdoc .guide h2 { color:#000; font-size: 14pt; }
+    .printdoc .docfoot { margin-top: 18pt; border-top: 1px dotted #888; padding-top: 6pt; font-size: 9pt; }
   }
   @page { margin: 0.75in; }
 </style>
@@ -158,6 +159,16 @@
 <a class="btn" href="https://cash.app/$jjdawg0350" target="_blank" rel="noopener">Leave a tip</a>
 </div>
 
+<div class="small-sec">
+<h2>Share it</h2>
+<p>It's free for everybody. Pass it on.</p>
+<button class="btn primary" id="shareBtn" type="button">Share this tool</button>
+<button class="btn" id="copyLinkBtn" type="button">Copy the link</button>
+<a class="btn" id="shareEmail" href="#">Share by email</a>
+<a class="btn" id="shareText" href="#">Share by text</a>
+<p class="ok" id="shareOk" style="display:none">Link copied — send it to somebody who needs it.</p>
+</div>
+
 <p class="foot">Free for everybody. Built by J-Dawgs Industries LLC.<br>
 These are the terms this tool lives under: <a href="https://jdawgsindustries.com/my-terms.html">My Terms — Joshua Dawson, J-Dawgs Industries LLC</a>.</p>
 </div>
@@ -244,6 +255,27 @@ function init(){
   el('printPetitionBtn').addEventListener('click', function(){ if (petitionCurrent) { document.body.className = 'print-petition'; window.print(); } });
   el('dlToolTop').addEventListener('click', downloadTool);
   el('suggestBtn').addEventListener('click', sendSuggestion);
+  el('shareBtn').addEventListener('click', shareTool);
+  el('copyLinkBtn').addEventListener('click', copyLink);
+  el('shareEmail').href = 'mailto:?subject=' + encodeURIComponent('Let Go — make them delete your information') + '&body=' + encodeURIComponent(SHARE_MSG);
+  el('shareText').href = 'sms:?&body=' + encodeURIComponent(SHARE_MSG);
+}
+
+var SHARE_URL = 'https://jdawgsindustries.com/let-go.html';
+var SHARE_MSG = 'This free tool makes companies delete your information and close the accounts you tell it to — one button, no sign-up: https://jdawgsindustries.com/let-go.html';
+
+function shareTool(){
+  if (navigator.share) {
+    navigator.share({ title: 'Let Go — free deletion tool', text: SHARE_MSG }).catch(function(){});
+  } else {
+    copyLink();
+  }
+}
+function copyLink(){
+  var done = function(){ el('shareOk').style.display = 'block'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(SHARE_URL).then(done, function(){ fallbackCopyText(SHARE_URL, done); });
+  } else { fallbackCopyText(SHARE_URL, done); }
 }
 
 function pickCompany(){
@@ -354,6 +386,7 @@ function renderPrintDoc(letter, meta){
       html += '<p>' + inner + '</p>';
     }
   });
+  html += '<div class="docfoot">Made with the free Let Go tool — jdawgsindustries.com/let-go.html — pass it on.</div>';
   el('printDoc').innerHTML = html;
 }
 
@@ -383,6 +416,7 @@ function build(){
   el('sendBtn').href = 'mailto:' + co.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(letter);
   el('letterArea').style.display = 'block';
   el('copyOk').style.display = 'none';
+  document.body.className = 'print-notice';
   renderPrintDoc(letter, current);
   if (window.crypto && crypto.subtle && crypto.subtle.digest) {
     crypto.subtle.digest('SHA-256', new TextEncoder().encode(letter)).then(function(buf){
@@ -580,6 +614,7 @@ function renderPrintPetition(text, meta){
   html += '<div class="guide"><h2>FILING GUIDE -- NOT PART OF THE PETITION</h2>';
   FILING_GUIDE.slice(2).forEach(function(g){ html += '<p>' + esc(g) + '</p>'; });
   html += '</div>';
+  html += '<div class="docfoot">Made with the free Let Go tool — jdawgsindustries.com/let-go.html — pass it on.</div>';
   el('printPetition').innerHTML = html;
 }
 
