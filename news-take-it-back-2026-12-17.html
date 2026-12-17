@@ -47,8 +47,8 @@ footer{color:var(--dim);font-size:13px;margin-top:34px;border-top:1px solid var(
 
 <h2>You don't do the paperwork anymore. Your AI does.</h2>
 <p>Copy this exact prompt into your AI tonight. It tells your AI to show you each letter before it sends — you stay in charge of every word that goes out in your name.</p>
-<textarea id="prompt" readonly>Find every company that has my information and shouldn't. For each one, write a demand in my name: disclose what you hold, where you got it, and who you shared it with — then delete it, close my account, confirm it in writing, and never contact me again except that confirmation. Give them 30 days. Keep a record of every company, every date, and every answer. Show me each letter before it sends.</textarea>
-<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('prompt').value);this.textContent='Copied'">Copy the AI prompt</button>
+<div class="panel"><p id="prompt" style="color:var(--ink);margin:0">Find every company that has my information and shouldn't. For each one, write a demand in my name: disclose what you hold, where you got it, and who you shared it with — then delete it, close my account, confirm it in writing, and never contact me again except that confirmation. Give them 30 days. Keep a record of every company, every date, and every answer. Show me each letter before it sends.</p></div>
+<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('prompt').innerText);this.textContent='Copied'">Copy the AI prompt</button>
 
 <p>Companies you never bought from can hold your name and address. Dead accounts can still hold you. Forms, portals, phone trees, proving who you are to get your own life back — that runaround is the problem this prompt is built to end, one lawful request at a time.</p>
 <p><b>Americans, take your information back. It's ours. Enough is enough.</b></p>
