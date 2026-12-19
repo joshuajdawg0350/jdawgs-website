@@ -63,6 +63,19 @@
   } catch (e) { beaconCid = null; }
   var beaconTest = /[?&]hhtest=1(&|$)/.test(window.location.search || '');
   var beaconWidgetFailedSent = false;
+  // NO-CALLBACK WATCH (fix, 2026-12-19): a tap that dies inside Google
+  // (popup closed, password step abandoned, Google blocking an in-app
+  // webview, popup blocked) never fires the credential callback, so
+  // neither the success nor the failure path above ever ran -- the
+  // person just sat on a silent page. 2026-12-19: 3 non-test taps,
+  // 0 callbacks, 0 server attempts. The wiring itself is proven
+  // (real callbacks/created+duplicate signups 2026-12-16..18); the
+  // missing piece was a visible way out when Google never comes back.
+  var callbackReceived = false;
+  var tappedAt = 0;
+  var noCallbackTimer = null;
+  var returnTimer = null;
+  var helpShown = false;
 
   function hhBeacon(event) {
     if (!signupMode || !beaconCid) return;
@@ -172,6 +185,83 @@
     if (signupMode) fireSignupFailed('unavailable');
   }
 
+  // Non-destructive help, shown ALONGSIDE the Google button (never
+  // instead of it, never scrolling the page): someone still finishing
+  // in the Google popup loses nothing, and if the callback arrives
+  // later this box is removed again.
+  function showNoCallbackHelp(reason) {
+    if (!signupMode || callbackReceived || helpShown) return;
+    var block = document.querySelector('[data-hh-google-block]');
+    var manual = document.getElementById('hh-signup-manual');
+    if (!block || !manual) return;
+    helpShown = true;
+    // NOTE 2026-12-19: backend BEACON_EVENTS does not list
+    // 'fallback_shown' yet, so this is dropped server-side until the
+    // backend crew adds it -- harmless, and it starts landing then
+    // with no page change. Do not reuse 'widget_failed' here: a
+    // closed popup is not a failed widget.
+    hhBeacon('fallback_shown');
+    var box = document.createElement('div');
+    box.id = 'hh-google-help';
+    box.setAttribute('role', 'alert');
+    box.style.cssText = 'border:2px solid #35c4ff;border-radius:10px;padding:1rem 1.1rem;margin-top:1rem';
+    var title = document.createElement('p');
+    title.style.cssText = 'margin:0 0 .35rem;font-weight:700;color:#fff';
+    title.textContent = (reason === 'webview')
+      ? 'Google often blocks sign-in inside this app'
+      : "Google didn't open, or didn't finish?";
+    var body = document.createElement('p');
+    body.style.cssText = 'margin:0 0 .9rem';
+    body.textContent = 'Nothing is recorded yet \u2014 you are not signed up until Google sends you back here. ' +
+      'If Google is still open, just finish there. If it closed, blocked you, or asked for a password ' +
+      'you do not have handy, use the email form instead \u2014 20 seconds, exactly the same roster.';
+    var link = document.createElement('a');
+    link.className = 'btn btn-primary';
+    link.href = '#hh-signup-manual';
+    link.textContent = 'Sign up with email instead';
+    link.addEventListener('click', function () {
+      var form = document.getElementById('hh-manual-form');
+      var nameEl = form && form.elements.namedItem('name');
+      if (nameEl) window.setTimeout(function () { try { nameEl.focus({ preventScroll: true }); } catch (e) {} }, 50);
+    });
+    box.appendChild(title); box.appendChild(body); box.appendChild(link);
+    block.appendChild(box);
+  }
+
+  function hideNoCallbackHelp() {
+    if (noCallbackTimer) { window.clearTimeout(noCallbackTimer); noCallbackTimer = null; }
+    if (returnTimer) { window.clearTimeout(returnTimer); returnTimer = null; }
+    var box = document.getElementById('hh-google-help');
+    if (box && box.parentNode) box.parentNode.removeChild(box);
+    helpShown = false;
+  }
+
+  function armNoCallbackWatch() {
+    if (!signupMode || callbackReceived) return;
+    tappedAt = Date.now();
+    if (!helpShown) setStatus('Opening Google\u2026 if nothing opens, help will appear right here.');
+    if (noCallbackTimer) window.clearTimeout(noCallbackTimer);
+    // 10s: long enough not to nag someone mid-chooser, short enough
+    // that a blocked/closed popup never leaves a silent page. The
+    // help is additive, so showing it under a still-open popup is safe.
+    noCallbackTimer = window.setTimeout(function () {
+      if (!callbackReceived) { setStatus(''); showNoCallbackHelp('timeout'); }
+    }, 10000);
+  }
+
+  // Coming BACK to this page after a tap (popup closed, app switched
+  // back) with no callback is the dead-door moment -- do not make the
+  // person wait out the full timer. 1.5s grace lets a callback that
+  // is already in flight land first.
+  function noteReturnedToPage() {
+    if (!signupMode || !tappedAt || callbackReceived || helpShown) return;
+    if (Date.now() - tappedAt < 1200) return;
+    if (returnTimer) window.clearTimeout(returnTimer);
+    returnTimer = window.setTimeout(function () {
+      if (!callbackReceived) { setStatus(''); showNoCallbackHelp('returned'); }
+    }, 1500);
+  }
+
   // Signup mode: ONE request. The credential goes straight to
   // POST /api/signup, which verifies, dedupes and saves server-side.
   function onCredentialSignup(response) {
@@ -213,6 +303,8 @@
     // Beacon: Google handed us a credential — from here a server
     // attempt MUST follow. The daily reconciliation flags any callback
     // beacon whose cid has no matching server attempt.
+    callbackReceived = true;
+    hideNoCallbackHelp();
     hhBeacon('callback');
     if (signupMode) { onCredentialSignup(response); return; }
     lastCredential = response.credential;
@@ -261,9 +353,26 @@
         window.google.accounts.id.initialize({
           client_id: clientId,
           callback: onCredential,
-          auto_select: false
+          auto_select: false,
+          itp_support: true
         });
         var mounts = document.querySelectorAll('[data-hh-google-btn]');
+        // Tap detection, best signal first: GIS's own click_listener
+        // (the real button, inside Google's cross-origin iframe, was
+        // actually pressed), then the older fallbacks -- window blur
+        // to the mount's iframe, and pointerdown on something IN the
+        // mount (never the mount's own empty padding beside the
+        // 300px button, which used to beacon taps nobody made).
+        // Deduped so one press counts once. Every tap also arms the
+        // no-callback watch above.
+        var lastTapAt = 0;
+        function noteTap() {
+          var now = Date.now();
+          if (now - lastTapAt < 1500) return;
+          lastTapAt = now;
+          hhBeacon('tapped');
+          armNoCallbackWatch();
+        }
         for (var j = 0; j < mounts.length; j++) {
           window.google.accounts.id.renderButton(mounts[j], {
             theme: 'filled_blue',
@@ -272,24 +381,35 @@
             text: 'continue_with',
             shape: 'rectangular',
             logo_alignment: 'left',
-            width: 300
+            width: 300,
+            click_listener: noteTap
           });
         }
-        // Beacons: the button rendered, and watch for taps. GIS draws
-        // the real button inside a cross-origin iframe, so a press is
-        // observed two ways: a pointerdown landing on the mount, and
-        // the window losing focus to the mount's iframe (the account
-        // chooser opening). Deduped so one press counts once.
         hhBeacon('rendered');
-        var lastTapAt = 0;
-        function noteTap() {
-          var now = Date.now();
-          if (now - lastTapAt < 1500) return;
-          lastTapAt = now;
-          hhBeacon('tapped');
-        }
+        // renderButton() not throwing is not a button. If Google left
+        // every mount empty (refused origin, blocked iframe), that is
+        // a widget failure with the visible fallback, not a blank box.
+        window.setTimeout(function () {
+          for (var q = 0; q < mounts.length; q++) {
+            if (mounts[q].querySelector('iframe, button')) return;
+          }
+          if (mounts.length) gracefulFail();
+        }, 4000);
+        // In-app webviews (Facebook/Instagram/etc.) are where the
+        // recruiting links get tapped, and Google routinely refuses
+        // OAuth there. Say so up front, button still available.
+        try {
+          if (/FBAN|FBAV|FB_IAB|Instagram|Messenger|Snapchat|TikTok|; wv\)/i.test(window.navigator.userAgent || '')) {
+            showNoCallbackHelp('webview');
+          }
+        } catch (e) { /* best-effort */ }
         for (var k = 0; k < mounts.length; k++) {
-          mounts[k].addEventListener('pointerdown', noteTap, true);
+          (function (mount) {
+            mount.addEventListener('pointerdown', function (ev) {
+              if (ev.target === mount) return;
+              noteTap();
+            }, true);
+          })(mounts[k]);
         }
         window.addEventListener('blur', function () {
           try {
@@ -300,6 +420,10 @@
               }
             }
           } catch (e) { /* best-effort */ }
+        });
+        window.addEventListener('focus', noteReturnedToPage);
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) noteReturnedToPage();
         });
       } catch (e) {
         // GIS present but refusing to run (common in embedded webviews):
