@@ -63,6 +63,7 @@
   } catch (e) { beaconCid = null; }
   var beaconTest = /[?&]hhtest=1(&|$)/.test(window.location.search || '');
   var beaconWidgetFailedSent = false;
+  var beaconFallbackShownSent = false;
   // NO-CALLBACK WATCH (fix, 2026-12-19): a tap that dies inside Google
   // (popup closed, password step abandoned, Google blocking an in-app
   // webview, popup blocked) never fires the credential callback, so
@@ -182,7 +183,19 @@
       hhBeacon('widget_failed');
     }
     setStatus('Google sign-in is unavailable right now — please try again in a moment. If it keeps failing, email joshuajdawg0350@gmail.com and we will sign you up by hand.');
-    if (signupMode) fireSignupFailed('unavailable');
+    if (signupMode) {
+      fireSignupFailed('unavailable');
+      // Instrumentation fix, 2026-12-21: this path DID show the email
+      // fallback panel, but never beaconed it, so the daily proof read
+      // widget_failed=7 / fallback_shown=0 and could not tell a rescued
+      // visitor from a lost one. Beacon only after checking the panel
+      // is actually visible -- never claim a fallback nobody saw.
+      var panel = document.getElementById('hh-google-fallback');
+      if (panel && !panel.hidden && !beaconFallbackShownSent) {
+        beaconFallbackShownSent = true;
+        hhBeacon('fallback_shown');
+      }
+    }
   }
 
   // Non-destructive help, shown ALONGSIDE the Google button (never
@@ -195,12 +208,11 @@
     var manual = document.getElementById('hh-signup-manual');
     if (!block || !manual) return;
     helpShown = true;
-    // NOTE 2026-12-19: backend BEACON_EVENTS does not list
-    // 'fallback_shown' yet, so this is dropped server-side until the
-    // backend crew adds it -- harmless, and it starts landing then
-    // with no page change. Do not reuse 'widget_failed' here: a
+    // Backend verified 2026-12-21: 'fallback_shown' is accepted and
+    // stored (test probe read back from the attempts store).
+    // Do not reuse 'widget_failed' here: a
     // closed popup is not a failed widget.
-    hhBeacon('fallback_shown');
+    if (!beaconFallbackShownSent) { beaconFallbackShownSent = true; hhBeacon('fallback_shown'); }
     var box = document.createElement('div');
     box.id = 'hh-google-help';
     box.setAttribute('role', 'alert');
