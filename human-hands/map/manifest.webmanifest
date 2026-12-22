@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "Human Hands Job Map Interface",
+  "short_name": "Human Hands",
+  "description": "Every open job, live, on one map. Post a job, or pull one off the map and get paid.",
+  "start_url": "./#/map",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "en-US",
+  "categories": ["business", "productivity", "navigation"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Post a job", "url": "./#/post", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "My jobs", "url": "./#/mine", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "icons/shot-map.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Every lit street has work on it (example jobs shown)" },
+    { "src": "icons/shot-job.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Pull a job off the map (example job shown)" }
+  ]
+}
