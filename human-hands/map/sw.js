@@ -2,7 +2,7 @@
    Keeps the app on the phone, so it opens fast and still opens with no signal.
    Jobs are never kept here: those always come live from the server.
    ========================================================================== */
-const V = 'aa65e84ff2', SHELL = 'hh-app-' + V, TILES = 'hh-streets-1', KEEP = 900;
+const V = 'e0de213519', SHELL = 'hh-app-' + V, TILES = 'hh-streets-1', KEEP = 900;
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'maplibre.js', 'settings.js', 'manifest.webmanifest', 'fonts/sign.woff2', 'data/metro.json', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); if (!self.registration.active) self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('hh-app-') && k !== SHELL) await caches.delete(k); await self.clients.claim(); })()); });
