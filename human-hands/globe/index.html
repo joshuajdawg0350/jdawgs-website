@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Human Hands — Real work. Real people. Matched fast. | Springfield, MO</title>
+  <meta name="description" content="A living globe of Human Hands: real workers, real open jobs, and satellites overhead. Ask it out loud." />
+  <meta name="theme-color" content="#02040a" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="preload" href="./fonts/overpass.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="module" crossorigin src="./assets/index-ExpS8vbH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-F4MzRFSP.css">
+</head>
+<body>
+  <!-- Settings you can change without a rebuild. See README.md. -->
+  <script type="application/json" id="hh-globe-config">{}</script>
+
+  <main id="stage" aria-label="Human Hands live globe">
+    <div id="globe" role="img" aria-label="The Earth at night with Human Hands workers standing on it"></div>
+    <canvas id="marks" aria-hidden="true"></canvas>
+    <div id="shade" aria-hidden="true"></div>
+
+    <header>
+      <a class="brand" href="https://jdawgsindustries.com/human-hands/" data-link="home">
+        <span class="chip small" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#hand" /></svg></span>
+        <span class="wordmark">Human Hands</span>
+      </a>
+      <nav aria-label="Human Hands">
+        <a data-link="how" href="https://jdawgsindustries.com/human-hands/how-it-works.html">How it works</a>
+        <a data-link="pricing" href="https://jdawgsindustries.com/human-hands/pricing.html">Pricing</a>
+        <a data-link="jobs" href="https://jdawgsindustries.com/human-hands/jobs.html">Jobs</a>
+        <a data-link="faq" href="https://jdawgsindustries.com/human-hands/faq.html">FAQ</a>
+      </nav>
+    </header>
+
+    <p id="practice" hidden><strong>Practice.</strong> Maria, Sam and these jobs are made up.</p>
+    <p id="following" hidden><span></span><button type="button" id="let-go">Let go</button></p>
+
+    <section id="hero">
+      <h1>Real work.<br />Real people.<br />Matched fast.</h1>
+      <p id="count">Real workers, standing where they work.</p>
+      <p class="doors">
+        <a class="door main" data-link="post" href="https://jdawgsindustries.com/human-hands/board.html">Post a job</a>
+        <a class="door" data-link="work" href="https://jdawgsindustries.com/human-hands/work.html">Work</a>
+      </p>
+    </section>
+
+    <div id="layers" role="group" aria-label="What to show">
+      <button type="button" data-layer="workers" aria-pressed="true"><i></i><span>Workers</span><b>–</b></button>
+      <button type="button" data-layer="jobs" aria-pressed="true"><i></i><span>Open jobs</span><b>–</b></button>
+      <button type="button" data-layer="satellites" aria-pressed="true"><i></i><span>Satellites</span><b>–</b></button>
+    </div>
+
+    <aside id="card" hidden aria-live="polite"></aside>
+
+    <section id="voice" aria-label="Ask the globe">
+      <div id="answer" role="status" aria-live="polite"></div>
+      <div id="ask">
+        <button type="button" id="talk" class="chip" aria-label="Talk to the globe">
+          <svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.6" y="2.6" width="6.8" height="11.6" rx="3.4" /><path d="M5.4 11.4a6.6 6.6 0 0 0 13.2 0M12 18v3.4M8.6 21.4h6.8" /></svg>
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="hearing"></span>
+        </button>
+      </div>
+      <p id="prompt"><span id="say">Tap and ask</span></p>
+      <p class="aside"><button type="button" id="ideas">What can I say?</button><button type="button" id="type">Type it</button></p>
+      <form id="typed" hidden>
+        <input id="words" type="text" autocomplete="off" enterkeyhint="go" placeholder="Show me Springfield" aria-label="Ask the globe in writing" />
+        <button type="submit">Ask</button>
+      </form>
+    </section>
+
+    <button type="button" id="more" hidden>More about Human Hands ↓</button>
+    <button type="button" id="sources" aria-expanded="false">Map data</button>
+    <div id="credits" hidden>
+      <h2>Where this comes from</h2>
+      <ul>
+        <li>Workers and open jobs: Human Hands. First name, last initial and town only.</li>
+        <li>Voice: your browser turns what you say into words. In Chrome that is done by Google, in Safari by Apple. We record and keep nothing.</li>
+        <li>Night lights and daylight Earth: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, from NASA images (CC BY 4.0).</li>
+        <li>Ground up close: drawn by us from US Census Bureau town outlines and <a href="https://www.naturalearthdata.com/">Natural Earth</a> roads and lakes. It is a drawing, not a photo.</li>
+        <li>Street lights closest in: <a href="https://openfreemap.org/">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/">© OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</li>
+        <li>Aerial photos in daylight: USGS The National Map.</li>
+        <li>Satellite orbits: <a href="https://celestrak.org/">CelesTrak</a>.</li>
+        <li>Globe engine: <a href="https://cesium.com/platform/cesiumjs/">CesiumJS</a> (Apache 2.0). Built the way <a href="https://github.com/bilawalsidhu/gods-eye-view">God’s Eye View</a> by Bilawal Sidhu is built (MIT). <a href="licenses.txt">All licenses</a>.</li>
+      </ul>
+      <div id="engine-credits"></div>
+    </div>
+
+    <p id="no-globe" hidden>This browser can’t draw the globe. Everything still works on <a data-link="map" href="https://jdawgsindustries.com/human-hands/map/">the job map</a>.</p>
+  </main>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 12.9 7.5 7.1M10.9 12.4l-.2-7.6M13.6 12.4l.3-7.2M16 13l.9-5.2M8.6 16.6l-4-4" /></g><path d="M7.3 12.4h9.7c.4 4-.7 7.3-4.6 7.3-3 0-5.1-2.500-5.100-7.300z" fill="currentColor" /></symbol>
+  </svg>
+  <noscript><p class="plain">Human Hands: real work, real people, matched fast. <a href="https://jdawgsindustries.com/human-hands/board.html">Post a job</a> or <a href="https://jdawgsindustries.com/human-hands/work.html">work with us</a>.</p></noscript>
+</body>
+</html>
