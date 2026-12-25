@@ -50,6 +50,6 @@ window.HH_SETTINGS = {
 
 /* The globe is the app's first screen (added Dec 25, 2026). Take this block out to go back to the map. */
 (function () {
-  function go() { var s = document.createElement('script'); s.src = 'globe-home.js'; document.body.appendChild(s); }
+  function go() { var s = document.createElement('script'); s.src = 'globe-home-2.js'; document.body.appendChild(s); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
