@@ -1,0 +1,55 @@
+/* ==========================================================================
+   HOUSE SETTINGS. These lines are the only ones you should need to touch.
+   ========================================================================== */
+window.HH_SETTINGS = {
+
+  /* >>> LIVE SERVER ADDRESS GOES HERE <<<
+     This is what makes every phone share one map. Put the address of the running
+     Human Hands live server between the quotes, like "https://live.jdawgsindustries.com".
+     Write "same" if the live server is what's serving this page.
+     Empty = practice mode: everything works, but only on the phone you're holding,
+     and the page says so. */
+  LIVE_SERVER: "https://human-hands-live.joshuajdawg0350.workers.dev",
+
+  /* >>> GOOGLE MAPS KEY GOES HERE <<<
+     Leave this empty to run the Human Hands lit map (that's the flagship one, no key needed).
+     Paste a key and the whole map switches to Google Maps instead. The key needs
+     "Maps JavaScript API" and "Geocoding API" turned on, billing on, and
+     jdawgsindustries.com allowed. */
+  GOOGLE_MAPS_API_KEY: "",
+
+  /* Example jobs show up in practice mode only, each one labeled "Example".
+     They never appear once LIVE_SERVER is filled in, whatever this says. */
+  SHOW_EXAMPLE_JOBS: true,
+
+  /* Where the signup QR code sends people. "auto" = this map's own signup page when it's
+     on the web, and the main site's signup page when it isn't. Or put any address here. */
+  SIGNUP_QR_URL: "auto",
+  MAIN_SIGNUP: "https://humanhands.digital/work.html",
+
+  /* Where Exit goes, and where "Report a problem" goes. */
+  SITE_HOME: "https://humanhands.digital/",
+  SUPPORT_URL: "https://jdawgsindustries.com/support.html",
+
+  /* Money. The fee is added on top of the job price. The worker always gets 100% plus tips.
+     If you change these, change HH_FEE and HH_OFFER on the live server to match. */
+  FEE_PERCENT: 20,
+  FREE_OFFER_DOLLARS: 100,
+
+  /* Where the map opens when a phone won't say where it is. */
+  START_AT: { lat: 37.2089, lng: -93.2923, name: "Springfield, MO" },
+
+  /* Street data for the whole United States. Free, no key. See the notes if you ever
+     want to host your own copy. */
+  TILES: "https://tiles.openfreemap.org/planet",
+
+  /* false = computers can use the page too, in a phone-size frame (good for testing).
+     true  = computers can look, but posting, claiming and signing up need a phone. */
+  LOCK_COMPUTERS_OUT: false
+};
+
+/* The globe is the app's first screen (added Dec 25, 2026). Take this block out to go back to the map. */
+(function () {
+  function go() { var s = document.createElement('script'); s.src = 'globe-home.js'; document.body.appendChild(s); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();

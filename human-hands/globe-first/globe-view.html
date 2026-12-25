@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Human Hands globe</title>
+<!-- Runs the live globe page inside the app. globe-home.js opens this. It
+     loads whatever globe is published at ../globe/, so a new globe build needs
+     no change here. The app hands it the live roster and jobs. -->
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  if (window.parent === window) { location.replace('../globe/'); return; }
+  var home = new URL('../globe/', location.href).href;
+  var app = new URL('./', location.href).href;
+  var real = window.fetch.bind(window);
+
+  // The globe asks for its feed file. Answer from the app's live data instead.
+  window.fetch = function (what, how) {
+    var url = String((what && what.url) || what);
+    if (/feed\/globe\.v1\.json/.test(url)) {
+      var feed = null;
+      try { feed = window.parent.__hhGlobeFeed && window.parent.__hhGlobeFeed(); } catch (e) { feed = null; }
+      if (feed) {
+        return Promise.resolve(new Response(JSON.stringify(feed), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      }
+      return Promise.resolve(new Response('', { status: 503 }));
+    }
+    return real(what, how);
+  };
+
+  var settings = JSON.stringify({
+    allowPractice: false, feedUrl: 'feed/globe.v1.json', feedEverySeconds: 6, feedEverySecondsLive: 6,
+    links: { home: app + '#/map', post: app + '#/post', work: app + '#/signup', map: app + '#/board', jobs: app + '#/board' }
+  });
+  var look = '<style>' +
+    '.embed #hero,.embed #more,.embed header{display:none!important}' +
+    '.embed #globe canvas{touch-action:none!important}' +
+    '.hh-pull{display:block;width:100%;margin-top:12px;padding:14px 16px;border:0;border-radius:12px;background:#1a6bea;color:#fff;font:700 17px/1.2 inherit;font-family:inherit;cursor:pointer}' +
+    '</style>';
+
+  real(home).then(function (r) {
+    if (!r.ok) throw new Error('globe page answered ' + r.status);
+    return r.text();
+  }).then(function (html) {
+    if (html.indexOf('hh-globe-config') < 0) throw new Error('that was not the globe page');
+    html = html.replace(/<head>/i, '<head><base href="' + home + '">')
+      .replace(/(<script[^>]*id="hh-globe-config"[^>]*>)[\s\S]*?(<\/script>)/i, function (all, a, b) { return a + settings + b; })
+      .replace(/<\/head>/i, look + '</head>');
+    document.open(); document.write(html); document.close();
+  }).catch(function (e) { root.dataset.globe = 'failed: ' + e.message; });
+})();
+</script>
+</head>
+<body style="margin:0;background:#02040a"></body>
+</html>
