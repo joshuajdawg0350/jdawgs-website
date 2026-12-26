@@ -48,8 +48,11 @@ window.HH_SETTINGS = {
   LOCK_COMPUTERS_OUT: false
 };
 
-/* The globe is the app's first screen (added Dec 25, 2026). Take this block out to go back to the map. */
+/* The globe is the app's first screen, with Find jobs, and a four-step finish line for new workers
+   (Dec 26, 2026). Take this block out to go back to the map. */
 (function () {
-  function go() { var s = document.createElement('script'); s.src = 'globe-home-2.js'; document.body.appendChild(s); }
+  var here = (document.currentScript || {}).src || '', at = function (f) { return new URL(f, here || location.href).href; };
+  function add(f) { var s = document.createElement('script'); s.src = at(f); document.body.appendChild(s); }
+  function go() { if (/\/map(\/|$)/.test(location.pathname)) add('globe-home-2.js'); add('finish.js'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
