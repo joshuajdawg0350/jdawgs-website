@@ -216,31 +216,23 @@ header.site-header .services-toggle:hover{color:#5ea8e8}
 .hh-guarantee strong{color:#fff}
 </style>
 <style>
-#springfield-shift{scroll-margin-top:96px;margin:24px 0 0;overflow:hidden;border:1px solid var(--line,#dedbd6);border-radius:22px;background:#0a1b28;color:#fff;box-shadow:0 12px 32px #12283820}
-#springfield-shift [hidden]{display:none!important}
-#springfield-shift .ss-panel{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(295px,35vw,406px);padding:clamp(22px,4vw,48px)}
-#springfield-shift .ss-panel::before{position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(90deg,#071824 3%,#071824dc 33%,transparent 78%),url("https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/downtown.webp") center 58%/cover}
-#springfield-shift .ss-label{color:#abdcff;letter-spacing:.16em;font-size:.76rem;font-weight:800;text-transform:uppercase}
-#springfield-shift h2{color:white;font-size:clamp(1.8rem,4vw,3.2rem);margin:.27em 0;line-height:1.07;letter-spacing:-.035em}
-#springfield-shift p{max-width:34ch;font-size:1rem;line-height:1.5;margin:0 0 20px;color:#e0edf5}
-#springfield-shift .ss-buttons,#springfield-shift .ss-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
-#springfield-shift button,#springfield-shift a{font:inherit;font-weight:700;font-size:.94rem;color:white;background:#152c3eee;min-height:44px;border:1px solid #a0bcce;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;text-decoration:none}
-#springfield-shift .ss-buttons a:first-child{background:#b7e2ff;color:#071d31;border-color:transparent}
-#springfield-shift :is(a,button):is(:hover,:focus-visible){background:#285d86;outline:2px solid white;outline-offset:2px}
-#springfield-shift .ss-bar{padding:9px 12px;gap:6px}
-#springfield-shift .ss-bar :is(a,button){padding:6px 10px;font-size:.84rem}
-#springfield-shift .ss-bar a{margin-left:auto;background:none;border-color:transparent}
-#springfield-shift iframe{display:block;width:100%;height:clamp(435px,74vh,780px);height:clamp(435px,74svh,780px);border:0;background:#0a211b}
-#springfield-shift.ss-wide{position:fixed;inset:0;z-index:2147483646;border:0;border-radius:0;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;flex-direction:column}
-#springfield-shift.ss-wide iframe{flex:1;min-height:0}
+#springfield-shift{width:min(96%,1440px);margin:26px auto 12px;overflow:hidden;background:#0a1e20;border:1px solid #375358;border-radius:20px;color:#fff;box-shadow:0 18px 40px #0b161d22;scroll-margin-top:90px}
+#springfield-shift .ss-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 16px;background:linear-gradient(105deg,#103936,#0a1b24)}
+#springfield-shift h2{margin:0 auto 0 0;padding:3px 10px 3px 0;color:#f4fffa;font-size:clamp(1.12rem,2vw,1.62rem);letter-spacing:-.02em;line-height:1.25}
+#springfield-shift :is(button,a){cursor:pointer;color:#effff8;background:#193c40;border:1px solid #547174;text-decoration:none;font:600 .92rem/1.2 system-ui;display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:8px 13px;border-radius:10px}
+#springfield-shift a[aria-current=true]{background:#b7efd8;border-color:#b7efd8;color:#092e26}
+#springfield-shift :is(button,a):is(:focus-visible,:hover){outline:2px solid #baeddb;outline-offset:2px}
+#springfield-shift iframe{display:block;width:100%;height:clamp(490px,56vw,800px);max-height:82svh;border:0;background:#10272a url("https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/downtown.webp") center/cover}
+#springfield-shift.ss-wide{position:fixed;inset:0;display:flex;flex-direction:column;width:100%;margin:0;z-index:2147483646;border:0;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#springfield-shift.ss-wide iframe{flex:1;max-height:none;min-height:0}
 html.ss-playing{overflow:hidden}
-@media(max-width:650px){
- #springfield-shift .ss-panel{padding:43vw 16px 20px}
- #springfield-shift .ss-panel::before{background:linear-gradient(transparent 22vw,#071824 48vw),url("https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/downtown.webp") center top/100% auto no-repeat}
- #springfield-shift .ss-buttons a{flex:auto;padding:10px}
- #springfield-shift .ss-bar{padding:6px}
- #springfield-shift .ss-bar :is(a,button){padding:5px 7px;font-size:.79rem}
+@media(max-width:720px){
+ #springfield-shift .ss-bar{padding:10px;gap:6px}
+ #springfield-shift h2{width:100%}
+ #springfield-shift :is(a,button){font-size:.8rem;flex:auto;padding:6px}
+ #springfield-shift iframe{height:72svh}
 }
+@media(max-height:480px){#springfield-shift.ss-wide h2{display:none}}
 </style>
 </head>
 <body>
@@ -308,69 +300,41 @@ html.ss-playing{overflow:hidden}
   </div>
 </section>
 
-<div class="wrap"><section id="springfield-shift" aria-label="Springfield Shift free demo">
-  <div class="ss-panel">
-    <div>
-      <div class="ss-label">Free playable demo</div>
-      <h2>Springfield by drone</h2>
-      <p>Circle downtown or choose a landmark from the photo gallery. Every flight returns to J-Dawgs.</p>
-      <div class="ss-buttons">
-        <a href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone#drone">Downtown tour</a>
-        <a href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone#landmarks">Browse destinations</a>
-        <a href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone">All flights</a>
-      </div>
-    </div>
-  </div>
-  <div class="ss-bar" hidden>
-    <button type="button" id="ss-exit">Menu</button>
+<section id="springfield-shift" aria-label="Springfield Shift drone tour">
+  <div class="ss-bar">
+    <h2>Springfield by drone</h2>
+    <a data-view href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone&amp;screen=loop#live" aria-current="true">Full loop</a>
+    <a data-view href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone&amp;screen=places#landmarks">Destinations</a>
+    <a data-view href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone&amp;screen=routes#flights">All flights</a>
     <button type="button" id="ss-expand" aria-pressed="false">Full screen</button>
-    <a id="ss-tab" target="_blank" rel="noopener" href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone">Open in new tab ↗</a>
+    <a id="ss-tab" href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone&amp;screen=loop#live" target="_blank" rel="noopener" aria-label="Open flight in new tab">↗</a>
   </div>
+  <iframe title="Springfield Shift — Greater Springfield drone loop" src="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone&amp;screen=loop#live" allow="autoplay; fullscreen; gamepad" allowfullscreen loading="eager"></iframe>
 </section>
 <script>
 (function(){
-  const box=document.getElementById('springfield-shift');
-  const panel=box.querySelector('.ss-panel'), bar=box.querySelector('.ss-bar');
-  const exit=box.querySelector('#ss-exit'), expand=box.querySelector('#ss-expand');
-  let player, last;
+  const box=document.getElementById('springfield-shift'),player=box.querySelector('iframe')
+  const expand=box.querySelector('#ss-expand'),links=box.querySelectorAll('[data-view]')
   function wide(on){
-    box.classList.toggle('ss-wide',on);
-    document.documentElement.classList.toggle('ss-playing',on);
-    expand.textContent=on?'Exit full screen':'Full screen';
-    expand.setAttribute('aria-pressed',String(on));
+    box.classList.toggle('ss-wide',on)
+    document.documentElement.classList.toggle('ss-playing',on)
+    expand.textContent=on?'Exit full screen':'Full screen'
+    expand.setAttribute('aria-pressed',String(on))
   }
-  expand.onclick=function(){wide(!box.classList.contains('ss-wide'))};
-  exit.onclick=function(){
-    wide(false);
-    player.remove();
-    player=null;
-    bar.hidden=true;
-    panel.hidden=false;
-    last.focus({preventScroll:true});
-    box.scrollIntoView({block:'start'});
-  };
-  panel.querySelectorAll('a').forEach(function(link){
-    link.addEventListener('click',function(e){
-      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-      e.preventDefault();
-      if(player)return;
-      last=link;
-      player=document.createElement('iframe');
-      player.title='Springfield Shift — '+link.textContent;
-      player.allow='autoplay; fullscreen; gamepad';
-      player.allowFullscreen=true;
-      player.src=link.href;
-      box.querySelector('#ss-tab').href=link.href;
-      panel.hidden=true;
-      bar.hidden=false;
-      box.appendChild(player);
-      box.scrollIntoView({block:'start'});
-      player.focus({preventScroll:true});
-    });
-  });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&player)wide(false)});
-})();
-</script></div>
+  expand.onclick=()=>wide(!box.classList.contains('ss-wide'))
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')wide(false)})
+  links.forEach(link=>link.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+    e.preventDefault()
+    links.forEach(other=>other.removeAttribute('aria-current'))
+    link.setAttribute('aria-current','true')
+    player.title='Springfield Shift — '+link.textContent
+    player.src=link.href
+    box.querySelector('#ss-tab').href=link.href
+    if(!box.classList.contains('ss-wide'))box.scrollIntoView({block:'start'})
+  }))
+})()
+</script>
 
 <!-- ONE PAGE (Joshua, 2026-12-05): the pull-up drag sheet is retired.
      Everything lives in the page, in order, on every screen size. -->
