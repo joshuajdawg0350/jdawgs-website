@@ -9,11 +9,100 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
+<style>
+#springfield-shift{scroll-margin-top:96px;margin:24px 0 0;overflow:hidden;border:1px solid var(--line,#dedbd6);border-radius:22px;background:#0a1b28;color:#fff;box-shadow:0 12px 32px #12283820}
+#springfield-shift [hidden]{display:none!important}
+#springfield-shift .ss-panel{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(295px,35vw,406px);padding:clamp(22px,4vw,48px)}
+#springfield-shift .ss-panel::before{position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(90deg,#071824 3%,#071824dc 33%,transparent 78%),url("https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/van-city-rack-cover.webp") center 58%/cover}
+#springfield-shift .ss-label{color:#abdcff;letter-spacing:.16em;font-size:.76rem;font-weight:800;text-transform:uppercase}
+#springfield-shift h2{color:white;font-size:clamp(1.8rem,4vw,3.2rem);margin:.27em 0;line-height:1.07;letter-spacing:-.035em}
+#springfield-shift p{max-width:34ch;font-size:1rem;line-height:1.5;margin:0 0 20px;color:#e0edf5}
+#springfield-shift .ss-buttons,#springfield-shift .ss-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#springfield-shift button,#springfield-shift a{font:inherit;font-weight:700;font-size:.94rem;color:white;background:#152c3eee;min-height:44px;border:1px solid #a0bcce;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;text-decoration:none}
+#springfield-shift .ss-buttons a:first-child{background:#b7e2ff;color:#071d31;border-color:transparent}
+#springfield-shift :is(a,button):is(:hover,:focus-visible){background:#285d86;outline:2px solid white;outline-offset:2px}
+#springfield-shift .ss-bar{padding:9px 12px;gap:6px}
+#springfield-shift .ss-bar :is(a,button){padding:6px 10px;font-size:.84rem}
+#springfield-shift .ss-bar a{margin-left:auto;background:none;border-color:transparent}
+#springfield-shift iframe{display:block;width:100%;height:clamp(435px,74vh,780px);height:clamp(435px,74svh,780px);border:0;background:#0a211b}
+#springfield-shift.ss-wide{position:fixed;inset:0;z-index:2147483646;border:0;border-radius:0;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;flex-direction:column}
+#springfield-shift.ss-wide iframe{flex:1;min-height:0}
+html.ss-playing{overflow:hidden}
+@media(max-width:650px){
+ #springfield-shift .ss-panel{padding:43vw 16px 20px}
+ #springfield-shift .ss-panel::before{background:linear-gradient(transparent 22vw,#071824 48vw),url("https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/van-city-rack-cover.webp") center top/100% auto no-repeat}
+ #springfield-shift .ss-buttons a{flex:auto;padding:10px}
+ #springfield-shift .ss-bar{padding:6px}
+ #springfield-shift .ss-bar :is(a,button){padding:5px 7px;font-size:.79rem}
+}
+</style>
 </head>
 <body>
 <header class="site-head"><a class="brand" href="index.html"><img class="brand-logo" src="logo-mark.jpg" alt="Human Hands logo — a human hand and a robot hand meeting" width="74" height="40"> HUMAN HANDS</a><nav class="site-nav"><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="jobs.html">Jobs</a><a href="faq.html">FAQ</a></nav></header>
 <main class="page">
 <iframe src="/globe/?embed=1" title="Human Hands live globe" allow="microphone; fullscreen" style="display:block;width:100%;height:100vh;height:100svh;border:0"></iframe>
+<section id="springfield-shift" aria-label="Springfield Shift free demo">
+  <div class="ss-panel">
+    <div>
+      <div class="ss-label">Free playable demo</div>
+      <h2>Springfield Shift</h2>
+      <p>Choose a neighborhood job or take a drone flight over Springfield. Play right here, free.</p>
+      <div class="ss-buttons">
+        <a href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?embed=1#tasks">Choose a job</a>
+        <a href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?embed=1#flights">Choose a flight</a>
+      </div>
+    </div>
+  </div>
+  <div class="ss-bar" hidden>
+    <button type="button" id="ss-exit">Menu</button>
+    <button type="button" id="ss-expand" aria-pressed="false">Full screen</button>
+    <a id="ss-tab" target="_blank" rel="noopener" href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/">Open in new tab ↗</a>
+  </div>
+</section>
+<script>
+(function(){
+  const box=document.getElementById('springfield-shift');
+  const panel=box.querySelector('.ss-panel'), bar=box.querySelector('.ss-bar');
+  const exit=box.querySelector('#ss-exit'), expand=box.querySelector('#ss-expand');
+  let player, last;
+  function wide(on){
+    box.classList.toggle('ss-wide',on);
+    document.documentElement.classList.toggle('ss-playing',on);
+    expand.textContent=on?'Exit full screen':'Full screen';
+    expand.setAttribute('aria-pressed',String(on));
+  }
+  expand.onclick=function(){wide(!box.classList.contains('ss-wide'))};
+  exit.onclick=function(){
+    wide(false);
+    player.remove();
+    player=null;
+    bar.hidden=true;
+    panel.hidden=false;
+    last.focus({preventScroll:true});
+    box.scrollIntoView({block:'start'});
+  };
+  panel.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      if(player)return;
+      last=link;
+      player=document.createElement('iframe');
+      player.title='Springfield Shift — '+link.textContent;
+      player.allow='autoplay; fullscreen; gamepad';
+      player.allowFullscreen=true;
+      player.src=link.href;
+      box.querySelector('#ss-tab').href=link.href;
+      panel.hidden=true;
+      bar.hidden=false;
+      box.appendChild(player);
+      box.scrollIntoView({block:'start'});
+      player.focus({preventScroll:true});
+    });
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&player)wide(false)});
+})();
+</script>
 <section class="hero">
 <figure class="hero-media">
 <video class="hero-img" controls preload="metadata" playsinline poster="hh-before-breakfast-v2-poster.jpg" width="1280" height="720" aria-label="Human Hands commercial: Before Breakfast, 30 seconds">
