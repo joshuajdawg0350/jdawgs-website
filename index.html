@@ -307,13 +307,13 @@ html.ss-playing{overflow:hidden}
 <section id="springfield-shift" aria-label="Springfield Shift drone tour">
   <div class="ss-bar">
     <h2>Springfield by drone</h2>
-    <a data-view href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone&amp;screen=loop#live" aria-current="true">Full loop</a>
+    <a data-view href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone&amp;screen=loop#live" aria-current="true" aria-label="Full loop through downtown and Greater Springfield">Full loop</a>
     <a data-view href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone&amp;screen=places#landmarks">Destinations</a>
     <a data-view href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone&amp;screen=routes#flights">All flights</a>
     <button type="button" id="ss-expand" aria-pressed="false">Full screen</button>
     <a id="ss-tab" href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone&amp;screen=loop#live" target="_blank" rel="noopener" aria-label="Open flight in new tab"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 10 14M10 5H4v15h15v-6"/></svg></a>
   </div>
-  <iframe title="Springfield Shift — Greater Springfield drone loop" src="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone&amp;screen=loop#live" allow="autoplay; fullscreen; gamepad" allowfullscreen loading="eager"></iframe>
+  <iframe title="Springfield Shift · Downtown and Greater Springfield drone tour" src="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=drone&amp;screen=loop#live" allow="autoplay; fullscreen; gamepad" allowfullscreen loading="eager"></iframe>
 </section>
 <script>
 (function(){
@@ -332,7 +332,7 @@ html.ss-playing{overflow:hidden}
     e.preventDefault()
     links.forEach(other=>other.removeAttribute('aria-current'))
     link.setAttribute('aria-current','true')
-    player.title='Springfield Shift — '+link.textContent
+    player.title='Springfield Shift · '+(link.getAttribute('aria-label')||link.textContent)
     player.src=link.href
     box.querySelector('#ss-tab').href=link.href
     if(!box.classList.contains('ss-wide'))box.scrollIntoView({block:'start'})

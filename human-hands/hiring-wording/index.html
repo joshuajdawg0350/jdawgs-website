@@ -31,7 +31,8 @@ html.ss-playing{overflow:hidden}
 @media(max-width:650px){
  #springfield-shift .ss-panel{padding:43vw 16px 20px}
  #springfield-shift .ss-panel::before{background:linear-gradient(transparent 22vw,#071824 48vw),url("https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/van-city-rack-cover.webp") center top/100% auto no-repeat}
- #springfield-shift .ss-buttons a{flex:auto;padding:10px}
+ #springfield-shift .ss-buttons a{flex:1 1 120px;padding:10px;text-align:center}
+ #springfield-shift .ss-buttons a:first-child{flex-basis:100%}
  #springfield-shift .ss-bar{padding:6px}
  #springfield-shift .ss-bar :is(a,button){padding:5px 7px;font-size:.79rem}
 }
@@ -41,13 +42,14 @@ html.ss-playing{overflow:hidden}
 <header class="site-head"><a class="brand" href="index.html"><img class="brand-logo" src="logo-mark.jpg" alt="Human Hands logo — a human hand and a robot hand meeting" width="74" height="40"> HUMAN HANDS</a><nav class="site-nav"><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="jobs.html">Jobs</a><a href="faq.html">FAQ</a></nav></header>
 <main class="page">
 <iframe src="/globe/?embed=1" title="Human Hands live globe" allow="microphone; fullscreen" style="display:block;width:100%;height:100vh;height:100svh;border:0"></iframe>
-<section id="springfield-shift" aria-label="Springfield Shift free demo">
+<section id="springfield-shift" aria-label="Play Springfield Shift">
   <div class="ss-panel">
     <div>
-      <div class="ss-label">Free playable demo</div>
+      <div class="ss-label">Free to play</div>
       <h2>Springfield Shift</h2>
-      <p>Choose a neighborhood job or take a drone flight over Springfield. Play right here, free.</p>
+      <p>Drive the van, take local jobs and earn in-game cash. Or explore Springfield by drone.</p>
       <div class="ss-buttons">
+        <a href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=hands&amp;embed=1">Play the game</a>
         <a href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?embed=1#tasks">Choose a job</a>
         <a href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?embed=1#flights">Choose a flight</a>
       </div>
@@ -56,7 +58,7 @@ html.ss-playing{overflow:hidden}
   <div class="ss-bar" hidden>
     <button type="button" id="ss-exit">Menu</button>
     <button type="button" id="ss-expand" aria-pressed="false">Full screen</button>
-    <a id="ss-tab" target="_blank" rel="noopener" href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/">Open in new tab ↗</a>
+    <a id="ss-tab" target="_blank" rel="noopener" href="https://human-hands-springfield-shift.glisteningshore1024.chatgpt.site/?edition=hands">Open in new tab ↗</a>
   </div>
 </section>
 <script>
