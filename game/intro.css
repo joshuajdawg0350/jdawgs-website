@@ -1,0 +1,103 @@
+@layer game {
+/* Springfield Shift title sequence.  The card, hands and handset are layered over
+   the same street art as the job confirmation. */
+#intro{background:#307661;isolation:isolate}
+#openingStreet,#openingStreet img,.coverTone,#exchange,.splashUI{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#openingStreet img{object-fit:cover;object-position:63% 53%}
+#openingStreet{transform:scale(1.002)}
+.coverTone{background:linear-gradient(90deg,#132f2791,transparent 56%),linear-gradient(0deg,#0e231daa,transparent 39%,transparent 79%,#122f2646)}
+#exchange{width:100%;height:100%}
+#plainCard{position:absolute;transform-origin:center;border-radius:3%;box-shadow:0 12px 22px #112c2464}
+#studioMark,#coverActions{display:flex;position:absolute;align-items:center;top:var(--top);gap:10px;height:46px}
+#studioMark{left:max(var(--pad),env(safe-area-inset-left));font-size:clamp(1.12rem,1.86vw,1.68rem);font-weight:700;text-shadow:0 2px 5px #0f2720,0 0 16px #0008;letter-spacing:-.05em}
+#studioMark img{width:2.35em;border:1px solid #ffffff75;border-radius:6px;box-shadow:0 2px 9px #0005}
+#coverActions{right:max(var(--pad),env(safe-area-inset-right));pointer-events:auto}
+#skipCard{padding:11px 16px;border:1px solid #fff6;font-size:.9rem;background:#112c24ca;border-radius:30px}
+#titleGame{position:absolute;top:42.8%;left:26%;width:max-content;margin:0;transform-origin:center;transform:translate(-50%,-50%) rotate(-5deg) skewX(-12deg);text-align:center;text-transform:uppercase;font:400 min(8.72vw,14.5vh)/1 Anton,Impact,sans-serif;letter-spacing:-.015em;filter:drop-shadow(0 .08em .12em #0f272060)}
+#titleGame span{z-index:1;letter-spacing:-.012em}
+#titleGame strong{position:relative;display:block;font:inherit;font-size:1.97em;line-height:.98;letter-spacing:-.012em;color:#badfcd;paint-order:stroke fill;-webkit-text-stroke:.059em #14342a;text-shadow:0 .022em 0 #a4d5bd,0 .057em 0 #132f27,0 .078em 0 #4cab8e,0 .096em 0 #132f27}
+#playArea{position:absolute;top:calc(44% + min(17.8vw,29vh));left:25%;transform:translateX(-50%);text-align:center;width:max-content;pointer-events:auto}
+#startShift{position:relative;display:flex;align-items:center;justify-content:center;gap:.47em;font:clamp(1.48rem,min(3.1vw,5.2vh),3rem)/1 Race,sans-serif;padding:.39em 1.14em .44em 1em;min-height:54px;text-transform:uppercase;white-space:nowrap;color:#15362c;border:.095em solid #133027;background:linear-gradient(#d9ede3,#b2dcc7 60%,#acd9c2);border-radius:.52em;box-shadow:inset 0 3px #e3f2eb,0 .11em #89c9a9,0 .21em #122c24,0 .37em .5em #0b1d1877;overflow:hidden}
+#startShift svg{width:1.11em}
+#startShift:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,#fff8 47%,#fff3 51%,transparent 64%);transform:translateX(-110%);animation:glint 4.2s infinite}
+@keyframes glint{62%{transform:translateX(-110%)}92%,100%{transform:translateX(110%)}}
+#startShift:active{transform:translateY(4px);box-shadow:inset 0 1px #e3f2eb,0 .14em #122c24}
+.cityTag{color:#e3f2eb;letter-spacing:.135em;text-transform:uppercase;font-size:clamp(.77rem,min(1.1vw,1.92vh),1.08rem);font-weight:bold;line-height:1.2;text-shadow:0 2px 4px #0f2720,0 0 10px #102922;margin-top:clamp(18px,2.7vh,34px)}
+#intro.rolling #titleGame,#intro.rolling #playArea,#intro.rolling #studioMark{transition:opacity .25s;opacity:0;pointer-events:none}
+#intro.rolling #openingStreet{transition:filter .8s,transform 1.3s;transform:scale(1.08);filter:blur(6px) brightness(.62)}
+#intro.rolling .coverTone{transition:opacity .55s;opacity:.55}
+#intro.rolling #coverActions{z-index:4}
+#intro.rolling .splashUI{z-index:4}
+.visuallyHidden{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+@media (min-aspect-ratio:4/5) and (max-aspect-ratio: 23/20){
+ #openingStreet img{object-position:50% 42%}
+ #titleGame{left:39%;top:25%;font-size:min(12.3vw,9.8vh)}
+ #playArea{top:81%;left:25%}
+ #startShift{font-size:clamp(1.4rem,3.8vw,2.4rem)}
+}
+@media (max-aspect-ratio:4/5){
+ #openingStreet img{object-position:56% 53%}
+ .coverTone{background:linear-gradient(#1c493b61,transparent 35%,transparent 60%,#112b23df 99%)}
+ #titleGame{left:50%;top:25%;font-size:min(16.9vw,8.92dvh)}
+ #playArea{top:auto;bottom:max(calc(env(safe-area-inset-bottom) + 7px),3.7%);left:50%}
+ #startShift{font-size:min(8vw,4.26dvh);padding:.44em 1.31em .48em 1.13em}
+ .cityTag{margin-top:min(2.7vh,22px)}
+}
+@media (min-aspect-ratio:4/5) and (max-aspect-ratio:23/20) and (max-height:620px){
+ #titleGame{left:36%;top:30%;font-size:9.1vh}
+ #playArea{top:75%;left:26%}
+ #startShift{font-size:1.25rem;min-height:46px}
+ .cityTag{margin-top:14px;font-size:.71rem}
+}
+@media (max-height:500px) and (min-aspect-ratio:23/20){
+ #titleGame{left:25%;top:43.5%;font-size:min(8vw,12.6vh)}
+ #playArea{top:69%;left:24.5%}
+ #startShift{min-height:44px;font-size:min(4.45vw,6.8vh)}
+ #studioMark,#coverActions{top:max(env(safe-area-inset-top),6px);font-size:1rem}
+ .cityTag{font-size:.74rem;margin-top:13px}
+}
+@media (max-width:370px){
+ #studioMark{font-size:1rem;gap:5px;letter-spacing:-.055em}
+ #coverActions{gap:6px}
+ #skipCard{font-size:.84rem;padding:11px 9px}
+}
+@media (max-height:700px) and (max-aspect-ratio:4/5){
+ #titleGame{top:25.8%;font-size:min(16.3vw,8.5dvh)}
+ .cityTag{margin-top:14px}
+}
+@media (max-height:350px){.cityTag{display:none}}
+/* In-game camera and browser. One live planet moves from the glass to the game. */
+#scanner{position:absolute;left:50%;top:50%;width:min(70vw,37.5dvh);aspect-ratio:1/2.045;border-radius:16.3%/8%;padding:.037em;background:linear-gradient(125deg,#e8e9e0,#6b7a75 10%,#c1dcd4 18%,#324841 48%,#111e1a 67%,#728781);box-shadow:inset 0 0 0 .004em #b8c9c4,inset 0 0 0 .011em #192924,inset 0 0 0 .044em #070b0a,0 .05em .08em #0009;transform:translate(-50%,-50%);font-size:min(70vw,37.5dvh);pointer-events:none}
+#scanner:before,#scanner:after{content:"";background:linear-gradient(90deg,#31443e,#a7b6b1);height:.28em;width:.011em;position:absolute;top:22%;left:-.008em;border-radius:.01em}
+#scanner:after{height:.205em;left:auto;right:-.008em;top:31%}
+.phoneGlass{position:relative;background:#0c1a16;border-radius:13.6%/6.5%;height:100%;overflow:hidden}
+.phoneGlass:before{content:"";position:absolute;top:1.2%;left:35%;right:35%;height:4.6%;border-radius:.1em;z-index:3;background:radial-gradient(circle at 81% 46%,#3d544d 0,#162420 8%,#020403 12%);box-shadow:0 1px 1px #fff2}
+.phoneGlass:after{content:"";background:white;position:absolute;bottom:1.6%;height:.8%;left:31%;right:31%;border-radius:7px}
+#viewfinder,#gameWeb{position:absolute;inset:0;width:100%;height:100%}
+.sight{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);width:73%;aspect-ratio:1}
+.sight i{position:absolute;height:16%;width:16%;border:.015em solid #c8e6d7;border-right:0;border-bottom:0;border-radius:.04em 0 0 0;transform-origin:center}
+.sight i:nth-child(2){right:0;transform:rotate(90deg)}
+.sight i:nth-child(3){right:0;bottom:0;transform:rotate(180deg)}
+.sight i:nth-child(4){bottom:0;transform:rotate(270deg)}
+.sight b{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.sight b:before{content:"";position:absolute;top:0;height:.011em;border-radius:18px;background:#67ffe1;box-shadow:0 0 9px 3px #19f8c9;left:-3%;right:-3%}
+.scanHint,.phoneURL,.phoneBrand{position:absolute;top:77%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#091813e8;color:#fff;border:1px solid #fff4;padding:.62em .92em;border-radius:2em;font:700 .058em/1.15 DM,sans-serif}
+#scanner.hit .scanHint{background:#d2eade;color:#102821}
+#scanner.hit .sight b{display:none}
+#gameWeb{overflow:hidden;background:radial-gradient(circle at 60% 43%,#1d493c,#07110e 62%);opacity:0}
+.phoneURL{top:7%;font-size:.05em;background:#233a33;min-width:85%;text-align:center}
+.phoneBrand{top:19%;font-size:.084em;border:0;background:none;letter-spacing:-.035em;padding:0}
+#littleGlobe{position:absolute;left:0;right:0;top:27%;aspect-ratio:1}
+#littleGlobe #planet{top:50%;left:50%;width:100%}
+#littleGlobe #spring span{font-size:clamp(10px,.05em,16px);padding:5px 8px}
+.phonePills{position:absolute;top:79%;width:100%;display:flex;gap:5%;justify-content:center;font:700 .052em DM,sans-serif}
+.phonePills b{border:1px solid #fff7;border-radius:.65em;padding:.72em .92em}
+.phonePills b:first-child{background:#c2e3d2;color:#1a3930;border-color:#c2e3d2}
+@media (prefers-reduced-motion:reduce){
+ #intro *,#intro *:after{animation:none!important;transition:none!important}
+ #intro.rolling #openingStreet{transform:none}
+}
+/* Keep the globe menu out of focus and offscreen until it accepts a tap. */
+#intro.rolling + #home :is(#portals, .bar, footer){visibility:hidden}
+
+}

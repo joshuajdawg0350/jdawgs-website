@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Springfield from above • Human Hands</title>
+<meta name="theme-color" content="#092b24">
+<meta property="og:title" content="Springfield from above • Human Hands">
+<meta property="og:image" content="downtown.webp">
+<style>
+@font-face{font-family:DM;src:url(DMSans_400Regular.woff)}
+*{box-sizing:border-box}
+body{margin:0;background:#092b24;color:#fffbef;font:16px DM,system-ui}
+main{max-width:1080px;margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 5%}
+header span{display:flex;align-items:center;gap:12px}img{width:66px;border-radius:10px}
+h1{margin:6px 5% 22px;font:400 clamp(30px,6vw,64px)/1.08 Georgia}
+small{letter-spacing:.12em;font-size:11px;color:#b6dbcc;text-transform:uppercase}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;max-height:75svh}
+a{color:#c7fada;text-underline-offset:4px}
+footer a:last-child{background:#c7fada;color:#102e26;padding:12px 17px;border-radius:32px;text-decoration:none}
+@media (orientation:landscape) and (max-height:570px){header,h1{display:none}video{height:100svh;max-height:none}footer{padding:14px 4%}}
+</style></head>
+<body><main>
+<header><span><img src="mark.jpg" alt="">Human Hands</span><small>Springfield Shift</small></header>
+<h1>Springfield from above</h1>
+<video controls playsinline autoplay muted preload="metadata" poster="downtown.webp" aria-label="Springfield, Missouri. A flight from the rooftop over downtown and back to J-Dawgs."><source src="flight.mp4" type="video/mp4"></video>
+<footer><a href="flight.mp4" download="Springfield-Shift-Flight.mp4">Save video</a><a href="./#flights">Fly in 3D →</a></footer>
+</main></body></html>

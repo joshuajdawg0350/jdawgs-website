@@ -1,0 +1,208 @@
+/* Unobstructed aerial frame. All actions are playback controls. */
+.tourLinks{display:flex;align-items:center;flex-wrap:nowrap;gap:19px;justify-content:flex-start}
+#planetPitch .tourLinks .directDrive{white-space:nowrap;gap:6px;padding:0;min-height:34px}
+#planetPitch .tourLinks .directDrive:last-child{color:var(--mint)}
+#board .airlink{margin-right:19px}
+#drive.inFlight:has(#location[hidden]) .drivehud::before{display:none}
+#drive.inFlight .drivehud{z-index:6}
+#drive.inFlight .drivehud button{background:#0b231dda;border-color:#ffffff42}
+#aerial{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;color:var(--paper);text-shadow:0 1px 7px #05130c9c;
+ background:linear-gradient(to top,#071b16e8 0%,#071b168a 11%,transparent 28%),linear-gradient(#051a1730,transparent 17%)}
+#aerial header{position:absolute;top:var(--top);right:calc(var(--pad) + 115px);padding:6px 12px;
+ background:#0b231dda;border:1px solid #ffffff38;border-radius:12px;text-align:right;
+ color:#f2fff9;font:400 12px/1.32 var(--sans);text-transform:none;letter-spacing:0}
+#aerial header strong{display:block;font-size:14px;font-weight:700;color:#fff;white-space:nowrap}
+@media(max-width:610px){
+ #aerial header{right:var(--pad);top:calc(var(--top) + 54px);font-size:11px;padding:6px 10px}
+ #aerial header strong{font-size:13px}
+ #aerial header{text-wrap:balance;max-width:min(245px,calc(100% - 2 * var(--pad) - max(24vw,93px) - 8px))}
+}
+#flyPanel{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 16px);display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+#flyInfo{display:grid;gap:5px;min-width:0}
+#flyInfo small{justify-self:start;font:700 .8rem/1.2 var(--sans);letter-spacing:.105em;text-transform:uppercase;color:#cbf8de}
+#flyInfo b{font:400 clamp(24px,3.15vw,48px)/1.07 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+#flyInfo>span{font:700 clamp(14px,1.25vw,18px)/1.25 var(--sans)}
+#flyButtons{pointer-events:auto;display:flex;align-items:stretch;background:#071f19e8;border:1px solid #ffffff47;border-radius:15px;overflow:hidden;flex-shrink:0}
+#flyButtons button{display:flex;justify-content:center;align-items:center;text-transform:none;padding:0 15px;gap:6px;color:var(--paper);min-width:47px;min-height:46px;font:700 .93rem/1.1 var(--sans);letter-spacing:-.02em;white-space:nowrap}
+#flyButtons button+button{border-left:1px solid #ffffff40}
+#flyButtons button:focus-visible{outline-offset:-3px}
+#flyButtons button:hover{background:#ffffff22}
+#flyButtons #flyRate{color:var(--mint)}
+#flyNext svg{width:17px;height:17px}
+.flyTrack{position:absolute;inset:auto 0 0;height:4px;background:#ffffff49}
+#flyProgress{display:block;height:100%;width:100%;transform-origin:0 50%;background:var(--mint)}
+#popup .airGroup{margin:16px 0;border-block:1px solid var(--line);padding-block:12px}
+#popup .airGroup summary{cursor:pointer;color:var(--forest);font:700 1rem/1.5 var(--sans)}
+#popup .airGroup[open] summary{margin-bottom:12px}
+#popup .airGrid button>span{color:var(--forest);font:700 .88rem var(--sans);flex-shrink:0}
+#popup .flightPick{margin:9px 0 16px}
+#drive.inFlight #world{height:100%;width:100%}
+#drive.inFlight #load{z-index:9}
+@media(max-aspect-ratio:1/1){.tourLinks{justify-content:center}}
+@media(max-width:760px) and (orientation:portrait){
+ #flyPanel{display:grid;gap:14px;bottom:calc(13px + env(safe-area-inset-bottom))}
+ #flyButtons{justify-self:stretch;width:100%;max-width:400px}
+ #flyButtons button{padding:0 10px;flex:1 1 auto}
+ #aerial{background:linear-gradient(to top,#051a16ed 0%,#051a16a8 15%,transparent 38%)}
+ #flyInfo b{font-size:clamp(23px,6.2vw,32px)}
+ #flyInfo{gap:4px}
+}
+@media(max-width:380px){
+ #flyButtons button{padding:0 7px;font-size:.855rem;min-width:41px}
+ .tourLinks{gap:11px}
+ #planetPitch .tourLinks .directDrive{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #flyPanel{bottom:calc(10px + env(safe-area-inset-bottom));gap:8px}
+ #flyInfo{gap:3px}#flyInfo b{font-size:clamp(19px,2.8vw,25px)}
+ #flyInfo small{font-size:12px}#flyInfo>span{font-size:14px}
+ #flyButtons button{font-size:14px;padding:0 10px;min-width:42px;min-height:42px}
+ #aerial{background:linear-gradient(to top,#071d17ef,transparent 37%)}
+ #planetPitch .tourLinks .directDrive{min-height:25px}
+}
+@media(orientation:landscape) and (max-width:670px){
+ #flyButtons button{padding:0 8px}#flyButtons .airList svg{display:none}
+ #flyInfo>span{display:none}
+}
+
+
+#flightMap{position:absolute;pointer-events:auto;top:var(--top);left:var(--pad);width:clamp(93px,24vw,146px);aspect-ratio:590/640;padding:0;overflow:hidden;border-radius:14px;border:2px solid white;box-shadow:0 2px 11px #001b1944;background:#e9edee;display:block}
+#flightMap canvas{display:block;width:100%;height:100%}
+#flightMap i{position:absolute;transform:translate(-50%,-50%);width:13px;height:13px;background:#126aec;border:2px solid white;border-radius:50%;box-shadow:0 0 0 4px #0061ff36}
+#flightMap span{position:absolute;right:3px;bottom:3px;background:#092d26ed;color:white;border-radius:6px;padding:3px 6px;font:700 12px var(--sans)}
+#flightMap[aria-expanded=true]{width:min(90vw,56dvh,590px);left:50%;top:45%;transform:translate(-50%,-50%);z-index:5;box-shadow:0 0 0 150vmax #061c185c}
+#flightMap[aria-expanded=true] span{font-size:0}
+#flightMap[aria-expanded=true] span::after{content:'Close';font-size:14px}
+#flightMap[aria-expanded=true] i{width:18px;height:18px}
+@media(orientation:landscape) and (max-height:510px){
+ #flightMap{width:min(24vh,100px);top:max(7px,env(safe-area-inset-top))}
+ #flightMap[aria-expanded=true]{top:48%;width:61dvh}
+}
+/* Leave the cars, license plate and commercial clear of playback captions. */
+#aerial.atLot{background:none}
+#aerial.atLot #flyInfo{display:none}
+#aerial.atLot #flyPanel{justify-content:center;bottom:max(8px,env(safe-area-inset-bottom))}
+#aerial.atLot #flyButtons{opacity:.78}
+#aerial.atLot #flyButtons:hover,#aerial.atLot #flyButtons:focus-within{opacity:1}
+#popup .airSearch{display:flex;align-items:center;gap:10px;margin:14px 0;position:sticky;top:0;background:#fffdf7;padding:8px 0;z-index:1}
+#findFlight{min-width:0;flex:1;color:var(--forest);font:500 16px var(--sans);padding:12px;border-radius:10px;border:1px solid #557968;background:white}
+#flightCount{font:700 .84rem var(--sans);color:var(--forest)}
+#flightResults button[hidden]{display:none}
+
+/* The two vector inscriptions share a baseline in the open sky. */
+#aerial.atLot header{display:none}
+#skyWriting[hidden]{display:none}
+#skyWriting{--written:0;position:absolute;display:flex;align-items:center;justify-content:center;left:50%;top:21%;transform:translate(-50%,-50%);width:min(64vw,114dvh);gap:1%;filter:drop-shadow(0 2px 2px #172e5140)}
+.skyLine{position:relative;flex:none;clip-path:inset(-20% clamp(-8%,calc(100% - var(--written) * 230%),100%) -20% -8%)}
+.skyLine.first{width:42%}
+.skyLine.last{width:56.45%;clip-path:inset(-20% clamp(-8%,calc(175% - var(--written) * 184%),100%) -20% -8%)}
+.skyLine img{display:block;width:100%;height:auto}
+.skyLine i{position:absolute;width:1.05em;aspect-ratio:1;left:15%;top:21%;background:white;clip-path:polygon(50% 0,56% 39%,64% 45%,100% 50%,60% 56%,55% 64%,50% 100%,44% 60%,39% 55%,0 50%,41% 44%,45% 38%);animation:glint 3.9s ease-in-out infinite;transform-origin:center}
+.skyLine i:nth-of-type(2){left:58%;top:56%;animation-delay:-2.2s}
+.skyLine i:nth-of-type(3){left:83%;top:37%;animation-delay:-.94s}
+.skyLine.last i:nth-of-type(1){top:49%;left:7%;animation-delay:-3s}
+.skyLine.last i:nth-of-type(2){top:33%;left:48%;animation-delay:-1.5s}
+.skyLine.last i:nth-of-type(3){top:18%;left:91%;animation-delay:-.45s}
+@keyframes glint{0%,28%,100%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(-23deg)}13%{opacity:1;transform:translate(-50%,-50%) scale(1.14) rotate(5deg)}}
+@media(max-aspect-ratio: 6/5){
+ #skyWriting{top:26%;width:min(82vw,51dvh);flex-direction:column}
+ .skyLine.first{width:74.4%;margin-bottom:-3%}
+ .skyLine.last{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.skyLine i{animation:none;display:none}}
+.tripPlan{display:grid;gap:14px;margin:16px 0;padding:18px;border-radius:20px;background:#ecf4ef;color:#123d34;text-align:left;grid-template-columns:minmax(0,1fr)}
+.tripPlan label{display:grid;gap:6px;font:700 13px Manrope,sans-serif}
+.tripPlan select{display:block;width:100%;min-width:0;border:1px solid #afc7be;background:white;color:#123d34;border-radius:12px;padding:12px 8px;font:700 16px Manrope,sans-serif;text-overflow:ellipsis}
+.tripPlan #tripSummary{font-size:13px;line-height:1.4;margin:-7px 0 0;color:#375951}
+.paintPick{display:flex;gap:6px}
+.paintPick button{display:grid;justify-items:center;gap:6px;flex:1;padding:10px 3px;border:2px solid transparent;background:#fff;border-radius:12px;font:700 13px Manrope,sans-serif;color:#22463d}
+.paintPick button[aria-pressed=true]{border-color:#167356;background:#d2efdf}
+.paintPick i{width:46px;height:18px;transform:skewX(-18deg);border-radius:5px;background:linear-gradient(175deg,#191b21,#555d68 35%,#07090c 54%,#252937)}
+.paintPick button+button i{background:linear-gradient(175deg,#531582,#c581ff 35%,#6a1ba7 54%,#350752)}
+.tripPlan .btn{margin:0}
+.skylineHero,.chargerArt{
+ display:block;width:100%;height:auto;border-radius:15px;margin:12px 0;
+ box-shadow:0 2px 5px #06231725,0 8px 22px #09282614
+}
+.skylineHero{
+ background:center 52%/cover url(ozark-morning.webp);aspect-ratio:2.16;
+ box-shadow:inset 0 0 0 1px #fff3,0 3px 12px #06231726
+}
+.chargerArt{object-fit:cover;object-position:65% 80%;aspect-ratio:2.05;filter:brightness(1.035) saturate(1.025)}
+@media(max-height:510px) and (orientation:landscape){
+ .chargerArt{width:min(100%,380px);margin-inline:auto;aspect-ratio:2.18}
+}
+/* Destination gallery */
+#popup.tourpanel:has(#flightResults){width:min(1380px,100%);padding-top:0}
+#popup:has(#flightResults) .sheetBrand{min-height:48px;margin-bottom:16px}
+#popup:has(#flightResults) .startHere{margin:6px 0 10px;font-size:.93rem}
+#popup:has(#flightResults) .airSearch{margin:0;padding:10px 0 12px;background:var(--paper);border-bottom:1px solid var(--line);top:-1px}
+#popup #flightResults{grid-template-columns:1fr;gap:10px;margin:14px 0}
+#popup #flightResults button{display:grid;grid-template-columns:clamp(80px,25vw,116px) 1fr 20px;align-items:center;text-align:left;padding:7px 12px 7px 7px;gap:12px;border-radius:15px;transition:box-shadow .16s,border-color .16s}
+#popup #flightResults button[hidden]{display:none}
+#popup #flightResults i{display:block;aspect-ratio:16/9;border-radius:9px;background:#d4e1d8 url(landmarks.webp) no-repeat;background-size:800% 1000%}
+#popup #flightResults b{overflow-wrap:anywhere;text-wrap:pretty;font:700 .95rem/1.3 var(--sans);color:var(--type)}
+#popup #flightResults svg{color:#33705b}
+#popup #flightResults button:is(:hover,:focus-visible){border-color:#55846f;box-shadow:0 4px 14px #153f3020}
+#flightResults[data-empty=true]:after{content:'Try a different name or clear the search to see all destinations.';grid-column:1/-1;padding:16px 0}
+@media(min-width:560px){
+ #popup #flightResults{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ #popup #flightResults button{grid-template-columns:1fr 24px;grid-template-rows:auto 1fr;padding:0 0 14px;gap:12px 6px;overflow:hidden;box-shadow:0 3px 10px #153f3009}
+ #popup #flightResults i{grid-column:1/-1;width:100%;border-radius:0}
+ #popup #flightResults b{padding-left:14px;font-size:1.02rem}
+ #popup #flightResults svg{margin-left:-10px}
+}
+@media(min-width:810px){#popup #flightResults{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1110px){#popup #flightResults{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#aerial.scored :is(#flightMap,#flyRate,#flyNext,#flyDetail){display:none}
+#aerial.scored.atLot #flyPanel{display:none}
+#aerial.scored #flyTitle{font-size:clamp(21px,3vw,38px)}
+/* Follow the chrome lettering with a point of light, then a single silver pass. */
+@media(prefers-reduced-motion:no-preference){
+ #aerial.scored .skyLine{overflow:visible;clip-path:none}
+ #aerial.scored .skyLine.first{--pen:clamp(0%,calc(var(--written)*230%),100%)}
+ #aerial.scored .skyLine.last{--pen:clamp(0%,calc(var(--written)*184% - 84%),100%)}
+ #aerial.scored .skyLine img{clip-path:inset(0 calc(100% - var(--pen)) 0 0)}
+ #aerial.scored .skyLine i{display:none}
+ #aerial.scored .skyLine:after{content:'';position:absolute;top:53%;left:var(--pen);transform:translate(-50%,-50%);width:clamp(28px,4.5vw,70px);aspect-ratio:1;background:radial-gradient(closest-side,#fff 4%,#cbf3ffa1 19%,transparent 86%),linear-gradient(transparent 46%,white 50%,transparent 54%),linear-gradient(90deg,transparent 47%,white 50%,transparent 53%);filter:drop-shadow(0 0 3px #b6eaff);opacity:calc(var(--spark,0)*var(--lit))}
+ #aerial.scored .skyLine.first{--lit:clamp(0,(.44 - var(--written))*80,1)}
+ #aerial.scored .skyLine.last{--lit:clamp(0,(var(--written) - .46)*80,1)}
+ #aerial.scored .skyLine:before{content:'';position:absolute;inset:0;z-index:1;opacity:.55;background:linear-gradient(110deg,transparent 44%,#f1fdff 50%,transparent 56%) 0 0/300% 100% no-repeat;background-position:calc(100% - var(--shine,0)*100%) center;mask:var(--ink) center/contain no-repeat}
+ #aerial.scored .first{--ink:url(sky-dreams.svg)}
+ #aerial.scored .last{--ink:url(sky-world.svg)}
+}
+/* Make the muted autoplay control explicit on the embedded tour. */
+#drive.inFlight .drivehud button[data-sound]{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;
+ min-width:44px;padding:0 13px;border-radius:30px
+}
+#drive.inFlight .drivehud button[data-sound]::after{content:"Music";font:700 13px/1 DM,sans-serif}
+@media(max-width:359px){
+ #drive.inFlight .drivehud button[data-sound]{padding:0 9px;gap:4px}
+}
+@media(min-width:611px){#aerial header{right:calc(var(--pad) + 160px)}}
+
+/* Reserve the phone host's chat-button area. Standalone playback keeps
+   the original safe-area inset. */
+@media(max-width:610px) and (orientation:portrait){
+ .embeddedFlight #aerial #flyPanel{bottom:max(54px,calc(13px + env(safe-area-inset-bottom)))}
+ .embeddedFlight #aerial:not(.atLot){background:linear-gradient(to top,#051a16ed 0%,#051a16b8 23%,transparent 46%)}
+}
+
+/* Keep the map on a translucent compositing layer. With an opaque map,
+   some browsers cull its vertically mirrored rectangle in the WebGL canvas.
+   Move the expanded map straight to centre, never via the bottom right. */
+#flightMap{opacity:.985;will-change:opacity;transition:none;transform:none}
+#popup #flightResults button[data-do="airSpot74"] i{background:center/cover url(kraft-view.webp)}
+#popup #flightResults button[data-do="airSpot75"] i{background:center/cover url(us65-view.webp)}
+
+/* The outgoing view stays up while the next station loads, then dissolves. */
+#airHold{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:1}
+#airHold.dissolve{transition:opacity .85s cubic-bezier(.45,0,.2,1)}
+#game #drive.inFlight #load.jump{inset:auto auto max(118px,calc(env(safe-area-inset-bottom) + 118px)) 50%;width:max-content;max-width:calc(100% - 28px);height:auto;
+ transform:translateX(-50%);padding:10px 18px 12px;gap:8px;border-radius:14px;overflow:hidden;background:#071b16d9;box-shadow:0 4px 18px #00140f66;pointer-events:none}
+#game #load.jump .loadingBrand{display:none}
+#game #load.jump b{font:600 14px/1.25 var(--sans);letter-spacing:0}
+#game #load.jump .track{width:min(200px,50vw)}
+#drive:has(#load.jump) .drivehud{visibility:visible!important}
+@media(max-aspect-ratio:1/1){#game #drive.inFlight #load.jump{bottom:max(196px,calc(env(safe-area-inset-bottom) + 196px))}}

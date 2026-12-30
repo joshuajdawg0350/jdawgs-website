@@ -1,0 +1,167 @@
+#takeWheel,#helm,#helm button{font:700 14px DM,sans-serif;color:white}
+#takeWheel,#helm button,#dash,#advice,#keyTip{background:#08251ff2;border:1px solid #ffffff54;box-shadow:0 3px 15px #00191830;border-radius:16px}
+#takeWheel{position:absolute;z-index:6;right:var(--pad);top:calc(var(--top) + 65px);padding:11px 15px;color:#103c32;background:#bef4d8}
+#drive.inFlight #takeWheel{top:calc(var(--top) + 100px)}
+#helm{position:absolute;inset:0;z-index:5;pointer-events:none;text-align:center;--step:clamp(46px,7.4vh,66px);--side:max(10px,var(--pad))}
+#helm button{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:0;font-size:13px}
+#helm button.held{background:#e6ffde;color:#12382e}
+.controls{position:absolute;bottom:var(--base);display:grid;grid-template-columns:repeat(2,clamp(62px,18vw,86px));grid-auto-rows:var(--step);gap:6px}
+.leftPad{left:var(--side)}
+.pedals{right:var(--side)}
+#helm .leftPad button:not(.airKey){font-size:32px;height:calc(var(--step)*1.5);align-self:end}
+#helm .leftPad{grid-auto-rows:auto}
+#helm .airKey{height:var(--step)}
+#helm #brake{grid-column:span 2;background:#802e29eb}
+#helm #helmGas{background:#12644fee}
+#helm #brake.held,#helm #helmGas.held{background:#fff;color:#123}
+#drive:not(.inFlight) .airKey,#drive.manualMode .drivehud::before,#drive.manualMode :is(#flyPanel,.flyTrack,#turn,#trip,#roadNow,#now,#command,#crossPlate,#glance,#view){display:none!important}
+#drive.manualMode #panel.road:not(.expanded){display:block;left:var(--pad);top:var(--top);right:auto;bottom:auto;transform:none;width:clamp(125px,32vw,214px);padding:0;border-radius:15px;overflow:hidden}
+#drive.manualMode #panel.road:not(.expanded) #navigator{width:100%;height:auto;aspect-ratio:1.52}
+#drive.manualMode #panel.expanded{z-index:8}
+#dash,#advice,#keyTip{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+#dash{bottom:calc(var(--base) + 50px);display:flex;gap:15px;align-items:center;padding:12px 16px;max-width:calc(100% - 390px)}
+#funds,#advice{color:#c2f5d8}
+#course{overflow:hidden;text-overflow:ellipsis}
+#advice{bottom:calc(var(--base) + 105px);padding:7px 13px}
+#keyTip{bottom:var(--base);padding:7px 12px;font-size:12px}
+.office{width:100%;height:clamp(90px,22vh,210px);object-fit:cover;border-radius:16px;margin-bottom:12px}
+@media(max-width:850px),(pointer:coarse){#keyTip{display:none}}
+@media(max-width:800px) and (orientation:portrait){
+ #dash{bottom:calc(var(--base) + 2 * var(--step) + 18px);max-width:95%;width:max-content;gap:9px;padding:10px 12px;font-size:12px}
+ #advice{bottom:calc(var(--base) + 2 * var(--step) + 63px);font-size:12px}
+ .inFlight #dash{margin-bottom:calc(var(--step) + 6px)}
+ .inFlight #advice{display:none}
+}
+@media(orientation:landscape) and (max-width:850px){
+ .controls{grid-template-columns:repeat(2,62px)}
+ #dash{max-width:calc(100% - 310px);bottom:var(--base);font-size:11px;gap:7px;padding:8px}
+ #advice{bottom:calc(var(--base) + 40px);font-size:11px}
+ #drive.inFlight #takeWheel,#takeWheel{top:calc(var(--top) + 48px);padding:9px}
+}
+.account{margin-top:18px}
+.account summary{cursor:pointer;font-weight:700}
+.account label,.account textarea{display:block;margin-top:12px}
+.account textarea{font:16px DM,sans-serif;background:white;color:#142e26;border:1px solid #728980;border-radius:12px;width:100%;padding:10px}
+#driverReply{margin:10px 0;background:#edf5ef;padding:12px;border-radius:12px;overflow-wrap:anywhere}
+
+/* Wing badge for both flight entrances. The driver's handoff stays green. */
+#drive.inFlight:not(.manualMode) #takeWheel,#popup button[data-do=pilotAir]{
+ display:flex;align-items:center;justify-content:center;gap:10px;min-height:49px;padding:6px 15px 6px 10px;
+ border-radius:13px;border:1px solid #fff0b9;letter-spacing:-.015em;color:#102333;
+ background:linear-gradient(110deg,#ffffff46,transparent 47%),linear-gradient(#ffdb80 1%,#ffb13e 60%,#fc9d2b);
+ box-shadow:0 0 0 2px #112938,0 4px 0 2px #081925,0 7px 16px #0d1b2952,inset 0 2px #fff7cc91,inset 0 -2px #ca640789;
+ font:700 16px/1.1 DM,sans-serif;text-transform:none;text-shadow:0 1px #fff5
+}
+#drive.inFlight:not(.manualMode) #takeWheel:before,#popup button[data-do=pilotAir]:before{
+ content:"";width:43px;height:31px;flex:none;border-right:1px solid #77450a54;
+ background: url(flight-wings.svg) left center / 35px auto no-repeat
+}
+#popup button[data-do=pilotAir]{font-size:18px;min-height:58px}
+#drive.inFlight:not(.manualMode) #takeWheel{top:calc(var(--top) + 64px)}
+@media(max-width:610px){
+ #drive.inFlight:not(.manualMode) #takeWheel{top:calc(var(--top) + 116px)}
+ #drive.inFlight:not(.manualMode) #aerial header{max-height:54px;font-size:10px}
+ #drive.inFlight:not(.manualMode) #aerial header strong{font-size:12px}
+}
+@media(max-width:359px){#drive.inFlight:not(.manualMode) #takeWheel{top:calc(var(--top) + 125px)}}
+@media(orientation:landscape) and (max-height:490px){
+ #drive.inFlight:not(.manualMode) #aerial header{display:none}
+ #drive.inFlight:not(.manualMode) #takeWheel{top:calc(var(--top) + 51px);min-height:42px;font-size:14px;padding:4px 12px}
+}
+
+#flightDeck,#canopy,#instruments{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#flightDeck{z-index:2}
+#instruments{inset:auto auto 0 50%;transform:translateX(-50%)}
+#yokeGrip{position:absolute;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#yokeGrip:active{cursor:grabbing}
+#drive.manualMode.inFlight #aerial{background:none}
+#drive.manualMode.inFlight #aerial header{display:none}
+#drive.manualMode.inFlight #aerial:has(#flightMap[aria-expanded=true]){z-index:8}
+#drive.manualMode.inFlight #takeWheel,#cabinView{
+ position:absolute;z-index:6;top:calc(var(--top) + 52px);right:var(--pad);padding:0 12px;height:42px;
+ border:1px solid #d8f7ff77;border-radius:11px;background:linear-gradient(#324953,#142831);
+ color:#f0fcff;box-shadow:inset 0 1px #ffffff29,0 2px 6px #00162230;font:700 13px/1 DM,sans-serif
+}
+#cabinView{right:calc(var(--pad) + 126px);color:#ffda86}
+@media(max-width:390px){
+ #drive.manualMode.inFlight #takeWheel,#cabinView{font-size:12px;padding:0 8px}
+ #cabinView{right:calc(var(--pad) + 109px)}
+ #drive.manualMode.inFlight #flightMap:not([aria-expanded=true]){width:clamp(69px,22vw,85px)}
+}
+#drive.inFlight.manualMode #helm{--side:max(9px,env(safe-area-inset-left),env(safe-area-inset-right),2vw)}
+#drive.inFlight.manualMode #helm button{border-radius:12px;border:1px solid #98adbd79;background:linear-gradient(155deg,#435669,#162634 80%);color:#e7f7ff;box-shadow:0 0 0 2px #081018,0 3px 0 2px #01080e,inset 0 2px #ffffff21,inset 0 -2px #0a1c29;font:700 14px/1 DM,sans-serif}
+#drive.inFlight.manualMode #helm #brake{background:linear-gradient(#822e23,#561f1e);color:#ffdccb}
+#drive.inFlight.manualMode #helm #helmGas{color:#132939;background:linear-gradient(#ffdc88,#f3972b)}
+#drive.inFlight.manualMode #helm .leftPad button:not(.airKey){font-size:28px}
+#drive.inFlight.manualMode #helm button.held{color:#092232!important;background:#9af6e7!important;box-shadow:inset 0 3px 7px #285959ac;transform:translateY(2px)}
+#drive.deck #helm{--step:clamp(42px,6.2dvh,68px);--deckBase:max(12px,env(safe-area-inset-bottom))}
+#drive.deck .controls{gap:7px;bottom:var(--deckBase);grid-template-columns:repeat(2,clamp(50px,8vw,87px))}
+#drive.deck #helm .leftPad button:not(.airKey){height:calc(2 * var(--step) + 7px)}
+#drive.deck #dash{
+ bottom:var(--readout);width:var(--strip);max-width:none;height:var(--stripH);margin:0;
+ padding:0 4px;display:grid;grid-template-columns:1fr .86fr 1fr;gap:0;line-height:1;
+ border-radius:5px;background:#071416;border:1px solid #799198;box-shadow:0 2px #90a3a555,0 0 0 3px #081119,inset 0 2px 4px #000;
+ color:#83ffe6;font:bold var(--stripFont)/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;text-shadow:0 0 6px #38dda766
+}
+#drive.deck #course{color:#ffd577;border-inline:1px solid #517174}
+#drive.deck #funds{color:#83ffe6}
+#drive.deck #keyTip{top:var(--top);bottom:auto;background:#051218e3;color:#b2c4cf;font-size:11px;box-shadow:none;border:0;padding:4px 9px;border-radius:5px}
+#drive.deck #advice{display:none}
+#drive.deck #advice.warning{display:block;bottom:var(--caution);font-size:12px;color:#ffde9b;background:#241a0cee;border:1px solid #ffbf56;border-radius:7px}
+#drive.deck #helm #deckHint{position:absolute;top:calc(var(--top) + 115px);left:50%;transform:translateX(-50%);width:max-content;border-radius:10px;padding:9px 12px;background:#081622e6;color:#ffe8b7;font-size:13px}
+@media(max-width:610px),(orientation:portrait){
+ #drive.deck #helm{--step:clamp(42px,6.25dvh,58px)}
+ #drive.deck .controls{grid-template-columns:repeat(2,clamp(42px,13.6vw,79px));gap:6px}
+ #drive.inFlight.deck #helm button{padding:0;font-size:clamp(10px,2.85vw,14px);white-space:nowrap;border-radius:9px}
+ #drive.deck #helm .leftPad button:not(.airKey){height:calc(2 * var(--step) + 6px)}
+ #drive.deck #keyTip{display:none}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #drive.deck #helm{--step:clamp(33px,9.4dvh,45px);--deckBase:max(9px,env(safe-area-inset-bottom))}
+ #drive.deck .controls{grid-template-columns:repeat(2,clamp(48px,9vw,72px))}
+ #drive.inFlight.deck #helm button{font-size:clamp(10px,1.82vw,12px);border-radius:9px}
+ #drive.deck #keyTip{display:none}
+ #drive.deck #helm #deckHint{top:var(--top)}
+}
+@media(prefers-reduced-motion:reduce){
+ #drive.inFlight #takeWheel,#cabinView,#popup button[data-do=pilotAir],#drive.inFlight #helm button{transition:none;transform:none}
+}
+
+@media(max-width:920px){
+ #drive.deck #keyTip{display:none}
+}
+@media(max-width:465px),(orientation:landscape) and (max-height:540px) and (max-width:730px){
+ #drive.inFlight.deck #helm #helmGas{font-size:0}
+ #drive.inFlight.deck #helm #helmGas:after{content:"Fly";font-size:13px}
+}
+@media(max-width:420px){
+ #drive.inFlight.deck #helm .airKey{font-size:11px}
+ #drive.inFlight.deck #helm #reverse{font-size:12px}
+}
+
+/* Easy Drive and Wheel & Pedals */
+#driveModes{position:absolute;top:calc(var(--top) + 118px);right:var(--pad);display:flex;gap:4px;padding:4px;background:#08251ff2;border:1px solid #ffffff54;border-radius:15px;pointer-events:auto}
+#helm #driveModes button{padding:9px 12px;border:0;box-shadow:none;border-radius:11px;background:none;touch-action:manipulation}
+#helm #driveModes button[aria-pressed=true]{background:#bef4d8;color:#103c32}
+#wheelPad{display:none;position:absolute;left:var(--side);bottom:var(--base);width:clamp(132px,24vh,196px);aspect-ratio:1;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wheelPad svg{width:100%;height:100%;filter:drop-shadow(0 5px 10px #0008);pointer-events:none}
+#drive.wheelDrive #wheelPad{display:block}
+#drive.wheelDrive .leftPad,#drive.easyDrive #helmGas{display:none!important}
+#drive.easyDrive #reverse{grid-column:span 2}
+@media(max-width:800px) and (orientation:portrait){#drive.wheelDrive #wheelPad{width:min(41vw,calc(2*var(--step) + 22px))}#helm #driveModes button{font-size:12px;padding:8px 9px}}
+@media(orientation:landscape) and (max-height:510px){#driveModes{top:calc(var(--top) + 96px)}}
+
+/* Drone: two self-centring sticks in place of driving buttons */
+.airStick{display:none}
+#drive.inFlight.manualMode #helm .controls button:not([data-pad=q]):not([data-pad=e]){display:none!important}
+#drive.inFlight.manualMode #yokeGrip{pointer-events:none}
+#drive.inFlight.manualMode #helm .airStick{display:block;grid-column:span 2;position:relative;width:clamp(112px,21vh,172px);aspect-ratio:1;justify-self:center;border-radius:50%;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ border:2px solid #9fb8c455;background:radial-gradient(circle at 50% 45%,#24384599,#071019e6 72%);box-shadow:0 0 0 3px #050c12,0 4px 14px #0009,inset 0 3px 12px #000c}
+.airStick i{position:absolute;inset:17%;border-radius:50%;border:1px dashed #9fd9e24d}
+.airStick span{position:absolute;left:50%;top:3%;transform:translateX(-50%);font:700 10px DM,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#c9e9ee}
+.airStick span:nth-of-type(2){top:auto;bottom:3%}
+.airStick span:nth-of-type(3){top:50%;left:3%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl}
+.airStick b{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 36% 28%,#e9f4f6,#7d929c 34%,#26343d 78%);box-shadow:0 5px 10px #000b,inset 0 0 0 5px #17232b88}
+#drive.inFlight.manualMode #helm .controls{grid-auto-rows:auto;bottom:max(10px,env(safe-area-inset-bottom))}
+@media(max-width:800px) and (orientation:portrait){#drive.inFlight.manualMode #helm .airStick{width:100%}}
+@media(orientation:landscape) and (max-height:510px){#drive.inFlight.manualMode #helm .airStick{width:min(34vh,100%)}}

@@ -1,0 +1,328 @@
+/* Springfield Shift title art. Keep the entire work van in frame, blending the
+   edges into the page when the viewport extends beyond the photograph. */
+#intro{
+ --cover-axis:max(19vw,calc(50vw - 60dvh));
+ background:#0a1312
+}
+#openingStreet img{
+ left:auto;right:0;top:50%;bottom:auto;transform:translateY(-50%);
+ width:min(100vw,198dvh);height:min(100%,56.27vw);
+ object-fit:cover;object-position:100% 52%;
+ --fade:clamp(0%,calc(100dvh - 56vw),10%);
+ --edge-fade:linear-gradient(transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
+ -webkit-mask-image:var(--edge-fade);mask-image:var(--edge-fade)
+}
+#intro .coverTone{
+ background:linear-gradient(90deg,#0a1312f5 0%,#0a131296 27%,#0a131200 51%),
+            linear-gradient(0deg,#090e12a1,transparent 15%)
+}
+#titleGame{
+ top:31%;left:var(--cover-axis);width:max-content;
+ font-size:min(5.55vw,9.75dvh);
+ color:#fffdf7;text-shadow:0 2px 4px #090e1480,0 .055em .29em #050d13aa
+}
+#titleGame .presenter{font-size:1.78em;line-height:.86;letter-spacing:-.055em}
+#titleGame .presents{
+ margin:1.16em 0 .84em;font-size:clamp(10px,.18em,20px);
+ line-height:1.3;letter-spacing:.27em;color:#def3e7;gap:1em
+}
+#titleGame .presents:before,#titleGame .presents:after{width:3.6em;opacity:.63}
+#titleGame .coverTitle{display:block;font-size:.855em;letter-spacing:-.045em}
+#titleGame .coverTitle i{color:#d0ecd9}
+#playArea{top:66%;left:var(--cover-axis);bottom:auto}
+#startShift{
+ min-height:44px;gap:.65em;padding:.85em 1.52em;
+ border-radius:999px;font-size:clamp(14px,1.32vw,23px);
+ box-shadow:0 5px 22px #060c104d
+}
+#startShift svg{width:1.2em}
+#playArea .cityTag{
+ margin-top:clamp(10px,1.9dvh,21px);font-size:clamp(10px,.84vw,15px);
+ letter-spacing:.13em;text-transform:uppercase;color:#fffdf7;
+ text-shadow:0 1px 4px #050a09,0 0 14px #050a09
+}
+#coverActions .orb{background:#0b201dc9;border-color:#ffffff61}
+@media (min-aspect-ratio:198/100){
+ #openingStreet img{
+  --edge-fade:linear-gradient(90deg,transparent,#000 22%);
+  -webkit-mask-image:var(--edge-fade);mask-image:var(--edge-fade)
+ }
+}
+@media (max-aspect-ratio:3/2){
+ #openingStreet img{width:107vw;height:60.22vw;--fade:clamp(0%,calc(100dvh - 60vw),10%)}
+ #titleGame{top:30%;font-size:5.52vw}
+ #playArea{top:62%;bottom:auto}
+}
+@media (max-height:500px) and (orientation:landscape){
+ #startShift{font-size:14px;padding:.7em 1.18em}
+ #playArea .cityTag{margin-top:9px;font-size:10px;letter-spacing:.095em}
+ #playArea{top:auto;bottom:max(5dvh,calc(env(safe-area-inset-bottom) + 5px))}
+}
+@media (min-aspect-ratio:1/1) and (max-width:720px){
+ #playArea{left:max(var(--cover-axis),calc(env(safe-area-inset-left) + 94px))}
+}
+/* The portrait source places the tower at 36% and the tires at 78%.
+   Preserve the extra sky on tall phones and use a single line on tablets. */
+@media (max-aspect-ratio:1/1){
+ #openingStreet img{
+  width:100%;height:min(100%,177.68vw);object-position:50% 72%;
+  --fade:clamp(0%,calc(100dvh - 177vw),12%)
+ }
+ #intro .coverTone{
+  background:linear-gradient(#07171086,#08191d51 28%,transparent 41%,
+             transparent 71%,#0912129c 90%,#081110eb)
+ }
+ #coverActions{
+  top:max(8px,env(safe-area-inset-top));
+  right:max(10px,env(safe-area-inset-right))
+ }
+ #titleGame{
+  --brand-edge:clamp(28dvh,calc(49dvh - 29vw),37dvh);
+  --action-space:max(76px,calc(env(safe-area-inset-top) + 64px));
+  left:50%;top:auto;bottom:calc(100% - var(--brand-edge));transform:translateX(-50%);
+  font-size:min(14.25vw,6.4dvh,calc((var(--brand-edge) - var(--action-space)) / 4.62))
+ }
+ #titleGame .presents{margin:1em 0 .72em}
+ #playArea{left:50%;top:auto;bottom:max(5dvh,calc(env(safe-area-inset-bottom) + 10px))}
+ #startShift{font-size:clamp(15px,2.16dvh,21px);min-height:48px;padding:.9em 1.65em}
+ #playArea .cityTag{font-size:clamp(10px,1.34dvh,14px)}
+}
+@media (min-aspect-ratio:17/25) and (max-aspect-ratio:1/1){
+ #titleGame{
+  --brand-edge:calc(49dvh - 30vw);
+  font-size:min(10.8vw,calc(12dvh - 4.3vw),calc((var(--brand-edge) - var(--action-space)) / 2.36))
+ }
+ #titleGame .presenter{line-height:1;font-size:1em;white-space:nowrap}
+ #titleGame .presenter br{display:none}
+ #titleGame .presents{font-size:max(10px,.177em);margin:.79em 0 .62em}
+ #titleGame .coverTitle{font-size:.58em}
+ #playArea{bottom:max(3dvh,calc(env(safe-area-inset-bottom) + 6px))}
+ #startShift{font-size:clamp(14px,1.94dvh,20px);padding:.76em 1.54em}
+ #playArea .cityTag{margin-top:1.25dvh}
+}
+@media (max-aspect-ratio:1/1) and (max-height:530px){
+ #playArea .cityTag{display:none}
+ #startShift{min-height:42px;font-size:14px;padding:.72em 1.4em}
+}
+@media (min-aspect-ratio:9/10) and (max-aspect-ratio:1/1) and (max-height:750px){
+ #playArea .cityTag{display:none}
+ #playArea{bottom:max(2.3dvh,calc(env(safe-area-inset-bottom) + 4px))}
+}
+/* Keep the whole van visible until the business-card animation starts. */
+#intro:not(.rolling) :is(#exchange,#plainCard){opacity:0}
+#intro.rolling :is(#exchange,#plainCard){transition:opacity .34s ease-out}
+#intro.rolling #coverGarage{display:none}
+#coverActions #coverGarage{
+ background:#0b201dc9;border:1px solid #ffffff61;color:white;
+ font:700 .88rem/1.1 var(--sans);padding:10px 16px;gap:9px
+}
+#coverGarage svg{color:var(--mint);width:20px;height:20px}
+#coverActions #coverGarage:hover{background:var(--pine)}
+@media (max-aspect-ratio:1/1){
+ #coverActions{left:max(10px,env(safe-area-inset-left));justify-content:flex-end;gap:8px}
+ #coverActions #coverGarage{margin-right:auto;min-height:44px;font-size:13px;padding:9px 13px}
+}
+@media(max-aspect-ratio:1/1) and (max-width:350px){
+ #coverActions #coverGarage{padding:9px 11px;gap:6px}
+}
+@media(max-aspect-ratio:1/1) and (max-height:620px){
+ #playArea{bottom:max(2.5dvh,calc(env(safe-area-inset-bottom) + 4px))}
+}
+@media(min-aspect-ratio:17/25) and (max-aspect-ratio:1/1) and (max-height:650px){
+ #titleGame{--brand-edge:calc(50dvh - 27vw);font-size:min(8.4vw,calc((var(--brand-edge) - 64px) / 2.34))}
+}
+/* A side-by-side comparison for larger screens, stacked on a phone. */
+#popup.garagepanel{width:min(1030px,100%)}
+.vanOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.35vw,16px)}
+.vanOption{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;
+ align-items:center;cursor:pointer;overflow:hidden;background:#fff;
+ border:1px solid var(--line);border-radius:15px;color:var(--type)
+}
+.vanOption:hover{border-color:var(--forest)}
+.vanOption:has(:checked){background:var(--leaf);border-color:var(--forest);box-shadow:0 0 0 1px var(--forest)}
+.vanOption:has(:focus-visible){outline:3px solid #56ae8e;outline-offset:3px}
+.vanOption img{
+ display:block;grid-column:1/-1;width:100%;height:auto;
+ aspect-ratio:1.36;object-fit:cover;object-position:center 69%
+}
+.vanLabel{display:grid;align-content:center;line-height:1.38;padding:13px 0 14px 15px}
+.vanLabel b{font:700 clamp(1rem,1.6vw,1.18rem)/1.22 var(--sans);letter-spacing:-.03em;color:var(--pine);margin-bottom:4px}
+.vanLabel span,.vanLabel small{font-size:.87rem}
+.vanLabel small{color:var(--soft)}
+#popup.garagepanel input{width:19px;height:19px;accent-color:var(--forest);margin:0 15px 0 7px;cursor:pointer}
+.vanConfirm{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
+.vanConfirm span{font-size:.91rem;color:var(--soft)}
+#popup.garagepanel .btn.primary{margin:0;width:auto;min-width:190px}
+.classicPaint{margin-top:16px;color:var(--forest);font-size:.92rem}
+.classicPaint summary{cursor:pointer;font-weight:700;padding:4px 0}
+.classicPaint div{display:flex;flex-wrap:wrap;gap:4px 12px}
+.classicPaint label{display:flex;align-items:center;min-height:42px;cursor:pointer}
+.classicPaint i{display:inline-block;width:18px;height:18px;border:1px solid #0003;border-radius:6px;margin-right:7px}
+#popup.garagepanel .classicPaint input{margin:0 7px 0 0}
+@media(max-width:750px){
+ #popup.garagepanel{width:min(475px,100%)}
+ .vanOptions{grid-template-columns:1fr;gap:11px}
+ .vanOption{grid-template-columns:44% minmax(0,1fr) auto;border-radius:12px}
+ .vanOption img{grid-column:auto;height:100%;min-height:92px;max-height:130px}
+ .vanLabel{padding:9px 0 9px 11px}
+ .vanLabel span,.vanLabel small{font-size:clamp(.76rem,3.2vw,.875rem)}
+ .vanLabel b{font-size:clamp(.91rem,4vw,1.07rem)}
+ #popup.garagepanel input{margin:0 9px 0 5px}
+ .vanConfirm{display:grid;justify-content:stretch;text-align:center;gap:8px;margin-top:15px}
+ .vanConfirm span{font-size:.83rem}
+ .classicPaint div{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:365px){
+ #popup.garagepanel{--inset:11px}
+ .vanOption{grid-template-columns:41% minmax(0,1fr) auto}
+ .vanOption img{height:auto;min-height:0}
+ .vanLabel{padding-left:7px}
+ #popup.garagepanel input{width:16px;height:16px;margin:0 7px 0 2px}
+}
+@media(min-width:751px) and (max-height:540px){
+ .vanOption img{aspect-ratio:1.46;height:auto;max-width:100%}
+ .vanLabel{padding:8px 0 8px 10px}
+ .vanLabel small{display:none}
+ .vanConfirm{margin-top:12px}
+ #popup.garagepanel{padding-bottom:14px;width:min(100%,180vh)}
+ #popup.garagepanel .sheetBrand{margin-bottom:8px}
+ #popup.garagepanel h3{font-size:1.5rem;margin-bottom:10px}
+ #popup.garagepanel .eyebrow{display:none}
+}
+@media (min-aspect-ratio:1001/1000) and (max-aspect-ratio:3/2) and (max-width:800px){
+ #playArea{top:auto;bottom:max(5dvh,calc(env(safe-area-inset-bottom) + 5px))}
+}
+@media(min-aspect-ratio:9/10) and (max-aspect-ratio:1/1){
+ #openingStreet img{object-position:50% 69%}
+}
+@media(max-aspect-ratio:1/1) and (max-height:500px){
+ #titleGame{--brand-edge:28dvh;font-size:min(7vw,calc((var(--brand-edge) - 48px) / 2.4))}
+ #titleGame .presenter{line-height:1;font-size:1em;white-space:nowrap}
+ #titleGame .presenter br{display:none}
+ #titleGame .presents{margin:.52em auto .4em;font-size:9px}
+ #titleGame .coverTitle{font-size:.67em}
+}
+@media(min-aspect-ratio:1/1) and (max-height:500px) and (max-width:720px){
+ #coverActions{top:max(6px,env(safe-area-inset-top));right:9px;gap:6px}
+ #coverActions #coverGarage{font-size:12px;min-height:41px;padding:8px 11px}
+ #skipCard{font-size:12px;padding:9px}
+}
+#intro:not(.rolling):has(#startShift:disabled) #coverActions{visibility:hidden}
+.vanConfirm .paintHint,.classicPaint:has(input:checked) + .vanConfirm .editionHint{display:none}
+.classicPaint:has(input:checked) + .vanConfirm .paintHint{display:block}
+
+/* The projected live LED occupies the physical screen inside the van bezel. */
+#vanBillboard{
+ position:absolute;top:0;left:0;width:864px;height:336px;
+ transform-origin:0 0;cursor:zoom-in;transition:opacity .2s;overflow:hidden
+}
+#vanScreen{width:100%;height:100%;display:block}
+#vanBillboard{
+ background:#10161c;border-radius:9px;
+ box-shadow:0 3px 9px #010408b3,0 -1px 2px #ffe3c054,2px 0 3px #9cb0bd4a;
+ filter:none
+}
+#vanBillboard:hover{filter:none}
+#vanBillboard:focus-visible{outline:5px solid var(--mint)}
+#intro.rolling #vanBillboard{opacity:0;pointer-events:none;visibility:hidden}
+#plainCard{pointer-events:none}
+#popup.billboardpanel{width:min(915px,100%);background:#09171a;color:white;border:1px solid #ffffff45;--inset:clamp(10px,2vw,20px)}
+#popup.billboardpanel .sheetBrand{color:white;border:0;margin:0;min-height:59px}
+#popup.billboardpanel .sheetBrand small{color:#cee4dc}
+#popup.billboardpanel .close{background:#ffffff21;color:#fff}
+.panelShell{
+ position:relative;width:min(100%,155dvh);margin:auto;padding:clamp(4px,.8vw,10px);
+ background:linear-gradient(152deg,#727f8b 0%,#2a333b 13%,#49535a 27%,#262c32 60%,#111519 84%,#353e42);
+ border-radius:13px;box-shadow:inset 0 1px 1px #d5dce2af,inset 0 -2px 1px #0b0c10,0 2px 2px #020507,0 6px 15px #010408a1
+}
+.panelShell:before{
+ content:"";pointer-events:none;position:absolute;inset:clamp(3px,.65vw,8px);border-radius:8px;
+ box-shadow:0 0 0 1.5px #11161b,inset 0 2px 5px #020407ed,0 1px 1px 2px #b7ccdb4a
+}
+#wideLED{display:block;width:100%;height:auto;aspect-ratio:18/7;background:#020913;border-radius:6px}
+.ledTools{display:flex;align-items:center;gap:9px;margin-top:14px;color:white;font:700 .92rem/1.2 var(--sans)}
+.ledTools b{margin-right:auto;padding-left:4px}
+.ledTools button{padding:10px 18px;min-height:43px;font:700 .94rem/1.1 var(--sans);border-radius:24px;color:white;border:1px solid #ffffff65}
+.ledTools button:last-child{color:var(--pine);background:var(--leaf)}
+@media(max-width:540px){
+ .ledTools{font-size:.81rem;gap:5px}
+ .ledTools b{max-width:119px}
+ .ledTools button{padding:8px 12px;font-size:.8rem}
+}
+
+/* The title and ad remain separate from the photograph, with the LED
+   hit area tied to the vehicle rather than the lettering. */
+#intro:not(.rolling) #openingStreet img{filter:brightness(1.065) contrast(1.018) saturate(1.04)}
+#intro .coverTone:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 76% 36%,#ffcd8518,transparent 40%),
+            radial-gradient(ellipse at 55% 52%,transparent 53%,#03131a45 97%)
+}
+#titleGame .presenter,#titleGame .coverTitle{
+ text-shadow:0 1px 0 #d5e2cd,0 2px 1px #557669,0 .04em .07em #051415aa,0 .075em .23em #030b11bd
+}
+#titleGame .coverTitle i{color:#d5f2df;text-shadow:0 1px 1px #75947d,0 3px 12px #031413}
+#playArea #startShift{
+ background:linear-gradient(172deg,#fffef8,#e4f1e8);
+ box-shadow:inset 0 1px 0 white,inset 0 -2px 2px #9fbdb366,0 3px 0 #8bafa2,0 9px 25px #020a0e88
+}
+.taskStill,.scenePhoto:not(.victory) svg{filter:contrast(1.055) saturate(1.045)}
+.taskStill{box-shadow:inset 0 0 0 1px #0a2c2322,0 2px 5px #061d1820}
+
+/* A direct flight paints the Springfield skyline from the first HTML
+   frame. Avoid flashing the playable van cover while scripts load. */
+.openingFlight #intro,#game #load{
+ background:linear-gradient(0deg,#071c1bf5 0%,#081c20c4 19%,#12232145 42%,transparent 67%),
+            #132f2d url(ozark-morning.webp) 60% 43% / cover no-repeat
+}
+.openingFlight #intro>*,.openingCharger #intro>*{visibility:hidden}
+.openingCharger #intro,.openingCharger #game #load{
+ background:linear-gradient(0deg,#041613f0,transparent 32%),#0c1719 url(charger-cover.webp) 73% 61%/cover no-repeat
+}
+#game #load{
+ z-index:12;justify-content:flex-end;text-align:center;gap:clamp(10px,1.9vh,20px);
+ padding:0 14px max(8dvh,calc(20px + env(safe-area-inset-bottom)));
+ font:400 clamp(23px,min(6.65vw,6.2vh),46px)/1.12 var(--serif);letter-spacing:-.035em;
+ text-shadow:0 2px 12px #06181bd6
+}
+#load .loadingBrand{display:flex;gap:11px;align-items:center;justify-content:center;
+ color:#eefff4;text-transform:uppercase;letter-spacing:.16em;font:700 clamp(11px,1.4vw,14px)/1.25 var(--sans)}
+#load .loadingBrand img{width:clamp(42px,9vw,62px);border-radius:6px;border:1px solid #fff6}
+#load .track{width:min(290px,62vw);height:4px;background:#ecfff545;box-shadow:0 1px 7px #051b19b0}
+#load .track i{background:linear-gradient(90deg,#94e2ba,#e0fff1)}
+#drive:has(#load:not([hidden])) .drivehud{visibility:hidden}
+#drive.inFlight :is(#walkpad,#padnote,#glance,#panel,#crossPlate,#pins,#shotFinder){display:none!important}
+@media(max-aspect-ratio:1/1){
+ .openingCharger #intro,.openingCharger #game #load{
+  background-image:linear-gradient(0deg,#041613ee,transparent 35%),url(charger-mobile.webp);
+  background-position:50% 57%
+ }
+ .openingFlight #intro,#game #load{
+  background-image:linear-gradient(0deg,#061919f2 0%,#081d209c 22%,transparent 42%),url(ozark-morning-mobile.webp);
+  background-position:50% 47%
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #load .track i,#startShift:after{animation:none}
+}
+
+#home #planetPitch #homebest{display:block;font-family:var(--sans);letter-spacing:0;line-height:1.4;max-width:none;text-align:inherit}
+#homebest b{font-variant-numeric:tabular-nums}
+#playArea #coverProgress{letter-spacing:.02em;line-height:1.45;text-transform:none}
+.yardVariations summary{cursor:pointer;padding:16px 4px;font:700 .95rem var(--sans);color:var(--forest)}
+.ledTools b{min-width:0;overflow-wrap:anywhere}
+.ledTools button{flex:none}
+#drive.showSpot #skipSpot{min-height:46px;touch-action:manipulation;transition:none;transform:none;z-index:31;pointer-events:auto}
+#crossPlate #crossName{white-space:normal;overflow-wrap:normal;line-height:1.24;text-overflow:clip}
+@media(max-width:395px){
+ .ledTools{flex-wrap:wrap;justify-content:center}
+ .ledTools b{flex-basis:100%;max-width:none;text-align:center;padding:0}
+}
+
+.paintPick button{min-width:0;align-content:start}
+.paintPick button small{font:500 11px/1.35 var(--sans);max-width:19ch;color:#315b50}
+#linkStatus{position:fixed;z-index:5000;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:12px 18px;border-radius:18px;background:#08372e;color:#fff;box-shadow:0 4px 22px #06191344;pointer-events:none;text-align:center;font:700 14px/1.4 var(--sans)}
+#drive #location #street{white-space:normal;overflow-wrap:break-word;line-height:1.23;max-width:100%}
+#drive #crossPlate{max-width:min(77vw,354px);box-sizing:border-box}
+@media(orientation:landscape) and (max-height:510px){#drive #crossPlate{max-width:clamp(142px,100vw - 325px,338px)}}
