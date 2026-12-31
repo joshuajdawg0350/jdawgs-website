@@ -1,6 +1,6 @@
 /* J-Dawgs Industries LLC service worker — makes jdawgsindustries.com installable.
    Network-first for pages (content is never stale), cache-first for icons. */
-const CACHE = 'jdawgs-v4';
+const CACHE = 'jdawgs-v5';
 const PRECACHE = [
   '/',
   '/manifest.webmanifest',
@@ -23,6 +23,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  // The game always loads straight from the site, so an update never mixes old and new files.
+  if (new URL(req.url).pathname.startsWith('/springfield-shift/')) return;
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)

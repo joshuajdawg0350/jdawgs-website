@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" as="image" href="globe-qr.svg"><link rel="preload" as="image" href="earth.jpg"><link rel="preload" as="image" href="mark.jpg">
+<script>
+ // This page is the drone edition, whatever the address says.
+ const SHIFT_EDITION='drone'
+ if(window.top!==window)document.documentElement.classList.add('embeddedFlight')
+ document.documentElement.classList.add('openingFlight')
+</script>
+<title>Human Hands presents Springfield Shift</title>
+<meta name="theme-color" content="#102e26">
+<meta name="description" content="Play both sides of a Human Hands job and explore Springfield, Missouri in 3D.">
+<meta property="og:title" content="Human Hands presents Springfield Shift"><meta property="og:description" content="See how a local job works, from the first request to the final photo.">
+<meta property="og:image" content="van-city-rack-cover.webp">
+<link rel="icon" href="hand.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="intro.css">
+<link rel="stylesheet" href="human-hands.css"><link rel="stylesheet" href="drone.css"><link rel="stylesheet" href="cover.css">
+<link rel="preload" href="type/Fraunces_Cover.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="type/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="type/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" as="image" href="brick.jpg">
+<link rel="preload" as="image" href="sets.jpg">
+<link rel="preload" as="font" href="anton.woff2" type="font/woff2" crossorigin>
+<style>#tour[hidden],.directDrive[hidden]{display:none!important}</style>
+
+<link rel="stylesheet" href="manual.css"></head>
+<body>
+<main id="game">
+ <section id="intro" class="screen" aria-labelledby="titleGame">
+  <picture id="openingStreet">
+   <source id="coverPortrait" media="(max-aspect-ratio: 1/1)">
+   <img id="coverVehicle" fetchpriority="high" alt="Human Hands work van in Springfield, Missouri">
+  </picture>
+  <script src="van-cover.js"></script>
+  <button id="vanBillboard" hidden aria-label="Watch Human Hands commercials" aria-haspopup="dialog" title="Enlarge billboard">
+   <canvas id="vanScreen" width="1728" height="672" aria-hidden="true"></canvas>
+  </button>
+  <div class="coverTone"></div>
+  <canvas id="exchange" aria-hidden="true"></canvas>
+  <canvas id="plainCard" width="1800" height="1020" hidden aria-hidden="true"></canvas>
+  <div class="splashUI">
+   <div id="coverActions">
+    <button id="coverGarage" class="chip" aria-haspopup="dialog"><span data-icon="van"></span>Choose van</button>
+    <button id="skipCard" hidden>Skip intro</button>
+    <button class="orb" data-sound aria-label="Sound"></button>
+   </div>
+   <h1 id="titleGame" aria-label="Human Hands presents Springfield Shift">
+    <b class="presenter">Human <br>Hands</b>
+    <span class="presents">presents</span>
+    <span class="coverTitle">Springfield <i>Shift</i></span>
+   </h1>
+   <div id="playArea">
+    <button id="startShift" disabled>
+     <svg viewBox="0 0 42 30" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11 2Q4 2 2 13L.9 21C-.6 29 6 31 10 27L15 22H27L32 27C36 31 42.6 29 41.1 21L40 13Q38 2 31 2L25 3H17ZM10 7v4H6v3h4v4h3v-4h4v-3h-4V7ZM29 10a2.4 2.4 0 1 0 4.8 0 2.4 2.4 0 1 0-4.8 0ZM24 15a2.4 2.4 0 1 0 4.8 0 2.4 2.4 0 1 0-4.8 0Z"/></svg>
+     <span id="shiftAction">Play the demo</span>
+    </button>
+    <div class="cityTag" id="coverProgress">Springfield, Missouri</div>
+   </div>
+  </div>
+  <div id="scanner" aria-hidden="true" hidden inert>
+   <div class="phoneGlass">
+    <canvas id="viewfinder" width="760" height="1568"></canvas>
+    <div class="sight"><i></i><i></i><i></i><i></i><b></b></div>
+    <span class="scanHint">Scanning card</span>
+    <div id="gameWeb"><div class="phoneURL">humanhands.digital/map/</div>
+      <div class="phoneBrand">Human Hands</div><div id="littleGlobe"></div>
+      <div class="phonePills"><b>Try a job</b><b>Job board</b></div>
+    </div>
+   </div>
+  </div>
+  <div class="visuallyHidden" id="introVoice" role="status"></div>
+ </section>
+ <section id="home" class="screen" hidden>
+
+  <div class="starscape"></div>
+  <header class="bar">
+   <button class="wordmark" data-info><img src="mark.jpg" alt="">Human Hands</button>
+   <div class="rack"><button class="howgame" data-info>How it works</button><button class="orb" data-help aria-label="How to play"></button><button data-sound class="orb" aria-label="Sound"></button></div>
+  </header>
+  <div id="planet">
+    <div class="fallbackEarth"></div>
+    <canvas id="earth" aria-label="Earth at night centered on Springfield, Missouri"></canvas>
+    <button id="spring" aria-label="Start game in Springfield"><i></i><span>Springfield, MO</span></button>
+  </div>
+  <div id="planetPitch">
+   <div class="trail">Springfield, Missouri</div>
+   <h1>Springfield<br><strong>Shift</strong></h1>
+   <p id="homebest" aria-live="polite"></p>
+   <div id="portals"><button class="post" id="startPost" disabled><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="currentColor"><path d="M5 2v20l16-10Z"/></svg>Try a job</button><button id="startWork" disabled>Job board</button></div>
+   <div class="tourLinks"><button class="directDrive" data-do="tours" hidden>Charger tour <span aria-hidden="true">→</span></button><button class="directDrive" data-do="drone" aria-label="Downtown drone tour">Drone tour <span aria-hidden="true">↗</span></button></div>
+   <p id="disclaimer">This is a demo. No real bookings or payments.</p>
+  </div>
+  <footer><button id="replayCard">Replay intro</button><button data-info>Get local help</button><a data-new-tab="Credits" href="credits.txt" target="_blank" rel="noopener">Credits</a></footer>
+ </section>
+ <section id="board" class="screen pattern" hidden>
+  <header class="bar"><div class="rack"><button class="orb" id="homebtn" aria-label="Home" data-icon="home"></button><button class="brand" data-info aria-label="About Human Hands"><img src="mark.jpg" alt=""><b>Human Hands</b></button></div><div class="rack"><button id="garage" class="chip"><span data-icon="van"></span>Garage</button><button class="orb" data-sound></button></div></header>
+  <div class="wrap">
+   <div class="boardhead"><div><div class="eyebrow">SPRINGFIELD, MO</div><h2 id="boardTitle">Pick a gig</h2></div><div class="stat"><b id="starCount"></b><small id="bestSum"></small><button id="wins" hidden>My shift</button></div></div>
+   <div id="filters"></div><button id="checks" class="chip" aria-pressed="false"><span data-icon="cam"></span>Photo checks</button><button class="chip" id="tour" hidden><span data-icon="wheel"></span>Charger tour</button><p id="city-note"></p><button class="squareLink airlink" data-do="drone">Springfield Drone Tour <span>›</span></button><button class="squareLink" data-do="square">Tour Park Central Square <span>›</span></button><button class="squareLink" data-do="tasks">Play a task on location <span>›</span></button><button id="yardJobs" class="squareLink" data-do="yards">Yard work &amp; storm checks <span>›</span></button><div id="featureWrap"></div><div id="tickets"></div>
+   <div class="boardfoot"><button class="chip" id="openmap"><span data-icon="map"></span>City map</button><button data-info class="textbtn">Get local help</button></div>
+  </div>
+ </section>
+ <section id="drive" class="screen" hidden>
+  <canvas id="world" aria-label="Playable Springfield. Walk using the stick or arrow keys. Choose a numbered action, or press Enter."></canvas>
+  <button id="skipSpot" hidden>Skip commercial →</button>
+  <button id="glance" aria-label="Look at landmark" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12Q12 -3 23 12Q12 27 1 12Z"/><circle cx="12" cy="12" r="3.4"/></svg><span id="seePlace"></span></button>
+  <aside id="squareView" hidden aria-label="Park Central Square tour">
+   <div><small><span id="viewTitle">Park Central Square</span><span id="sqNumber"></span></small>
+    <b id="sqName"></b>
+    <span>Drag to look around</span>
+   </div>
+   <div class="squareControls">
+    <button aria-label="Previous landmark" data-do="sqPrev">‹</button>
+    <button data-do="sqHold" id="sqHold">Hold</button>
+    <button aria-label="Next landmark" data-do="sqNext">›</button>
+    <button data-do="board">Job board</button>
+   </div>
+   <i id="sqLine"></i>
+  </aside>
+  <div id="flightDeck" hidden aria-hidden="true">
+   <canvas id="canopy"></canvas><canvas id="instruments"></canvas>
+   <div id="yokeGrip" title="Flight yoke"></div>
+  </div>
+  <aside id="aerial" hidden aria-label="Springfield Drone Tour">
+   <div id="skyWriting" hidden role="img" aria-label="Big dreams for a small world">
+    <div class="skyLine first"><img alt="" src="sky-dreams.svg"><i></i><i></i><i></i></div>
+    <div class="skyLine last"><img alt="" src="sky-world.svg"><i></i><i></i><i></i></div>
+   </div>
+   <header>Free virtual drone tour brought to you by <strong>J-Dawgs Industries LLC</strong></header>
+   <button id="flightMap" data-do="expandFlightMap" aria-label="Toggle full Springfield flight map" aria-expanded="false" hidden><canvas id="flightStreets"></canvas><i id="flightDot"></i><span>Map</span></button>
+   <section id="flyPanel">
+    <div id="flyInfo"><small id="flyLeg"></small><b id="flyTitle"></b><span id="flyDetail"></span></div>
+    <div id="flyButtons">
+     <button data-do="flyList" class="airList" aria-label="Choose a drone route or landmark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h3m3 0h12M3 12h3m3 0h12M3 19h3m3 0h12"/></svg>Routes</button>
+     <button id="flyRate" data-do="flyRate" aria-label="Change drone playback speed">1×</button>
+     <button data-do="flyNext" id="flyNext" aria-label="Next landmark or route"><svg width="17" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M2 2v14L13 9zM14 2h2v14h-2z"/></svg></button>
+     <button id="flyEnd" data-do="flyEnd">End tour</button>
+    </div>
+   </section>
+   <div class="flyTrack"><i id="flyProgress"></i></div>
+  </aside>
+  <div id="pins"></div><div id="shotFinder" hidden aria-hidden="true"><canvas id="shotPreview" width="960" height="540"></canvas><i></i><b>PHOTO</b></div><div id="flash"></div>
+  <div class="drivehud">
+   <div id="location" hidden><img src="mark.jpg" alt=""><div><strong class="fleet">Human Hands</strong><b id="navname"></b><span id="street"></span></div></div>
+   <div class="rack"><button id="view" hidden aria-label="Switch driving view"></button><button class="orb" data-sound></button><button id="pause" class="orb" data-icon="pause" aria-label="Pause"></button></div>
+  </div>
+  <div id="crossPlate" hidden><span>Cross street</span><b id="crossName"></b></div>
+  <div id="walkpad" hidden aria-label="Walking joystick"><div id="knob"></div></div>
+  <div id="padnote" hidden>Drag to look around</div>
+  <div id="panel" hidden>
+   <div id="gps">
+    <div id="turn"><svg viewBox="0 0 29 29" aria-hidden="true" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path id="turnArrow"></path></svg><strong id="turnDist"></strong><div id="turnWords"><small id="verb"></small><span id="turnStreet"></span></div></div>
+    <canvas role="button" tabindex="0" id="navigator" aria-expanded="false" width="430" height="284" hidden aria-label="Switch between live navigation and trip overview"></canvas>
+    <div id="mapTools" role="group" aria-label="Map controls">
+     <button id="mapOut" title="Zoom out" aria-label="Zoom out">−</button><button id="mapIn" title="Zoom in" aria-label="Zoom in">+</button>
+     <button id="mapFit">Full route</button><button id="mapFollow">Follow van</button><button id="mapClose" title="Close map" aria-label="Close map">×</button>
+    </div>
+    <div id="roadNow"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1 16 16 9 13 2 16Z" fill="currentColor"/></svg><span>ON</span><strong id="currentRoad"></strong></div>
+    <div id="trip"><strong id="miles"></strong><span id="speedometer"></span><span class="expandGPS" aria-hidden="true">⛶</span></div>
+   </div>
+   <button id="taskSpeed" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2 4v16l10-8zm10 0v16l10-8z"/></svg><span id="speedLabel">Speed up task</span><b id="speedValue">3×</b></button>
+   <div id="now" aria-live="polite"><span id="phase"></span><b id="brief"></b><div class="track"><i id="progress"></i></div></div>
+   <div id="command"></div>
+  </div>
+  <div id="viewKeys">
+   <button id="cabinView" data-do="cabinView" hidden>Open view</button>
+   <button id="takeWheel" data-do="takeWheel" hidden>Drive yourself</button>
+  </div>
+  <section id="helm" hidden aria-label="Manual controls">
+   <div id="dash"><strong id="velocity"></strong><span id="course"></span><b id="funds"></b></div>
+   <div id="deckHint" hidden>Left stick: height and turn · Right stick: fly · Let go to hover</div>
+   <div id="advice" role="status"></div>
+   <div id="driveModes" role="group" aria-label="Driving controls">
+    <button data-do="driveEasy" id="modeEasy">Easy Drive</button><button data-do="driveWheel" id="modeWheel">Wheel &amp; Pedals</button>
+   </div>
+   <div id="wheelPad" role="slider" tabindex="0" aria-label="Steering wheel. Slide left or right." aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rimShade" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#5b6a70"/><stop offset=".55" stop-color="#1d272b"/><stop offset="1" stop-color="#070c0e"/></radialGradient></defs>
+     <circle cx="100" cy="100" r="82" fill="none" stroke="#020505" stroke-width="29"/><circle cx="100" cy="100" r="82" fill="none" stroke="url(#rimShade)" stroke-width="24"/>
+     <path d="M26 98Q60 84 78 86H122Q140 84 174 98L172 116Q142 110 124 122L113 178H87L76 122Q58 110 28 116Z" fill="#263238" stroke="#020505" stroke-width="3"/>
+     <circle cx="100" cy="103" r="25" fill="#101a1e" stroke="#7c8d93" stroke-width="3"/><path d="M94 7h12v23H94z" fill="#bef4d8"/></svg>
+   </div>
+   <div class="controls leftPad">
+    <button data-pad="f" class="airKey">Lower</button><button data-pad="r" class="airKey">Rise</button>
+    <div class="airStick" data-stick="left" role="group" aria-label="Left stick. Up and down for height, left and right to turn."><i></i><span>Up</span><span>Down</span><span>Turn</span><b></b></div>
+    <button data-pad="a" aria-label="Steer left">←</button><button data-pad="d" aria-label="Steer right">→</button>
+   </div>
+   <div class="controls pedals">
+    <button data-pad="q" class="airKey">Look ↓</button><button data-pad="e" class="airKey">Look ↑</button>
+    <div class="airStick" data-stick="right" role="group" aria-label="Right stick. Push to fly forward, back, left or right."><i></i><span>Fly</span><span>Back</span><span>Slide</span><b></b></div>
+    <button data-pad="s" id="reverse">Reverse</button><button data-pad="w" id="helmGas">Gas</button>
+    <button data-pad=" " id="brake">Brake</button>
+   </div>
+   <div id="keyTip"></div>
+  </section>
+  <div id="load" hidden><div class="loadingBrand"><img src="mark.jpg" alt="">Springfield, Missouri</div><b id="loadText" role="status">Getting the van ready</b><div class="track"><i></i></div></div>
+ </section>
+ <section id="modal" class="screen" hidden><div id="popup" class="surface" role="dialog" aria-modal="true"></div></section>
+ <div id="linkStatus" role="status" hidden></div><div id="toast" role="status"></div><dialog id="detailPhoto" aria-label="Check the photos"></dialog>
+</main>
+<script src="three.js"></script>
+<script src="kit.js"></script>
+<script src="sgf-roads.js"></script><script src="east65.js"></script><script src="eastblocks.js"></script>
+<script src="sgf-blocks.js"></script><script src="neighborhoods.js"></script>
+<script src="sgf-civic.js"></script>
+<script src="sgf-hospitals.js"></script><script src="hospitals.js"></script>
+<script src="sgf-apartments.js"></script><script src="sgf-grounds.js"></script><script src="sgf-grocery.js"></script><script src="sgf-plazas.js"></script><script src="retail.js"></script><script src="streams.js"></script><script src="scenic.js"></script><script src="grounds.js"></script>
+<script src="sgf-lots.js"></script><script src="parking.js"></script><script src="apartments.js"></script>
+<script src="streets.js"></script>
+<script src="routes.js"></script>
+<script src="cast.js"></script>
+<script src="transit.js"></script><script src="cabin.js"></script>
+<script src="charger-wheels.js"></script><script src="charger.js"></script><script src="charger-cabin.js"></script>
+<script src="ridge.js"></script><script src="fuel.js"></script>
+<script src="skyline.js"></script><script src="house-fences.js"></script><script src="frontages.js"></script><script src="places.js"></script><script src="civic.js"></script><script src="roadside.js"></script><script src="sgf-curb.js"></script><script src="curb.js"></script>
+<script src="college.js"></script><script src="avenues.js"></script><script src="chestnut.js"></script><script src="square-nw.js"></script><script src="square-se.js"></script><script src="square-plaza.js"></script><script src="street-plates.js"></script>
+<script src="rail-service.js"></script><script src="diamond.js"></script><script src="bridge.js"></script><script src="station.js"></script><script src="freight.js"></script>
+<script src="studio-roof.js"></script><script src="studio-interior.js"></script><script src="north-main.js"></script><script src="pond-bank.js"></script><script src="render-effects.js"></script><script src="air-traffic.js"></script><script src="city-traffic.js"></script><script src="terrain-noise.js"></script><script src="kraft-lot.js"></script><script src="kraft.js"></script><script src="world.js"></script>
+<script src="checkpoints.js"></script><script src="errands.js"></script><script src="shopcheck.js"></script><script src="scenes.js"></script>
+<script src="frame-meter.js"></script>
+<script src="sound.js"></script>
+<script src="led-glass.js"></script><script src="led.js"></script><script src="planet.js"></script><script src="intro.js"></script><script src="drone.js"></script><script src="motor.js"></script><script src="pilot.js"></script><script src="cockpit.js"></script><script src="manual.js"></script><script src="game.js"></script>
+</body></html>
