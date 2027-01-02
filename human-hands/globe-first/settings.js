@@ -56,3 +56,30 @@ window.HH_SETTINGS = {
   function go() { if (/\/map(\/|$)/.test(location.pathname)) add('globe-home-2.js'); add('finish-3.js'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+
+/* Two lines in the app were written before cards worked. With cards on, a poster pays by card
+   first and the money is held, so the app says that (Jan 2, 2027). Kept in this file because
+   phones always fetch it fresh. Take this block out once app.js itself says it. */
+(function () {
+  if (!/\/map(\/|$)/.test(location.pathname)) return;
+  var on = false, t = 0;
+  function fix() {
+    var all = document.querySelectorAll('#view p.sub, #over p.sub, #sheet p.sub');
+    for (var i = 0; i < all.length; i++) {
+      var p = all[i], s = p.textContent;
+      if (/^You pay after you.ve seen the photo/.test(s)) {
+        var sum = (document.getElementById('math') || {}).textContent || '';
+        p.textContent = /You pay\s*\$0(\.00)?(?![\d.])/.test(sum)
+          ? 'You pay nothing for this one. You look at the photo and say it’s done right before the worker is paid. You can take the job down any time before somebody pulls it.'
+          : 'You pay by card on the next page. The money is held until you’ve seen the photo and said it’s done right. Take the job down any time before somebody pulls it and you get all of it back.';
+      } else if (/This marks the job paid\. No card is charged by the map\./.test(s)) p.textContent = s.replace(/This marks the job paid\. No card is charged by the map\./, 'This job is paid and closed.');
+    }
+  }
+  function soon() { if (on) { clearTimeout(t); t = setTimeout(fix, 30); } }
+  function go() {
+    var server = window.HH_SETTINGS.LIVE_SERVER; if (!/^https?:/.test(server)) return;
+    fetch(server + '/live').then(function (r) { return r.json(); }).then(function (v) { on = !!v.cards; soon(); }).catch(function () {});
+    new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
