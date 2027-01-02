@@ -5,6 +5,7 @@
 <script>
  // This page is the drone edition, whatever the address says.
  const SHIFT_EDITION='drone'
+ if(new URLSearchParams(location.search).get('fullTour')==='1'&&location.hash==='#live')document.documentElement.classList.add('fullTourOnly')
  if(window.top!==window)document.documentElement.classList.add('embeddedFlight')
  document.documentElement.classList.add('openingFlight')
 </script>
@@ -21,7 +22,7 @@
 <link rel="preload" as="image" href="brick.jpg">
 <link rel="preload" as="image" href="sets.jpg">
 <link rel="preload" as="font" href="anton.woff2" type="font/woff2" crossorigin>
-<style>#tour[hidden],.directDrive[hidden]{display:none!important}</style>
+<style>#tour[hidden],.directDrive[hidden]{display:none!important}.fullTourOnly #drive button,.fullTourOnly #drive [role="button"],.fullTourOnly .drivehud{display:none!important}.fullTourOnly #drive{pointer-events:none}</style>
 
 <link rel="stylesheet" href="manual.css"></head>
 <body>
@@ -218,5 +219,5 @@
 <script src="checkpoints.js"></script><script src="errands.js"></script><script src="shopcheck.js"></script><script src="scenes.js"></script>
 <script src="frame-meter.js"></script>
 <script src="sound.js"></script>
-<script src="led-glass.js"></script><script src="led.js"></script><script src="planet.js"></script><script src="intro.js"></script><script src="drone.js"></script><script src="motor.js"></script><script src="pilot.js"></script><script src="cockpit.js"></script><script src="manual.js"></script><script src="game.js"></script>
+<script src="led-glass.js"></script><script src="led.js"></script><script src="planet.js"></script><script src="intro.js"></script><script src="drone.js"></script><script src="motor.js"></script><script src="pilot.js"></script><script src="cockpit.js"></script><script src="manual.js"></script><script src="game.js?v=full-tour-1"></script>
 </body></html>

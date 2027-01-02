@@ -51,6 +51,7 @@ const chargerOnly=edition==='charger',droneOnly=edition==='drone',tourOnly=charg
 const handsEdition=edition==='hands'||(!edition&&/[?&]embed=1(?:&|$)/.test(globalThis.location?.search||''))
 const arcadeHub='https://digitaldollarstore.org/arcade/inside.html#g-springfield-shift'
 const liveDemo=droneOnly&&globalThis.location?.hash==='#live'
+const fullTourOnly=liveDemo&&new URLSearchParams(globalThis.location?.search||'').get('fullTour')==='1'
 if(liveDemo)save.sound=false
 function persist(){if(liveDemo)return;try{localStorage.setItem('sgf-site-3d-01',JSON.stringify(save))}catch(e){}}
 const helped=()=>Object.keys(save.done).length
@@ -440,6 +441,7 @@ function launch(asCustomer=false){
  if(!customer)$('popup').insertAdjacentHTML('beforeend',button('Post a job as the customer','postside','textbtn'))
 }
 function pause(refresh=false){
+ if(fullTourOnly)return
  if((layer&&!refresh)||state!=='drive'||phase==='loading'||phase==='unavailable')return
  stopMotion()
  returnLayer=''
@@ -1388,6 +1390,10 @@ async function openScene(cancelled){
 function trouble(e){
  console.error(e);if(state!=='drive'||phase==='unavailable')return
  phase='unavailable';stopMotion();$('load').hidden=true
+ if(fullTourOnly){
+   popup('error',eyebrow('Springfield Drone Tour')+heading('The full tour could not start')+'<p>Please try again in a recent browser with WebGL and hardware acceleration enabled.</p>'+button('Retry Full Tour','retry'),false)
+   return
+ }
  if(liveDemo){
    const video=document.createElement('video')
    video.muted=true;video.playsInline=true;video.controls=true;video.loop=true;video.autoplay=true
@@ -2735,6 +2741,7 @@ document.addEventListener('click',e=>{
  else if('step' in d)take(Number(d.step))
 })
 document.addEventListener('keydown',e=>{
+ if(fullTourOnly)return
  if($('detailPhoto').open)return
  let k=e.key.toLowerCase()
  if(k==='escape'){if(overview&&!layer){collapseGPS();return}if(!layer&&state==='intro'&&!$('skipCard').hidden){$('skipCard').click();return}if(layer)dismiss();else pause();return}
