@@ -87,8 +87,8 @@
     }
     var ll = $('#f-y-license .y-l'); if (ll) { ll.textContent = 'Which trade license, and its number'; $('#y-license').after(mk('p', 'y-h', 'Like electrician or plumber. Not your driver’s license.')); }
     if (mine.confirmed) return;
-    var n = $('#y-next'); if (n) { n.replaceChildren(mk('b', '', 'Next: the app on your phone.'), ' The next screen has one button that puts Human Hands on your home screen. That confirms your sign-up. After that comes Stripe’s secure page, where you give your routing and account number so your pay can reach you. It takes about 5 minutes. ', mk('span', 'y-co', 'J-Dawgs Industries LLC'), ' never sees those numbers. Then you can take jobs.'); }
-    var t = $('#y-tobox .y-h'); if (t && /opens next/.test(t.textContent)) t.textContent = 'Just the name here. Your routing and account numbers go on Stripe’s secure page, after the app is on your phone.';
+    var n = $('#y-next'); if (n) { n.replaceChildren(mk('b', '', 'Next: the app on your phone.'), ' The next screen has one button that puts Human Hands on your home screen. That confirms your sign-up, and then you can take jobs. Stripe’s secure page, where you give your routing and account number, can wait until you have pay coming. ', mk('span', 'y-co', 'J-Dawgs Industries LLC'), ' never sees those numbers.'); }
+    var t = $('#y-tobox .y-h'); if (t && /opens next/.test(t.textContent)) t.textContent = 'Just the name here. Your routing and account numbers go on Stripe’s secure page, whenever you’re ready to be paid.';
   }
   function start() {
     var s = mk('style'); s.textContent = '#signform.hb-on>:not(#hb){display:none!important}#hb a.two{text-decoration:none;color:#fff;box-sizing:border-box;margin-top:16px}#hb input{box-sizing:border-box;width:100%;min-height:58px;padding:0 14px;border:1.5px solid #8a8a8a;border-radius:11px;background:#000;color:#fff;font:inherit;font-size:20px;margin:0 0 12px}#hb .y-l{display:block;font-weight:700;margin:8px 0 7px}#hb .y-link{display:block;text-align:left;margin-top:8px}#hb h2:focus{outline:none}#hb .y-h{margin:8px 0 0}' +
