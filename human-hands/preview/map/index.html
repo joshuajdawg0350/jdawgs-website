@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Install step preview</title><link rel="stylesheet" href="../../map/app.css"><style>body{background:#000;color:#fff;margin:0}#view{max-width:430px;margin:0 auto;padding:18px;position:static;overflow:visible;height:auto}</style></head><body>
+<div id="globebox"></div><main id="view"><div class="page"><div class="hello"><h1>You’re signed up</h1></div><section id="y-set"><button class="y-go">x</button></section><p>Other parts of the page</p></div></main>
+<script>
+// A made-up worker, so the install step can be looked at without signing anybody up. Nothing here talks to the server.
+var q=new URLSearchParams(location.search),st=q.get('s')||'ready',on=[],L={status:'live',worker:{id:'W1',name:'Test Person',email:'t@example.com',missing:[],tier:1,payStep:'todo',confirmed:q.get('c')==='1'},workers:{},on:function(f){on.push(f)},do:function(a){if(a==='installed'){L.worker.confirmed=true;on.forEach(function(f){f()})}return Promise.resolve({code:'PREVIEWPREVIEW'})}};
+window.HumanHands={live:L,nav:{path:'welcome',go:function(){}},gps:{},install:{evt:null,code:null,state:function(){return st},on:function(){},carry:function(){},link:function(h){return 'https://humanhands.digital/map/'+h}}};
+</script><script src="../../globe-first/finish-4.js"></script></body></html>
