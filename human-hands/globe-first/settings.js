@@ -53,7 +53,7 @@ window.HH_SETTINGS = {
 (function () {
   var here = (document.currentScript || {}).src || '', at = function (f) { return new URL(f, here || location.href).href; };
   function add(f) { var s = document.createElement('script'); s.src = at(f); document.body.appendChild(s); }
-  function go() { if (/\/map(\/|$)/.test(location.pathname)) add('globe-home-2.js'); add('finish-3.js'); }
+  function go() { if (/\/map(\/|$)/.test(location.pathname)) add('globe-home-2.js'); add('finish-4.js'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 
