@@ -125,7 +125,7 @@
     if (need) carry();
     var old = $('#hf'), key = ['install', k, trying, showHow, asked, helped, need && !code && !noCode].join('|'); if (old && old.dataset.k === key && old.parentElement === page) return; if (old) old.remove();
     var e = mk('section', 'one'); e.id = 'hf'; e.dataset.k = key;
-    e.appendChild(mk('h1', '', asked ? 'Now open it' : 'One tap left, ' + first));
+    e.appendChild(mk('h1', '', asked ? 'Now open it' : (need ? 'One step left, ' : 'One tap left, ') + first));
     e.appendChild(mk('p', 'lead', asked ? 'Human Hands is going on your home screen. Open it from there and your sign-up is confirmed.' : 'Put the Human Hands app on your phone. That confirms your sign-up, and it’s how you get live jobs and alerts.'));
     var add = function (t, f, cls) { var b = mk('button', cls || '', t); b.type = 'button'; b.addEventListener('click', function () { f(b); }); e.appendChild(b); return b; };
     if (asked) e.appendChild(pics([['home', 'Go to your home screen and tap the Human Hands hand.']]));
